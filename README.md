@@ -13,7 +13,7 @@
 
 Dwór i Kuźnia mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
 
-Wersja dla VCMI 1.7 jest na gałęzi `main`.
+Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
 
 Grafik w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim komputerze.
 
@@ -44,7 +44,7 @@ jest włączony.
 To zmiana silnika, a nie mod. Trzeba zbudować samemu forka
 [vcmi-redesigned](https://github.com/Casawir/vcmi-redesigned). Mody z tego repo działają też bez niej.
 
-Gałąź silnika `flanking-18` ma też atak okazyjny i dwie odporności, które `gen.py` daje części
+Gałąź `main` silnika ma też atak okazyjny i dwie odporności, które `gen.py` daje części
 alternatywnych jednostek:
 
 - nieuchwytność (bez ataku okazyjnego): Tancerka jadu, Karmazynowa Modliszka, Wilk stadny,

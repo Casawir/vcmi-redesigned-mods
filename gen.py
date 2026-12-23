@@ -35,7 +35,7 @@ def fire_shield(val):
             "stacking": "fireShield"}
 
 # Alternates an enemy cannot strike as they walk away, and alternates that take no extra damage
-# from flanking or backstab. Both bonus types need the engine of branch flanking-18.
+# from flanking or backstab. Both bonus types need our fork of the engine.
 SLIPPERY = ("venomDancer", "hunterMantis", "packWolf", "razorOrnia", "bloodSucker", "saboteur")
 GUARDED = ("towerShield", "bulwarkCrab", "bloodOctopus", "ironHomunculus", "bastionArmadillo",
            "guardianAutomaton")
