@@ -24,6 +24,16 @@ MODS = Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods"
 
 SPELL_AFTER = "SPELL_AFTER_ATTACK"
 
+
+def life_drain(val):
+    return {"type": "BATTLE_EVENT_TRIGGER", "subtype": "lifeDrain", "val": val}
+
+
+def fire_shield(val):
+    # "stacking" as in the game's own fire shields: the spell does not add to the ability
+    return {"type": "BATTLE_EVENT_TRIGGER", "subtype": "fireShield", "val": val,
+            "stacking": "fireShield"}
+
 # Alternates an enemy cannot strike as they walk away, and alternates that take no extra damage
 # from flanking or backstab. Both bonus types need the engine of branch flanking-18.
 SLIPPERY = ("venomDancer", "hunterMantis", "packWolf", "razorOrnia", "bloodSucker", "saboteur")
@@ -72,7 +82,7 @@ ALTS = {
              en=("Iron Colossus", "Iron Colossi"), pl=("Żelazny kolos", "Żelazne kolosy"),
              set=dict(speed=7, hitPoints=318, defense=25),
              drop=["heatStroke", "casts"],
-             add={"hotPlating": {"type": "FIRE_SHIELD", "val": 20},
+             add={"hotPlating": fire_shield(20),
                   "tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
     ],
     "bulwark": [
@@ -132,7 +142,7 @@ ALTS = {
         dict(id="soulEater", base="sadphanton", up="sorrowphanton",
              en=("Soul Eater", "Soul Eaters"), pl=("Pożeracz dusz", "Pożeracze dusz"),
              set=dict(speed=10, attack=10, defense=11), drop=["caster"],
-             add={"drainsLife": {"type": "LIFE_DRAIN", "val": 50}}),
+             add={"drainsLife": life_drain(50)}),
         dict(id="oathCrusader", base="spiritcrus", up="soulcrus",
              en=("Oath Crusader", "Oath Crusaders"),
              pl=("Krzyżowiec przysięgi", "Krzyżowcy przysięgi"),
@@ -172,7 +182,7 @@ ALTS = {
              en=("Blood Octopus", "Blood Octopuses"),
              pl=("Krwawa ośmiornica", "Krwawe ośmiornice"),
              set=dict(damage=(17, 20), hitPoints=61, defense=20), drop=["regeneration", "noRetaliation"],
-             add={"drainsLife": {"type": "LIFE_DRAIN", "val": 60}}),
+             add={"drainsLife": life_drain(60)}),
         dict(id="yuanTiGuardian", base="abyssYuanTiWarrior", up="abyssYuanTiLeader",
              en=("Yuan-Ti Guardian", "Yuan-Ti Guardians"),
              pl=("Strażnik Yuan-Ti", "Strażnicy Yuan-Ti"),
@@ -198,7 +208,7 @@ ALTS = {
         dict(id="flameSalamander", base="fireNewt", up="salamander",
              en=("Flame Salamander", "Flame Salamanders"),
              pl=("Płonąca Salamandra", "Płonące Salamandry"),
-             set=dict(defense=9), drop=[], add={"fireShield": {"type": "FIRE_SHIELD", "val": 20}}),
+             set=dict(defense=9), drop=[], add={"fireShield": fire_shield(20)}),
         dict(id="royalSharpshooter", base="arquebusier", up="musketeer",
              en=("Sharpshooter Guard", "Sharpshooter Guards"),
              pl=("Gwardzista wyborowy", "Gwardziści wyborowi"),
@@ -209,7 +219,7 @@ ALTS = {
              en=("Thorn Mandrake", "Thorn Mandrakes"),
              pl=("Cierniowa Mandragora", "Cierniowe Mandragory"),
              set=dict(hitPoints=74), drop=["reviveVines", "casts", "power"],
-             add={"thorns": {"type": "FIRE_SHIELD", "val": 20}}),
+             add={"thorns": fire_shield(20)}),
         dict(id="duskJabberwock", level=7, base="jabberwock", up="monstrousJabberwock",
              en=("Dusk Jabberwock", "Dusk Jabberwocks"),
              pl=("Zmierzchowy Jabberwok", "Zmierzchowe Jabberwoki"),
@@ -273,7 +283,7 @@ ALTS = {
              en=("Blood Sucker", "Blood Suckers"),
              pl=("Wysysacz krwi", "Wysysacze krwi"),
              set=dict(), drop=["three_headed_attack"],
-             add={"drainsLife": {"type": "LIFE_DRAIN", "val": 50}}),
+             add={"drainsLife": life_drain(50)}),
         dict(id="siegeBombardier", level=5, base="stinger", up="bruiser",
              en=("Siege Bombardier", "Siege Bombardiers"),
              pl=("Bombardier oblężniczy", "Bombardierzy oblężniczy"),
@@ -287,7 +297,7 @@ ALTS = {
         dict(id="bulwarkMachine", level=7, base="juggernaut", up="dreadnought",
              en=("Annihilator", "Annihilators"), pl=("Anihilator", "Anihilatorzy"),
              set=dict(hitPoints=243, defense=33), drop=["special"],
-             add={"fireShield": {"type": "FIRE_SHIELD", "val": 20},
+             add={"fireShield": fire_shield(20),
                   "tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
     ],
 }
@@ -324,7 +334,9 @@ OUTPUTS = [
          description=f"A second upgrade for the {en} creatures (recoloured).",
          pl_name=f"Alternatywne ulepszenia: {pl}",
          pl_description=f"Drugie ulepszenie jednostek zamku {pl} (przekolorowane).",
-         depends=["tears-of-ashan", MOD_TOWNS[faction]])
+         # a submod sees the files of its parent mod, a mod that depends on it does not
+        depends=["tears-of-ashan", MOD_TOWNS[faction]]
+        + (["preserve-town"] if faction == "preserve" else []))
     for faction, prefix, en, pl in (("abyss", "altab", "Abyss", "Głębia"),
                                     ("courtyard", "altco", "Courtyard", "Dwór"),
                                     ("preserve", "altpr", "Preserve", "Rezerwat"),
@@ -864,6 +876,11 @@ def generate(output):
             unit.pop("index", None)
             unit["name"] = {"singular": alt["en"][0], "plural": alt["en"][1]}
             unit["upgrades"] = [f"{owner}:{alt['up']}"]
+            # the description of `up` names abilities the alternate may not have
+            unit["description"] = ("An alternate upgrade. Its statistics and abilities show how it "
+                                   "differs from the usual one.")
+            polish[f"creatures.{mod_id}.{alt['id']}.description"] = (
+                "Drugie ulepszenie. Od zwykłego różni się statystykami i zdolnościami.")
             for stat, value in alt["set"].items():
                 unit[stat] = {"min": value[0], "max": value[1]} if stat == "damage" else value
 
