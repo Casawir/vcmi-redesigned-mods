@@ -25,6 +25,21 @@ MODS = Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods"
 SPELL_AFTER = "SPELL_AFTER_ATTACK"
 
 
+# Polish texts of the stack experience bonuses, in the order of the creature's "stackExperience";
+# the Forge mod has them in English only.
+STACK_EXPERIENCE_PL = {
+    "towerShield": ["{Szybkość}\nDo +1 Szybkości.",
+        "{Odporność na ataki dystansowe}\nDo 10% mniej obrażeń od ataków dystansowych."],
+    "forgeSniper": ["{Cios śmierci}\nDo 30% szans na podwójne obrażenia podstawowe."],
+    "bloodSucker": ["{Szybkość}\nDo +1 Szybkości."],
+    "siegeBombardier": ["{Osłabienie}\nDo 60% szans po ataku.",
+        "{Promień osłabienia}\nDo 25% szans po ataku."],
+    "assaultKnight": ["{Odporność na ataki dystansowe}\nDo 25% mniej obrażeń od ataków dystansowych."],
+    "bulwarkMachine": ["{Regeneracja}\nDo +150 PŻ przywracanych co rundę.",
+        "{Szarża}\n+3% obrażeń za każdy heks przebyty przed atakiem."],
+}
+
+
 def life_drain(val):
     return {"type": "BATTLE_EVENT_TRIGGER", "subtype": "lifeDrain", "val": val}
 
@@ -899,6 +914,12 @@ def generate(output):
                     if translated:
                         polish[f"creatures.{mod_id}.{alt['id']}.bonus.{name}"] = translated
             abilities.update(copy.deepcopy(alt["add"]))
+            if alt["id"] in STACK_EXPERIENCE_PL:
+                texts = STACK_EXPERIENCE_PL[alt["id"]]
+                if len(texts) != len(unit.get("stackExperience", [])):
+                    sys.exit(f"{alt['id']}: {alt['up']} has another number of experience bonuses")
+                for index, text in enumerate(texts):
+                    polish[f"creatures.{mod_id}.{alt['id']}.bonus.stackExperience{index}"] = text
             if alt["id"] in SLIPPERY:
                 abilities["slippery"] = {"type": "OPPORTUNITY_ATTACK_IMMUNITY"}
             if alt["id"] in GUARDED:
