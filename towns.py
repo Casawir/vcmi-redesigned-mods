@@ -20,7 +20,8 @@ import gen
 HERE = Path(__file__).resolve().parent
 GOLD_VALUE = dict(wood=250, ore=250, mercury=500, sulfur=500, crystal=500, gems=500, gold=1)
 HOTA_TOWNS = ("cove", "factory", "bulwark")
-MOD_TOWNS = HOTA_TOWNS + ("asylum",)  # their buildings and heroes come from a mod's JSON
+# Their buildings and heroes come from a mod's JSON.
+MOD_TOWNS = HOTA_TOWNS + ("asylum",) + tuple(gen.MOD_TOWNS)
 HERO_LEVEL_UPS_LOW, HERO_LEVEL_UPS_HIGH = 8, 1  # a level-10 hero
 NECROMANCY = 0.15  # expert, with HotA's skill balance
 CAMPAIGN_WEEKS = 4
@@ -41,7 +42,7 @@ def lod_table(wanted):
 
 
 def town_json(town, key):
-    """Merged `town` block of a faction: base game, HotA or Asylum, then HotA balance, then
+    """Merged `town` block of a faction: base game, HotA or a town mod, then HotA balance, then
     Ashan."""
     merged = {}
     if town in HOTA_TOWNS:
@@ -54,6 +55,8 @@ def town_json(town, key):
     elif town == "asylum":
         data = gen.loads(gen.town_archive(town).read("config/asylum/town.json"))
         gen.merge(merged, data[town]["town"])
+    elif town in gen.MOD_TOWNS:
+        gen.merge(merged, gen.mod_source(town)["town"])
     else:
         data = gen.loads((HERE / f"core-factions/{town}.json").read_bytes())
         gen.merge(merged, data[town]["town"])
@@ -102,6 +105,10 @@ def heroes(town):
         archive = gen.town_archive(town)
         classes = {k: v for n in ("pathfinder", "mentalist")
                    for k, v in gen.loads(archive.read(f"config/asylum/classes/{n}.json")).items()}
+    elif town in gen.MOD_TOWNS:
+        source = gen.mod_source(town)
+        classes = {k: v for ref in source["info"]["heroClasses"]
+                   for k, v in source["read"](ref).items()}
     else:
         table = [r for r in lod_table(b"hctraits.txt")[2:] if r[0]]
         order = gen.loads((HERE / "core-heroclasses.json").read_bytes())
@@ -127,9 +134,10 @@ def heroes(town):
 
 def expected(a, d):
     """Share of the target's weekly value that one attack would remove, for choosing targets."""
-    saved = a.pool, a.daze, d.pool, d.daze, d.poison, d.terror
+    saved = dict(a.__dict__), dict(d.__dict__)
     dealt = b.hit(a, d, a.shots > 0)
-    a.pool, a.daze, d.pool, d.daze, d.poison, d.terror = saved
+    a.__dict__.update(saved[0])
+    d.__dict__.update(saved[1])
     return dealt / d.full * d.worth
 
 
@@ -235,7 +243,15 @@ def options_by_town(model):
         if cid not in further:
             lines.setdefault(model.units[cid]["faction"], []).append(cid)
     for faction, alts in gen.ALTS.items():
-        lines[faction] = [a["up"] for a in alts]
+        if faction not in gen.MOD_TOWNS:
+            lines[faction] = [a["up"] for a in alts]
+            continue
+        # The whole line-up, with the levels that have no alternate of ours.
+        lines[faction] = []
+        for line in gen.mod_source(faction)["town"]["creatures"]:
+            ids = [ref.split(":")[-1] for ref in line]
+            lines[faction].append(ids[1])
+            extra.setdefault(ids[1], []).extend(ids[2:])
     return {town: {std: [std] + extra.get(std, []) for std in line} for town, line in lines.items()}
 
 

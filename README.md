@@ -1,23 +1,32 @@
-# Alternatywne ulepszenia dla Fabryki, Warowni i Azylu (VCMI 1.7)
+# Alternatywne ulepszenia dla siedmiu zamków (VCMI 1.7)
 
-`gen.py` tworzy dwa mody z drugim ulepszeniem dla każdej jednostki:
+`gen.py` tworzy mody z drugim ulepszeniem jednostek:
 
-- `alt-factory-bulwark` dla Fabryki i Warowni,
-- `alt-asylum` dla Azylu.
+| Mod | Zamek w grze | Nowe jednostki |
+|---|---|---|
+| `alt-factory-bulwark` | Fabryka i Warownia | 15 |
+| `alt-asylum` | Azyl | 7 |
+| `alt-abyss` | Głębia | 7 |
+| `alt-courtyard` | Dwór | 6 |
+| `alt-preserve` | Rezerwat | 7 |
+| `alt-forge` | Kuźnia | 6 |
+
+Dwór i Kuźnia mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
 
 Grafik w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim komputerze.
 
 ## Wymagania
 
 - VCMI z flatpaka (`eu.vcmi.VCMI`), bo skrypty szukają modów w `~/.var/app/eu.vcmi.VCMI`
-- mody HotA, Tears of Ashan i Asylum Town (z New Terrains: Stardust), zainstalowane w launcherze VCMI
+- mody HotA, Tears of Ashan, Asylum Town (z New Terrains: Stardust), Abyss Town, Courtyard,
+  Preserve i Forge, wszystkie zainstalowane w launcherze VCMI
 - Python 3 z biblioteką Pillow
 
 ## Instalacja
 
     python3 -I gen.py
 
-Potem włącz oba mody w launcherze. Ponowne uruchomienie kasuje je i tworzy od nowa.
+Potem włącz te mody w launcherze. Ponowne uruchomienie kasuje je i tworzy od nowa.
 
 ## Flankowanie i atak w plecy
 
@@ -28,7 +37,7 @@ zbudować samemu. Mody z tego repo działają też bez niej.
 ## Balans
 
 - `balance.py` porównuje w symulacji walk każde nowe ulepszenie ze standardowym.
-- `towns.py` porównuje armie trzynastu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
+- `towns.py` porównuje armie siedemnastu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
 
 To uproszczony model, więc wyniki nie zastępują rozegrania partii.
 

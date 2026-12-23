@@ -26,7 +26,12 @@ CORE_TOWNS = "castle rampart tower inferno necropolis dungeon stronghold fortres
 BOOSTED = {"halflingSharpshooter": 1.10, "bastionArmadillo": 1.10, "duneDevourer": 1.10,
            "duelist": 1.10, "koboldGuard": 1.09, "frostElf": 1.09, "yetiBerserker": 1.09,
            "ragingMammoth": 1.09,
-           "nightWarden": 1.09, "venomDancer": 1.09, "rendingHunter": 1.09, "soulEater": 1.09}
+           "nightWarden": 1.09, "venomDancer": 1.09, "rendingHunter": 1.09, "soulEater": 1.09,
+           "razorOrnia": 1.09, "bulwarkCrab": 1.09, "lanceSeahorse": 1.09, "bloodOctopus": 1.09,
+           # Six alternates on seven levels (Courtyard, Forge): three of them, a little higher.
+           "heartPiercer": 1.10, "flameSalamander": 1.10, "duskJabberwock": 1.10,
+           "gnomeSlinger": 1.09, "packWolf": 1.09, "hunterMantis": 1.09, "emeraldDragon": 1.09,
+           "forgeSniper": 1.10, "siegeBombardier": 1.10, "assaultKnight": 1.10}
 BAND = 0.04  # how far from its target a unit may sit before the report flags it
 RESOURCES = "wood mercury ore sulfur crystal gems gold".split()
 SLACK = 0.015  # the tuning loop leaves units this close to their target alone
@@ -56,11 +61,32 @@ UTILITY = {
     "immuneToFrostRing": 1.01,
 }
 
-# Asylum only: other towns use the same ability names for other things (the Archangel's
-# "resurrects", for one).
-ASYLUM_UTILITY = {
-    "spell.sorrow": 1.04,  # lowers the target's morale
-    "resurrects": 1.08,  # the Shadowmare raises Apparitions once per battle
+# By faction, matched by ability name or spell: other towns use the same names for other things
+# (the Archangel's "resurrects", for one).
+FACTION_UTILITY = {
+    "asylum": {
+        "spell.sorrow": 1.04,  # lowers the target's morale
+        "resurrects": 1.08,  # the Shadowmare raises Apparitions once per battle
+    },
+    "abyss": {
+        "binds": 1.04,  # the target cannot move away
+        "misfortune": 1.03,
+        "regeneration": 1.04,
+    },
+    "courtyard": {
+        "fearful": 1.07,  # living enemies freeze one turn in ten
+        "increasedSpellDamage": 1.05,  # the hero's spells
+        "reviveVines": 1.05,
+    },
+    "preserve": {
+        "wolfbonus": 1.03,  # helps the Dire Wolves of the same army
+        "tigerBonus": 1.03,  # helps the White Tigers of the same army
+        "enchanted": 1.02,
+    },
+    "forge": {
+        "slayer": 1.02,
+        "special": 1.04,  # its spell also slows the target
+    },
 }
 
 # The same judgement calls by bonus type, for other towns whose ability names differ.
@@ -69,6 +95,7 @@ UTILITY_BY_TYPE = {
     "ATTACKS_ALL_ADJACENT": 1.12,
     "TWO_HEX_ATTACK_BREATH": 1.08,
     "THREE_HEADED_ATTACK": 1.08,
+    "PRISM_HEX_ATTACK_BREATH": 1.10,
     "REBIRTH": 1.10,
     "DEATH_STARE": 1.08,
     "SPELLCASTER": 1.06,
@@ -143,10 +170,21 @@ def load_units():
             for cid, v in gen.loads(asylum.read(name)).items():
                 if v.get("faction") == "asylum":
                     units[cid] = v
+    for faction in gen.MOD_TOWNS:
+        source = gen.mod_source(faction)
+        for line in source["town"]["creatures"]:
+            for ref in line:
+                cid = ref.split(":")[-1]
+                if cid in units:
+                    sys.exit(f"{faction}: creature id {cid} is already taken")
+                units[cid] = dict(source["creatures"][cid], faction=faction)
     for faction in gen.ALTS:
         out = gen.MODS / gen.output_of(faction)["id"]
         alts = gen.loads((out / f"content/config/{faction}-creatures.json").read_bytes())
-        units.update({k: v for k, v in alts.items() if "hitPoints" in v})
+        new = {k: v for k, v in alts.items() if "hitPoints" in v}
+        if taken := sorted(units.keys() & new):
+            sys.exit(f"{faction}: alternate ids {taken} are already taken")
+        units.update(new)
     return units, opponents
 
 
@@ -166,6 +204,7 @@ def toa_pairs(units):
 
 NOT_LIVING = "UNDEAD NON_LIVING GARGOYLE MECHANICAL SIEGE_WEAPON".split()
 TERROR_IMMUNE = NOT_LIVING + ["MIND_IMMUNITY"]
+STUN_IMMUNE = "UNDEAD NON_LIVING GARGOYLE MIND_IMMUNITY".split()  # as the Courtyard's spell says
 
 
 class Stack:
@@ -175,12 +214,14 @@ class Stack:
         self.full = self.pool = count * self.hp
         self.abilities = {}
         for a in unit.get("abilities", {}).values():
-            if isinstance(a, dict) and "type" in a:
+            # A propagated bonus acts on the hero or on other stacks, not on its owner.
+            if isinstance(a, dict) and "type" in a and "propagator" not in a:
                 self.abilities.setdefault(a["type"], []).append(a)
         self.shooter = "SHOOTER" in self.abilities
         self.shots = unit.get("shots", 0) if self.shooter else 0
         self.retaliations = 0
         self.daze = self.poison = self.terror = 0.0
+        self.weak = self.slow = self.exposed = 0.0
 
     def val(self, kind):
         return sum(a.get("val", 0) for a in self.abilities.get(kind, ()))
@@ -207,7 +248,7 @@ def hit(a, d, ranged, factor=1.0, moved=0):
         return 0.0
     u = a.unit
     damage = a.pool / a.hp * (u["damage"]["min"] + u["damage"]["max"]) / 2
-    attack = u["attack"]
+    attack = u["attack"] - a.weak
     defense = d.unit["defense"] * (1 - a.val("ENEMY_DEFENCE_REDUCTION") / 100)
     # As in the engine: attack bonuses add up, reductions multiply one after another.
     bonus = min(0.05 * max(attack - defense, 0), 3.0)
@@ -217,21 +258,48 @@ def hit(a, d, ranged, factor=1.0, moved=0):
         bonus += min(a.val("LUCK"), 3) / 24
     bonus += a.val("DOUBLE_DAMAGE_CHANCE") / 100
     damage *= (1 + bonus) * (1 - min(0.025 * max(defense - attack, 0), 0.7))
+    kinds = (None, "damageTypeAll", "damageTypeRanged" if ranged else "damageTypeMelee")
     damage *= 1 - sum(x.get("val", 0) for x in d.abilities.get("GENERAL_DAMAGE_REDUCTION", ())
-                      if x.get("subtype") in (None, "damageTypeAll")) / 100
-    damage *= factor * (1 - a.daze) / (1 - d.poison)
+                      if x.get("subtype") in kinds) / 100
+    damage *= factor * (1 - a.daze) * (1 + d.exposed) / (1 - d.poison)
     a.daze = 0.0
     dealt = min(damage, d.pool)
     d.pool -= dealt
     if a.has("LIFE_DRAIN") and not any(map(d.has, NOT_LIVING)):
         a.pool = min(a.full, a.pool + dealt * a.val("LIFE_DRAIN") / 100)
+    for x in a.abilities.get("DESTRUCTION", ()):
+        if x.get("subtype") == "destructionKillPercentage" and d.pool > 0:
+            # Whole creatures only: 10% of a stack smaller than ten is nobody.
+            kills = math.ceil(d.pool / d.hp) * x.get("addInfo", 0) // 100
+            d.pool -= min(d.pool, x.get("val", 0) / 100 * kills * d.hp)
     for proc in a.abilities.get("SPELL_AFTER_ATTACK", ()):
+        info = proc.get("addInfo")
+        mode = info[1] if isinstance(info, list) and len(info) > 1 else 0
+        if mode == (2 if ranged else 1):  # 1: only when shooting, 2: only in melee
+            continue
         chance = proc.get("val", 0) / 100
         spell = str(proc.get("subtype", "")).lower()
         if "freez" in spell:
             d.daze = max(d.daze, chance)
+        elif "stun" in spell and not any(map(d.has, STUN_IMMUNE)):
+            # The target loses its turn and its retaliation.
+            d.daze = max(d.daze, chance)
+            d.terror = max(d.terror, chance)
         elif "poison" in spell:
             d.poison = min(0.5, d.poison + 0.1 * chance)
+        elif "weakness" in spell:
+            d.weak = max(d.weak, 3 * chance)
+        elif "slow" in spell:
+            d.slow = max(d.slow, 0.25 * chance)
+        elif "mantisreduce" in spell:  # the target takes a fifth more damage
+            d.exposed = min(0.2, d.exposed + 0.2 * chance)
+        elif "speciallvl7" in spell:
+            d.terror = max(d.terror, chance)
+        elif "lightningbolt" in spell:
+            # Without a specific power a creature's bolt does next to nothing.
+            each = sum(x.get("val", 0) for x in a.abilities.get("SPECIFIC_SPELL_POWER", ())
+                       if x.get("subtype") == "lightningBolt")
+            d.pool -= min(d.pool, chance * each * a.pool / a.hp)
         elif "terroreye" in spell and not any(map(d.has, TERROR_IMMUNE)):
             d.terror = max(d.terror, chance)  # no retaliation from the target
     if not ranged and d.has("FIRE_SHIELD"):
@@ -264,8 +332,9 @@ def act(a, d):
         return
     moved = 0
     if gap > 1:
-        if gap - 1 > a.unit["speed"]:
-            a.position += math.copysign(a.unit["speed"], d.position - a.position)
+        speed = a.unit["speed"] * (1 - a.slow)
+        if gap - 1 > speed:
+            a.position += math.copysign(speed, d.position - a.position)
             return
         moved = gap - 1
         a.position = d.position - math.copysign(1, d.position - a.position)
@@ -320,9 +389,10 @@ def utility(unit):
     for name, a in unit.get("abilities", {}).items():
         key = a.get("subtype") if name.startswith("castsym") else name
         kind = UTILITY_BY_TYPE.get(a.get("type"), 1.0) if isinstance(a, dict) else 1.0
-        if unit.get("faction") == "asylum":
+        extra = FACTION_UTILITY.get(unit.get("faction"))
+        if extra:
             spell = a.get("subtype") if isinstance(a, dict) else None
-            kind = ASYLUM_UTILITY.get(name, ASYLUM_UTILITY.get(spell, kind))
+            kind = extra.get(name, extra.get(spell, kind))
         factor *= UTILITY.get(key, UTILITY.get(name, kind))
     return factor
 

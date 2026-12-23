@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Generate the VCMI mods with a second upgrade for every Factory, Bulwark and Asylum creature.
+"""Generate the VCMI mods with a second upgrade for the creatures of seven towns: Factory,
+Bulwark, Asylum, Abyss, Courtyard, Preserve and Forge.
 
 Edit ALTS to change balance, then run: python3 -I gen.py
 Each alternate starts as a copy of the standard upgrade (HotA stats plus the Tears of Ashan
-rebalance, or the Asylum mod's stats) and keeps its cost, growth, aiValue and fightValue.
+rebalance, or the town mod's stats) and keeps its cost, growth, aiValue and fightValue.
 """
+import collections
 import colorsys
 import copy
+import functools
 import io
 import json
 import re
@@ -23,6 +26,7 @@ SPELL_AFTER = "SPELL_AFTER_ATTACK"
 
 # base/up: creature ids in the mod that defines the town. set: stats that differ from `up`.
 # drop: ability names removed from `up`. add: abilities added. en/pl: (singular, plural).
+# level: the town level, where it is not the position in the list.
 ALTS = {
     "factory": [
         dict(id="halflingSharpshooter", base="halfling", up="halflingGrenadier",
@@ -139,7 +143,152 @@ ALTS = {
              add={"spellImmunity": {"type": "LEVEL_SPELL_IMMUNITY", "val": 3},
                   "armorBreaker": {"type": "ENEMY_DEFENCE_REDUCTION", "val": 40}}),
     ],
+    "abyss": [
+        dict(id="razorOrnia", base="tbirdvulgaris", up="tbirdelectric",
+             en=("Razor Ornia", "Razor Ornias"), pl=("Szponiasta ornia", "Szponiaste ornie"),
+             set=dict(speed=10, damage=(2, 4), hitPoints=8, defense=5),
+             drop=["spellAfterAttack", "lightningBoltPOwer"],
+             add={"armorBreaker": {"type": "ENEMY_DEFENCE_REDUCTION", "val": 40}}),
+        dict(id="bulwarkCrab", base="abyssSandCrab", up="abyssAbyssalCrab",
+             en=("Reef Crab", "Reef Crabs"), pl=("Krab rafowy", "Kraby rafowe"),
+             set=dict(defense=10, hitPoints=21, damage=(3, 6)), drop=["extraAttack"],
+             add={"tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
+        dict(id="lanceSeahorse", base="abyssSeahorse", up="abyssHyppocamph",
+             en=("Charging Seahorse", "Charging Seahorses"),
+             pl=("Szarżujący konik morski", "Szarżujące koniki morskie"),
+             set=dict(damage=(4, 7), defense=10), drop=["spellAfterAttack"],
+             add={"charge": {"type": "JOUSTING", "val": 5}}),
+        dict(id="venomAurelia", base="abyssDeepwaterJellyfish", up="abyssAbyssalJellyfish",
+             en=("Venom Aurelia", "Venom Aurelias"), pl=("Jadowita aurelia", "Jadowite aurelie"),
+             set=dict(attack=9, defense=9), drop=["castlightningBolt"],
+             add={"venom": {"type": SPELL_AFTER, "subtype": "spell.poison", "val": 30}}),
+        dict(id="bloodOctopus", base="abyssGiantOctopus", up="abyssAbyssalGiantOctopus",
+             en=("Blood Octopus", "Blood Octopuses"),
+             pl=("Krwawa ośmiornica", "Krwawe ośmiornice"),
+             set=dict(damage=(17, 20), hitPoints=61, defense=20), drop=["regeneration", "noRetaliation"],
+             add={"drainsLife": {"type": "LIFE_DRAIN", "val": 60}}),
+        dict(id="yuanTiGuardian", base="abyssYuanTiWarrior", up="abyssYuanTiLeader",
+             en=("Yuan-Ti Guardian", "Yuan-Ti Guardians"),
+             pl=("Strażnik Yuan-Ti", "Strażnicy Yuan-Ti"),
+             set=dict(speed=7), drop=["enemyDefenceReduction"],
+             add={"firstStrike": {"type": "FIRST_STRIKE"},
+                  "extraRetaliation": {"type": "ADDITIONAL_RETALIATION", "val": 1}}),
+        dict(id="trenchWorm", base="abyssSeaWorm", up="abyssOceanWorm",
+             en=("Trench Worm", "Trench Worms"), pl=("Robak głębinowy", "Robaki głębinowe"),
+             set=dict(speed=11, hitPoints=240, defense=23), drop=["binds"],
+             add={"spellImmunity": {"type": "LEVEL_SPELL_IMMUNITY", "val": 3}}),
+    ],
+    "courtyard": [
+        dict(id="heartPiercer", base="cupid", up="graniteCupid",
+             en=("Obsidian Cupid", "Obsidian Cupids"),
+             pl=("Obsydianowy Kupidyn", "Obsydianowe Kupidyny"),
+             set=dict(defense=7, attack=5, damage=(2, 4), hitPoints=10), drop=["stun"],
+             add={"armorBreaker": {"type": "ENEMY_DEFENCE_REDUCTION", "val": 40}}),
+        dict(id="ironHomunculus", base="homunculus", up="gildedHomunculus",
+             en=("Iron Homunculus", "Iron Homunculi"),
+             pl=("Żelazny Homunkul", "Żelazne Homunkule"),
+             set=dict(hitPoints=21, attack=10), drop=["increasedSpellDamage"],
+             add={"extraRetaliation": {"type": "ADDITIONAL_RETALIATION", "val": 1}}),
+        dict(id="flameSalamander", base="fireNewt", up="salamander",
+             en=("Flame Salamander", "Flame Salamanders"),
+             pl=("Płonąca Salamandra", "Płonące Salamandry"),
+             set=dict(defense=9), drop=[], add={"fireShield": {"type": "FIRE_SHIELD", "val": 20}}),
+        dict(id="royalSharpshooter", base="arquebusier", up="musketeer",
+             en=("Sharpshooter Guard", "Sharpshooter Guards"),
+             pl=("Gwardzista wyborowy", "Gwardziści wyborowi"),
+             set=dict(attack=12), drop=["defenseReduction"],
+             add={"noDistancePenalty": {"type": "NO_DISTANCE_PENALTY"},
+                  "noWallPenalty": {"type": "NO_WALL_PENALTY"}}),
+        dict(id="thornMandrake", level=6, base="mandrake", up="regalMandrake",
+             en=("Thorn Mandrake", "Thorn Mandrakes"),
+             pl=("Cierniowa Mandragora", "Cierniowe Mandragory"),
+             set=dict(hitPoints=74), drop=["reviveVines", "casts", "power"],
+             add={"thorns": {"type": "FIRE_SHIELD", "val": 20}}),
+        dict(id="duskJabberwock", level=7, base="jabberwock", up="monstrousJabberwock",
+             en=("Dusk Jabberwock", "Dusk Jabberwocks"),
+             pl=("Zmierzchowy Jabberwok", "Zmierzchowe Jabberwoki"),
+             set=dict(damage=(31, 41), hitPoints=195, attack=26), drop=["decimation", "fearful"],
+             add={"noRetaliation": {"type": "BLOCKS_RETALIATION"},
+                  "spellImmunity": {"type": "LEVEL_SPELL_IMMUNITY", "val": 3}}),
+    ],
+    "preserve": [
+        dict(id="gnomeSlinger", base="halflings", up="hobbit",
+             en=("Gnome Slinger", "Gnome Slingers"), pl=("Gnom procarz", "Gnomy procarze"),
+             set=dict(shots=12, attack=6), drop=[],
+             add={"noDistancePenalty": {"type": "NO_DISTANCE_PENALTY"}}),
+        dict(id="packWolf", base="treelurker", up="caveleaper",
+             en=("Pack Wolf", "Pack Wolves"), pl=("Wilk stadny", "Wilki stadne"),
+             set=dict(damage=(2, 3), hitPoints=17), drop=[],
+             add={"doubleStrike": {"type": "ADDITIONAL_ATTACK", "val": 1}}),
+        dict(id="sabretooth", base="magiceye", up="misfortuneeye",
+             en=("Sabretooth", "Sabretooths"),
+             pl=("Tygrys szablozębny", "Tygrysy szablozębne"),
+             set=dict(defense=9), drop=["firstStrike"],
+             add={"charge": {"type": "JOUSTING", "val": 5}}),
+        dict(id="thornWaspwort", base="foxdruid", up="highdruid",
+             en=("Thorn Waspwort", "Thorn Waspworts"),
+             pl=("Cierniowa Osorośl", "Cierniowe Osorośla"),
+             set=dict(damage=(5, 10), defense=9, attack=11),
+             drop=["castsWeakness", "castsSlow", "castsDisruptingRay"],
+             add={"doubleShot": {"type": "ADDITIONAL_ATTACK", "val": 1,
+                                 "effectRange": "ONLY_DISTANCE_FIGHT"}}),
+        dict(id="hunterMantis", base="hippogryph", up="grimhippo",
+             en=("Crimson Mantis", "Crimson Mantises"),
+             pl=("Karmazynowa Modliszka", "Karmazynowe Modliszki"),
+             set=dict(defense=11, hitPoints=51, attack=12), drop=["castMisfortune"],
+             add={"noRetaliation": {"type": "BLOCKS_RETALIATION"}}),
+        dict(id="groveArcher", base="fairybear", up="mysticalbear",
+             en=("Grove Guardian", "Grove Guardians"),
+             pl=("Strażniczka gaju", "Strażniczki gaju"),
+             set=dict(attack=17), drop=["throwingStorm", "wolfbonus", "tigerBonus"],
+             add={"doubleShot": {"type": "ADDITIONAL_ATTACK", "val": 1,
+                                 "effectRange": "ONLY_DISTANCE_FIGHT"}}),
+        dict(id="emeraldDragon", base="treant", up="ancienttreant",
+             en=("Emerald Dragon", "Emerald Dragons"),
+             pl=("Szmaragdowy Smok", "Szmaragdowe Smoki"),
+             set=dict(damage=(43, 58), attack=25), drop=["prismBreath"],
+             add={"fireBreath": {"type": "TWO_HEX_ATTACK_BREATH"},
+                  "extraRetaliation": {"type": "ADDITIONAL_RETALIATION", "val": 1}}),
+    ],
+    "forge": [
+        dict(id="towerShield", base="recruit", up="militian",
+             en=("Shield Wall", "Shield Walls"),
+             pl=("Pawężnik niezłomny", "Pawężnicy niezłomni"),
+             set=dict(), drop=[],
+             # Never tires of striking back, but its shield stops fewer arrows.
+             add={"tireless": {"type": "UNLIMITED_RETALIATIONS"},
+                  "immuneToArrow": {"type": "GENERAL_DAMAGE_REDUCTION",
+                                    "subtype": "damageTypeRanged", "val": 15}}),
+        dict(id="forgeSniper", base="thug", up="mercenary",
+             en=("Marksman", "Marksmen"), pl=("Snajper", "Snajperzy"),
+             set=dict(damage=(3, 6), defense=5), drop=["NoMeleePenalty"],
+             add={"noDistancePenalty": {"type": "NO_DISTANCE_PENALTY"}}),
+        dict(id="bloodSucker", level=4, base="brainSucker", up="soulSucker",
+             en=("Blood Sucker", "Blood Suckers"),
+             pl=("Wysysacz krwi", "Wysysacze krwi"),
+             set=dict(), drop=["three_headed_attack"],
+             add={"drainsLife": {"type": "LIFE_DRAIN", "val": 50}}),
+        dict(id="siegeBombardier", level=5, base="stinger", up="bruiser",
+             en=("Siege Bombardier", "Siege Bombardiers"),
+             pl=("Bombardier oblężniczy", "Bombardierzy oblężniczy"),
+             set=dict(), drop=["slayer"],
+             add={"noWallPenalty": {"type": "NO_WALL_PENALTY"},
+                  "armorBreaker": {"type": "ENEMY_DEFENCE_REDUCTION", "val": 30}}),
+        dict(id="assaultKnight", level=6, base="jumpSoldier", up="jumpTrooper",
+             en=("Assault Knight", "Assault Knights"),
+             pl=("Rycerz szturmowy", "Rycerze szturmowi"),
+             set=dict(damage=(23, 28)), drop=[], add={"charge": {"type": "JOUSTING", "val": 5}}),
+        dict(id="bulwarkMachine", level=7, base="juggernaut", up="dreadnought",
+             en=("Annihilator", "Annihilators"), pl=("Anihilator", "Anihilatorzy"),
+             set=dict(hitPoints=243, defense=33), drop=["special"],
+             add={"fireShield": {"type": "FIRE_SHIELD", "val": 20},
+                  "tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
+    ],
 }
+
+# Towns read through their own mod.json: faction -> mod id.
+MOD_TOWNS = {"abyss": "abyss-town", "courtyard": "courtyard", "preserve": "preserve-town",
+             "forge": "forge"}
 
 # horde building number -> level of the creature whose growth it raises
 HORDE_LEVEL = {"factory": {1: 3}, "bulwark": {1: 6}, "asylum": {1: 1, 2: 4}}
@@ -161,6 +310,17 @@ OUTPUTS = [
          pl_description="Drugie ulepszenie każdej jednostki Azylu (przekolorowane).",
          # tears-of-ashan: the empty town-screen animation of the new dwellings.
          depends=["tears-of-ashan", "asylum-town"]),
+] + [
+    dict(id=f"alt-{faction}", prefix=prefix, factions=[faction],
+         name=f"{en} alternate upgrades",
+         description=f"A second upgrade for the {en} creatures (recoloured).",
+         pl_name=f"Alternatywne ulepszenia: {pl}",
+         pl_description=f"Drugie ulepszenie jednostek zamku {pl} (przekolorowane).",
+         depends=["tears-of-ashan", MOD_TOWNS[faction]])
+    for faction, prefix, en, pl in (("abyss", "altab", "Abyss", "Głębia"),
+                                    ("courtyard", "altco", "Courtyard", "Dwór"),
+                                    ("preserve", "altpr", "Preserve", "Rezerwat"),
+                                    ("forge", "altfo", "Forge", "Kuźnia"))
 ]
 
 
@@ -170,17 +330,29 @@ def output_of(faction):
 
 def owner_of(faction):
     """Id of the mod that defines the faction and its creatures."""
+    if faction in MOD_TOWNS:
+        return MOD_TOWNS[faction]
     return "asylum-town" if faction == "asylum" else f"hota.{faction}"
 
 
-def creature_path(faction, creature):
-    folder = "asylum" if faction == "asylum" else f"hota/{faction}"
-    return f"config/{folder}/creatures/{creature}.json"
+def config_folder(faction):
+    if faction == "asylum" or faction in MOD_TOWNS:
+        return faction
+    return f"hota/{faction}"
+
+
+def upgraded_creature(faction, archive, creature):
+    if faction in MOD_TOWNS:
+        return mod_source(faction)["creatures"][creature]
+    path = f"config/{config_folder(faction)}/creatures/{creature}.json"
+    return loads(archive.read(path))[creature]
 
 
 def town_archive(faction):
     if faction == "asylum":
         return Folder(MODS / "asylum-town/content")
+    if faction in MOD_TOWNS:
+        return mod_source(faction)["archive"]
     return Archive(MODS / f"hota/mods/{faction}/content.zip")
 
 
@@ -215,6 +387,37 @@ class Folder(Archive):
 
     def read(self, name):
         return (self.root / self.names[name.lower()]).read_bytes()
+
+
+@functools.lru_cache(maxsize=None)
+def mod_source(faction):
+    """The mod's info, content, creatures merged over all its creature files, and town block."""
+    root = MODS / MOD_TOWNS[faction]
+    info = loads((root / "mod.json").read_bytes())
+    archive = (Archive(root / "content.zip") if (root / "content.zip").exists()
+               else Folder(root / "content"))
+
+    def read(ref):
+        name = ref if archive.has(ref) else f"{ref}.json"
+        return loads(archive.read(name))
+
+    creatures, town = {}, {}
+    for ref in info["creatures"]:
+        for cid, data in read(ref).items():
+            merge(creatures, {cid.split(":")[-1]: data})
+    for ref in info["factions"]:
+        merge(town, read(ref))
+    block = next(v["town"] for v in town.values() if "town" in v)
+    return dict(info=info, archive=archive, read=read, creatures=creatures, town=block)
+
+
+def horde_levels(faction):
+    if faction not in MOD_TOWNS:
+        return HORDE_LEVEL[faction]
+    town = mod_source(faction)["town"]
+    # A horde building without an "Upgr" form already covers every upgrade of its level.
+    return {n: level + 1 for n, level in enumerate(town.get("horde", []), start=1)
+            if level >= 0 and f"horde{n}Upgr" in town["buildings"]}
 
 
 def merge(dst, src):
@@ -300,10 +503,76 @@ PAINT = {
     # violet wings -> deep blue, gold trim -> silver
     "starWalker": [paint(hue=272, width=40, sat=(0.25, 1), to=212, s=0.95, v=1.08),
                    paint(hue=42, width=16, sat=(0.35, 1), val=(0.3, 1), to=200, s=0.18, v=1.1)],
+
+    # blue and magenta -> rust red
+    "razorOrnia": [paint(hue=245, width=45, sat=(0.2, 1), to=8, s=0.95),
+                   paint(hue=312, width=25, sat=(0.3, 1), to=35, s=1.0)],
+    # blue shell -> jade, pink claws -> orange
+    "bulwarkCrab": [paint(hue=225, width=35, sat=(0.15, 1), to=152, s=0.85),
+                    paint(hue=312, width=28, sat=(0.3, 1), to=28, s=1.0)],
+    # violet -> golden orange
+    "lanceSeahorse": [paint(hue=270, width=45, sat=(0.12, 1), to=34, s=1.3)],
+    # blue -> toxic green
+    "venomAurelia": [paint(hue=215, width=40, sat=(0.2, 1), to=105, s=0.9)],
+    # blue skin -> crimson, orange shell -> bone
+    "bloodOctopus": [paint(hue=248, width=42, sat=(0.15, 1), to=355, s=1.05),
+                     paint(hue=28, width=20, sat=(0.3, 1), to=40, s=0.35, v=1.05)],
+    # teal and green scales -> violet
+    "yuanTiGuardian": [paint(hue=150, width=65, sat=(0.15, 1), to=275, s=0.85)],
+    # red and orange -> deep violet, teal head -> gold
+    "trenchWorm": [paint(hue=8, width=26, sat=(0.3, 1), to=280, s=0.9),
+                   paint(hue=188, width=18, sat=(0.3, 1), to=45, s=0.9)],
+
+    # black stone -> midnight blue, gold trim -> silver
+    "heartPiercer": [paint(sat=(0, 0.35), val=(0.05, 0.42), to=250, set_s=0.6, alpha=0.8),
+                     paint(hue=44, width=14, sat=(0.45, 1), val=(0.3, 1), to=200, s=0.15, v=1.1)],
+    # gold -> iron
+    "ironHomunculus": [paint(hue=36, width=18, sat=(0.3, 1), to=215, s=0.16, v=0.92)],
+    # bronze -> embers
+    "flameSalamander": [paint(hue=34, width=18, sat=(0.3, 1), to=8, s=1.1, v=1.1)],
+    # dark coat -> forest green
+    "royalSharpshooter": [paint(hue=350, width=35, sat=(0.2, 1), val=(0.05, 0.45), to=130,
+                                s=0.85, v=1.15)],
+    # green leaves -> autumn red
+    "thornMandrake": [paint(hue=72, width=28, sat=(0.3, 1), to=18, s=0.95)],
+    # red hide -> dusk blue
+    "duskJabberwock": [paint(hue=8, width=18, sat=(0.3, 1), to=235, s=0.75, v=1.05)],
+
+    # tan and brown clothes -> moss green
+    "gnomeSlinger": [paint(hue=34, width=16, sat=(0.45, 1), val=(0.2, 0.9), to=105, s=0.8)],
+    # grey fur -> russet
+    "packWolf": [paint(sat=(0, 0.22), val=(0.08, 0.8), to=22, set_s=0.55, v=0.9, alpha=0.85)],
+    # white fur -> tawny orange
+    "sabretooth": [paint(sat=(0, 0.2), val=(0.35, 1), to=30, set_s=0.65, v=0.85, alpha=0.9)],
+    # pink petals -> ice blue
+    "thornWaspwort": [paint(hue=336, width=30, sat=(0.2, 1), to=205, s=1.1, v=1.05)],
+    # gold chitin -> crimson
+    "hunterMantis": [paint(hue=54, width=20, sat=(0.45, 1), to=358, s=0.95)],
+    # olive and gold robe -> deep blue, hair stays
+    "groveArcher": [paint(hue=58, width=24, sat=(0.3, 1), val=(0.05, 0.62), to=222, s=0.85,
+                          v=1.1)],
+    # gold scales -> emerald
+    "emeraldDragon": [paint(hue=44, width=20, sat=(0.3, 1), to=138, s=0.85)],
+
+    # red marks -> blue, black plate -> dark bronze
+    "towerShield": [paint(hue=6, width=16, sat=(0.45, 1), to=210, s=0.95, v=1.2),
+                    paint(sat=(0, 0.25), val=(0.07, 0.4), to=34, set_s=0.55, v=1.1, alpha=0.8)],
+    # brown clothes -> steel blue
+    "forgeSniper": [paint(hue=36, width=16, sat=(0.3, 1), val=(0.08, 0.75), to=212, s=0.7)],
+    # dried-blood hide -> violet, green sac -> scarlet
+    "bloodSucker": [paint(hue=358, width=20, sat=(0.3, 1), val=(0.05, 0.75), to=285, s=0.9),
+                    paint(hue=95, width=35, sat=(0.3, 1), to=2, s=1.1)],
+    # green armour -> crimson
+    "siegeBombardier": [paint(hue=100, width=35, sat=(0.2, 1), to=4, s=1.1, v=0.8)],
+    # steel -> brass
+    "assaultKnight": [paint(sat=(0, 0.22), val=(0.22, 0.92), to=40, set_s=0.6, alpha=0.8)],
+    # red flesh -> cobalt
+    "bulwarkMachine": [paint(hue=8, width=20, sat=(0.3, 1), to=218, s=0.9)],
 }
 
-# The Asylum portraits have no common scenery to subtract, so the creature is outlined by hand
-# (58x64 pixels). The small icons sit on the cyan transparency colour and need no outline.
+# Portraits whose scenery cannot be subtracted (all of Asylum's, and two whose scenery differs
+# from their town's) have the creature outlined by hand (58x64 pixels). The small icons sit on a
+# transparent background and need no outline.
 OUTLINE = {
     "nightWarden": [(20, 2), (38, 2), (40, 12), (42, 20), (44, 35), (53, 52), (50, 56), (46, 50),
                     (46, 64), (10, 64), (14, 40), (12, 32), (16, 20), (22, 12)],
@@ -317,6 +586,12 @@ OUTLINE = {
     "dreadMare": [(36, 4), (50, 8), (52, 20), (52, 34), (58, 32), (58, 46), (48, 48), (58, 56),
                   (58, 64), (0, 64), (0, 38), (8, 24), (16, 10), (30, 4)],
     "starWalker": [(10, 4), (52, 4), (58, 14), (58, 64), (0, 64), (0, 28)],
+    "packWolf": [(7, 30), (9, 20), (12, 11), (16, 14), (20, 19), (25, 15), (29, 11), (33, 14),
+                 (34, 22), (40, 28), (46, 36), (52, 44), (58, 54), (58, 64), (18, 64), (14, 54),
+                 (6, 48), (3, 42), (5, 34)],
+    "duskJabberwock": [(0, 64), (0, 46), (3, 40), (8, 22), (12, 13), (17, 8), (17, 1), (20, 0),
+                       (22, 9), (27, 10), (32, 8), (33, 1), (37, 1), (38, 14), (44, 13), (52, 10),
+                       (52, 14), (48, 22), (50, 34), (53, 50), (55, 64)],
 }
 KEY_COLOR = (0, 255, 255)  # VCMI draws exactly this colour as transparent in images without alpha
 
@@ -385,6 +660,30 @@ def recolor_frame(data, materials):
     return save_png(image)
 
 
+def mod_portrait_background(faction):
+    """The same for a town mod: the most common colour of each pixel over the large portraits of
+    all its creatures, or the median where no two agree."""
+    source = mod_source(faction)
+    archive, images = source["archive"], []
+    for line in source["town"]["creatures"]:
+        for cid in line:
+            ref = source["creatures"][cid.split(":")[-1]]["graphics"]["iconLarge"]
+            stem = re.sub(r"\.(png|bmp)$", "", ref, flags=re.I)
+            name = next(n for n in (f"{root}/{stem}{ext}" for root in ("sprites", "data")
+                                    for ext in (".png", ".bmp")) if archive.has(n))
+            images.append(Image.open(io.BytesIO(archive.read(name))).convert("RGB"))
+    size = images[0].size
+    columns = zip(*(list(i.getdata()) for i in images if i.size == size))
+    out = Image.new("RGB", size)
+
+    def scenery(pixel):
+        colour, count = collections.Counter(pixel).most_common(1)[0]
+        return colour if count > 1 else tuple(sorted(c)[len(c) // 2] for c in zip(*pixel))
+
+    out.putdata([scenery(pixel) for pixel in columns])
+    return out
+
+
 def portrait_background(archive, faction, folder):
     """The scenery behind a town's portraits is the same picture in every one of them, so the
     per-pixel median over all of the town's portraits is that scenery without any creature."""
@@ -398,10 +697,11 @@ def portrait_background(archive, faction, folder):
     return out
 
 
-def recolor_icon(data, materials, background, outline=None):
+def recolor_icon(data, materials, background, outline=None, mod_town=False):
     """Repaint the creature on a portrait and leave the town scenery alone."""
     source = Image.open(io.BytesIO(data))
-    keyed = source.mode == "RGB"
+    # The game keys cyan out of paletted images too; the town mods ship such portraits.
+    keyed = source.mode == "RGB" or (mod_town and source.mode == "P")
     image = source.convert("RGBA")
     pixels = list(image.getdata())
     clear = [keyed and p[:3] == KEY_COLOR for p in pixels]
@@ -412,7 +712,9 @@ def recolor_icon(data, materials, background, outline=None):
         figure = figure.filter(ImageFilter.GaussianBlur(0.8))
     elif not any(clear) and background and background.size == image.size:
         diff = ImageChops.difference(image.convert("RGB"), background)
-        figure.putdata([255 if max(p) > 22 else 0 for p in diff.getdata()])
+        figure.putdata([255 if max(p) > (10 if mod_town else 22) else 0 for p in diff.getdata()])
+        if mod_town:  # close the holes where the creature has the colour of the scenery
+            figure = figure.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
         figure = figure.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(0.6))
     painted = image.copy()
     painted.putdata([(*repaint(r, g, b, materials), a) for r, g, b, a in pixels])
@@ -431,7 +733,7 @@ def write_json(path, obj):
     write(path, json.dumps(obj, indent="\t", ensure_ascii=False).encode())
 
 
-def recolor_asset(archive, ref, alt_id, faction, out, prefix):
+def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
     """Copy the sprite(s) behind `ref` under a new name, repainted. Returns the new ref."""
     materials = PAINT[alt_id]
     stem = re.sub(r"\.(def|png|bmp|json)$", "", ref, flags=re.I)
@@ -448,12 +750,19 @@ def recolor_asset(archive, ref, alt_id, faction, out, prefix):
             write(out / f"content/{root}/{new_stem}.def",
                   recolor_def(archive.read(f"{root}/{stem}.def"), materials))
             found = True
-        if archive.has(f"{root}/{stem}.png"):
-            data = archive.read(f"{root}/{stem}.png")
-            if folder.lower().startswith("icons"):
-                background = (None if faction == "asylum"
-                              else portrait_background(archive, faction, folder))
-                data = recolor_icon(data, materials, background, OUTLINE.get(alt_id))
+        image = f"{root}/{stem}.png"
+        if not archive.has(image) and key.startswith("icon"):
+            image = f"{root}/{stem}.bmp"  # written back as PNG under the same name
+        if archive.has(image):
+            data = archive.read(image)
+            if folder.lower().startswith("icons") or key.startswith("icon"):
+                mod_town = faction in MOD_TOWNS
+                if mod_town:
+                    background = mod_portrait_background(faction)
+                else:
+                    background = (None if faction == "asylum"
+                                  else portrait_background(archive, faction, folder))
+                data = recolor_icon(data, materials, background, OUTLINE.get(alt_id), mod_town)
             else:
                 data = recolor_frame(data, materials)
             write(out / f"content/{root}/{new_stem}.png", data)
@@ -478,9 +787,10 @@ def recolor_asset(archive, ref, alt_id, faction, out, prefix):
 
 
 def find_structure(archive, faction, key):
+    if faction in MOD_TOWNS:
+        return mod_source(faction)["town"]["structures"][key]
     for name in archive.names:
-        folder = "asylum" if faction == "asylum" else f"hota/{faction}"
-        if name.startswith(f"config/{folder}/") and name.endswith(".json"):
+        if name.startswith(f"config/{config_folder(faction)}/") and name.endswith(".json"):
             stack = [loads(archive.read(name))]
             while stack:
                 node = stack.pop()
@@ -497,6 +807,7 @@ def polish_strings():
     archives = [Archive(p) for p in MODS.glob("hota/**/content.zip")]
     archives += [Archive(MODS / "tears-of-ashan/content.zip"),
                  Folder(MODS / "asylum-town/content")]
+    archives += [mod_source(faction)["archive"] for faction in MOD_TOWNS]
     for archive in archives:
         for name in archive.names:
             if name.endswith("polish.json"):
@@ -519,11 +830,20 @@ def generate(output):
         patch = f"config/creatures/{faction}/rebalance.json"
         rebalance = loads(toa.read(patch)) if toa.has(patch) else {}
         creatures, links, town_creatures, structures, buildings = {}, {}, [], {}, {}
+        # The game replaces the whole line-up, so levels without an alternate must stay in it.
+        if faction in MOD_TOWNS:
+            town_creatures = copy.deepcopy(mod_source(faction)["town"]["creatures"])
 
-        for level, alt in enumerate(alts, start=1):
-            src = loads(archive.read(creature_path(faction, alt["up"])))[alt["up"]]
-            unit = copy.deepcopy(src)
+        by_level = {}
+        for position, alt in enumerate(alts, start=1):
+            level = alt.get("level", position)
+            by_level[level] = alt
+            unit = copy.deepcopy(upgraded_creature(faction, archive, alt["up"]))
             merge(unit, rebalance.get(f"{owner}:{alt['up']}", {}))
+            # Upgrades the town mod already gives the standard creature: the game replaces the
+            # list, so they have to be in the new one.
+            further = [name if ":" in name else f"{owner}:{name}"
+                       for name in unit.get("upgrades", [])]
             unit.pop("index", None)
             unit["name"] = {"singular": alt["en"][0], "plural": alt["en"][1]}
             unit["upgrades"] = [f"{owner}:{alt['up']}"]
@@ -550,14 +870,17 @@ def generate(output):
             for key in ("animation", "map", "iconSmall", "iconLarge",
                         "mapAttackFromRight", "mapAttackFromLeft"):
                 if key in graphics:
-                    graphics[key] = recolor_asset(archive, graphics[key], alt["id"], faction,
-                                                  out, output["prefix"])
+                    graphics[key] = recolor_asset(archive, key, graphics[key], alt["id"],
+                                                  faction, out, output["prefix"])
             creatures[alt["id"]] = unit
 
             base = "core:halfling" if alt["base"] == "halfling" else f"{owner}:{alt['base']}"
             links[base] = {"upgrades": [alt["up"], alt["id"]]}
-            links[f"{owner}:{alt['up']}"] = {"upgrades": [alt["id"]]}
-            town_creatures.append([alt["base"], alt["up"], alt["id"]])
+            links[f"{owner}:{alt['up']}"] = {"upgrades": further + [alt["id"]]}
+            if faction in MOD_TOWNS:
+                town_creatures[level - 1].append(alt["id"])
+            else:
+                town_creatures.append([alt["base"], alt["up"], alt["id"]])
 
             old = find_structure(archive, faction, f"dwellingUpLvl{level}")
             structure = {k: old[k] for k in ("x", "y", "z", "border") if k in old}
@@ -575,7 +898,7 @@ def generate(output):
             polish[f"creatures.{mod_id}.{alt['id']}.name.singular"] = alt["pl"][0]
             polish[f"creatures.{mod_id}.{alt['id']}.name.plural"] = alt["pl"][1]
 
-        for number, horde in HORDE_LEVEL[faction].items():
+        for number, horde in horde_levels(faction).items():
             upgraded = f"horde{number}Upgr"
             old = find_structure(archive, faction, upgraded)
             structure = {k: old[k] for k in ("x", "y", "z", "border") if k in old}
@@ -584,13 +907,13 @@ def generate(output):
             structures[f"{upgraded}2"] = structure
             buildings[f"{upgraded}2"] = {
                 "name": "Horde dwelling",
-                "description": f"Increases {alts[horde - 1]['en'][1]} production.",
+                "description": f"Increases {by_level[horde]['en'][1]} production.",
                 "mode": "auto",
                 "requires": ["allOf", [upgraded]],
             }
             polish[f"building.{mod_id}.{faction}.{upgraded}2.name"] = "Hodowla"
             polish[f"building.{mod_id}.{faction}.{upgraded}2.description"] = (
-                f"Zwiększa przyrost: {alts[horde - 1]['pl'][1]}.")
+                f"Zwiększa przyrost: {by_level[horde]['pl'][1]}.")
 
         creatures.update(links)
         write_json(out / f"content/config/{faction}-creatures.json", creatures)
