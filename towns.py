@@ -20,6 +20,7 @@ import gen
 HERE = Path(__file__).resolve().parent
 GOLD_VALUE = dict(wood=250, ore=250, mercury=500, sulfur=500, crystal=500, gems=500, gold=1)
 HOTA_TOWNS = ("cove", "factory", "bulwark")
+MOD_TOWNS = HOTA_TOWNS + ("asylum",)  # their buildings and heroes come from a mod's JSON
 HERO_LEVEL_UPS_LOW, HERO_LEVEL_UPS_HIGH = 8, 1  # a level-10 hero
 NECROMANCY = 0.15  # expert, with HotA's skill balance
 CAMPAIGN_WEEKS = 4
@@ -40,7 +41,8 @@ def lod_table(wanted):
 
 
 def town_json(town, key):
-    """Merged `town` block of a faction: base game or HotA, then HotA balance, then Ashan."""
+    """Merged `town` block of a faction: base game, HotA or Asylum, then HotA balance, then
+    Ashan."""
     merged = {}
     if town in HOTA_TOWNS:
         archive = gen.Archive(gen.MODS / f"hota/mods/{town}/content.zip")
@@ -49,6 +51,9 @@ def town_json(town, key):
                 for block in gen.loads(archive.read(name)).values():
                     if isinstance(block, dict):
                         gen.merge(merged, block.get("town", {}))
+    elif town == "asylum":
+        data = gen.loads(gen.town_archive(town).read("config/asylum/town.json"))
+        gen.merge(merged, data[town]["town"])
     else:
         data = gen.loads((HERE / f"core-factions/{town}.json").read_bytes())
         gen.merge(merged, data[town]["town"])
@@ -67,7 +72,7 @@ def town_json(town, key):
 def dwelling_cost(town, levels):
     """Gold value of every dwelling and its upgrade."""
     costs = {}
-    if town not in HOTA_TOWNS:
+    if town not in MOD_TOWNS:
         rows = lod_table(b"building.txt")
         start = next(i for i, r in enumerate(rows) if r[0] == "Dwellings")
         at = next(i for i in range(start, len(rows)) if rows[i][0].lower() == town)
@@ -93,6 +98,10 @@ def heroes(town):
         classes = {k: v for n in archive.names
                    if n.startswith(f"config/hota/{town}/heroclasses/") and n.endswith(".json")
                    for k, v in gen.loads(archive.read(n)).items()}
+    elif town == "asylum":
+        archive = gen.town_archive(town)
+        classes = {k: v for n in ("pathfinder", "mentalist")
+                   for k, v in gen.loads(archive.read(f"config/asylum/classes/{n}.json")).items()}
     else:
         table = [r for r in lod_table(b"hctraits.txt")[2:] if r[0]]
         order = gen.loads((HERE / "core-heroclasses.json").read_bytes())
@@ -118,9 +127,9 @@ def heroes(town):
 
 def expected(a, d):
     """Share of the target's weekly value that one attack would remove, for choosing targets."""
-    saved = a.pool, a.daze, d.pool, d.daze, d.poison
+    saved = a.pool, a.daze, d.pool, d.daze, d.poison, d.terror
     dealt = b.hit(a, d, a.shots > 0)
-    a.pool, a.daze, d.pool, d.daze, d.poison = saved
+    a.pool, a.daze, d.pool, d.daze, d.poison, d.terror = saved
     return dealt / d.full * d.worth
 
 

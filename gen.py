@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate the VCMI mod with a second upgrade for every Factory and Bulwark creature.
+"""Generate the VCMI mods with a second upgrade for every Factory, Bulwark and Asylum creature.
 
 Edit ALTS to change balance, then run: python3 -I gen.py
 Each alternate starts as a copy of the standard upgrade (HotA stats plus the Tears of Ashan
-rebalance) and keeps its cost, growth, aiValue and fightValue.
+rebalance, or the Asylum mod's stats) and keeps its cost, growth, aiValue and fightValue.
 """
 import colorsys
 import copy
@@ -15,16 +15,13 @@ import sys
 import zipfile
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 MODS = Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods"
-MOD_ID = "alt-factory-bulwark"
-OUT = MODS / MOD_ID
-PREFIX = "altfb"
 
 SPELL_AFTER = "SPELL_AFTER_ATTACK"
 
-# base/up: creature ids in HotA. set: stats that differ from `up`.
+# base/up: creature ids in the mod that defines the town. set: stats that differ from `up`.
 # drop: ability names removed from `up`. add: abilities added. en/pl: (singular, plural).
 ALTS = {
     "factory": [
@@ -107,9 +104,84 @@ ALTS = {
                   "immuneToIceBolt": {"type": "SPELL_IMMUNITY", "subtype": "spell.iceBolt"},
                   "immuneToFrostRing": {"type": "SPELL_IMMUNITY", "subtype": "spell.frostRing"}}),
     ],
+    "asylum": [
+        dict(id="nightWarden", base="darksquire", up="darkguard",
+             en=("Night Warden", "Night Wardens"), pl=("Nocny wartownik", "Nocni wartownicy"),
+             set=dict(attack=3, defense=4, speed=5), drop=[],
+             add={"firstStrike": {"type": "FIRST_STRIKE"}}),
+        dict(id="venomDancer", base="winddancer", up="shadowdancer",
+             en=("Venom Dancer", "Venom Dancers"), pl=("Tancerka jadu", "Tancerki jadu"),
+             set=dict(speed=9, hitPoints=15, damage=(2, 2)), drop=["multiAttack"],
+             add={"venom": {"type": SPELL_AFTER, "subtype": "spell.poison", "val": 30},
+                  "blockRetaliation": {"type": "BLOCKS_RETALIATION"}}),
+        dict(id="rendingHunter", base="shadowhunter", up="phantomhunter",
+             en=("Rending Hunter", "Rending Hunters"), pl=("Łowca przebijacz", "Łowcy przebijacze"),
+             set=dict(shots=12, damage=(5, 8), hitPoints=22, defense=8), drop=["noDistancePenalty"],
+             add={"armorBreaker": {"type": "ENEMY_DEFENCE_REDUCTION", "val": 40},
+                  "noWallPenalty": {"type": "NO_WALL_PENALTY"}}),
+        dict(id="soulEater", base="sadphanton", up="sorrowphanton",
+             en=("Soul Eater", "Soul Eaters"), pl=("Pożeracz dusz", "Pożeracze dusz"),
+             set=dict(speed=10, attack=10, defense=11), drop=["caster"],
+             add={"drainsLife": {"type": "LIFE_DRAIN", "val": 50}}),
+        dict(id="oathCrusader", base="spiritcrus", up="soulcrus",
+             en=("Oath Crusader", "Oath Crusaders"),
+             pl=("Krzyżowiec przysięgi", "Krzyżowcy przysięgi"),
+             set=dict(defense=18, hitPoints=50, speed=7, damage=(16, 20)), drop=["deathStrike"],
+             add={"tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
+        dict(id="dreadMare", base="asnightmare", up="shadowmare",
+             en=("Dread Mare", "Dread Mares"), pl=("Klacz zgrozy", "Klacze zgrozy"),
+             set=dict(speed=11, hitPoints=110, damage=(22, 28), attack=20, defense=19), drop=["petrify", "summons40HP", "resurrects", "castsAmount"],
+             add={"charge": {"type": "JOUSTING", "val": 5},
+                  "tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
+        dict(id="starWalker", base="plwalker", up="voidwalker",
+             en=("Star Walker", "Star Walkers"), pl=("Wędrowiec gwiezdny", "Wędrowcy gwiezdni"),
+             set=dict(speed=13, hitPoints=194, damage=(35, 50)), drop=["drainsLife"],
+             add={"spellImmunity": {"type": "LEVEL_SPELL_IMMUNITY", "val": 3},
+                  "armorBreaker": {"type": "ENEMY_DEFENCE_REDUCTION", "val": 40}}),
+    ],
 }
 
-HORDE_LEVEL = {"factory": 3, "bulwark": 6}
+# horde building number -> level of the creature whose growth it raises
+HORDE_LEVEL = {"factory": {1: 3}, "bulwark": {1: 6}, "asylum": {1: 1, 2: 4}}
+
+OUTPUTS = [
+    dict(id="alt-factory-bulwark", prefix="altfb", factions=["factory", "bulwark"],
+         name="Factory and Bulwark alternate upgrades",
+         description="A second upgrade for every Factory and Bulwark creature (recoloured).",
+         pl_name="Alternatywne ulepszenia Fabryki i Warowni",
+         pl_description="Drugie ulepszenie każdej jednostki Fabryki i Warowni (przekolorowane).",
+         # hota: pirate projectile; vcmi-extras icons and wasteland: the Tears of Ashan
+         # wasteland movement ability copied from the Factory creatures.
+         depends=["tears-of-ashan", "hota", "hota.factory", "hota.bulwark",
+                  "hota.wastelandterrain", "vcmi-extras.bonusicons.bonus icons"]),
+    dict(id="alt-asylum", prefix="altas", factions=["asylum"],
+         name="Asylum alternate upgrades",
+         description="A second upgrade for every Asylum creature (recoloured).",
+         pl_name="Alternatywne ulepszenia Azylu",
+         pl_description="Drugie ulepszenie każdej jednostki Azylu (przekolorowane).",
+         # tears-of-ashan: the empty town-screen animation of the new dwellings.
+         depends=["tears-of-ashan", "asylum-town"]),
+]
+
+
+def output_of(faction):
+    return next(o for o in OUTPUTS if faction in o["factions"])
+
+
+def owner_of(faction):
+    """Id of the mod that defines the faction and its creatures."""
+    return "asylum-town" if faction == "asylum" else f"hota.{faction}"
+
+
+def creature_path(faction, creature):
+    folder = "asylum" if faction == "asylum" else f"hota/{faction}"
+    return f"config/{folder}/creatures/{creature}.json"
+
+
+def town_archive(faction):
+    if faction == "asylum":
+        return Folder(MODS / "asylum-town/content")
+    return Archive(MODS / f"hota/mods/{faction}/content.zip")
 
 
 def loads(data):
@@ -131,6 +203,18 @@ class Archive:
 
     def read(self, name):
         return self.zip.read(self.names[name.lower()])
+
+
+class Folder(Archive):
+    """An unpacked mod: the same lookups as Archive, on a directory."""
+
+    def __init__(self, path):
+        self.root = path
+        self.names = {p.relative_to(path).as_posix().lower(): p.relative_to(path).as_posix()
+                      for p in sorted(path.rglob("*")) if p.is_file()}
+
+    def read(self, name):
+        return (self.root / self.names[name.lower()]).read_bytes()
 
 
 def merge(dst, src):
@@ -195,7 +279,46 @@ PAINT = {
     # bronze -> frosted steel
     "glacierJotunn": [paint(hue=28, width=19, sat=(0.22, 1), to=208, s=0.42, v=1.05,
                             alpha=0.92)],
+
+    # grey plate -> old bronze, black cloak -> oxblood
+    "nightWarden": [paint(sat=(0, 0.22), val=(0.34, 1), to=36, set_s=0.5, alpha=0.85),
+                    paint(sat=(0, 0.3), val=(0.07, 0.3), to=356, set_s=0.55, alpha=0.75)],
+    # violet and dark cloth -> poison green, red daggers -> acid green
+    "venomDancer": [paint(hue=295, width=45, sat=(0.15, 1), to=125, s=0.9),
+                    paint(hue=5, width=12, sat=(0.55, 1), val=(0.35, 1), to=88, s=0.95),
+                    paint(sat=(0, 0.45), val=(0.07, 0.28), to=130, set_s=0.45, alpha=0.7)],
+    # violet cloak -> teal
+    "rendingHunter": [paint(hue=298, width=38, sat=(0.25, 1), to=178, s=0.95)],
+    # pink fire -> spectral green
+    "soulEater": [paint(hue=330, width=50, sat=(0.08, 1), to=140, s=0.9)],
+    # silver plate -> gold, violet cape -> crimson
+    "oathCrusader": [paint(sat=(0, 0.24), val=(0.3, 1), to=42, set_s=0.55, alpha=0.8),
+                     paint(hue=298, width=40, sat=(0.25, 1), to=356, s=0.95)],
+    # pink mane -> fire, brown coat -> charcoal
+    "dreadMare": [paint(hue=325, width=38, sat=(0.3, 1), to=17, s=1.2, v=1.35),
+                  paint(hue=26, width=20, sat=(0.08, 0.6), val=(0, 0.6), s=0.4, v=0.68)],
+    # violet wings -> deep blue, gold trim -> silver
+    "starWalker": [paint(hue=272, width=40, sat=(0.25, 1), to=212, s=0.95, v=1.08),
+                   paint(hue=42, width=16, sat=(0.35, 1), val=(0.3, 1), to=200, s=0.18, v=1.1)],
 }
+
+# The Asylum portraits have no common scenery to subtract, so the creature is outlined by hand
+# (58x64 pixels). The small icons sit on the cyan transparency colour and need no outline.
+OUTLINE = {
+    "nightWarden": [(20, 2), (38, 2), (40, 12), (42, 20), (44, 35), (53, 52), (50, 56), (46, 50),
+                    (46, 64), (10, 64), (14, 40), (12, 32), (16, 20), (22, 12)],
+    "venomDancer": [(20, 2), (40, 2), (40, 24), (44, 40), (58, 50), (58, 54), (40, 52), (46, 64),
+                    (14, 64), (8, 46), (0, 50), (0, 40), (12, 30), (20, 24), (22, 10)],
+    "rendingHunter": [(12, 6), (26, 6), (30, 20), (40, 30), (50, 32), (54, 30), (54, 35),
+                      (46, 40), (42, 46), (38, 64), (4, 64), (8, 40), (10, 24)],
+    "soulEater": [(0, 0), (58, 0), (58, 64), (0, 64)],
+    "oathCrusader": [(26, 0), (44, 0), (40, 14), (48, 22), (54, 40), (58, 50), (56, 64),
+                     (10, 64), (0, 60), (10, 46), (10, 28), (10, 14), (22, 14), (26, 8)],
+    "dreadMare": [(36, 4), (50, 8), (52, 20), (52, 34), (58, 32), (58, 46), (48, 48), (58, 56),
+                  (58, 64), (0, 64), (0, 38), (8, 24), (16, 10), (30, 4)],
+    "starWalker": [(10, 4), (52, 4), (58, 14), (58, 64), (0, 64), (0, 28)],
+}
+KEY_COLOR = (0, 255, 255)  # VCMI draws exactly this colour as transparent in images without alpha
 
 
 def ramp(x, lo, hi, feather):
@@ -275,17 +398,28 @@ def portrait_background(archive, faction, folder):
     return out
 
 
-def recolor_icon(data, materials, background):
+def recolor_icon(data, materials, background, outline=None):
     """Repaint the creature on a portrait and leave the town scenery alone."""
-    image = Image.open(io.BytesIO(data)).convert("RGBA")
+    source = Image.open(io.BytesIO(data))
+    keyed = source.mode == "RGB"
+    image = source.convert("RGBA")
+    pixels = list(image.getdata())
+    clear = [keyed and p[:3] == KEY_COLOR for p in pixels]
     figure = Image.new("L", image.size, 255)
-    if background.size == image.size:
+    if outline and image.size == (58, 64):
+        figure = Image.new("L", image.size, 0)
+        ImageDraw.Draw(figure).polygon(outline, fill=255)
+        figure = figure.filter(ImageFilter.GaussianBlur(0.8))
+    elif not any(clear) and background and background.size == image.size:
         diff = ImageChops.difference(image.convert("RGB"), background)
         figure.putdata([255 if max(p) > 22 else 0 for p in diff.getdata()])
         figure = figure.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(0.6))
     painted = image.copy()
-    painted.putdata([(*repaint(r, g, b, materials), a) for r, g, b, a in image.getdata()])
-    return save_png(Image.composite(painted, image, figure))
+    painted.putdata([(*repaint(r, g, b, materials), a) for r, g, b, a in pixels])
+    result = Image.composite(painted, image, figure)
+    if any(clear):
+        result.putdata([(0, 0, 0, 0) if c else p for c, p in zip(clear, result.getdata())])
+    return save_png(result)
 
 
 def write(path, data):
@@ -297,28 +431,32 @@ def write_json(path, obj):
     write(path, json.dumps(obj, indent="\t", ensure_ascii=False).encode())
 
 
-def recolor_asset(archive, ref, alt_id, faction):
+def recolor_asset(archive, ref, alt_id, faction, out, prefix):
     """Copy the sprite(s) behind `ref` under a new name, repainted. Returns the new ref."""
     materials = PAINT[alt_id]
-    stem = re.sub(r"\.(def|png|json)$", "", ref, flags=re.I)
+    stem = re.sub(r"\.(def|png|bmp|json)$", "", ref, flags=re.I)
     ext = ref[len(stem):]
     # Keep the folder name: Bulwark's small and large portraits share their file names.
-    folder, name = stem.split("/")[-2:]
-    new_stem = f"{PREFIX}/{alt_id}/{folder}/{name}"
+    # Asylum has one more level: iconsSmall/creatures/<name>.
+    parts = stem.split("/")
+    kept = parts[-3:] if parts[-2].lower() == "creatures" else parts[-2:]
+    folder, name = kept[0], kept[-1]
+    new_stem = "/".join([prefix, alt_id, *kept])
     found = False
     for root in ("sprites", "data"):
         if archive.has(f"{root}/{stem}.def"):
-            write(OUT / f"content/{root}/{new_stem}.def",
+            write(out / f"content/{root}/{new_stem}.def",
                   recolor_def(archive.read(f"{root}/{stem}.def"), materials))
             found = True
         if archive.has(f"{root}/{stem}.png"):
             data = archive.read(f"{root}/{stem}.png")
             if folder.lower().startswith("icons"):
-                data = recolor_icon(data, materials,
-                                    portrait_background(archive, faction, folder))
+                background = (None if faction == "asylum"
+                              else portrait_background(archive, faction, folder))
+                data = recolor_icon(data, materials, background, OUTLINE.get(alt_id))
             else:
                 data = recolor_frame(data, materials)
-            write(OUT / f"content/{root}/{new_stem}.png", data)
+            write(out / f"content/{root}/{new_stem}.png", data)
             found = True
         if archive.has(f"{root}/{stem}.json"):
             anim = loads(archive.read(f"{root}/{stem}.json"))
@@ -330,9 +468,9 @@ def recolor_asset(archive, ref, alt_id, faction):
                 png = archive.read(source)
                 if "overlay" not in frame["file"].lower():
                     png = recolor_frame(png, materials)
-                write(OUT / f"content/{root}/{new_stem}/{frame['file']}", png)
+                write(out / f"content/{root}/{new_stem}/{frame['file']}", png)
             anim["basepath"] = f"{new_stem}/"
-            write_json(OUT / f"content/{root}/{new_stem}.json", anim)
+            write_json(out / f"content/{root}/{new_stem}.json", anim)
             found = True
     if not found:
         sys.exit(f"sprite not found: {ref}")
@@ -341,7 +479,8 @@ def recolor_asset(archive, ref, alt_id, faction):
 
 def find_structure(archive, faction, key):
     for name in archive.names:
-        if name.startswith(f"config/hota/{faction}/") and name.endswith(".json"):
+        folder = "asylum" if faction == "asylum" else f"hota/{faction}"
+        if name.startswith(f"config/{folder}/") and name.endswith(".json"):
             stack = [loads(archive.read(name))]
             while stack:
                 node = stack.pop()
@@ -355,34 +494,39 @@ def find_structure(archive, faction, key):
 
 def polish_strings():
     strings = {}
-    for path in [*MODS.glob("hota/**/content.zip"), MODS / "tears-of-ashan/content.zip"]:
-        archive = Archive(path)
+    archives = [Archive(p) for p in MODS.glob("hota/**/content.zip")]
+    archives += [Archive(MODS / "tears-of-ashan/content.zip"),
+                 Folder(MODS / "asylum-town/content")]
+    for archive in archives:
         for name in archive.names:
             if name.endswith("polish.json"):
                 strings.update(loads(archive.read(name)))
     return strings
 
 
-def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
+def generate(output):
+    mod_id, out = output["id"], MODS / output["id"]
+    if out.exists():
+        shutil.rmtree(out)
     toa = Archive(MODS / "tears-of-ashan/content.zip")
     polish_in = polish_strings()
     polish = {}
     creature_files, faction_files = [], []
 
-    for faction, alts in ALTS.items():
-        hota = Archive(MODS / f"hota/mods/{faction}/content.zip")
-        rebalance = loads(toa.read(f"config/creatures/{faction}/rebalance.json"))
+    for faction in output["factions"]:
+        alts, owner = ALTS[faction], owner_of(faction)
+        archive = town_archive(faction)
+        patch = f"config/creatures/{faction}/rebalance.json"
+        rebalance = loads(toa.read(patch)) if toa.has(patch) else {}
         creatures, links, town_creatures, structures, buildings = {}, {}, [], {}, {}
 
         for level, alt in enumerate(alts, start=1):
-            src = loads(hota.read(f"config/hota/{faction}/creatures/{alt['up']}.json"))[alt["up"]]
+            src = loads(archive.read(creature_path(faction, alt["up"])))[alt["up"]]
             unit = copy.deepcopy(src)
-            merge(unit, rebalance.get(f"hota.{faction}:{alt['up']}", {}))
+            merge(unit, rebalance.get(f"{owner}:{alt['up']}", {}))
             unit.pop("index", None)
             unit["name"] = {"singular": alt["en"][0], "plural": alt["en"][1]}
-            unit["upgrades"] = [f"hota.{faction}:{alt['up']}"]
+            unit["upgrades"] = [f"{owner}:{alt['up']}"]
             for stat, value in alt["set"].items():
                 unit[stat] = {"min": value[0], "max": value[1]} if stat == "damage" else value
 
@@ -396,25 +540,26 @@ def main():
                 # Limiters and army counters name the creature they belong to.
                 text = json.dumps(ability).replace(f'"{alt["up"]}"', f'"{alt["id"]}"')
                 abilities[name] = json.loads(text)
-                for owner in (f"hota.{faction}.{alt['up']}", f"tears-of-ashan.{alt['up']}"):
-                    translated = polish_in.get(f"creatures.{owner}.bonus.{name}")
+                for source in (f"{owner}.{alt['up']}", f"tears-of-ashan.{alt['up']}"):
+                    translated = polish_in.get(f"creatures.{source}.bonus.{name}")
                     if translated:
-                        polish[f"creatures.{MOD_ID}.{alt['id']}.bonus.{name}"] = translated
+                        polish[f"creatures.{mod_id}.{alt['id']}.bonus.{name}"] = translated
             abilities.update(copy.deepcopy(alt["add"]))
 
             graphics = unit["graphics"]
             for key in ("animation", "map", "iconSmall", "iconLarge",
                         "mapAttackFromRight", "mapAttackFromLeft"):
                 if key in graphics:
-                    graphics[key] = recolor_asset(hota, graphics[key], alt["id"], faction)
+                    graphics[key] = recolor_asset(archive, graphics[key], alt["id"], faction,
+                                                  out, output["prefix"])
             creatures[alt["id"]] = unit
 
-            base = "core:halfling" if alt["base"] == "halfling" else f"hota.{faction}:{alt['base']}"
+            base = "core:halfling" if alt["base"] == "halfling" else f"{owner}:{alt['base']}"
             links[base] = {"upgrades": [alt["up"], alt["id"]]}
-            links[f"hota.{faction}:{alt['up']}"] = {"upgrades": [alt["id"]]}
+            links[f"{owner}:{alt['up']}"] = {"upgrades": [alt["id"]]}
             town_creatures.append([alt["base"], alt["up"], alt["id"]])
 
-            old = find_structure(hota, faction, f"dwellingUpLvl{level}")
+            old = find_structure(archive, faction, f"dwellingUpLvl{level}")
             structure = {k: old[k] for k in ("x", "y", "z", "border") if k in old}
             structure.update(animation="town-screen/cyan", area="town-screen/cyan")
             structures[f"dwellingUp2Lvl{level}"] = structure
@@ -424,32 +569,33 @@ def main():
                 "mode": "auto",
                 "requires": ["allOf", [f"dwellingUpLvl{level}"]],
             }
-            key = f"building.{MOD_ID}.{faction}.dwellingUp2Lvl{level}"
+            key = f"building.{mod_id}.{faction}.dwellingUp2Lvl{level}"
             polish[f"{key}.name"] = f"Siedlisko: {alt['pl'][1]}"
             polish[f"{key}.description"] = f"Pozwala rekrutować: {alt['pl'][1]}."
-            polish[f"creatures.{MOD_ID}.{alt['id']}.name.singular"] = alt["pl"][0]
-            polish[f"creatures.{MOD_ID}.{alt['id']}.name.plural"] = alt["pl"][1]
+            polish[f"creatures.{mod_id}.{alt['id']}.name.singular"] = alt["pl"][0]
+            polish[f"creatures.{mod_id}.{alt['id']}.name.plural"] = alt["pl"][1]
 
-        horde = HORDE_LEVEL[faction]
-        old = find_structure(hota, faction, "horde1Upgr")
-        structure = {k: old[k] for k in ("x", "y", "z", "border") if k in old}
-        structure.update(animation="town-screen/cyan", area="town-screen/cyan",
-                         hidden=True, builds="horde1Upgr")
-        structures["horde1Upgr2"] = structure
-        buildings["horde1Upgr2"] = {
-            "name": "Horde dwelling",
-            "description": f"Increases {alts[horde - 1]['en'][1]} production.",
-            "mode": "auto",
-            "requires": ["allOf", ["horde1Upgr"]],
-        }
-        polish[f"building.{MOD_ID}.{faction}.horde1Upgr2.name"] = "Hodowla"
-        polish[f"building.{MOD_ID}.{faction}.horde1Upgr2.description"] = (
-            f"Zwiększa przyrost: {alts[horde - 1]['pl'][1]}.")
+        for number, horde in HORDE_LEVEL[faction].items():
+            upgraded = f"horde{number}Upgr"
+            old = find_structure(archive, faction, upgraded)
+            structure = {k: old[k] for k in ("x", "y", "z", "border") if k in old}
+            structure.update(animation="town-screen/cyan", area="town-screen/cyan",
+                             hidden=True, builds=upgraded)
+            structures[f"{upgraded}2"] = structure
+            buildings[f"{upgraded}2"] = {
+                "name": "Horde dwelling",
+                "description": f"Increases {alts[horde - 1]['en'][1]} production.",
+                "mode": "auto",
+                "requires": ["allOf", [upgraded]],
+            }
+            polish[f"building.{mod_id}.{faction}.{upgraded}2.name"] = "Hodowla"
+            polish[f"building.{mod_id}.{faction}.{upgraded}2.description"] = (
+                f"Zwiększa przyrost: {alts[horde - 1]['pl'][1]}.")
 
         creatures.update(links)
-        write_json(OUT / f"content/config/{faction}-creatures.json", creatures)
-        write_json(OUT / f"content/config/{faction}-town.json", {
-            f"hota.{faction}:{faction}": {"town": {
+        write_json(out / f"content/config/{faction}-creatures.json", creatures)
+        write_json(out / f"content/config/{faction}-town.json", {
+            f"{owner}:{faction}": {"town": {
                 "creatures": town_creatures,
                 "structures": structures,
                 "buildings": buildings,
@@ -457,28 +603,30 @@ def main():
         creature_files.append(f"config/{faction}-creatures.json")
         faction_files.append(f"config/{faction}-town.json")
 
-    write_json(OUT / "content/translation/polish.json", polish)
-    write_json(OUT / "mod.json", {
-        "name": "Factory and Bulwark alternate upgrades",
-        "description": "A second upgrade for every Factory and Bulwark creature (recoloured).",
+    write_json(out / "content/translation/polish.json", polish)
+    write_json(out / "mod.json", {
+        "name": output["name"],
+        "description": output["description"],
         "author": "local",
         "version": "1.0.0",
         "modType": "Creatures",
         "compatibility": {"min": "1.7.3"},
-        # hota: pirate projectile; vcmi-extras icons and wasteland: the Tears of Ashan
-        # wasteland movement ability copied from the Factory creatures.
-        "depends": ["tears-of-ashan", "hota", "hota.factory", "hota.bulwark",
-                    "hota.wastelandterrain", "vcmi-extras.bonusicons.bonus icons"],
+        "depends": output["depends"],
         "creatures": creature_files,
         "factions": faction_files,
         "polish": {
-            "name": "Alternatywne ulepszenia Fabryki i Warowni",
-            "description": "Drugie ulepszenie każdej jednostki Fabryki i Warowni (przekolorowane).",
+            "name": output["pl_name"],
+            "description": output["pl_description"],
             "translations": ["translation/polish.json"],
         },
     })
-    print(f"wrote {OUT}: {sum(len(a) for a in ALTS.values())} creatures, "
+    print(f"wrote {out}: {sum(len(ALTS[f]) for f in output['factions'])} creatures, "
           f"{len(polish)} Polish strings")
+
+
+def main():
+    for output in OUTPUTS:
+        generate(output)
 
 
 if __name__ == "__main__":

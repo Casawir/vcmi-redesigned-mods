@@ -1,24 +1,28 @@
-# Alternatywne ulepszenia dla Fabryki i Warowni (VCMI 1.7)
+# Alternatywne ulepszenia dla Fabryki, Warowni i Azylu (VCMI 1.7)
 
-`gen.py` tworzy moda `alt-factory-bulwark`: drugie ulepszenie dla każdej jednostki Fabryki i Warowni.
-Grafik w repo nie ma. Generator przekolorowuje grafiki HotA zainstalowanego na Twoim komputerze.
+`gen.py` tworzy dwa mody z drugim ulepszeniem dla każdej jednostki:
+
+- `alt-factory-bulwark` dla Fabryki i Warowni,
+- `alt-asylum` dla Azylu.
+
+Grafik w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim komputerze.
 
 ## Wymagania
 
 - VCMI z flatpaka (`eu.vcmi.VCMI`), bo skrypty szukają modów w `~/.var/app/eu.vcmi.VCMI`
-- mody HotA i Tears of Ashan, zainstalowane w launcherze VCMI
+- mody HotA, Tears of Ashan i Asylum Town (z New Terrains: Stardust), zainstalowane w launcherze VCMI
 - Python 3 z biblioteką Pillow
 
 ## Instalacja
 
     python3 -I gen.py
 
-Potem włącz moda `alt-factory-bulwark` w launcherze. Ponowne uruchomienie kasuje i tworzy moda od nowa.
+Potem włącz oba mody w launcherze. Ponowne uruchomienie kasuje je i tworzy od nowa.
 
 ## Balans
 
 - `balance.py` porównuje w symulacji walk każde nowe ulepszenie ze standardowym.
-- `towns.py` porównuje armie dwunastu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
+- `towns.py` porównuje armie trzynastu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
 
 To uproszczony model, więc wyniki nie zastępują rozegrania partii.
 
