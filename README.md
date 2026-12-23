@@ -34,7 +34,7 @@ Potem włącz te mody w launcherze. Ponowne uruchomienie kasuje je i tworzy od n
 ## Słabszy atak
 
 `weaker-attack` to osobny mod, który nie wymaga generatora ani innych modów. Atak ponad obronę celu
-dodaje 2,5% obrażeń za punkt zamiast 5%, najwyżej +200% zamiast +400%, więc bitwy trwają dłużej, także
+dodaje 2,5% obrażeń za punkt zamiast 5%, najwyżej +150% zamiast +300%, więc bitwy trwają dłużej, także
 z neutralnymi potworami. Skopiuj katalog `weaker-attack` do katalogu `Mods` gry i włącz mod
 w launcherze przed rozpoczęciem nowej gry. Zapis gry rozpoczętej bez niego nie wczyta się, gdy mod
 jest włączony.

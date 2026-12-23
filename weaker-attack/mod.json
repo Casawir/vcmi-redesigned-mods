@@ -1,6 +1,6 @@
 {
 	"name": "Weaker attack",
-	"description": "Attack above the target's defence adds 2.5% damage per point instead of 5%, up to +200% instead of +400%, so battles last longer. A saved game started without this mod does not load while it is enabled.",
+	"description": "Attack above the target's defence adds 2.5% damage per point instead of 5%, up to +150% instead of +300%, so battles last longer. A saved game started without this mod does not load while it is enabled.",
 	"author": "local",
 	"version": "1.0.0",
 	"modType": "Mechanics",
@@ -10,11 +10,11 @@
 	"settings": {
 		"combat": {
 			"attackPointDamageFactor": 0.025,
-			"attackPointDamageFactorCap": 2.0
+			"attackPointDamageFactorCap": 1.5
 		}
 	},
 	"polish": {
 		"name": "Słabszy atak",
-		"description": "Atak ponad obronę celu dodaje 2,5% obrażeń za punkt zamiast 5%, najwyżej +200% zamiast +400%, więc bitwy trwają dłużej. Zapis gry rozpoczętej bez tego moda nie wczyta się, gdy mod jest włączony."
+		"description": "Atak ponad obronę celu dodaje 2,5% obrażeń za punkt zamiast 5%, najwyżej +150% zamiast +300%, więc bitwy trwają dłużej. Zapis gry rozpoczętej bez tego moda nie wczyta się, gdy mod jest włączony."
 	}
 }
