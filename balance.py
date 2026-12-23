@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""Compare every alternate upgrade with the standard one in a simple model of H3 combat.
+
+    python3 -I balance.py          report
+    python3 -I balance.py --tune   also search for stat changes that bring outliers into band
+
+Strength is how few of a unit are needed to draw against one week's growth of an opponent from
+another town at the same level. Abilities the model cannot simulate get a fixed factor (UTILITY).
+"""
+import copy
+import math
+import sys
+import zlib
+import struct
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gen
+
+VCMI = gen.MODS.parent
+CORE_JSON = Path(__file__).resolve().parent / "core-creatures"  # copy of VCMI config/creatures
+CORE_TOWNS = "castle rampart tower inferno necropolis dungeon stronghold fortress conflux".split()
+# Picking the better upgrade should pay about 5% per level, as with Tears of Ashan's own
+# alternates. These are meant to beat the standard upgrade; the rest are meant to equal it.
+BOOSTED = {"halflingSharpshooter": 1.10, "bastionArmadillo": 1.10, "duneDevourer": 1.10,
+           "duelist": 1.10, "koboldGuard": 1.09, "frostElf": 1.09, "yetiBerserker": 1.09,
+           "ragingMammoth": 1.09}
+BAND = 0.04  # how far from its target a unit may sit before the report flags it
+RESOURCES = "wood mercury ore sulfur crystal gems gold".split()
+SLACK = 0.015  # the tuning loop leaves units this close to their target alone
+START_GAP = 14
+
+# Judgement calls for abilities that need allies, several targets or the adventure map.
+UTILITY = {
+    "throwingGrenade": 1.20,  # hits neighbouring stacks too
+    "heatStroke": 1.15,
+    "twoHexAttackBreath": 1.08,
+    "spellImmunity": 1.10,  # immune to level 1-3 spells
+    "spellDamageIncreaseAura": 1.08,
+    "castsTeleport": 1.08,
+    "summonLarva": 1.08,
+    "castBloodlust": 1.08,
+    "castsymMeditation": 1.05,
+    "castDetonation": 1.05,
+    "repair": 1.05,
+    "castRuneOfControl": 1.06,
+    "castRuneOfThunderclap": 1.06,
+    "castRuneOfCharge": 1.05,
+    "castRuneOfExorcism": 1.05,
+    "flyerReduction": 1.04,
+    "generateGold": 1.15,  # koboldForeman pays for itself on the adventure map
+    "noWallPenalty": 1.03,
+    "immuneToIceBolt": 1.01,
+    "immuneToFrostRing": 1.01,
+}
+
+# The same judgement calls by bonus type, for other towns whose ability names differ.
+UTILITY_BY_TYPE = {
+    "SPELL_LIKE_ATTACK": 1.20,
+    "ATTACKS_ALL_ADJACENT": 1.12,
+    "TWO_HEX_ATTACK_BREATH": 1.08,
+    "THREE_HEADED_ATTACK": 1.08,
+    "REBIRTH": 1.10,
+    "DEATH_STARE": 1.08,
+    "SPELLCASTER": 1.06,
+}
+
+
+def core_stats():
+    lod = (VCMI / "Data/H3bitmap.lod").read_bytes()
+    for i in range(struct.unpack_from("<I", lod, 8)[0]):
+        name, off, size, _, packed = struct.unpack_from("<16s4I", lod, 92 + 32 * i)
+        if name.split(b"\0")[0].lower() == b"crtraits.txt":
+            raw = zlib.decompress(lod[off:off + packed]) if packed else lod[off:off + size]
+            rows = [r.split("\t") for r in raw.decode("cp1250").split("\r\n")[2:]]
+            return [r for r in rows if r[0].strip()]
+    sys.exit("crtraits.txt not found")
+
+
+def rebalance_for(toa, town):
+    name = f"config/creatures/{town}/rebalance.json"
+    return gen.loads(toa.read(name)) if toa.has(name) else {}
+
+
+def patched(unit, patches, *keys):
+    for key in keys:
+        if key in patches:
+            gen.merge(unit, patches[key])
+    return unit
+
+
+def load_units():
+    """Return {id: unit} and the list of opponents: upgraded creatures of the other towns."""
+    toa = gen.Archive(gen.MODS / "tears-of-ashan/content.zip")
+    rows, units, opponents = core_stats(), {}, []
+    balance_mod = gen.Archive(gen.MODS / "hota/mods/gameBalance/mods/creatures/content.zip")
+    hota_patch = gen.loads(balance_mod.read("config/hotaGameBalance/creatures.json"))
+    for town in CORE_TOWNS:
+        data = gen.loads((CORE_JSON / f"{town}.json").read_bytes())
+        patches = rebalance_for(toa, town)
+        upgraded = {u for v in data.values() for u in v.get("upgrades", [])}
+        for cid, v in data.items():
+            r = rows[v["index"]]
+            unit = dict(v, faction=town, hitPoints=int(r[13]), speed=int(r[14]),
+                        attack=int(r[15]), defense=int(r[16]), shots=int(r[19]),
+                        damage={"min": int(r[17]), "max": int(r[18])},
+                        growth=int(r[11]), aiValue=int(r[10]), horde=int(r[12] or 0),
+                        cost={k: int(x) for k, x in zip(RESOURCES, r[2:9]) if int(x)})
+            units[cid] = patched(patched(unit, hota_patch, f"core:{cid}"), patches, cid,
+                                 f"core:{cid}")
+            if cid in upgraded:
+                opponents.append(cid)
+    # The Factory's first creature is the base game's neutral halfling.
+    v = gen.loads((CORE_JSON / "neutral.json").read_bytes())["halfling"]
+    r = rows[v["index"]]
+    units["halfling"] = dict(v, hitPoints=int(r[13]), speed=int(r[14]), attack=int(r[15]),
+                             defense=int(r[16]), damage={"min": int(r[17]), "max": int(r[18])})
+    for town in ("cove", "factory", "bulwark"):
+        archive = gen.Archive(gen.MODS / f"hota/mods/{town}/content.zip")
+        patches = rebalance_for(toa, town)
+        found = {}
+        for name in archive.names:
+            if name.startswith(f"config/hota/{town}/creatures/") and name.endswith(".json"):
+                for cid, v in gen.loads(archive.read(name)).items():
+                    if isinstance(v, dict) and "hitPoints" in v:
+                        found[cid] = patched(v, patches, cid, f"hota.{town}:{cid}")
+        upgraded = {u for v in found.values() for u in v.get("upgrades", [])}
+        units.update(found)
+        if town == "cove":
+            opponents += [c for c in found if c in upgraded]
+    for faction in gen.ALTS:
+        alts = gen.loads((gen.OUT / f"content/config/{faction}-creatures.json").read_bytes())
+        units.update({k: v for k, v in alts.items() if "hitPoints" in v})
+    return units, opponents
+
+
+def toa_pairs(units):
+    """Alternates hand-balanced by the Tears of Ashan author, to calibrate the model."""
+    toa = gen.Archive(gen.MODS / "tears-of-ashan/content.zip")
+    pairs = []
+    for name in toa.names:
+        if name.startswith("config/creatures/") and "/lvl" in name and name.endswith("alt.json"):
+            for cid, v in gen.loads(toa.read(name)).items():
+                std = v.get("upgrades", [""])[0].split(":")[-1]
+                if std in units and "hitPoints" in v:
+                    units[f"toa:{cid}"] = v
+                    pairs.append((std, f"toa:{cid}"))
+    return pairs
+
+
+class Stack:
+    def __init__(self, unit, count, position):
+        self.unit, self.position = unit, position
+        self.hp = unit["hitPoints"]
+        self.full = self.pool = count * self.hp
+        self.abilities = {}
+        for a in unit.get("abilities", {}).values():
+            if isinstance(a, dict) and "type" in a:
+                self.abilities.setdefault(a["type"], []).append(a)
+        self.shooter = "SHOOTER" in self.abilities
+        self.shots = unit.get("shots", 0) if self.shooter else 0
+        self.retaliations = 0
+        self.daze = self.poison = 0.0
+
+    def val(self, kind):
+        return sum(a.get("val", 0) for a in self.abilities.get(kind, ()))
+
+    def has(self, kind):
+        return kind in self.abilities
+
+    def max_retaliations(self):
+        if self.has("UNLIMITED_RETALIATIONS"):
+            return 99
+        return 1 + self.val("ADDITIONAL_RETALIATION")
+
+    def extra_attacks(self, ranged):
+        total = 0
+        for a in self.abilities.get("ADDITIONAL_ATTACK", ()):
+            if ranged or a.get("effectRange") != "ONLY_DISTANCE_FIGHT":
+                total += a.get("val", 1)
+        return total
+
+
+def hit(a, d, ranged, factor=1.0, moved=0):
+    """One attack of stack a on stack d with the H3 damage formula (expected value)."""
+    if a.pool <= 0 or d.pool <= 0:
+        return 0.0
+    u = a.unit
+    damage = a.pool / a.hp * (u["damage"]["min"] + u["damage"]["max"]) / 2
+    attack = u["attack"]
+    defense = d.unit["defense"] * (1 - a.val("ENEMY_DEFENCE_REDUCTION") / 100)
+    if attack >= defense:
+        damage *= 1 + min(0.05 * (attack - defense), 3.0)
+    else:
+        damage *= 1 - min(0.025 * (defense - attack), 0.7)
+    if moved and a.has("JOUSTING") and not d.has("CHARGE_IMMUNITY"):
+        damage *= 1 + a.val("JOUSTING") * moved / 100
+    if a.val("LUCK") > 0:
+        damage *= 1 + min(a.val("LUCK"), 3) / 24
+    damage *= factor * (1 - a.daze) / (1 - d.poison)
+    a.daze = 0.0
+    dealt = min(damage, d.pool)
+    d.pool -= dealt
+    if a.has("LIFE_DRAIN"):
+        a.pool = min(a.full, a.pool + dealt * a.val("LIFE_DRAIN") / 100)
+    for proc in a.abilities.get("SPELL_AFTER_ATTACK", ()):
+        chance = proc.get("val", 0) / 100
+        spell = str(proc.get("subtype", "")).lower()
+        if "freez" in spell:
+            d.daze = max(d.daze, chance)
+        elif "poison" in spell:
+            d.poison = min(0.5, d.poison + 0.1 * chance)
+    if not ranged and d.has("FIRE_SHIELD"):
+        a.pool -= dealt * d.val("FIRE_SHIELD") / 100
+    return dealt
+
+
+def shot_factor(a, gap):
+    return 0.5 if gap > 10 and not a.has("NO_DISTANCE_PENALTY") else 1.0
+
+
+def act(a, d):
+    gap = abs(a.position - d.position)
+    if a.shots > 0 and (gap > 1 or a.has("FREE_SHOOTING")):
+        for _ in range(1 + a.extra_attacks(ranged=True)):
+            if a.shots <= 0:
+                break
+            a.shots -= 1
+            answers = (d.shots > 0 and d.has("RANGED_RETALIATION")
+                       and d.retaliations < d.max_retaliations())
+            if answers and d.has("FIRST_STRIKE"):
+                d.retaliations += 1
+                d.shots -= 1
+                hit(d, a, True, shot_factor(d, gap))
+            hit(a, d, True, shot_factor(a, gap))
+            if answers and not d.has("FIRST_STRIKE"):
+                d.retaliations += 1
+                d.shots -= 1
+                hit(d, a, True, shot_factor(d, gap))
+        return
+    moved = 0
+    if gap > 1:
+        if gap - 1 > a.unit["speed"]:
+            a.position += math.copysign(a.unit["speed"], d.position - a.position)
+            return
+        moved = gap - 1
+        a.position = d.position - math.copysign(1, d.position - a.position)
+
+    def melee_factor(s):
+        return 0.5 if s.shooter and not s.has("NO_MELEE_PENALTY") else 1.0
+
+    def retaliate():
+        if (not a.has("BLOCKS_RETALIATION") and d.pool > 0
+                and d.retaliations < d.max_retaliations()):
+            d.retaliations += 1
+            hit(d, a, False, melee_factor(d))
+
+    first = d.has("FIRST_STRIKE") and any(
+        x.get("subtype") != "damageTypeRanged" for x in d.abilities["FIRST_STRIKE"])
+    if first:
+        retaliate()
+    hit(a, d, False, melee_factor(a), moved)
+    if not first:
+        retaliate()
+    for _ in range(a.extra_attacks(ranged=False)):
+        hit(a, d, False, melee_factor(a))
+
+
+def fight(mine, other, count, other_count, mine_first):
+    a, b = Stack(mine, count, 0), Stack(other, other_count, START_GAP)
+    faster = mine["speed"] > other["speed"] or (mine["speed"] == other["speed"] and mine_first)
+    order = (a, b) if faster else (b, a)
+    for _ in range(40):
+        a.retaliations = b.retaliations = 0
+        for x, y in (order, order[::-1]):
+            if x.pool > 0 and y.pool > 0:
+                act(x, y)
+        if a.pool <= 0 or b.pool <= 0:
+            break
+    return a.pool / a.full - b.pool / b.full
+
+
+def count_to_draw(mine, other):
+    lo, hi = -8.0, 8.0  # log2 of the multiple of the opponent's weekly growth
+    week = other.get("growth", 1)
+    for _ in range(24):
+        mid = (lo + hi) / 2
+        count = week * 2 ** mid
+        score = fight(mine, other, count, week, True) + fight(mine, other, count, week, False)
+        lo, hi = (mid, hi) if score < 0 else (lo, mid)
+    return week * 2 ** hi
+
+
+def utility(unit):
+    factor = 1.0
+    for name, a in unit.get("abilities", {}).items():
+        key = a.get("subtype") if name.startswith("castsym") else name
+        kind = UTILITY_BY_TYPE.get(a.get("type"), 1.0) if isinstance(a, dict) else 1.0
+        factor *= UTILITY.get(key, UTILITY.get(name, kind))
+    return factor
+
+
+class Model:
+    def __init__(self):
+        self.units, self.opponents = load_units()
+
+    def panel(self, level, town):
+        return [o for o in self.opponents
+                if self.units[o]["level"] == level and self.units[o]["faction"] != town]
+
+    def strengths(self, unit):
+        panel = self.panel(unit["level"], unit["faction"])
+        return [utility(unit) / count_to_draw(unit, self.units[o]) for o in panel]
+
+    def compare(self, std, alt):
+        """(geometric mean of alt/std strength, worst, best, share of matchups alt does better)."""
+        ratios = [b / a for a, b in zip(self.strengths(std), self.strengths(alt))]
+        mean = math.exp(sum(map(math.log, ratios)) / len(ratios))
+        return mean, min(ratios), max(ratios), sum(r > 1.02 for r in ratios) / len(ratios)
+
+
+def correlation(xs, ys):
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    return cov / math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys))
+
+
+def calibrate(model):
+    power, ai = [], []
+    for cid in model.opponents:
+        unit = model.units[cid]
+        values = model.strengths(unit)
+        power.append(sum(map(math.log, values)) / len(values))
+        ai.append(math.log(unit["aiValue"]))
+    # Within one level the opponents are the same, so compare inside levels only.
+    levels = [model.units[c]["level"] for c in model.opponents]
+    for series in (power, ai):
+        for level in set(levels):
+            idx = [i for i, l in enumerate(levels) if l == level]
+            mean = sum(series[i] for i in idx) / len(idx)
+            for i in idx:
+                series[i] -= mean
+    print(f"model vs the game's AI value, {len(power)} upgraded creatures, within a level: "
+          f"correlation {correlation(power, ai):.2f}")
+    pairs = toa_pairs(model.units)
+    means = sorted(model.compare(model.units[s], model.units[a])[0] for s, a in pairs)
+    q = lambda p: means[round(p * (len(means) - 1))]
+    print(f"Tears of Ashan's own {len(means)} alternate/standard pairs: median {q(.5):.2f}, "
+          f"half of them between {q(.25):.2f} and {q(.75):.2f}")
+
+
+def report(model):
+    print(f"\n{'alternate':22}{'alt/std':>8}{'target':>7}{'worst':>7}{'best':>7}{'wins':>6}")
+    result = {}
+    for alts in gen.ALTS.values():
+        for a in alts:
+            std, alt = model.units[a["up"]], model.units[a["id"]]
+            mean, low, high, share = model.compare(std, alt)
+            result[a["id"]] = mean
+            target = BOOSTED.get(a["id"], 1.0)
+            flag = "" if abs(mean / target - 1) <= BAND else "  <-- out of band"
+            print(f"{a['id']:22}{mean:8.2f}{target:7.2f}{low:7.2f}{high:7.2f}{share:6.0%}{flag}")
+    return result
+
+
+def town_profile(model):
+    print("\ntown line-ups: shooters, flyers, mean speed, and the gain from picking the better "
+          "upgrade on every level")
+    for faction, alts in gen.ALTS.items():
+        for label, key in (("standard", "up"), ("all alternates", "id")):
+            line = [model.units[a[key]] for a in alts]
+            kinds = [{x.get("type") for x in u.get("abilities", {}).values()} for u in line]
+            print(f"  {faction:8}{label:15} shooters {sum('SHOOTER' in k for k in kinds)}, "
+                  f"flyers {sum('FLYING' in k for k in kinds)}, "
+                  f"speed {sum(u['speed'] for u in line) / len(line):.1f}")
+        gains = [max(1.0, model.compare(model.units[a["up"]], model.units[a["id"]])[0])
+                 for a in alts]
+        print(f"  {faction:8}free choice: +{sum(gains) / len(gains) - 1:.1%} on average")
+
+
+def variants(unit, design, std, base):
+    """Small stat changes that keep the design: a stat never drops below the unupgraded unit and
+    never crosses to the other side of the standard upgrade from where the alternate put it."""
+    def allowed(value, ref, now, floor, reach):
+        if value < floor or abs(value - ref) > reach:
+            return False
+        return (now - ref) * (value - ref) >= 0  # `now` is the hand-written design
+
+    for stat, step, reach in (("hitPoints", max(1, round(std["hitPoints"] * 0.04)),
+                               std["hitPoints"] * 0.25),
+                              ("attack", 1, 4), ("defense", 1, 4)):
+        for sign in (1, -1):
+            value = unit[stat] + sign * step
+            floor = min(base[stat], unit[stat])
+            if allowed(value, std[stat], design[stat], floor, reach):
+                changed = copy.deepcopy(unit)
+                changed[stat] = value
+                yield stat, value, changed
+    step = max(1, round(std["damage"]["max"] * 0.05))
+    for sign in (1, -1):
+        changed = copy.deepcopy(unit)
+        low = changed["damage"]["min"] = unit["damage"]["min"] + sign * step
+        high = changed["damage"]["max"] = unit["damage"]["max"] + sign * step
+        if (low >= max(1, min(base["damage"]["min"], unit["damage"]["min"]))
+                and abs(high - std["damage"]["max"]) <= max(2, std["damage"]["max"] * 0.3)):
+            yield "damage", (low, high), changed
+
+
+def tune(model, means):
+    """Return {alternate id: stat changes} that bring outliers to their targets."""
+    print("\ntuning (one stat step per round, the one that lands closest to the target)")
+    result = {}
+    for alts in gen.ALTS.values():
+        for a in alts:
+            std, unit = model.units[a["up"]], model.units[a["id"]]
+            base, design = model.units[a["base"]], model.units[a["id"]]
+            mean, changes, target = means[a["id"]], {}, BOOSTED.get(a["id"], 1.0)
+            if abs(mean / target - 1) <= SLACK:
+                continue
+            for _ in range(30):
+                options = [(abs(math.log(model.compare(std, c)[0] / target)), s, v, c)
+                           for s, v, c in variants(unit, design, std, base)]
+                if not options:
+                    break
+                error, stat, value, changed = min(options, key=lambda o: o[0])
+                if error >= abs(math.log(mean / target)) - 1e-6:
+                    break
+                unit, mean, changes[stat] = changed, model.compare(std, changed)[0], value
+                if abs(mean / target - 1) <= SLACK / 2:
+                    break
+            result[a["id"]] = changes
+            print(f"  {a['id']:22} -> {mean:.2f} (target {target:.2f}) with {changes}")
+    return result
+
+
+def main():
+    model = Model()
+    calibrate(model)
+    means = report(model)
+    town_profile(model)
+    if "--tune" in sys.argv:
+        tune(model, means)
+
+
+if __name__ == "__main__":
+    main()
