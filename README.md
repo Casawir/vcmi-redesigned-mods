@@ -44,6 +44,14 @@ jest włączony.
 To zmiana silnika, a nie mod. Trzeba zbudować samemu forka
 [vcmi-redesigned](https://github.com/Casawir/vcmi-redesigned). Mody z tego repo działają też bez niej.
 
+Gałąź silnika `flanking-18` ma też atak okazyjny i dwie odporności, które `gen.py` daje części
+alternatywnych jednostek:
+
+- nieuchwytność (bez ataku okazyjnego): Tancerka jadu, Karmazynowa Modliszka, Wilk stadny,
+  Szponiasta ornia, Wysysacz krwi, Sabotażysta
+- czujność (bez premii za atak w plecy i flankowanie): Pawężnik niezłomny, Krab rafowy, Krwawa
+  ośmiornica, Żelazny Homunkul, Pancernik bastionowy, Automat strażniczy
+
 ## Balans
 
 - `balance.py` porównuje w symulacji walk każde nowe ulepszenie ze standardowym.

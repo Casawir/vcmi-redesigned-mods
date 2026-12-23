@@ -24,6 +24,12 @@ MODS = Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods"
 
 SPELL_AFTER = "SPELL_AFTER_ATTACK"
 
+# Alternates an enemy cannot strike as they walk away, and alternates that take no extra damage
+# from flanking or backstab. Both bonus types need the engine of branch flanking-18.
+SLIPPERY = ("venomDancer", "hunterMantis", "packWolf", "razorOrnia", "bloodSucker", "saboteur")
+GUARDED = ("towerShield", "bulwarkCrab", "bloodOctopus", "ironHomunculus", "bastionArmadillo",
+           "guardianAutomaton")
+
 # base/up: creature ids in the mod that defines the town. set: stats that differ from `up`.
 # drop: ability names removed from `up`. add: abilities added. en/pl: (singular, plural).
 # level: the town level, where it is not the position in the list.
@@ -876,6 +882,10 @@ def generate(output):
                     if translated:
                         polish[f"creatures.{mod_id}.{alt['id']}.bonus.{name}"] = translated
             abilities.update(copy.deepcopy(alt["add"]))
+            if alt["id"] in SLIPPERY:
+                abilities["slippery"] = {"type": "OPPORTUNITY_ATTACK_IMMUNITY"}
+            if alt["id"] in GUARDED:
+                abilities["allRoundGuard"] = {"type": "FLANKING_IMMUNITY"}
 
             graphics = unit["graphics"]
             for key in ("animation", "map", "iconSmall", "iconLarge",
