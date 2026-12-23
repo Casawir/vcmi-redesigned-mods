@@ -28,6 +28,14 @@ Grafik w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na
 
 Potem włącz te mody w launcherze. Ponowne uruchomienie kasuje je i tworzy od nowa.
 
+## Słabszy atak
+
+`weaker-attack` to osobny mod, który nie wymaga generatora ani innych modów. Atak ponad obronę celu
+dodaje 2,5% obrażeń za punkt zamiast 5%, najwyżej +200% zamiast +400%, więc bitwy trwają dłużej, także
+z neutralnymi potworami. Skopiuj katalog `weaker-attack` do katalogu `Mods` gry i włącz mod
+w launcherze przed rozpoczęciem nowej gry. Zapis gry rozpoczętej bez niego nie wczyta się, gdy mod
+jest włączony.
+
 ## Flankowanie i atak w plecy
 
 To zmiana silnika, a nie mod. Jest na gałęzi
