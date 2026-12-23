@@ -207,6 +207,18 @@ TERROR_IMMUNE = NOT_LIVING + ["MIND_IMMUNITY"]
 STUN_IMMUNE = "UNDEAD NON_LIVING GARGOYLE MIND_IMMUNITY".split()  # as the Courtyard's spell says
 
 
+# VCMI 1.8 writes these abilities as a battle event script; the simulation knows the old names.
+SCRIPTED_TYPES = {"lifeDrain": "LIFE_DRAIN", "fireShield": "FIRE_SHIELD", "rebirth": "REBIRTH",
+                  "deathStare": "DEATH_STARE"}
+
+
+def bonus_type(bonus):
+    kind = bonus.get("type")
+    if kind == "BATTLE_EVENT_TRIGGER":
+        return SCRIPTED_TYPES.get(bonus.get("subtype"), kind)
+    return kind
+
+
 class Stack:
     def __init__(self, unit, count, position):
         self.unit, self.position = unit, position
@@ -216,7 +228,7 @@ class Stack:
         for a in unit.get("abilities", {}).values():
             # A propagated bonus acts on the hero or on other stacks, not on its owner.
             if isinstance(a, dict) and "type" in a and "propagator" not in a:
-                self.abilities.setdefault(a["type"], []).append(a)
+                self.abilities.setdefault(bonus_type(a), []).append(a)
         self.shooter = "SHOOTER" in self.abilities
         self.shots = unit.get("shots", 0) if self.shooter else 0
         self.retaliations = 0
@@ -388,7 +400,7 @@ def utility(unit):
     factor = 1.0
     for name, a in unit.get("abilities", {}).items():
         key = a.get("subtype") if name.startswith("castsym") else name
-        kind = UTILITY_BY_TYPE.get(a.get("type"), 1.0) if isinstance(a, dict) else 1.0
+        kind = UTILITY_BY_TYPE.get(bonus_type(a), 1.0) if isinstance(a, dict) else 1.0
         extra = FACTION_UTILITY.get(unit.get("faction"))
         if extra:
             spell = a.get("subtype") if isinstance(a, dict) else None

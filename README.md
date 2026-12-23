@@ -1,4 +1,4 @@
-# Alternatywne ulepszenia dla siedmiu zamków (VCMI 1.7)
+# Alternatywne ulepszenia dla siedmiu zamków (VCMI 1.8)
 
 `gen.py` tworzy mody z drugim ulepszeniem jednostek:
 
@@ -13,13 +13,16 @@
 
 Dwór i Kuźnia mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
 
+Wersja dla VCMI 1.7 jest na gałęzi `main`.
+
 Grafik w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim komputerze.
 
 ## Wymagania
 
-- VCMI z flatpaka (`eu.vcmi.VCMI`), bo skrypty szukają modów w `~/.var/app/eu.vcmi.VCMI`
+- VCMI 1.8; skrypty szukają modów w `~/.var/app/eu.vcmi.VCMI/data/vcmi/Mods`
 - mody HotA, Tears of Ashan, Asylum Town (z New Terrains: Stardust), Abyss Town, Courtyard,
-  Preserve i Forge, wszystkie zainstalowane w launcherze VCMI
+  Preserve i Forge w wydaniach dla 1.8 (w Preserve podmod Forest Reborn)
+- Tears of Ashan w 1.8 wymaga w HotA wyłączonego menu głównego i włączonych ikon premii Cove
 - Python 3 z biblioteką Pillow
 
 ## Instalacja
@@ -38,9 +41,8 @@ jest włączony.
 
 ## Flankowanie i atak w plecy
 
-To zmiana silnika, a nie mod. Jest na gałęzi
-[`flanking`](https://github.com/Casawir/vcmi-redesigned/tree/flanking) forka VCMI 1.7.5 i trzeba ją
-zbudować samemu. Mody z tego repo działają też bez niej.
+To zmiana silnika, a nie mod. Trzeba zbudować samemu forka
+[vcmi-redesigned](https://github.com/Casawir/vcmi-redesigned). Mody z tego repo działają też bez niej.
 
 ## Balans
 

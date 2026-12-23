@@ -65,7 +65,7 @@ ALTS = {
         dict(id="bulwarkDreadnought", base="hotaDreadnought", up="hotaJuggernaut",
              en=("Iron Colossus", "Iron Colossi"), pl=("Żelazny kolos", "Żelazne kolosy"),
              set=dict(speed=7, hitPoints=318, defense=25),
-             drop=["heatStroke", "casts", "multiHexAttack", "multiHexAnimation"],
+             drop=["heatStroke", "casts"],
              add={"hotPlating": {"type": "FIRE_SHIELD", "val": 20},
                   "tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
     ],
@@ -287,7 +287,8 @@ ALTS = {
 }
 
 # Towns read through their own mod.json: faction -> mod id.
-MOD_TOWNS = {"abyss": "abyss-town", "courtyard": "courtyard", "preserve": "preserve-town",
+# A dotted id names a submod: the 1.8 Preserve keeps its creatures in one of two line-ups.
+MOD_TOWNS = {"abyss": "abyss-town", "courtyard": "courtyard", "preserve": "preserve-town.modern",
              "forge": "forge"}
 
 # horde building number -> level of the creature whose growth it raises
@@ -300,8 +301,9 @@ OUTPUTS = [
          pl_name="Alternatywne ulepszenia Fabryki i Warowni",
          pl_description="Drugie ulepszenie każdej jednostki Fabryki i Warowni (przekolorowane).",
          # hota: pirate projectile; vcmi-extras icons and wasteland: the Tears of Ashan
-         # wasteland movement ability copied from the Factory creatures.
-         depends=["tears-of-ashan", "hota", "hota.factory", "hota.bulwark",
+         # wasteland movement ability copied from the Factory creatures; new-old-spells-plus:
+         # the deepFreeze immunity copied from the Tears of Ashan rebalance.
+         depends=["tears-of-ashan", "hota", "hota.factory", "hota.bulwark", "new-old-spells-plus",
                   "hota.wastelandterrain", "vcmi-extras.bonusicons.bonus icons"]),
     dict(id="alt-asylum", prefix="altas", factions=["asylum"],
          name="Asylum alternate upgrades",
@@ -348,9 +350,20 @@ def upgraded_creature(faction, archive, creature):
     return loads(archive.read(path))[creature]
 
 
+def mod_dir(mod_id):
+    return MODS / mod_id.replace(".", "/Mods/")
+
+
+def content_of(mod_id):
+    """A mod ships its files as content.zip or as a content folder."""
+    root = mod_dir(mod_id)
+    return (Archive(root / "content.zip") if (root / "content.zip").exists()
+            else Folder(root / "content"))
+
+
 def town_archive(faction):
     if faction == "asylum":
-        return Folder(MODS / "asylum-town/content")
+        return content_of("asylum-town")
     if faction in MOD_TOWNS:
         return mod_source(faction)["archive"]
     return Archive(MODS / f"hota/mods/{faction}/content.zip")
@@ -392,10 +405,8 @@ class Folder(Archive):
 @functools.lru_cache(maxsize=None)
 def mod_source(faction):
     """The mod's info, content, creatures merged over all its creature files, and town block."""
-    root = MODS / MOD_TOWNS[faction]
-    info = loads((root / "mod.json").read_bytes())
-    archive = (Archive(root / "content.zip") if (root / "content.zip").exists()
-               else Folder(root / "content"))
+    info = loads((mod_dir(MOD_TOWNS[faction]) / "mod.json").read_bytes())
+    archive = content_of(MOD_TOWNS[faction])
 
     def read(ref):
         name = ref if archive.has(ref) else f"{ref}.json"
@@ -806,7 +817,7 @@ def polish_strings():
     strings = {}
     archives = [Archive(p) for p in MODS.glob("hota/**/content.zip")]
     archives += [Archive(MODS / "tears-of-ashan/content.zip"),
-                 Folder(MODS / "asylum-town/content")]
+                 content_of("asylum-town")]
     archives += [mod_source(faction)["archive"] for faction in MOD_TOWNS]
     for archive in archives:
         for name in archive.names:
@@ -933,7 +944,7 @@ def generate(output):
         "author": "local",
         "version": "1.0.0",
         "modType": "Creatures",
-        "compatibility": {"min": "1.7.3"},
+        "compatibility": {"min": "1.8.0"},
         "depends": output["depends"],
         "creatures": creature_files,
         "factions": faction_files,

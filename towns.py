@@ -100,7 +100,8 @@ def heroes(town):
         archive = gen.Archive(gen.MODS / f"hota/mods/{town}/content.zip")
         classes = {k: v for n in archive.names
                    if n.startswith(f"config/hota/{town}/heroclasses/") and n.endswith(".json")
-                   for k, v in gen.loads(archive.read(n)).items()}
+                   # "core:knight" and the like are changes to another mod's class
+                   for k, v in gen.loads(archive.read(n)).items() if ":" not in k}
     elif town == "asylum":
         archive = gen.town_archive(town)
         classes = {k: v for n in ("pathfinder", "mentalist")
