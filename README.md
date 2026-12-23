@@ -19,6 +19,12 @@ Grafik w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na
 
 Potem włącz oba mody w launcherze. Ponowne uruchomienie kasuje je i tworzy od nowa.
 
+## Flankowanie i atak w plecy
+
+To zmiana silnika, a nie mod. Jest na gałęzi
+[`flanking`](https://github.com/Casawir/vcmi-redesigned/tree/flanking) forka VCMI 1.7.5 i trzeba ją
+zbudować samemu. Mody z tego repo działają też bez niej.
+
 ## Balans
 
 - `balance.py` porównuje w symulacji walk każde nowe ulepszenie ze standardowym.
