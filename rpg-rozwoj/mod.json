@@ -1,0 +1,863 @@
+{
+	"name": "RPG growth of heroes",
+	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. Every 5 levels a hero gains a specialization.",
+	"author": "local",
+	"version": "1.3.0",
+	"modType": "Mechanics",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"softDepends": [
+		"tears-of-ashan",
+		"skills-12"
+	],
+	"settings": {
+		"heroes": {
+			"levelupChoosePrimarySkill": true,
+			"levelupOfferAllSkills": true,
+			"chooseStartingSkills": true,
+			"skillPerHero": 100,
+			"specializationLevelStep": 5,
+			"specializations": {
+				"marshal": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:leadership": 3
+						}
+					},
+					"bonuses": {
+						"morale": {
+							"type": "MORALE",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						},
+						"speed": {
+							"type": "STACKS_SPEED",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/marshal",
+					"aiValue": {
+						"might": 9,
+						"magic": 3
+					}
+				},
+				"butcher": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:offence": 3
+						}
+					},
+					"bonuses": {
+						"melee": {
+							"type": "PERCENTAGE_DAMAGE_BOOST",
+							"val": 10,
+							"valueType": "BASE_NUMBER",
+							"subtype": "damageTypeMelee"
+						}
+					},
+					"image": "rpgSpec/butcher",
+					"aiValue": {
+						"might": 9,
+						"magic": 2
+					}
+				},
+				"hunter": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:archery": 3
+						}
+					},
+					"bonuses": {
+						"range": {
+							"type": "NO_DISTANCE_PENALTY",
+							"val": 0,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/hunter",
+					"aiValue": {
+						"might": 12,
+						"magic": 6,
+						"scaleByShooters": true
+					}
+				},
+				"armorsmith": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:armorer": 3
+						}
+					},
+					"bonuses": {
+						"health": {
+							"type": "STACK_HEALTH",
+							"val": 10,
+							"valueType": "PERCENT_TO_BASE"
+						}
+					},
+					"image": "rpgSpec/armorsmith",
+					"aiValue": {
+						"might": 8,
+						"magic": 4
+					}
+				},
+				"unyielding": {
+					"order": 1,
+					"requires": {
+						"primary": {
+							"defence": 12
+						}
+					},
+					"bonuses": {
+						"retaliation": {
+							"type": "ADDITIONAL_RETALIATION",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/unyielding",
+					"aiValue": {
+						"might": 7,
+						"magic": 3
+					}
+				},
+				"charge": {
+					"order": 1,
+					"requires": {
+						"primary": {
+							"attack": 12
+						}
+					},
+					"bonuses": {
+						"jousting": {
+							"type": "JOUSTING",
+							"val": 5,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/charge",
+					"aiValue": {
+						"might": 6,
+						"magic": 2
+					}
+				},
+				"maneuver": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:tactics": 3
+						}
+					},
+					"bonuses": {
+						"flank": {
+							"type": "FLANKING_DAMAGE_PERCENTAGE",
+							"val": 50,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/maneuver",
+					"aiValue": {
+						"might": 7,
+						"magic": 2
+					}
+				},
+				"spellbreaker": {
+					"order": 1,
+					"requires": {
+						"anyOf": [
+							{
+								"skills": {
+									"core:resistance": 3
+								}
+							},
+							{
+								"primary": {
+									"defence": 10
+								}
+							}
+						]
+					},
+					"bonuses": {
+						"resist": {
+							"type": "MAGIC_RESISTANCE",
+							"val": 20,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/spellbreaker",
+					"aiValue": {
+						"might": 6,
+						"magic": 3
+					}
+				},
+				"archmage": {
+					"order": 2,
+					"requires": {
+						"skills": {
+							"core:wisdom": 3
+						},
+						"primary": {
+							"knowledge": 10
+						}
+					},
+					"bonuses": {
+						"casts": {
+							"type": "HERO_SPELL_CASTS_PER_COMBAT_TURN",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/archmage",
+					"aiValue": {
+						"might": 4,
+						"magic": 14
+					}
+				},
+				"elementalist": {
+					"order": 2,
+					"requires": {
+						"anyOf": [
+							{
+								"skills": {
+									"core:fireMagic": 3
+								}
+							},
+							{
+								"skills": {
+									"core:airMagic": 3
+								}
+							},
+							{
+								"skills": {
+									"core:waterMagic": 3
+								}
+							},
+							{
+								"skills": {
+									"core:earthMagic": 3
+								}
+							}
+						]
+					},
+					"bonuses": {
+						"damage": {
+							"type": "SPELL_DAMAGE",
+							"val": 15,
+							"valueType": "BASE_NUMBER",
+							"subtype": "any"
+						}
+					},
+					"image": "rpgSpec/elementalist",
+					"aiValue": {
+						"might": 2,
+						"magic": 9
+					}
+				},
+				"pathfinder": {
+					"order": 3,
+					"requires": {
+						"skills": {
+							"core:logistics": 3
+						}
+					},
+					"bonuses": {
+						"move": {
+							"type": "MOVEMENT",
+							"subtype": "heroMovementLand",
+							"val": 15,
+							"valueType": "PERCENT_TO_BASE"
+						}
+					},
+					"image": "rpgSpec/pathfinder",
+					"aiValue": {
+						"might": 8,
+						"magic": 7
+					}
+				},
+				"treasurer": {
+					"order": 3,
+					"requires": {
+						"skills": {
+							"core:estates": 3
+						}
+					},
+					"bonuses": {
+						"gold": {
+							"type": "GENERATE_RESOURCE",
+							"val": 1000,
+							"valueType": "BASE_NUMBER",
+							"subtype": "resource.gold"
+						}
+					},
+					"image": "rpgSpec/treasurer",
+					"aiValue": {
+						"might": 5,
+						"magic": 5
+					}
+				},
+				"heroOrrin": {
+					"order": 4,
+					"hero": "core:orrin",
+					"requires": {
+						"skills": {
+							"core:archery": 3
+						}
+					},
+					"aiValue": {
+						"might": 8,
+						"magic": 3
+					}
+				},
+				"heroCragHack": {
+					"order": 4,
+					"hero": "core:cragHack",
+					"requires": {
+						"skills": {
+							"core:offence": 3
+						}
+					},
+					"aiValue": {
+						"might": 8,
+						"magic": 3
+					}
+				},
+				"heroMephala": {
+					"order": 4,
+					"hero": "core:mephala",
+					"requires": {
+						"skills": {
+							"core:armorer": 3
+						}
+					},
+					"aiValue": {
+						"might": 8,
+						"magic": 3
+					}
+				},
+				"heroKyrre": {
+					"order": 4,
+					"hero": "core:kyrre",
+					"requires": {
+						"skills": {
+							"core:logistics": 3
+						}
+					},
+					"aiValue": {
+						"might": 8,
+						"magic": 3
+					}
+				},
+				"heroValeska": {
+					"order": 5,
+					"hero": "core:valeska",
+					"requires": {
+						"creature": "core:archer"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroEdric": {
+					"order": 5,
+					"hero": "core:edric",
+					"requires": {
+						"creature": "core:griffin"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroSorsha": {
+					"order": 5,
+					"hero": "core:sorsha",
+					"requires": {
+						"creature": "core:swordsman"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroChristian": {
+					"order": 5,
+					"hero": "core:christian",
+					"requires": {
+						"creature": "core:ballista"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroTyris": {
+					"order": 5,
+					"hero": "core:tyris",
+					"requires": {
+						"creature": "core:cavalier"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroIngham": {
+					"order": 5,
+					"hero": "core:ingham",
+					"requires": {
+						"creature": "core:monk"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroUfretin": {
+					"order": 5,
+					"hero": "core:ufretin",
+					"requires": {
+						"creature": "core:dwarf"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroRyland": {
+					"order": 5,
+					"hero": "core:ryland",
+					"requires": {
+						"creature": "core:dendroidGuard"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroIvor": {
+					"order": 5,
+					"hero": "core:ivor",
+					"requires": {
+						"creature": "core:woodElf"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroClancy": {
+					"order": 5,
+					"hero": "core:clancy",
+					"requires": {
+						"creature": "core:unicorn"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroAeris": {
+					"order": 5,
+					"hero": "core:aeris",
+					"requires": {
+						"creature": "core:pegasus"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroPiquedram": {
+					"order": 5,
+					"hero": "core:piquedram",
+					"requires": {
+						"creature": "core:stoneGargoyle"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroThane": {
+					"order": 5,
+					"hero": "core:thane",
+					"requires": {
+						"creature": "core:genie"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroJosephine": {
+					"order": 5,
+					"hero": "core:josephine",
+					"requires": {
+						"creature": "core:ironGolem"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroFafner": {
+					"order": 5,
+					"hero": "core:fafner",
+					"requires": {
+						"creature": "core:naga"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroTheodorus": {
+					"order": 5,
+					"hero": "core:theodorus",
+					"requires": {
+						"creature": "core:mage"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroFiona": {
+					"order": 5,
+					"hero": "core:fiona",
+					"requires": {
+						"creature": "core:hellHound"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroRashka": {
+					"order": 5,
+					"hero": "core:rashka",
+					"requires": {
+						"creature": "core:efreet"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroMarius": {
+					"order": 5,
+					"hero": "core:marius",
+					"requires": {
+						"creature": "core:demon"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroIgnatius": {
+					"order": 5,
+					"hero": "core:ignatius",
+					"requires": {
+						"creature": "core:imp"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroCalh": {
+					"order": 5,
+					"hero": "core:calh",
+					"requires": {
+						"creature": "core:gog"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroNymus": {
+					"order": 5,
+					"hero": "core:nymus",
+					"requires": {
+						"creature": "core:pitFiend"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroStraker": {
+					"order": 5,
+					"hero": "core:straker",
+					"requires": {
+						"creature": "core:walkingDead"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroVokial": {
+					"order": 5,
+					"hero": "core:vokial",
+					"requires": {
+						"creature": "core:vampire"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroMoandor": {
+					"order": 5,
+					"hero": "core:moandor",
+					"requires": {
+						"creature": "core:lich"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroCharna": {
+					"order": 5,
+					"hero": "core:charna",
+					"requires": {
+						"creature": "core:wight"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroTamika": {
+					"order": 5,
+					"hero": "core:tamika",
+					"requires": {
+						"creature": "core:blackKnight"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroGalthran": {
+					"order": 5,
+					"hero": "core:galthran",
+					"requires": {
+						"creature": "core:skeleton"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroLorelei": {
+					"order": 5,
+					"hero": "core:lorelei",
+					"requires": {
+						"creature": "core:harpy"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroDace": {
+					"order": 5,
+					"hero": "core:dace",
+					"requires": {
+						"creature": "core:minotaur"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroAjit": {
+					"order": 5,
+					"hero": "core:ajit",
+					"requires": {
+						"creature": "core:beholder"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroSynca": {
+					"order": 5,
+					"hero": "core:synca",
+					"requires": {
+						"creature": "core:manticore"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroShakti": {
+					"order": 5,
+					"hero": "core:shakti",
+					"requires": {
+						"creature": "core:troglodyte"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroYog": {
+					"order": 5,
+					"hero": "core:yog",
+					"requires": {
+						"creature": "core:cyclop"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroJabarkas": {
+					"order": 5,
+					"hero": "core:jabarkas",
+					"requires": {
+						"creature": "core:orc"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroShiva": {
+					"order": 5,
+					"hero": "core:shiva",
+					"requires": {
+						"creature": "core:roc"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroGretchin": {
+					"order": 5,
+					"hero": "core:gretchin",
+					"requires": {
+						"creature": "core:goblin"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroKrellion": {
+					"order": 5,
+					"hero": "core:krellion",
+					"requires": {
+						"creature": "core:ogre"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroTyraxor": {
+					"order": 5,
+					"hero": "core:tyraxor",
+					"requires": {
+						"creature": "core:goblinWolfRider"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroBron": {
+					"order": 5,
+					"hero": "core:bron",
+					"requires": {
+						"creature": "core:basilisk"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroDrakon": {
+					"order": 5,
+					"hero": "core:drakon",
+					"requires": {
+						"creature": "core:gnoll"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroWystan": {
+					"order": 5,
+					"hero": "core:wystan",
+					"requires": {
+						"creature": "core:lizardman"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroAlkin": {
+					"order": 5,
+					"hero": "core:alkin",
+					"requires": {
+						"creature": "core:gorgon"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroKorbac": {
+					"order": 5,
+					"hero": "core:korbac",
+					"requires": {
+						"creature": "core:serpentFly"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				},
+				"heroBroghild": {
+					"order": 5,
+					"hero": "core:broghild",
+					"requires": {
+						"creature": "core:wyvern"
+					},
+					"aiValue": {
+						"might": 14,
+						"magic": 6
+					}
+				}
+			}
+		}
+	},
+	"translations": [
+		"translation/english.json"
+	],
+	"polish": {
+		"name": "Rozwój RPG",
+		"description": "Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera. Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom. Co 5 poziomów bohater dobiera specjalizację.",
+		"translations": [
+			"translation/polish.json"
+		]
+	}
+}
