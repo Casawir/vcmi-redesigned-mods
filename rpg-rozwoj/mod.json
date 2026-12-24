@@ -1,6 +1,6 @@
 {
 	"name": "RPG growth of heroes",
-	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. Every 5 levels a hero gains a specialization.",
+	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. From level 15 a hero gains a specialization every 5 levels.",
 	"author": "local",
 	"version": "1.3.0",
 	"modType": "Mechanics",
@@ -17,6 +17,7 @@
 			"levelupOfferAllSkills": true,
 			"chooseStartingSkills": true,
 			"skillPerHero": 100,
+			"specializationFirstLevel": 15,
 			"specializationLevelStep": 5,
 			"specializations": {
 				"marshal": {
@@ -855,7 +856,7 @@
 	],
 	"polish": {
 		"name": "Rozwój RPG",
-		"description": "Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera. Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom. Co 5 poziomów bohater dobiera specjalizację.",
+		"description": "Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera. Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom. Od 15. poziomu bohater co 5 poziomów dobiera specjalizację.",
 		"translations": [
 			"translation/polish.json"
 		]
