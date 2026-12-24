@@ -1,0 +1,275 @@
+{
+	"onslaughtCharge": {
+		"type": "ability",
+		"name": "Onslaught",
+		"school": {},
+		"level": 0,
+		"power": 0,
+		"gainChance": {},
+		"flags": {
+			"positive": true,
+			"nonMagical": true,
+			"persistent": true
+		},
+		"animation": {
+			"affect": [
+				"C15SPA0"
+			]
+		},
+		"sounds": {
+			"cast": "BLOODLUS"
+		},
+		"graphics": {
+			"iconEffect": "SpellInt.def:0:54",
+			"iconImmune": "SpellInt.def:0:54"
+		},
+		"levels": {
+			"base": {
+				"description": "",
+				"cost": 0,
+				"power": 0,
+				"range": "X",
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"effect": {
+						"type": "core:timed",
+						"ignoreImmunity": true,
+						"bonus": {
+							"attack": {
+								"type": "PRIMARY_SKILL",
+								"subtype": "primarySkill.attack",
+								"val": 3,
+								"duration": "N_TURNS"
+							},
+							"speed": {
+								"type": "STACKS_SPEED",
+								"val": 1,
+								"duration": "N_TURNS"
+							}
+						}
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {
+				"battleEffects": {
+					"effect": {
+						"bonus": {
+							"attack": {
+								"val": 6
+							},
+							"speed": {
+								"val": 2
+							}
+						}
+					}
+				}
+			},
+			"expert": {
+				"battleEffects": {
+					"effect": {
+						"bonus": {
+							"attack": {
+								"val": 9
+							},
+							"speed": {
+								"val": 3
+							}
+						}
+					}
+				}
+			}
+		},
+		"targetType": "NO_TARGET",
+		"targetCondition": {
+			"noneOf": {
+				"bonus.SIEGE_WEAPON": "absolute"
+			}
+		}
+	},
+	"evasionGuard": {
+		"type": "ability",
+		"name": "Evasion",
+		"school": {},
+		"level": 0,
+		"power": 0,
+		"gainChance": {},
+		"flags": {
+			"indifferent": true,
+			"nonMagical": true
+		},
+		"animation": {
+			"affect": [
+				"C13SPE0"
+			]
+		},
+		"sounds": {
+			"cast": "SHIELD"
+		},
+		"graphics": {
+			"iconEffect": "SpellInt.def:0:28",
+			"iconImmune": "SpellInt.def:0:28"
+		},
+		"levels": {
+			"base": {
+				"description": "",
+				"cost": 0,
+				"power": 0,
+				"range": "0",
+				"targetModifier": {
+					"smart": false
+				},
+				"battleEffects": {
+					"effect": {
+						"type": "core:timed",
+						"ignoreImmunity": true,
+						"bonus": {
+							"melee": {
+								"type": "GENERAL_DAMAGE_REDUCTION",
+								"subtype": "damageTypeMelee",
+								"val": 40,
+								"duration": "UNTIL_BEING_ATTACKED"
+							},
+							"ranged": {
+								"type": "GENERAL_DAMAGE_REDUCTION",
+								"subtype": "damageTypeRanged",
+								"val": 80,
+								"duration": "UNTIL_BEING_ATTACKED"
+							}
+						}
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {
+				"battleEffects": {
+					"effect": {
+						"bonus": {
+							"melee": {
+								"val": 45
+							},
+							"ranged": {
+								"val": 90
+							}
+						}
+					}
+				}
+			},
+			"expert": {
+				"battleEffects": {
+					"effect": {
+						"bonus": {
+							"melee": {
+								"val": 50
+							},
+							"ranged": {
+								"val": 100
+							}
+						}
+					}
+				}
+			}
+		},
+		"targetType": "CREATURE"
+	},
+	"electromancyBolt": {
+		"type": "ability",
+		"name": "Electromancy",
+		"school": {
+			"air": true
+		},
+		"level": 2,
+		"power": 3,
+		"gainChance": {},
+		"flags": {
+			"damage": true,
+			"negative": true
+		},
+		"animation": {
+			"affect": [
+				{
+					"defName": "C03SPA0",
+					"verticalPosition": "bottom"
+				},
+				"C03SPA1"
+			]
+		},
+		"sounds": {
+			"cast": "LIGHTBLT"
+		},
+		"graphics": {
+			"iconEffect": "SpellInt.def:0:18",
+			"iconImmune": "SpellInt.def:0:18"
+		},
+		"levels": {
+			"base": {
+				"description": "",
+				"cost": 0,
+				"power": 0,
+				"range": "X",
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"damage": {
+						"type": "core:damage"
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		},
+		"targetType": "NO_TARGET"
+	},
+	"powerBondStrike": {
+		"type": "ability",
+		"name": "Power Bond",
+		"school": {},
+		"level": 0,
+		"power": 0,
+		"gainChance": {},
+		"flags": {
+			"damage": true,
+			"negative": true
+		},
+		"animation": {
+			"affect": [
+				"C20SPX"
+			]
+		},
+		"sounds": {
+			"cast": "MAGICBLT"
+		},
+		"graphics": {
+			"iconEffect": "SpellInt.def:0:16",
+			"iconImmune": "SpellInt.def:0:16"
+		},
+		"levels": {
+			"base": {
+				"description": "",
+				"cost": 0,
+				"power": 0,
+				"range": "0",
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"damage": {
+						"type": "core:damage"
+					}
+				}
+			},
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		},
+		"targetType": "CREATURE"
+	}
+}

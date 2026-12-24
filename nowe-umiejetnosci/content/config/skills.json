@@ -1,0 +1,1841 @@
+{
+	"intimidation": {
+		"name": "Intimidation",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Intimidation}\n\nEnemy creatures have -1 morale.",
+			"images": {
+				"small": "SECSK32.def:0:22",
+				"medium": "SECSKILL.def:0:22",
+				"large": "SECSK82.def:0:22",
+				"scenarioBonus": "SECSKILL.def:0:22"
+			},
+			"effects": {
+				"morale": {
+					"type": "MORALE",
+					"val": -1,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Intimidation}\n\nEnemy creatures have -2 morale.",
+			"images": {
+				"small": "SECSK32.def:0:23",
+				"medium": "SECSKILL.def:0:23",
+				"large": "SECSK82.def:0:23",
+				"scenarioBonus": "SECSKILL.def:0:23"
+			},
+			"effects": {
+				"morale": {
+					"type": "MORALE",
+					"val": -2,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Intimidation}\n\nEnemy creatures have -3 morale.",
+			"images": {
+				"small": "SECSK32.def:0:24",
+				"medium": "SECSKILL.def:0:24",
+				"large": "SECSK82.def:0:24",
+				"scenarioBonus": "SECSKILL.def:0:24"
+			},
+			"effects": {
+				"morale": {
+					"type": "MORALE",
+					"val": -3,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				}
+			}
+		}
+	},
+	"curse": {
+		"name": "Curse",
+		"specialty": [],
+		"gainChance": {
+			"might": 5,
+			"magic": 5,
+			"knight": 5,
+			"ranger": 5,
+			"alchemist": 5,
+			"demoniac": 5,
+			"deathknight": 5,
+			"overlord": 5,
+			"barbarian": 5,
+			"beastmaster": 5,
+			"planeswalker": 5,
+			"hota.cove:captain": 5,
+			"hota.factory:mercenary": 5,
+			"hota.bulwark:chieftain": 5,
+			"tears-of-ashan:deathKnightNew": 5,
+			"tears-of-ashan:gatekeeper": 5,
+			"tears-of-ashan:gatekeeperDevilSpec": 5,
+			"tears-of-ashan:gatekeeperNightmareSpec": 5,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 5,
+			"cleric": 5,
+			"druid": 5,
+			"wizard": 5,
+			"heretic": 5,
+			"necromancer": 5,
+			"warlock": 5,
+			"battlemage": 5,
+			"witch": 5,
+			"elementalist": 5,
+			"hota.cove:navigator": 5,
+			"hota.factory:artificer": 5,
+			"hota.bulwark:elder": 5,
+			"tears-of-ashan:plaguespreader": 5
+		},
+		"basic": {
+			"description": "{Basic Curse}\n\nEnemy creatures have -1 luck.",
+			"images": {
+				"small": "SECSK32.def:0:31",
+				"medium": "SECSKILL.def:0:31",
+				"large": "SECSK82.def:0:31",
+				"scenarioBonus": "SECSKILL.def:0:31"
+			},
+			"effects": {
+				"luck": {
+					"type": "LUCK",
+					"val": -1,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Curse}\n\nEnemy creatures have -2 luck.",
+			"images": {
+				"small": "SECSK32.def:0:32",
+				"medium": "SECSKILL.def:0:32",
+				"large": "SECSK82.def:0:32",
+				"scenarioBonus": "SECSKILL.def:0:32"
+			},
+			"effects": {
+				"luck": {
+					"type": "LUCK",
+					"val": -2,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Curse}\n\nEnemy creatures have -3 luck.",
+			"images": {
+				"small": "SECSK32.def:0:33",
+				"medium": "SECSKILL.def:0:33",
+				"large": "SECSK82.def:0:33",
+				"scenarioBonus": "SECSKILL.def:0:33"
+			},
+			"effects": {
+				"luck": {
+					"type": "LUCK",
+					"val": -3,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				}
+			}
+		}
+	},
+	"anatomy": {
+		"name": "Anatomy",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Anatomy}\n\nYour creatures have a 5% chance to deal double damage.",
+			"images": {
+				"small": "SECSK32.def:0:85",
+				"medium": "SECSKILL.def:0:85",
+				"large": "SECSK82.def:0:85",
+				"scenarioBonus": "SECSKILL.def:0:85"
+			},
+			"effects": {
+				"chance": {
+					"type": "DOUBLE_DAMAGE_CHANCE",
+					"val": 5
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Anatomy}\n\nYour creatures have a 10% chance to deal double damage.",
+			"images": {
+				"small": "SECSK32.def:0:86",
+				"medium": "SECSKILL.def:0:86",
+				"large": "SECSK82.def:0:86",
+				"scenarioBonus": "SECSKILL.def:0:86"
+			},
+			"effects": {
+				"chance": {
+					"type": "DOUBLE_DAMAGE_CHANCE",
+					"val": 10
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Anatomy}\n\nYour creatures have a 15% chance to deal double damage.",
+			"images": {
+				"small": "SECSK32.def:0:87",
+				"medium": "SECSKILL.def:0:87",
+				"large": "SECSK82.def:0:87",
+				"scenarioBonus": "SECSKILL.def:0:87"
+			},
+			"effects": {
+				"chance": {
+					"type": "DOUBLE_DAMAGE_CHANCE",
+					"val": 15
+				}
+			}
+		}
+	},
+	"impact": {
+		"name": "Impact",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Impact}\n\nAttacks of your creatures ignore 3% of the target's Defense (rounded down) and 1 point more.",
+			"images": {
+				"small": "SECSK32.def:0:70",
+				"medium": "SECSKILL.def:0:70",
+				"large": "SECSK82.def:0:70",
+				"scenarioBonus": "SECSKILL.def:0:70"
+			},
+			"effects": {
+				"ignore": {
+					"type": "ENEMY_DEFENCE_REDUCTION",
+					"val": 3
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Impact}\n\nAttacks of your creatures ignore 6% of the target's Defense (rounded down) and 1 point more.",
+			"images": {
+				"small": "SECSK32.def:0:71",
+				"medium": "SECSKILL.def:0:71",
+				"large": "SECSK82.def:0:71",
+				"scenarioBonus": "SECSKILL.def:0:71"
+			},
+			"effects": {
+				"ignore": {
+					"type": "ENEMY_DEFENCE_REDUCTION",
+					"val": 6
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Impact}\n\nAttacks of your creatures ignore 9% of the target's Defense (rounded down) and 1 point more.",
+			"images": {
+				"small": "SECSK32.def:0:72",
+				"medium": "SECSKILL.def:0:72",
+				"large": "SECSK82.def:0:72",
+				"scenarioBonus": "SECSKILL.def:0:72"
+			},
+			"effects": {
+				"ignore": {
+					"type": "ENEMY_DEFENCE_REDUCTION",
+					"val": 9
+				}
+			}
+		}
+	},
+	"nimbleness": {
+		"name": "Nimbleness",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Nimbleness}\n\nEnemies attacking your creatures lose 4% of their Attack (rounded up).",
+			"images": {
+				"small": "SECSK32.def:0:73",
+				"medium": "SECSKILL.def:0:73",
+				"large": "SECSK82.def:0:73",
+				"scenarioBonus": "SECSKILL.def:0:73"
+			},
+			"effects": {
+				"evade": {
+					"type": "ENEMY_ATTACK_REDUCTION",
+					"val": 4
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Nimbleness}\n\nEnemies attacking your creatures lose 8% of their Attack (rounded up).",
+			"images": {
+				"small": "SECSK32.def:0:74",
+				"medium": "SECSKILL.def:0:74",
+				"large": "SECSK82.def:0:74",
+				"scenarioBonus": "SECSKILL.def:0:74"
+			},
+			"effects": {
+				"evade": {
+					"type": "ENEMY_ATTACK_REDUCTION",
+					"val": 8
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Nimbleness}\n\nEnemies attacking your creatures lose 12% of their Attack (rounded up).",
+			"images": {
+				"small": "SECSK32.def:0:75",
+				"medium": "SECSKILL.def:0:75",
+				"large": "SECSK82.def:0:75",
+				"scenarioBonus": "SECSKILL.def:0:75"
+			},
+			"effects": {
+				"evade": {
+					"type": "ENEMY_ATTACK_REDUCTION",
+					"val": 12
+				}
+			}
+		}
+	},
+	"onslaught": {
+		"name": "Onslaught",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Onslaught}\n\nIn the first round of combat your creatures have +3 Attack and +1 speed. War machines gain nothing.",
+			"images": {
+				"small": "SECSK32.def:0:61",
+				"medium": "SECSKILL.def:0:61",
+				"large": "SECSK82.def:0:61",
+				"scenarioBonus": "SECSKILL.def:0:61"
+			},
+			"effects": {
+				"charge": {
+					"type": "OPENING_BATTLE_SPELL",
+					"val": 1,
+					"subtype": "spell.onslaughtCharge",
+					"addInfo": 1
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Onslaught}\n\nIn the first round of combat your creatures have +6 Attack and +2 speed. War machines gain nothing.",
+			"images": {
+				"small": "SECSK32.def:0:62",
+				"medium": "SECSKILL.def:0:62",
+				"large": "SECSK82.def:0:62",
+				"scenarioBonus": "SECSKILL.def:0:62"
+			},
+			"effects": {
+				"charge": {
+					"type": "OPENING_BATTLE_SPELL",
+					"val": 1,
+					"subtype": "spell.onslaughtCharge",
+					"addInfo": 2
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Onslaught}\n\nIn the first round of combat your creatures have +9 Attack and +3 speed. War machines gain nothing.",
+			"images": {
+				"small": "SECSK32.def:0:63",
+				"medium": "SECSKILL.def:0:63",
+				"large": "SECSK82.def:0:63",
+				"scenarioBonus": "SECSKILL.def:0:63"
+			},
+			"effects": {
+				"charge": {
+					"type": "OPENING_BATTLE_SPELL",
+					"val": 1,
+					"subtype": "spell.onslaughtCharge",
+					"addInfo": 3
+				}
+			}
+		}
+	},
+	"revenge": {
+		"name": "Revenge",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Revenge}\n\nYour creatures retaliate one more time each round.",
+			"images": {
+				"small": "SECSK32.def:0:40",
+				"medium": "SECSKILL.def:0:40",
+				"large": "SECSK82.def:0:40",
+				"scenarioBonus": "SECSKILL.def:0:40"
+			},
+			"effects": {
+				"extra": {
+					"type": "ADDITIONAL_RETALIATION",
+					"val": 1
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Revenge}\n\nYour creatures retaliate any number of times each round.",
+			"images": {
+				"small": "SECSK32.def:0:41",
+				"medium": "SECSKILL.def:0:41",
+				"large": "SECSK82.def:0:41",
+				"scenarioBonus": "SECSKILL.def:0:41"
+			},
+			"effects": {
+				"unlimited": {
+					"type": "UNLIMITED_RETALIATIONS"
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Revenge}\n\nYour creatures retaliate any number of times each round, and your shooters also shoot back at enemies that shoot them.",
+			"images": {
+				"small": "SECSK32.def:0:42",
+				"medium": "SECSKILL.def:0:42",
+				"large": "SECSK82.def:0:42",
+				"scenarioBonus": "SECSKILL.def:0:42"
+			},
+			"effects": {
+				"unlimited": {
+					"type": "UNLIMITED_RETALIATIONS"
+				},
+				"ranged": {
+					"type": "RANGED_RETALIATION"
+				}
+			}
+		}
+	},
+	"evasion": {
+		"name": "Evasion",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Evasion}\n\nWhen an enemy attacks your creatures, there is a 10% chance that the first blow to the targeted stack deals 40% less damage in melee or 80% less when shot, but at least 1. Retaliations and second blows are not affected.",
+			"images": {
+				"small": "SECSK32.def:0:10",
+				"medium": "SECSKILL.def:0:10",
+				"large": "SECSK82.def:0:10",
+				"scenarioBonus": "SECSKILL.def:0:10"
+			},
+			"effects": {
+				"dodge": {
+					"type": "SPELL_BEFORE_ATTACK",
+					"val": 10,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					],
+					"subtype": "spell.evasionGuard",
+					"addInfo": [
+						1,
+						0,
+						-1
+					],
+					"hidden": true
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Evasion}\n\nWhen an enemy attacks your creatures, there is a 15% chance that the first blow to the targeted stack deals 45% less damage in melee or 90% less when shot, but at least 1. Retaliations and second blows are not affected.",
+			"images": {
+				"small": "SECSK32.def:0:11",
+				"medium": "SECSKILL.def:0:11",
+				"large": "SECSK82.def:0:11",
+				"scenarioBonus": "SECSKILL.def:0:11"
+			},
+			"effects": {
+				"dodge": {
+					"type": "SPELL_BEFORE_ATTACK",
+					"val": 15,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					],
+					"subtype": "spell.evasionGuard",
+					"addInfo": [
+						2,
+						0,
+						-1
+					],
+					"hidden": true
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Evasion}\n\nWhen an enemy attacks your creatures, there is a 20% chance that the first blow to the targeted stack deals 50% less damage in melee or 100% less when shot, but at least 1. Retaliations and second blows are not affected.",
+			"images": {
+				"small": "SECSK32.def:0:12",
+				"medium": "SECSKILL.def:0:12",
+				"large": "SECSK82.def:0:12",
+				"scenarioBonus": "SECSKILL.def:0:12"
+			},
+			"effects": {
+				"dodge": {
+					"type": "SPELL_BEFORE_ATTACK",
+					"val": 20,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					],
+					"subtype": "spell.evasionGuard",
+					"addInfo": [
+						3,
+						0,
+						-1
+					],
+					"hidden": true
+				}
+			}
+		}
+	},
+	"warfare": {
+		"name": "Art of War",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Art of War}\n\nYou control the ballista, catapult and first aid tent. The ballista has a 50% chance of double damage (adds to Artillery), the catapult shoots as with Basic Ballistics and the tent heals up to 50 health (adds to First Aid).",
+			"images": {
+				"small": "SECSK32.def:0:64",
+				"medium": "SECSKILL.def:0:64",
+				"large": "SECSK82.def:0:64",
+				"scenarioBonus": "SECSKILL.def:0:64"
+			},
+			"effects": {
+				"ballistaControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "creature.ballista",
+					"valueType": "BASE_NUMBER"
+				},
+				"catapultControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "creature.catapult",
+					"valueType": "BASE_NUMBER"
+				},
+				"tentControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "creature.firstAidTent",
+					"valueType": "BASE_NUMBER"
+				},
+				"ballistaChance": {
+					"type": "BONUS_DAMAGE_CHANCE",
+					"val": 50,
+					"subtype": "creature.ballista",
+					"valueType": "BASE_NUMBER"
+				},
+				"ballistaDamage": {
+					"type": "BONUS_DAMAGE_PERCENTAGE",
+					"val": 100,
+					"subtype": "creature.ballista",
+					"valueType": "INDEPENDENT_MAX"
+				},
+				"catapult": {
+					"type": "CATAPULT_EXTRA_SHOTS",
+					"val": 1,
+					"subtype": "spell.catapultShot",
+					"valueType": "INDEPENDENT_MAX",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "catapult"
+						}
+					]
+				},
+				"tentHeal": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"val": 50,
+					"subtype": "spell.firstAid",
+					"valueType": "BASE_NUMBER"
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Art of War}\n\nYou control the ballista, catapult and first aid tent. The ballista has a 75% chance of double damage (adds to Artillery), the catapult shoots as with Advanced Ballistics and the tent heals up to 75 health (adds to First Aid).",
+			"images": {
+				"small": "SECSK32.def:0:65",
+				"medium": "SECSKILL.def:0:65",
+				"large": "SECSK82.def:0:65",
+				"scenarioBonus": "SECSKILL.def:0:65"
+			},
+			"effects": {
+				"ballistaControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "creature.ballista",
+					"valueType": "BASE_NUMBER"
+				},
+				"catapultControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "creature.catapult",
+					"valueType": "BASE_NUMBER"
+				},
+				"tentControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "creature.firstAidTent",
+					"valueType": "BASE_NUMBER"
+				},
+				"ballistaChance": {
+					"type": "BONUS_DAMAGE_CHANCE",
+					"val": 75,
+					"subtype": "creature.ballista",
+					"valueType": "BASE_NUMBER"
+				},
+				"ballistaDamage": {
+					"type": "BONUS_DAMAGE_PERCENTAGE",
+					"val": 100,
+					"subtype": "creature.ballista",
+					"valueType": "INDEPENDENT_MAX"
+				},
+				"catapult": {
+					"type": "CATAPULT_EXTRA_SHOTS",
+					"val": 2,
+					"subtype": "spell.catapultShot",
+					"valueType": "INDEPENDENT_MAX",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "catapult"
+						}
+					]
+				},
+				"tentHeal": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"val": 75,
+					"subtype": "spell.firstAid",
+					"valueType": "BASE_NUMBER"
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Art of War}\n\nYou control the ballista, catapult and first aid tent. The ballista has a 100% chance of double damage (adds to Artillery), the catapult shoots as with Expert Ballistics and the tent heals up to 100 health (adds to First Aid).",
+			"images": {
+				"small": "SECSK32.def:0:66",
+				"medium": "SECSKILL.def:0:66",
+				"large": "SECSK82.def:0:66",
+				"scenarioBonus": "SECSKILL.def:0:66"
+			},
+			"effects": {
+				"ballistaControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "creature.ballista",
+					"valueType": "BASE_NUMBER"
+				},
+				"catapultControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "creature.catapult",
+					"valueType": "BASE_NUMBER"
+				},
+				"tentControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "creature.firstAidTent",
+					"valueType": "BASE_NUMBER"
+				},
+				"ballistaChance": {
+					"type": "BONUS_DAMAGE_CHANCE",
+					"val": 100,
+					"subtype": "creature.ballista",
+					"valueType": "BASE_NUMBER"
+				},
+				"ballistaDamage": {
+					"type": "BONUS_DAMAGE_PERCENTAGE",
+					"val": 100,
+					"subtype": "creature.ballista",
+					"valueType": "INDEPENDENT_MAX"
+				},
+				"catapult": {
+					"type": "CATAPULT_EXTRA_SHOTS",
+					"val": 3,
+					"subtype": "spell.catapultShot",
+					"valueType": "INDEPENDENT_MAX",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "catapult"
+						}
+					]
+				},
+				"tentHeal": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"val": 100,
+					"subtype": "spell.firstAid",
+					"valueType": "BASE_NUMBER"
+				}
+			}
+		}
+	},
+	"championTraining": {
+		"name": "Champion Training",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Champion Training}\n\nYour creatures of level 5 to 7 deal 6% more damage and take 5% less.",
+			"images": {
+				"small": "SECSK32.def:0:67",
+				"medium": "SECSKILL.def:0:67",
+				"large": "SECSK82.def:0:67",
+				"scenarioBonus": "SECSKILL.def:0:67"
+			},
+			"effects": {
+				"melee": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 6,
+					"subtype": "damageTypeMelee",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 5,
+							"maxLevel": 8
+						}
+					]
+				},
+				"ranged": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 6,
+					"subtype": "damageTypeRanged",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 5,
+							"maxLevel": 8
+						}
+					]
+				},
+				"armour": {
+					"type": "GENERAL_DAMAGE_REDUCTION",
+					"val": 5,
+					"subtype": "damageTypeAll",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 5,
+							"maxLevel": 8
+						}
+					]
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Champion Training}\n\nYour creatures of level 5 to 7 deal 12% more damage and take 10% less.",
+			"images": {
+				"small": "SECSK32.def:0:68",
+				"medium": "SECSKILL.def:0:68",
+				"large": "SECSK82.def:0:68",
+				"scenarioBonus": "SECSKILL.def:0:68"
+			},
+			"effects": {
+				"melee": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 12,
+					"subtype": "damageTypeMelee",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 5,
+							"maxLevel": 8
+						}
+					]
+				},
+				"ranged": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 12,
+					"subtype": "damageTypeRanged",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 5,
+							"maxLevel": 8
+						}
+					]
+				},
+				"armour": {
+					"type": "GENERAL_DAMAGE_REDUCTION",
+					"val": 10,
+					"subtype": "damageTypeAll",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 5,
+							"maxLevel": 8
+						}
+					]
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Champion Training}\n\nYour creatures of level 5 to 7 deal 18% more damage and take 15% less.",
+			"images": {
+				"small": "SECSK32.def:0:69",
+				"medium": "SECSKILL.def:0:69",
+				"large": "SECSK82.def:0:69",
+				"scenarioBonus": "SECSKILL.def:0:69"
+			},
+			"effects": {
+				"melee": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 18,
+					"subtype": "damageTypeMelee",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 5,
+							"maxLevel": 8
+						}
+					]
+				},
+				"ranged": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 18,
+					"subtype": "damageTypeRanged",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 5,
+							"maxLevel": 8
+						}
+					]
+				},
+				"armour": {
+					"type": "GENERAL_DAMAGE_REDUCTION",
+					"val": 15,
+					"subtype": "damageTypeAll",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 5,
+							"maxLevel": 8
+						}
+					]
+				}
+			}
+		}
+	},
+	"eliteTraining": {
+		"name": "Elite Training",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Elite Training}\n\nYour creatures of level 2 to 4 deal 6% more damage and take 5% less.",
+			"images": {
+				"small": "SECSK32.def:0:58",
+				"medium": "SECSKILL.def:0:58",
+				"large": "SECSK82.def:0:58",
+				"scenarioBonus": "SECSKILL.def:0:58"
+			},
+			"effects": {
+				"melee": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 6,
+					"subtype": "damageTypeMelee",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 2,
+							"maxLevel": 5
+						}
+					]
+				},
+				"ranged": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 6,
+					"subtype": "damageTypeRanged",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 2,
+							"maxLevel": 5
+						}
+					]
+				},
+				"armour": {
+					"type": "GENERAL_DAMAGE_REDUCTION",
+					"val": 5,
+					"subtype": "damageTypeAll",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 2,
+							"maxLevel": 5
+						}
+					]
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Elite Training}\n\nYour creatures of level 2 to 4 deal 12% more damage and take 10% less.",
+			"images": {
+				"small": "SECSK32.def:0:59",
+				"medium": "SECSKILL.def:0:59",
+				"large": "SECSK82.def:0:59",
+				"scenarioBonus": "SECSKILL.def:0:59"
+			},
+			"effects": {
+				"melee": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 12,
+					"subtype": "damageTypeMelee",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 2,
+							"maxLevel": 5
+						}
+					]
+				},
+				"ranged": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 12,
+					"subtype": "damageTypeRanged",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 2,
+							"maxLevel": 5
+						}
+					]
+				},
+				"armour": {
+					"type": "GENERAL_DAMAGE_REDUCTION",
+					"val": 10,
+					"subtype": "damageTypeAll",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 2,
+							"maxLevel": 5
+						}
+					]
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Elite Training}\n\nYour creatures of level 2 to 4 deal 18% more damage and take 15% less.",
+			"images": {
+				"small": "SECSK32.def:0:60",
+				"medium": "SECSKILL.def:0:60",
+				"large": "SECSK82.def:0:60",
+				"scenarioBonus": "SECSKILL.def:0:60"
+			},
+			"effects": {
+				"melee": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 18,
+					"subtype": "damageTypeMelee",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 2,
+							"maxLevel": 5
+						}
+					]
+				},
+				"ranged": {
+					"type": "PERCENTAGE_DAMAGE_BOOST",
+					"val": 18,
+					"subtype": "damageTypeRanged",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 2,
+							"maxLevel": 5
+						}
+					]
+				},
+				"armour": {
+					"type": "GENERAL_DAMAGE_REDUCTION",
+					"val": 15,
+					"subtype": "damageTypeAll",
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_LEVEL_LIMITER",
+							"minLevel": 2,
+							"maxLevel": 5
+						}
+					]
+				}
+			}
+		}
+	},
+	"suppression": {
+		"name": "Suppression",
+		"specialty": [],
+		"gainChance": {
+			"might": 8,
+			"magic": 2,
+			"knight": 8,
+			"ranger": 8,
+			"alchemist": 8,
+			"demoniac": 8,
+			"deathknight": 8,
+			"overlord": 8,
+			"barbarian": 8,
+			"beastmaster": 8,
+			"planeswalker": 8,
+			"hota.cove:captain": 8,
+			"hota.factory:mercenary": 8,
+			"hota.bulwark:chieftain": 8,
+			"tears-of-ashan:deathKnightNew": 8,
+			"tears-of-ashan:gatekeeper": 8,
+			"tears-of-ashan:gatekeeperDevilSpec": 8,
+			"tears-of-ashan:gatekeeperNightmareSpec": 8,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 8,
+			"cleric": 2,
+			"druid": 2,
+			"wizard": 2,
+			"heretic": 2,
+			"necromancer": 2,
+			"warlock": 2,
+			"battlemage": 2,
+			"witch": 2,
+			"elementalist": 2,
+			"hota.cove:navigator": 2,
+			"hota.factory:artificer": 2,
+			"hota.bulwark:elder": 2,
+			"tears-of-ashan:plaguespreader": 2
+		},
+		"basic": {
+			"description": "{Basic Suppression}\n\nIn combat, enemy spells cost 1 more mana.",
+			"images": {
+				"small": "SECSK32.def:0:82",
+				"medium": "SECSKILL.def:0:82",
+				"large": "SECSK82.def:0:82",
+				"scenarioBonus": "SECSKILL.def:0:82"
+			},
+			"effects": {
+				"cost": {
+					"type": "CHANGES_SPELL_COST_FOR_ENEMY",
+					"val": 1
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Suppression}\n\nIn combat, enemy spells cost 2 more mana.",
+			"images": {
+				"small": "SECSK32.def:0:83",
+				"medium": "SECSKILL.def:0:83",
+				"large": "SECSK82.def:0:83",
+				"scenarioBonus": "SECSKILL.def:0:83"
+			},
+			"effects": {
+				"cost": {
+					"type": "CHANGES_SPELL_COST_FOR_ENEMY",
+					"val": 2
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Suppression}\n\nIn combat, enemy spells cost 3 more mana.",
+			"images": {
+				"small": "SECSK32.def:0:84",
+				"medium": "SECSKILL.def:0:84",
+				"large": "SECSK82.def:0:84",
+				"scenarioBonus": "SECSKILL.def:0:84"
+			},
+			"effects": {
+				"cost": {
+					"type": "CHANGES_SPELL_COST_FOR_ENEMY",
+					"val": 3
+				}
+			}
+		}
+	},
+	"irresistibleMagic": {
+		"name": "Irresistible Magic",
+		"specialty": [],
+		"gainChance": {
+			"might": 2,
+			"magic": 8,
+			"knight": 2,
+			"ranger": 2,
+			"alchemist": 2,
+			"demoniac": 2,
+			"deathknight": 2,
+			"overlord": 2,
+			"barbarian": 2,
+			"beastmaster": 2,
+			"planeswalker": 2,
+			"hota.cove:captain": 2,
+			"hota.factory:mercenary": 2,
+			"hota.bulwark:chieftain": 2,
+			"tears-of-ashan:deathKnightNew": 2,
+			"tears-of-ashan:gatekeeper": 2,
+			"tears-of-ashan:gatekeeperDevilSpec": 2,
+			"tears-of-ashan:gatekeeperNightmareSpec": 2,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 2,
+			"cleric": 8,
+			"druid": 8,
+			"wizard": 8,
+			"heretic": 8,
+			"necromancer": 8,
+			"warlock": 8,
+			"battlemage": 8,
+			"witch": 8,
+			"elementalist": 8,
+			"hota.cove:navigator": 8,
+			"hota.factory:artificer": 8,
+			"hota.bulwark:elder": 8,
+			"tears-of-ashan:plaguespreader": 8
+		},
+		"basic": {
+			"description": "{Basic Irresistible Magic}\n\nEnemy creatures have 6% less magic resistance and 6% less spell damage reduction. Those without any reduction take 6% more spell damage.",
+			"images": {
+				"small": "SECSK32.def:0:79",
+				"medium": "SECSKILL.def:0:79",
+				"large": "SECSK82.def:0:79",
+				"scenarioBonus": "SECSKILL.def:0:79"
+			},
+			"effects": {
+				"resistance": {
+					"type": "MAGIC_RESISTANCE",
+					"val": -6,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				},
+				"reduction": {
+					"type": "SPELL_DAMAGE_REDUCTION",
+					"val": -6,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					],
+					"subtype": "spellSchool.any"
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Irresistible Magic}\n\nEnemy creatures have 12% less magic resistance and 12% less spell damage reduction. Those without any reduction take 12% more spell damage.",
+			"images": {
+				"small": "SECSK32.def:0:80",
+				"medium": "SECSKILL.def:0:80",
+				"large": "SECSK82.def:0:80",
+				"scenarioBonus": "SECSKILL.def:0:80"
+			},
+			"effects": {
+				"resistance": {
+					"type": "MAGIC_RESISTANCE",
+					"val": -12,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				},
+				"reduction": {
+					"type": "SPELL_DAMAGE_REDUCTION",
+					"val": -12,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					],
+					"subtype": "spellSchool.any"
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Irresistible Magic}\n\nEnemy creatures have 18% less magic resistance and 18% less spell damage reduction. Those without any reduction take 18% more spell damage.",
+			"images": {
+				"small": "SECSK32.def:0:81",
+				"medium": "SECSKILL.def:0:81",
+				"large": "SECSK82.def:0:81",
+				"scenarioBonus": "SECSKILL.def:0:81"
+			},
+			"effects": {
+				"resistance": {
+					"type": "MAGIC_RESISTANCE",
+					"val": -18,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				},
+				"reduction": {
+					"type": "SPELL_DAMAGE_REDUCTION",
+					"val": -18,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					],
+					"subtype": "spellSchool.any"
+				}
+			}
+		}
+	},
+	"electromancy": {
+		"name": "Electromancy",
+		"specialty": [],
+		"gainChance": {
+			"might": 2,
+			"magic": 8,
+			"knight": 2,
+			"ranger": 2,
+			"alchemist": 2,
+			"demoniac": 2,
+			"deathknight": 2,
+			"overlord": 2,
+			"barbarian": 2,
+			"beastmaster": 2,
+			"planeswalker": 2,
+			"hota.cove:captain": 2,
+			"hota.factory:mercenary": 2,
+			"hota.bulwark:chieftain": 2,
+			"tears-of-ashan:deathKnightNew": 2,
+			"tears-of-ashan:gatekeeper": 2,
+			"tears-of-ashan:gatekeeperDevilSpec": 2,
+			"tears-of-ashan:gatekeeperNightmareSpec": 2,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 2,
+			"cleric": 8,
+			"druid": 8,
+			"wizard": 8,
+			"heretic": 8,
+			"necromancer": 8,
+			"warlock": 8,
+			"battlemage": 8,
+			"witch": 8,
+			"elementalist": 8,
+			"hota.cove:navigator": 8,
+			"hota.factory:artificer": 8,
+			"hota.bulwark:elder": 8,
+			"tears-of-ashan:plaguespreader": 8
+		},
+		"basic": {
+			"description": "{Basic Electromancy}\n\nAt the start of battle lightning strikes all enemy creatures for 3 times your Power.",
+			"images": {
+				"small": "SECSK32.def:0:49",
+				"medium": "SECSKILL.def:0:49",
+				"large": "SECSK82.def:0:49",
+				"scenarioBonus": "SECSKILL.def:0:49"
+			},
+			"effects": {
+				"strike": {
+					"type": "OPENING_BATTLE_SPELL",
+					"val": 1,
+					"subtype": "spell.electromancyBolt"
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Electromancy}\n\nAt the start of battle lightning strikes all enemy creatures for 6 times your Power.",
+			"images": {
+				"small": "SECSK32.def:0:50",
+				"medium": "SECSKILL.def:0:50",
+				"large": "SECSK82.def:0:50",
+				"scenarioBonus": "SECSKILL.def:0:50"
+			},
+			"effects": {
+				"strike": {
+					"type": "OPENING_BATTLE_SPELL",
+					"val": 1,
+					"subtype": "spell.electromancyBolt"
+				},
+				"power": {
+					"type": "SPECIFIC_SPELL_DAMAGE",
+					"val": 100,
+					"subtype": "spell.electromancyBolt",
+					"valueType": "BASE_NUMBER"
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Electromancy}\n\nAt the start of battle lightning strikes all enemy creatures for 9 times your Power.",
+			"images": {
+				"small": "SECSK32.def:0:51",
+				"medium": "SECSKILL.def:0:51",
+				"large": "SECSK82.def:0:51",
+				"scenarioBonus": "SECSKILL.def:0:51"
+			},
+			"effects": {
+				"strike": {
+					"type": "OPENING_BATTLE_SPELL",
+					"val": 1,
+					"subtype": "spell.electromancyBolt"
+				},
+				"power": {
+					"type": "SPECIFIC_SPELL_DAMAGE",
+					"val": 200,
+					"subtype": "spell.electromancyBolt",
+					"valueType": "BASE_NUMBER"
+				}
+			}
+		}
+	},
+	"powerBond": {
+		"name": "Power Bond",
+		"specialty": [],
+		"gainChance": {
+			"might": 2,
+			"magic": 8,
+			"knight": 2,
+			"ranger": 2,
+			"alchemist": 2,
+			"demoniac": 2,
+			"deathknight": 2,
+			"overlord": 2,
+			"barbarian": 2,
+			"beastmaster": 2,
+			"planeswalker": 2,
+			"hota.cove:captain": 2,
+			"hota.factory:mercenary": 2,
+			"hota.bulwark:chieftain": 2,
+			"tears-of-ashan:deathKnightNew": 2,
+			"tears-of-ashan:gatekeeper": 2,
+			"tears-of-ashan:gatekeeperDevilSpec": 2,
+			"tears-of-ashan:gatekeeperNightmareSpec": 2,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 2,
+			"cleric": 8,
+			"druid": 8,
+			"wizard": 8,
+			"heretic": 8,
+			"necromancer": 8,
+			"warlock": 8,
+			"battlemage": 8,
+			"witch": 8,
+			"elementalist": 8,
+			"hota.cove:navigator": 8,
+			"hota.factory:artificer": 8,
+			"hota.bulwark:elder": 8,
+			"tears-of-ashan:plaguespreader": 8
+		},
+		"basic": {
+			"description": "{Basic Power Bond}\n\nEach melee blow of your creatures, retaliations included, has a 15% chance to also deal magic damage: 2 for each creature in the attacking stack.",
+			"images": {
+				"small": "SECSK32.def:0:25",
+				"medium": "SECSKILL.def:0:25",
+				"large": "SECSK82.def:0:25",
+				"scenarioBonus": "SECSKILL.def:0:25"
+			},
+			"effects": {
+				"chance": {
+					"type": "SPELL_AFTER_ATTACK",
+					"val": 15,
+					"subtype": "spell.powerBondStrike",
+					"addInfo": [
+						1,
+						2,
+						-1
+					]
+				},
+				"damage": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"val": 2,
+					"subtype": "spell.powerBondStrike",
+					"hidden": true
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Power Bond}\n\nEach melee blow of your creatures, retaliations included, has a 30% chance to also deal magic damage: 2 for each creature in the attacking stack.",
+			"images": {
+				"small": "SECSK32.def:0:26",
+				"medium": "SECSKILL.def:0:26",
+				"large": "SECSK82.def:0:26",
+				"scenarioBonus": "SECSKILL.def:0:26"
+			},
+			"effects": {
+				"chance": {
+					"type": "SPELL_AFTER_ATTACK",
+					"val": 30,
+					"subtype": "spell.powerBondStrike",
+					"addInfo": [
+						1,
+						2,
+						-1
+					]
+				},
+				"damage": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"val": 2,
+					"subtype": "spell.powerBondStrike",
+					"hidden": true
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Power Bond}\n\nEach melee blow of your creatures, retaliations included, has a 45% chance to also deal magic damage: 2 for each creature in the attacking stack.",
+			"images": {
+				"small": "SECSK32.def:0:27",
+				"medium": "SECSKILL.def:0:27",
+				"large": "SECSK82.def:0:27",
+				"scenarioBonus": "SECSKILL.def:0:27"
+			},
+			"effects": {
+				"chance": {
+					"type": "SPELL_AFTER_ATTACK",
+					"val": 45,
+					"subtype": "spell.powerBondStrike",
+					"addInfo": [
+						1,
+						2,
+						-1
+					]
+				},
+				"damage": {
+					"type": "SPECIFIC_SPELL_POWER",
+					"val": 2,
+					"subtype": "spell.powerBondStrike",
+					"hidden": true
+				}
+			}
+		}
+	},
+	"manaReserves": {
+		"name": "Mana Reserves",
+		"specialty": [],
+		"gainChance": {
+			"might": 2,
+			"magic": 8,
+			"knight": 2,
+			"ranger": 2,
+			"alchemist": 2,
+			"demoniac": 2,
+			"deathknight": 2,
+			"overlord": 2,
+			"barbarian": 2,
+			"beastmaster": 2,
+			"planeswalker": 2,
+			"hota.cove:captain": 2,
+			"hota.factory:mercenary": 2,
+			"hota.bulwark:chieftain": 2,
+			"tears-of-ashan:deathKnightNew": 2,
+			"tears-of-ashan:gatekeeper": 2,
+			"tears-of-ashan:gatekeeperDevilSpec": 2,
+			"tears-of-ashan:gatekeeperNightmareSpec": 2,
+			"tears-of-ashan:gatekeeperSuccubusSpec": 2,
+			"cleric": 8,
+			"druid": 8,
+			"wizard": 8,
+			"heretic": 8,
+			"necromancer": 8,
+			"warlock": 8,
+			"battlemage": 8,
+			"witch": 8,
+			"elementalist": 8,
+			"hota.cove:navigator": 8,
+			"hota.factory:artificer": 8,
+			"hota.bulwark:elder": 8,
+			"tears-of-ashan:plaguespreader": 8
+		},
+		"basic": {
+			"description": "{Basic Mana Reserves}\n\nIn each battle your hero has 5 extra mana. What is left of it is lost after the battle.",
+			"images": {
+				"small": "SECSK32.def:0:76",
+				"medium": "SECSKILL.def:0:76",
+				"large": "SECSK82.def:0:76",
+				"scenarioBonus": "SECSKILL.def:0:76"
+			},
+			"effects": {
+				"mana": {
+					"type": "COMBAT_MANA_BONUS",
+					"val": 5
+				}
+			}
+		},
+		"advanced": {
+			"description": "{Advanced Mana Reserves}\n\nIn each battle your hero has 10 extra mana. What is left of it is lost after the battle.",
+			"images": {
+				"small": "SECSK32.def:0:77",
+				"medium": "SECSKILL.def:0:77",
+				"large": "SECSK82.def:0:77",
+				"scenarioBonus": "SECSKILL.def:0:77"
+			},
+			"effects": {
+				"mana": {
+					"type": "COMBAT_MANA_BONUS",
+					"val": 10
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Mana Reserves}\n\nIn each battle your hero has 15 extra mana. What is left of it is lost after the battle.",
+			"images": {
+				"small": "SECSK32.def:0:78",
+				"medium": "SECSKILL.def:0:78",
+				"large": "SECSK82.def:0:78",
+				"scenarioBonus": "SECSKILL.def:0:78"
+			},
+			"effects": {
+				"mana": {
+					"type": "COMBAT_MANA_BONUS",
+					"val": 15
+				}
+			}
+		}
+	}
+}
