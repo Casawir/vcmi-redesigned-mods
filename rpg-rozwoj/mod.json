@@ -1,8 +1,8 @@
 {
 	"name": "RPG growth of heroes",
-	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. From level 15 a hero gains a specialization every 5 levels.",
+	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. From level 15 a hero gains a specialization every 5 levels. In battle every hero can strike an enemy unit and might heroes give orders.",
 	"author": "local",
-	"version": "1.3.0",
+	"version": "1.4.0",
 	"modType": "Mechanics",
 	"compatibility": {
 		"min": "1.8.0"
@@ -12,6 +12,9 @@
 		"skills-12"
 	],
 	"settings": {
+		"combat": {
+			"heroOrders": true
+		},
 		"heroes": {
 			"levelupChoosePrimarySkill": true,
 			"levelupOfferAllSkills": true,
