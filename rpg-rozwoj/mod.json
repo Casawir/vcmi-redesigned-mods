@@ -2,7 +2,7 @@
 	"name": "RPG growth of heroes",
 	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. From level 15 a hero gains a specialization every 5 levels. In battle every hero can strike an enemy unit and might heroes give orders.",
 	"author": "local",
-	"version": "1.4.0",
+	"version": "1.5.0",
 	"modType": "Mechanics",
 	"compatibility": {
 		"min": "1.8.0"
@@ -202,6 +202,7 @@
 				"archmage": {
 					"order": 2,
 					"requires": {
+						"level": 25,
 						"skills": {
 							"core:wisdom": 3
 						},
@@ -260,6 +261,155 @@
 					"aiValue": {
 						"might": 2,
 						"magic": 9
+					}
+				},
+				"spellEcho": {
+					"order": 2,
+					"requires": {
+						"anyOf": [
+							{
+								"skills": {
+									"core:sorcery": 3
+								}
+							},
+							{
+								"primary": {
+									"spellpower": 12
+								}
+							}
+						]
+					},
+					"bonuses": {
+						"echo": {
+							"type": "SPELL_ECHO_CHANCE",
+							"val": 30,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/spellEcho",
+					"aiValue": {
+						"might": 2,
+						"magic": 10
+					}
+				},
+				"schoolSwitch": {
+					"order": 2,
+					"requires": {
+						"skills": {
+							"core:wisdom": 2
+						},
+						"primary": {
+							"spellpower": 8
+						}
+					},
+					"bonuses": {
+						"change": {
+							"type": "SPELL_SCHOOL_SWITCH_DAMAGE",
+							"val": 30,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/schoolSwitch",
+					"aiValue": {
+						"might": 2,
+						"magic": 8
+					}
+				},
+				"focus": {
+					"order": 2,
+					"requires": {
+						"anyOf": [
+							{
+								"skills": {
+									"core:intelligence": 3
+								}
+							},
+							{
+								"skills": {
+									"core:mysticism": 3
+								}
+							}
+						]
+					},
+					"bonuses": {
+						"focus": {
+							"type": "SPELL_FOCUS_DAMAGE",
+							"val": 30,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/focus",
+					"aiValue": {
+						"might": 3,
+						"magic": 7
+					}
+				},
+				"counterspell": {
+					"order": 2,
+					"requires": {
+						"skills": {
+							"core:wisdom": 3
+						},
+						"primary": {
+							"knowledge": 8
+						}
+					},
+					"bonuses": {
+						"counter": {
+							"type": "COUNTERSPELL",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/counterspell",
+					"aiValue": {
+						"might": 4,
+						"magic": 11
+					}
+				},
+				"imbuedArrows": {
+					"order": 2,
+					"requires": {
+						"skills": {
+							"core:archery": 3
+						}
+					},
+					"bonuses": {
+						"curse": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.curse"
+						},
+						"weakness": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.weakness"
+						},
+						"slow": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.slow"
+						},
+						"misfortune": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.misfortune"
+						},
+						"sorrow": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.sorrow"
+						}
+					},
+					"image": "rpgSpec/imbuedArrows",
+					"aiValue": {
+						"might": 7,
+						"magic": 8
 					}
 				},
 				"pathfinder": {
