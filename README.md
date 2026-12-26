@@ -57,13 +57,18 @@ jest włączony.
 
 ## Balans nowych miast
 
-`balans-nowych-miast` zmienia mody Highlands Town (Gród Run), Ruins i Cathedral, nie ruszając ich
-plików. Wymaga tych trzech modów i `nowe-umiejetnosci`. Skopiuj katalog do `Mods` gry i włącz go razem
-z nimi przed rozpoczęciem nowej gry.
+`balans-nowych-miast` zmienia mody Highlands Town (Gród Run), Ruins, Cathedral i Warownię z HotA, nie
+ruszając ich plików. Wymaga tych modów, `tears-of-ashan` i `nowe-umiejetnosci`, a silnik musi być
+z forka (zaklęcia płatne surowcami). Skopiuj katalog do `Mods` gry i włącz go razem z nimi przed
+rozpoczęciem nowej gry.
 
-- Runy: szału +30% zamiast +50%, eteryczności +30% / +40% obrony zamiast +80% / +100%, smoczej postaci
-  +50% ataku i +30% obrony zamiast +100%, szybkości na mistrzowskim jedna tura. Te cztery kamienie mają
-  jedno użycie.
+- Gród Run i Warownia mają te same runy: Runoznawstwo (poziomy run w walce) i Znajomość run
+  (12 zaklęć run, w tym leczenia i szybkości). Za runę płaci się surowcami zamiast maną, a rzucenie
+  liczy się jako czar bohatera w turze. Kamieni runicznych i ich sklepu nie ma.
+- W Grodzie Run Znajomości run uczy Dom znajomości run, a runiczne świątynie dają po 1 startowym
+  poziomie run, w granicach Runoznawstwa.
+- Runy wskrzeszenia przywracają mniej zdrowia (Moc x 50 zamiast x 100), a Runy smoka
+  dodają obronę tak, jak mówi ich opis.
 - Amazonki i Walkirie błogosławią tylko siebie.
 - Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
 - Ruiny: droższe siedliska, działające miny Łowców, Dziki wendigo obniża obronę o 35% zamiast rzucać

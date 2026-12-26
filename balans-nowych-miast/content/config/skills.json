@@ -1,5 +1,102 @@
+// one Evasion skill; both rune towns learn the passive Runes and the rune spells of Runelore
 {
 	"ruins-town:evasion": {
-		"gainChance": { "might": 0, "magic": 0 }
+		"gainChance": {
+			"might": 0,
+			"magic": 0
+		}
+	},
+	"tears-of-ashan:runelore": {
+		"base": {
+			"effects": {
+				"runeOfBerserkingGain": {
+					"addInfo": true
+				},
+				"runeOfChargeGain": {
+					"addInfo": true
+				},
+				"runeOfExorcismGain": {
+					"addInfo": true
+				},
+				"runeOfMagicControlGain": {
+					"addInfo": true
+				},
+				"runeOfHealingGain": {
+					"type": "SPELL",
+					"subtype": "balans-nowych-miast:runeOfHealing",
+					"val": 0,
+					"addInfo": true
+				}
+			}
+		},
+		"basic": {
+			"description": "{Basic Runelore}\n\nGrants the runes of Berserking, Charge, Exorcism, Magic Control and Healing. Each rune is paid for with resources instead of mana."
+		},
+		"advanced": {
+			"description": "{Advanced Runelore}\n\nAdds the runes of Battle Rage, Elemental Immunity, Etherealness, Thunderclap and Speed. Each rune is paid for with resources instead of mana.",
+			"effects": {
+				"runeOfElementalImmunityGain": {
+					"addInfo": true
+				},
+				"runeOfEtherealnessGain": {
+					"addInfo": true
+				},
+				"runeOfBattleRageGain": {
+					"addInfo": true
+				},
+				"runeOfThunderclapGain": {
+					"addInfo": true
+				},
+				"runeOfSpeedGain": {
+					"type": "SPELL",
+					"subtype": "balans-nowych-miast:runeOfSpeed",
+					"val": 0,
+					"addInfo": true
+				}
+			}
+		},
+		"expert": {
+			"description": "{Expert Runelore}\n\nAdds the runes of Dragonform and Resurrection. Each rune is paid for with resources instead of mana.",
+			"effects": {
+				"runeOfElementalImmunityGain": {
+					"addInfo": true
+				},
+				"runeOfEtherealnessGain": {
+					"addInfo": true
+				},
+				"runeOfBattleRageGain": {
+					"addInfo": true
+				},
+				"runeOfThunderclapGain": {
+					"addInfo": true
+				},
+				"runeOfDragonformGain": {
+					"addInfo": true
+				},
+				"runeOfResurrectionGain": {
+					"addInfo": true
+				},
+				"runeOfSpeedGain": {
+					"type": "SPELL",
+					"subtype": "balans-nowych-miast:runeOfSpeed",
+					"val": 0,
+					"addInfo": true
+				}
+			}
+		}
+	},
+	"hota.bulwark:runes": {
+		"tags": {
+			"special": false
+		},
+		"basic": {
+			"description": "{Basic Runes}\n\nBasic Runes allow hero's units to accumulate up to 3 Rune Levels in combat. Each Rune Level gives bonuses to the creature stats:\n\n{1}: +2 attack, {2}: +2 defence, {3}: +1 speed.\n\nThe bonuses of all achieved Rune Levels are cumulative. The unit gains +1 Rune Level when it attacks; +2 Rune Levels when it takes damage; +3 Rune Levels when it takes a defensive stance."
+		},
+		"advanced": {
+			"description": "{Advanced Runes}\n\nAdvanced Runes allow hero's units to accumulate up to 6 Rune Levels in combat. Each Rune Level gives bonuses to the creature stats:\n\n{1}: +2 attack, {2}: +2 defence, {3}: +1 speed;\n{4}: +2 attack, {5}: +2 defence, {6}: +1 speed.\n\nThe bonuses of all achieved Rune Levels are cumulative. The unit gains +1 Rune Level when it attacks; +2 Rune Levels when it takes damage; +3 Rune Levels when it takes a defensive stance."
+		},
+		"expert": {
+			"description": "{Expert Runes}\n\nExpert Runes allow hero's units to accumulate up to 9 Rune Levels in combat. Each Rune Level gives bonuses to the creature stats:\n\n{1}: +2 attack, {2}: +2 defence, {3}: +1 speed;\n{4}: +2 attack, {5}: +2 defence, {6}: +1 speed;\n{7}: +2 attack, {8}: +2 defence, {9}: +1 speed.\n\nThe bonuses of all achieved Rune Levels are cumulative. The unit gains +1 Rune Level when it attacks; +2 Rune Levels when it takes damage; +3 Rune Levels when it takes a defensive stance."
+		}
 	}
 }

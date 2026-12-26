@@ -1,0 +1,134 @@
+// rune spells of Tears of Ashan are paid with resources instead of mana
+{
+	"tears-of-ashan:runeOfCharge": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"wood": 2
+				}
+			}
+		}
+	},
+	"tears-of-ashan:runeOfMagicControl": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"mercury": 1
+				}
+			}
+		}
+	},
+	"tears-of-ashan:runeOfExorcism": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"sulfur": 1
+				}
+			}
+		}
+	},
+	"tears-of-ashan:runeOfBerserking": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"ore": 3
+				},
+				"battleEffects": {
+					"attackBonus": {
+						"bonus": {
+							"attackBonus01": {
+								"stacking": "runeExtraAttack"
+							},
+							"attackBonus02": {
+								"stacking": "runeExtraAttack"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"tears-of-ashan:runeOfElementalImmunity": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"sulfur": 1,
+					"wood": 1
+				}
+			}
+		}
+	},
+	"tears-of-ashan:runeOfBattleRage": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"mercury": 1,
+					"ore": 1
+				}
+			}
+		}
+	},
+	"tears-of-ashan:runeOfEtherealness": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"crystal": 1,
+					"wood": 2
+				}
+			}
+		}
+	},
+	"tears-of-ashan:runeOfThunderclap": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"sulfur": 2
+				}
+			}
+		}
+	},
+	"tears-of-ashan:runeOfDragonform": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"mercury": 2,
+					"sulfur": 2,
+					"crystal": 1,
+					"gems": 1
+				},
+				"battleEffects": {
+					"dragonBonus": {
+						"bonus": {
+							"dragonBonus02": {
+								"subtype": "defence"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"tears-of-ashan:runeOfResurrection": {
+		"levels": {
+			"base": {
+				"resourceCost": {
+					"crystal": 3,
+					"gems": 3
+				}
+			},
+			"none": {
+				"description": "{Rune of Resurrection}\n\nPlaces the Rune of Resurrection upon an allied unit, permanently reanimating any killed units.\n\nReanimates 100 + (Power x 50) Health worth of creatures."
+			},
+			"basic": {
+				"description": "{Basic Rune of Resurrection}\n\nPlaces the Rune of Resurrection upon an allied unit, permanently reanimating any killed units.\n\nReanimates 100 + (Power x 50) Health worth of creatures."
+			},
+			"advanced": {
+				"description": "{Advanced Rune of Resurrection}\n\nPlaces the Rune of Resurrection upon an allied unit, permanently reanimating any killed units.\n\nReanimates 200 + (Power x 50) Health worth of creatures."
+			},
+			"expert": {
+				"description": "{Expert Rune of Resurrection}\n\nPlaces the Rune of Resurrection upon an allied unit, permanently reanimating any killed units.\n\nReanimates 400 + (Power x 50) Health worth of creatures."
+			}
+		},
+		"power": 50
+	}
+}

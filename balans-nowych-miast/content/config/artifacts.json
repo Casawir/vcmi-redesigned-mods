@@ -1,8 +1,6 @@
+// the blacksmith charges the value of the war machine artifact
 {
-	"highlands-town:runeArtifact04": { "charged": { "startingCharges": 1 } },
-	"highlands-town:runeArtifact05": { "charged": { "startingCharges": 1 } },
-	"highlands-town:runeArtifact06": { "charged": { "startingCharges": 1 } },
-	"highlands-town:runeArtifact07": { "charged": { "startingCharges": 1 } },
-	// the blacksmith charges the value of the war machine artifact
-	"highlands-town:dwarftank": { "value": 3000 }
+	"highlands-town:dwarftank": {
+		"value": 3000
+	}
 }

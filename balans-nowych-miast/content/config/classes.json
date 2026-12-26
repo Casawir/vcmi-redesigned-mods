@@ -1,8 +1,19 @@
+// Cathedral commanders; Runelore for the classes of the Highlands
 {
 	"tears-of-ashan.toa-cathedral-town:chaplainClass": {
 		"commander": "cathedralCommander"
 	},
 	"tears-of-ashan.toa-cathedral-town:inquisitorClass": {
 		"commander": "cathedralCommander"
+	},
+	"highlands-town:bwarlord": {
+		"secondarySkills": {
+			"tears-of-ashan:runelore": 6
+		}
+	},
+	"highlands-town:bpyromancer": {
+		"secondarySkills": {
+			"tears-of-ashan:runelore": 8
+		}
 	}
 }
