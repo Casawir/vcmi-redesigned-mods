@@ -98,13 +98,6 @@ def plume():
 
 
 @functools.lru_cache(maxsize=None)
-def pelt():
-    """The mane of the Behemoth, its lower edge hanging in locks."""
-    lock = lambda x: 183 + (0, 2, 4, 5, 3, 1)[(x * 5 // 4) % 6]
-    return cut(pose("cybehe.def", 2, 0), (198, 167, 236, 190), lambda x, y, c: y < lock(x) - abs(x - 217) * 0.1), (19, 3)
-
-
-@functools.lru_cache(maxsize=None)
 def fronds(x0, x1):
     """Large leaves of the swamp plants."""
     return cut(pose("avlswp30.def", 0, 0), (x0, 0, x1, 31), lambda x, y, c: luma(c) > 14), ((x1 - x0) / 2, 26)

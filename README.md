@@ -23,6 +23,10 @@ komputerze. Jednostkom Grodu Run, Ruin i Katedry dodaje też nowy element (rogi,
 kod jest w `altart`, a części pochodzą z pliku `H3sprite.lod` Twojej gry, z modów i z jednego zdjęcia
 na licencji CC0 (`altart/axe.txt`).
 
+`alt-highlands` zmienia też wygląd zwykłego Ognistego gladiatora z modu Highlands Town, żeby było widać
+krasnoluda: w walce i na portretach ogień zostaje tylko na cepie, a na mapie ognia nie ma. Statystyki i pliki
+tego modu się nie zmieniają.
+
 ## Wymagania
 
 - VCMI 1.8; skrypty szukają modów w `~/.var/app/eu.vcmi.VCMI/data/vcmi/Mods`

@@ -92,15 +92,6 @@ def whaler(rec, figure, scenery, archive):
     return behind(pic, horns, figure)
 
 
-def huskarl(rec, figure, scenery, archive):
-    pic, figure = own_scenery(rec, [(17, 3), (24, 2), (31, 5), (36, 11), (41, 16), (43, 24), (52, 29), (59, 40), (59, 65), (10, 65),
-                                    (10, 50), (4, 42), (-1, 38), (-1, 22), (8, 20), (15, 24), (15, 14), (13, 10)])
-    wing, pivot = big(pieces.flip(pieces.spread_wing()))
-    wing = relight(place(wing, TWO, pivot, (22.5, 16), 0.66, -4), (56, 150, 238), (196, 202, 214), 0.5)
-    MASK[0] = lighter(figure, wing)
-    return front(pic, wing, rim=0.45)
-
-
 def night_falcon(rec, figure, scenery, archive):
     pic, figure = own_scenery(rec, [(-1, -1), (8, -1), (12, 14), (17, 17), (19, 10), (28, 3), (38, 1), (50, 5), (58, 12), (58, 17), (50, 17),
                                     (43, 25), (45, 40), (40, 65), (-1, 65)])
@@ -134,32 +125,6 @@ def cold_fire(pic, figure, source, height, colours="cold", phase=3, glow=0.95, f
 def warm(limit=1.5, bright=110):
     before = ORIGINAL[0].convert("RGB")
     return {(x, y) for y in range(64) for x in range(58) if (c := before.getpixel((x, y)))[0] > c[2] * limit and c[0] > bright and c[0] > c[1] * 1.15}
-
-
-def arena_champion(rec, figure, scenery, archive):
-    pic, figure = own_scenery(rec, [(14, 8), (22, 7), (28, 12), (29, 1), (41, -1), (59, 12), (59, 65), (-1, 65), (-1, 40), (5, 30), (11, 22)])
-    hot = {p for p in warm(1.9, 120) if figure.getpixel(p) > 127}
-    before = pic
-    pic, flames = cold_fire(pic, figure, hot, 7, fine=3.2, glow=0.74, gap=0.3)
-    # the flames stand on the shoulders and behind him: head and breastplate stay in front of them
-    body = area([(13, 9), (17, 5), (24, 5), (28, 10), (29, 18), (36, 24), (46, 30), (44, 48), (36, 64), (18, 64), (15, 44), (17, 32), (13, 24)]).filter(ImageFilter.GaussianBlur(0.8))
-    pic = Image.composite(before, pic, body)
-    MASK[0] = lighter(figure, flames)
-    return pic
-
-
-def jarl(rec, figure, scenery, archive):
-    pic, figure = own_scenery(rec, [(20, -1), (40, -1), (41, 8), (39, 14), (46, 21), (54, 30), (59, 41), (59, 65), (-1, 65), (-1, 25), (8, 21), (17, 21), (20, 15), (19, 8)])
-    fur = part(98, [(26, 26), (58, 26), (58, 50), (26, 50)])
-    left = area([(-1, 25), (6, 20.5), (13, 19.5), (19, 21), (24, 27), (27, 35), (24, 39), (21, 36.5), (19, 41), (16, 38), (13, 43), (10, 39.5), (6, 44), (4, 40), (-1, 43)])
-    right = area([(41, 22), (46, 20.5), (52, 26), (59, 37), (59, 52), (56, 47), (54, 49), (51, 42.5), (48, 43), (46, 37), (43, 36), (41, 30)])
-    one = place(fur, TWO, (42, 38), (12, 32), 1.0, 14)
-    two = place(fur, TWO, (42, 38), (49, 35), 1.0, -40, True)
-    one.putalpha(ImageChops.multiply(one.getchannel("A"), left))
-    two.putalpha(ImageChops.multiply(two.getchannel("A"), right))
-    fur = relight(layered(one, two), (26, 74, 160), (150, 104, 62), 0.45)
-    MASK[0] = figure
-    return front(pic, fur, cast=0.6, rim=0.5)
 
 
 def obsidian_dragon(rec, figure, scenery, archive):
@@ -339,13 +304,11 @@ def arbiter(rec, figure, scenery, archive):
     return behind(rec, wings, figure)
 
 
-LARGE = {"whaler": whaler, "huskarl": huskarl, "nightFalcon": night_falcon, "arenaChampion": arena_champion, "jarl": jarl,
-         "obsidianDragon": obsidian_dragon, "fallenValkyrie": fallen_valkyrie, "tribalWarrior": tribal_warrior,
+LARGE = {"whaler": whaler, "nightFalcon": night_falcon, "obsidianDragon": obsidian_dragon, "fallenValkyrie": fallen_valkyrie, "tribalWarrior": tribal_warrior,
          "venomCockatrice": venom_cockatrice, "greenwoodArcher": greenwood_archer, "ravenousWendigo": ravenous_wendigo,
          "mossColossus": moss_colossus, "flagellant": flagellant, "tormentor": tormentor, "hereticHunter": heretic_hunter,
          "threeHeadedChimera": three_headed_chimera, "exorcist": exorcist, "arbiter": arbiter}
-SMALL = {"whaler": (4, 1, 58, 55), "huskarl": (0, 0, 54, 54), "nightFalcon": (3, 0, 58, 55), "arenaChampion": (0, 0, 54, 54),
-         "jarl": (2, 0, 57, 55), "obsidianDragon": (0, 0, 58, 58), "fallenValkyrie": (0, 0, 58, 58),
+SMALL = {"whaler": (4, 1, 58, 55), "nightFalcon": (3, 0, 58, 55), "obsidianDragon": (0, 0, 58, 58), "fallenValkyrie": (0, 0, 58, 58),
          "tribalWarrior": (2, 0, 56, 54), "venomCockatrice": (4, 6, 54, 56), "greenwoodArcher": (4, 0, 58, 54),
          "ravenousWendigo": (2, 0, 58, 56), "mossColossus": (12, 10, 58, 56), "flagellant": (0, 2, 44, 46),
          "tormentor": (4, 4, 50, 50), "hereticHunter": (6, 1, 54, 49), "threeHeadedChimera": (8, 10, 58, 60),

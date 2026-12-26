@@ -23,21 +23,6 @@ def whaler(key, layer, plain, ctx):
     layer.stamp(im, 0.85, angle, pivot, at, behind=True, cover=0.35, tone=IVORY)
 
 
-def huskarl(key, layer, plain, ctx):
-    x, y, angle, view = ctx.at
-    im, pivot = pieces.spread_wing()
-    if view == "f":
-        left = pieces.flip((im, pivot))
-        layer.stamp(left[0], 0.55, 20 + angle, left[1], turned((x, y), -6, -5, angle), cover=0.4, tone=FEATHER)
-        layer.stamp(im, 0.55, -20 + angle, pivot, turned((x, y), 6, -5, angle), cover=0.4, tone=FEATHER)
-        return
-    im, pivot = pieces.flip((im, pivot))
-    layer.stamp(im, 0.7, angle + 12, pivot, turned((x, y), -3, -4, angle), cover=0.4, tone=FEATHER)
-
-
-FEATHER = (92, 168, 236)
-
-
 def venom_cockatrice(key, layer, plain, ctx):
     x, y, angle, view = ctx.at
     im, pivot = pieces.ram_horn()
@@ -88,7 +73,7 @@ def arbiter(key, layer, plain, ctx):
 
 
 GOLD = (44, 120, 214)
-UNITS = {"whaler": whaler, "huskarl": huskarl, "venomCockatrice": venom_cockatrice, "tribalWarrior": tribal_warrior,
+UNITS = {"whaler": whaler, "venomCockatrice": venom_cockatrice, "tribalWarrior": tribal_warrior,
          "fallenValkyrie": fallen_valkyrie, "arbiter": arbiter}
 
 
@@ -178,19 +163,6 @@ def night_falcon(key, layer, plain, ctx):
          behind=plain.solid)
 
 
-def arena_champion(key, layer, plain, ctx):
-    group, number = map(int, key.split("."))
-    fire = pixels(plain, lambda r, g, b: r > 170 and g > 90 and b < g * 0.85)
-    inside = {p for p in fire if sum((p[0] + i, p[1] + j) in fire for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2)) > 4}
-    seen = burn(layer, inside, 6.5, group * 7 + number, "cold", sway=2.4, gap=0.3, glow=0.95, fine=2.6)
-    for _ in range(2):      # the specks between the flames
-        for x, y in {(x + i, y + j) for x, y in seen for i in (-1, 0, 1) for j in (-1, 0, 1)} - set(seen):
-            near = [layer.new[q] for i in (-1, 0, 1) for j in (-1, 0, 1) if (q := (x + i, y + j)) in seen and q in layer.new]
-            if len(near) > 4:
-                layer.put(x, y, [sum(c[n] for c in near) / len(near) * 0.8 for n in range(3)])
-                seen[x, y] = 0, x
-
-
 def obsidian_dragon(key, layer, plain, ctx):
     group, number = map(int, key.split("."))
     hot = pixels(plain, lambda r, g, b: r > 170 and g > 60 and r > b * 1.9)
@@ -272,20 +244,10 @@ def ravenous_wendigo(key, layer, plain, ctx):
 
 
 SKULL = ramp((34, 26, 20), (110, 94, 72), (182, 166, 134), (232, 222, 196), (255, 252, 238))
-UNITS.update(tormentor=tormentor, nightFalcon=night_falcon, arenaChampion=arena_champion, obsidianDragon=obsidian_dragon,
+UNITS.update(tormentor=tormentor, nightFalcon=night_falcon, obsidianDragon=obsidian_dragon,
              exorcist=exorcist, ravenousWendigo=ravenous_wendigo)
 
 
-def jarl(key, layer, plain, ctx):
-    """A bear skin over his shoulders."""
-    x, y, angle, view = ctx.at
-    im, pivot = pieces.pelt()
-    beard = lambda px, py: (c := plain.rgb(px, py)) and luma(c) > 120 and max(c) - min(c) < 40 and px > x - 5 and (view != "f" or px < x + 5)
-    at = (x - 9, y + 5) if view != "f" else (x, y + 5)
-    layer.stamp(im, 0.96, 0 if view == "f" else -8, pivot, at, keep=beard, cover=0.4, tone=BEAR)
-
-
-BEAR = (26, 66, 132)
 
 
 def greenwood_archer(key, layer, plain, ctx):
@@ -355,4 +317,4 @@ def flagellant(key, layer, plain, ctx):
 
 
 SACK = (56, 116, 186)
-UNITS.update(flagellant=flagellant, jarl=jarl, greenwoodArcher=greenwood_archer, mossColossus=moss_colossus)
+UNITS.update(flagellant=flagellant, greenwoodArcher=greenwood_archer, mossColossus=moss_colossus)

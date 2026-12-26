@@ -627,6 +627,13 @@ def paint(hue=None, width=20, to=None, shift=0.5, sat=(0.0, 1.0), val=(0.0, 1.0)
                 s=s, set_s=set_s, v=v, alpha=alpha)
 
 
+# The town's own upgrades that get new pictures, with the name altart and PAINT know them by. The new mod changes the
+# pictures of the town's creature, which stays the same otherwise.
+REDRAWN = {"highlands": {"bflameglad": "flameGladiator"}}
+
+# units whose map picture is made from another creature of the town: their own is hidden by fire
+ON_MAP_AS = {"flameGladiator": "bgladiator", "arenaChampion": "bgladiator"}
+
 # Only the listed materials change; skin, wood, horns and highlights keep their colours.
 PAINT = {
     # red vest -> forest green
@@ -763,19 +770,20 @@ PAINT = {
     # red beard -> white, dark steel -> sea green
     "whaler": [paint(hue=18, width=12, sat=(0.66, 1), to=40, s=0.12, v=1.45),
                paint(sat=(0, 0.22), val=(0.16, 0.75), to=178, set_s=0.5, alpha=0.85)],
-    # red crest and beard -> golden blond, red-brown trousers -> dark blue
-    "huskarl": [paint(hue=2, width=14, sat=(0.62, 1), val=(0.46, 1), to=44, s=0.85, v=1.4),
-                paint(hue=4, width=18, sat=(0.45, 1), val=(0.07, 0.4), to=222, s=0.85, v=1.1)],
+    # red beard -> fair, red-brown trousers -> slate blue
+    "huskarl": [paint(hue=0, width=10, sat=(0.74, 1), val=(0.31, 1), to=33, s=0.72, v=1.45),
+                paint(hue=7, width=11, sat=(0.6, 1), val=(0.04, 0.3), to=214, s=0.5, v=1.6)],
     # orange plumage -> violet, grey feathers -> midnight blue
     "nightFalcon": [paint(hue=24, width=18, sat=(0.4, 1), to=268, s=0.9, v=0.95),
                     paint(sat=(0, 0.25), val=(0.1, 0.8), to=232, set_s=0.45, v=0.75, alpha=0.85)],
-    # orange fire -> blue fire, red plate -> dark steel
-    "arenaChampion": [paint(hue=40, width=22, sat=(0.3, 1), val=(0.6, 1), to=208, s=1.0),
-                      paint(hue=4, width=16, sat=(0.35, 1), val=(0.05, 0.75), to=215, s=0.22,
-                            v=1.1)],
-    # blue cloak -> crimson, gold plate -> silver
-    "jarl": [paint(hue=212, width=28, sat=(0.3, 1), to=356, s=0.95),
-             paint(hue=42, width=11, sat=(0.45, 1), val=(0.3, 1), to=215, s=0.14, v=1.08)],
+    # both made from the town's plain Gladiator: brown steel -> dark red, red rim of the shield -> bronze
+    "flameGladiator": [paint(hue=2, width=14, sat=(0.62, 1), val=(0.15, 1), to=35, s=0.85, v=1.75),
+                       paint(hue=12, width=34, sat=(0.06, 0.5), val=(0.04, 1), to=2, set_s=0.74, v=0.55)],
+    # brown steel -> blued steel, red rim of the shield -> gold
+    "arenaChampion": [paint(hue=2, width=14, sat=(0.62, 1), val=(0.15, 1), to=43, s=0.85, v=2.1),
+                      paint(hue=12, width=34, sat=(0.06, 0.5), val=(0.04, 1), to=216, set_s=0.3, v=0.9)],
+    # blue cloth -> moss green
+    "jarl": [paint(hue=212, width=26, sat=(0.3, 1), to=104, s=0.62, v=0.85)],
     # lava -> cold cyan, slate scales -> black
     "obsidianDragon": [paint(hue=24, width=28, sat=(0.45, 1), val=(0.3, 1), to=186, s=0.95),
                        paint(hue=260, width=45, sat=(0.08, 0.5), s=0.7, v=0.62)],
@@ -994,26 +1002,44 @@ def altart_town(faction):
         sys.exit(f"{data}/H3sprite.lod not found: the added elements of the units are cut out of it")
     altart.setup(lod)
     source = mod_source(faction)
-    up = {alt["id"]: alt["up"] for alt in ALTS[faction]}
+    return altart.Town(source["archive"].read, functools.partial(battle_def, faction),
+                       mod_portrait_background(faction))
 
-    def animation(alt_id):
-        return source["archive"].read(
-            f"sprites/{source['creatures'][up[alt_id]]['graphics']['animation']}")
 
-    return altart.Town(source["archive"].read, animation, mod_portrait_background(faction))
+def battle_def(faction, unit):
+    """The battle sprite as the town mod has it. unit: a creature of the town, or the alternate made from one."""
+    source = mod_source(faction)
+    creature = source["creatures"][original_of(faction, unit)]
+    return source["archive"].read(f"sprites/{creature['graphics']['animation']}")
+
+
+def original_of(faction, unit):
+    made_from = {alt["id"]: alt["up"] for alt in ALTS[faction]}
+    made_from.update((new, old) for old, new in REDRAWN.get(faction, {}).items())
+    return made_from.get(unit, unit)
+
+
+@functools.lru_cache(maxsize=None)
+def altart_sprite(faction, alt_id):
+    """The repainted battle sprite with the added element."""
+    town = altart_town(faction)
+    data = altart.cleaned(alt_id, battle_def(faction, alt_id), town)
+    return altart.sprite(alt_id, data, recolor_def(data, PAINT[alt_id]), town)
 
 
 @functools.lru_cache(maxsize=None)
 def altart_icons(faction, alt_id):
-    """The large and the small portrait with the added element, both made from the large one."""
+    """The large and the small portrait with the added element. The small one is made from the large one or, as the
+    Highlands mod does it, cut out of the battle sprite."""
     source = mod_source(faction)
-    archive, up = source["archive"], next(a["up"] for a in ALTS[faction] if a["id"] == alt_id)
+    archive, up = source["archive"], original_of(faction, alt_id)
     stem = re.sub(r"\.(png|bmp)$", "", source["creatures"][up]["graphics"]["iconLarge"], flags=re.I)
     data = archive.read(next(n for n in (f"{root}/{stem}{ext}" for root in ("sprites", "data")
                                          for ext in (".png", ".bmp")) if archive.has(n)))
     town = altart_town(faction)
     painted = recolor_icon(data, PAINT[alt_id], town.scenery, OUTLINE.get(alt_id), True)
-    return altart.icons(alt_id, data, painted, town)
+    battle = altart_sprite(faction, alt_id) if alt_id in altart.ICON_FROM_BATTLE else None
+    return altart.icons(alt_id, data, painted, town, battle)
 
 
 def write(path, data):
@@ -1040,9 +1066,10 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
     for root in ("sprites", "data"):
         if archive.has(f"{root}/{stem}.def"):
             data = archive.read(f"{root}/{stem}.def")
-            painted = recolor_def(data, materials)
-            if key == "animation" and alt_id in altart.UNITS:
-                painted = altart.sprite(alt_id, data, painted, altart_town(faction))
+            painted = (altart_sprite(faction, alt_id) if key == "animation" and alt_id in altart.UNITS
+                       else recolor_def(data, materials))
+            if key == "map" and alt_id in altart.ON_MAP:
+                painted = altart.map_sprite(alt_id, data, painted)
             write(out / f"content/{root}/{new_stem}.def", painted)
             found = True
         image = f"{root}/{stem}.png"
@@ -1198,6 +1225,8 @@ def generate(output):
                 abilities["allRoundGuard"] = {"type": "FLANKING_IMMUNITY"}
 
             graphics = unit["graphics"]
+            if alt["id"] in ON_MAP_AS:
+                graphics["map"] = upgraded_creature(faction, archive, ON_MAP_AS[alt["id"]])["graphics"]["map"]
             if "missile" in alt:
                 graphics["missile"]["projectile"] = alt["missile"]
             for key in ("animation", "map", "iconSmall", "iconLarge",
@@ -1248,6 +1277,14 @@ def generate(output):
             polish[f"building.{mod_id}.{faction}.{upgraded}2.name"] = "Hodowla"
             polish[f"building.{mod_id}.{faction}.{upgraded}2.description"] = (
                 f"Zwiększa przyrost: {by_level[horde]['pl'][1]}.")
+
+        for creature, name in REDRAWN.get(faction, {}).items():
+            graphics = dict(upgraded_creature(faction, archive, creature)["graphics"])
+            if name in ON_MAP_AS:
+                graphics["map"] = upgraded_creature(faction, archive, ON_MAP_AS[name])["graphics"]["map"]
+            links[f"{owner}:{creature}"]["graphics"] = {
+                key: recolor_asset(archive, key, graphics[key], name, faction, out, output["prefix"])
+                for key in ("animation", "map", "iconSmall", "iconLarge")}
 
         creatures.update(links)
         write_json(out / f"content/config/{faction}-creatures.json", creatures)
