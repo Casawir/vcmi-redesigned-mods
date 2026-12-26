@@ -8,8 +8,8 @@
 		"min": "1.8.0"
 	},
 	"depends": [
-		"highlands-town",
-		"ruins-town",
+		"highlands-town.04modern",
+		"ruins-town.04modern",
 		"tears-of-ashan.toa-cathedral-town",
 		"nowe-umiejetnosci",
 		"tears-of-ashan",
@@ -17,10 +17,12 @@
 	],
 	"softDepends": [
 		"polish-extra",
-		"ruins-town.hota",
-		"ruins-town.hotagamebalance",
-		"ruins-town.bonuses icons",
-		"highlands-town.gamebalance.heroes"
+		"ruins-town.04modern.hota",
+		"ruins-town.04modern.hotagamebalance",
+		"ruins-town.04modern.hotafirstaid",
+		"ruins-town.04modern.bonusicons",
+		"highlands-town.04modern.bulwarkcompat",
+		"highlands-town.04modern.hotagamebalance"
 	],
 	"spells": [
 		"config/ashanRunes.json",

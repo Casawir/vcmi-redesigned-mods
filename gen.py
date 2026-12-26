@@ -339,7 +339,7 @@ ALTS = {
              en=("Huskarl", "Huskarls"), pl=("Huskarl", "Huskarlowie"),
              set=dict(hitPoints=32, defense=10, damage=(5, 8), speed=6),
              drop=["extraAttack", "barbarity", "castsCount"],
-             dropExp=["ENCHANTED"],
+             dropExp=["BATTLE_EVENT_TRIGGER"],
              add={"tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
         dict(id="nightFalcon", base="bsnowbird", up="bblizzardbird",
              en=("Night Falcon", "Night Falcons"), pl=("Sokół nocny", "Sokoły nocne"),
@@ -387,7 +387,7 @@ ALTS = {
         dict(id="greenwoodArcher", base="rn_creature_lvl3", up="rn_creature_lvl3_up",
              en=("Greenwood Archer", "Greenwood Archers"),
              pl=("Łucznik puszczy", "Łucznicy puszczy"),
-             set=dict(damage=(2, 5)), drop=["trapper"],
+             set=dict(damage=(2, 5)), drop=["trapper", "openingCastLandmine"],
              add={"noDistancePenalty": {"type": "NO_DISTANCE_PENALTY"}}),
         dict(id="ragingKelpie", base="rn_creature_lvl4", up="rn_creature_lvl4_up",
              en=("Raging Kelpie", "Raging Kelpies"), pl=("Rwąca kelpia", "Rwące kelpie"),
@@ -401,7 +401,7 @@ ALTS = {
         dict(id="mossColossus", level=7, base="rn_creature_lvl7", up="rn_creature_lvl7_up",
              en=("Mossy Colossus", "Mossy Colossi"), pl=("Omszały kolos", "Omszałe kolosy"),
              set=dict(hitPoints=330, damage=(41, 51)),
-             drop=["earthquake", "earthquakeDescription", "paralize"],
+             drop=["wallCrasher"],
              add={"tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
     ],
     "cathedralTOA": [
@@ -450,10 +450,14 @@ ALTS = {
 }
 
 # Towns read through their own mod.json: faction -> mod id.
-# A dotted id names a submod: the 1.8 Preserve keeps its creatures in one of two line-ups.
+# A dotted id names a submod: Preserve, Highlands and Ruins keep each edition of the town in one.
 MOD_TOWNS = {"abyss": "abyss-town", "courtyard": "courtyard", "preserve": "preserve-town.modern",
-             "forge": "forge", "highlands": "highlands-town", "ruins": "ruins-town",
+             "forge": "forge", "highlands": "highlands-town.04modern",
+             "ruins": "ruins-town.04modern",
              "cathedralTOA": "tears-of-ashan.toa-cathedral-town"}
+
+# Editions whose pictures are in the parent mod, for all of its editions together.
+PICTURES_IN_PARENT = {"ruins-town.04modern"}
 
 # horde building number -> level of the creature whose growth it raises
 HORDE_LEVEL = {"factory": {1: 3}, "bulwark": {1: 6}, "asylum": {1: 1, 2: 4}}
@@ -484,7 +488,7 @@ OUTPUTS = [
          pl_description=f"Drugie ulepszenie jednostek zamku {pl} ({pl_look}).",
          # a submod sees the files of its parent mod, a mod that depends on it does not
         depends=["tears-of-ashan", MOD_TOWNS[faction]]
-        + (["preserve-town"] if faction == "preserve" else []))
+        + ([MOD_TOWNS[faction].split(".")[0]] if faction in ("preserve", "highlands", "ruins") else []))
     for faction, prefix, en, pl in (("abyss", "altab", "Abyss", "Głębia"),
                                     ("courtyard", "altco", "Courtyard", "Dwór"),
                                     ("preserve", "altpr", "Preserve", "Rezerwat"),
@@ -526,7 +530,7 @@ def mod_dir(mod_id):
     path, *submods = mod_id.split(".")
     path = MODS / path
     for name in submods:
-        # Preserve keeps its submods in "Mods", Tears of Ashan in "mods"
+        # Preserve and Highlands keep their submods in "Mods", Tears of Ashan and Ruins in "mods"
         path = path / ("Mods" if (path / "Mods").is_dir() else "mods") / name
     return path
 
@@ -534,8 +538,11 @@ def mod_dir(mod_id):
 def content_of(mod_id):
     """A mod ships its files as content.zip or as a content folder."""
     root = mod_dir(mod_id)
-    return (Archive(root / "content.zip") if (root / "content.zip").exists()
-            else Folder(root / "content"))
+    content = (Archive(root / "content.zip") if (root / "content.zip").exists()
+               else Folder(root / "content"))
+    if mod_id in PICTURES_IN_PARENT:
+        return Layers(content, content_of(mod_id.rsplit(".", 1)[0]))
+    return content
 
 
 def town_archive(faction):
@@ -577,6 +584,17 @@ class Folder(Archive):
 
     def read(self, name):
         return (self.root / self.names[name.lower()]).read_bytes()
+
+
+class Layers(Archive):
+    """Two archives read as one; a file that both have comes from the first."""
+
+    def __init__(self, first, second):
+        self.layers = first, second
+        self.names = {**second.names, **first.names}
+
+    def read(self, name):
+        return next(layer for layer in self.layers if layer.has(name)).read(name)
 
 
 @functools.lru_cache(maxsize=None)

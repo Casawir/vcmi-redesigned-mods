@@ -32,7 +32,8 @@ tego modu się nie zmieniają.
 - VCMI 1.8; skrypty szukają modów w `~/.var/app/eu.vcmi.VCMI/data/vcmi/Mods`
 - mody HotA, Tears of Ashan, Asylum Town (z New Terrains: Stardust), Abyss Town, Courtyard,
   Preserve i Forge w wydaniach dla 1.8 (w Preserve podmod Forest Reborn)
-- mody Highlands Town i Ruins oraz włączony w Tears of Ashan podmod Cathedral
+- mody Highlands Town (od 3.06) i Ruins (od 2.0.39), oba w odsłonie Modern, oraz włączony w Tears of Ashan
+  podmod Cathedral
 - Tears of Ashan w 1.8 wymaga w HotA wyłączonego menu głównego i włączonych ikon premii Cove
 - Python 3 z biblioteką Pillow
 
@@ -46,6 +47,15 @@ Inny katalog `Mods` wskazuje zmienna `VCMI_MODS`. Obok niego musi być katalog `
 `H3sprite.lod`.
 
 Potem włącz te mody w launcherze. Ponowne uruchomienie kasuje je i tworzy od nowa.
+
+## Nowe wersje cudzych modów
+
+    python3 -I apply_updates.py KATALOG_MODS modSettings.json highlands-town=ROZPAKOWANY_KATALOG ...
+
+Skrypt wymienia katalogi modów `hota`, `highlands-town`, `ruins-town` i `tears-of-ashan` na pobrane wersje,
+a zachowuje lokalne zmiany: polskie teksty, poprawkę Przystani w HotA, strażników świątyni Uriela
+i usunięte dźwięki. Aktualizacja w launcherze te zmiany kasuje. Potem uruchom `gen.py`, skopiuj
+`balans-nowych-miast` i zacznij nową grę.
 
 ## Słabszy atak
 
@@ -71,8 +81,8 @@ rozpoczęciem nowej gry.
   dodają obronę tak, jak mówi ich opis.
 - Amazonki i Walkirie błogosławią tylko siebie.
 - Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
-- Ruiny: droższe siedliska, działające miny Łowców, Dziki wendigo obniża obronę o 35% zamiast rzucać
-  Szał, który nie działał, a Unik pochodzi z `nowe-umiejetnosci`.
+- Ruiny: droższe siedliska, Dziki wendigo obniża obronę o 35% zamiast rzucać Szał, a Unik pochodzi
+  z `nowe-umiejetnosci`.
 - Dowódcy: Kamienna skóra w Grodzie Run, Spowolnienie i Przyspieszenie w Ruinach, a w Katedrze nowy
   dowódca (Spowiednik) zamiast zwykłego oddziału.
 - Melisa i Cordelia dają 10% Tarczy ognia, Zemsta Elisabeth dotyczy tylko Oprawców i Katów.

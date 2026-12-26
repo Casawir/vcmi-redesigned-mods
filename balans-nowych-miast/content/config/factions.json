@@ -1,6 +1,6 @@
 // Ruins dwellings; rune buildings of the two rune towns
 {
-	"ruins-town:ruins": {
+	"ruins-town.04modern:ruins": {
 		"town": {
 			"buildings": {
 				"dwellingLvl6": {
@@ -32,7 +32,7 @@
 			}
 		}
 	},
-	"highlands-town:highlands": {
+	"highlands-town.04modern:highlands": {
 		"town": {
 			"buildings": {
 				"special2": {
@@ -61,8 +61,8 @@
 									"anyOf": [
 										{
 											"heroClasses": [
-												"highlands-town:bwarlord",
-												"highlands-town:bpyromancer",
+												"highlands-town.04modern:bwarlord",
+												"highlands-town.04modern:bpyromancer",
 												"elder",
 												"chieftain"
 											],

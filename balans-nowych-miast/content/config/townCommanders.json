@@ -1,18 +1,26 @@
 {
-	"highlands-town:bcommander": {
+	"highlands-town.04modern:bcommander": {
 		"abilities": {
 			"canCast": { "subtype": "stoneSkin" }
 		}
 	},
-	"ruins-town:rn_creature_cm3": {
+	// the Ruins commanders come without what casting needs
+	"ruins-town.04modern:rn_creature_cm3": {
 		"abilities": {
+			"castsAmount": { "type": "CASTS", "val": 1 },
+			"enchant": { "type": "CREATURE_ENCHANT_POWER", "val": 1 },
+			"spellpower": { "type": "CREATURE_SPELL_POWER", "val": 100 },
 			"canCast": { "type": "SPELLCASTER", "subtype": "slow", "val": 1 }
 		}
 	},
-	"ruins-town:rn_creature_cm3_up": {
+	"ruins-town.04modern:rn_creature_cm3_up": {
 		"damage": { "min": 6 },
 		"abilities": {
 			"trapper": null,
+			"openingCastLandmine": null,
+			"castsAmount": { "type": "CASTS", "val": 1 },
+			"enchant": { "type": "CREATURE_ENCHANT_POWER", "val": 1 },
+			"spellpower": { "type": "CREATURE_SPELL_POWER", "val": 100 },
 			"canCast": { "type": "SPELLCASTER", "subtype": "haste", "val": 1 }
 		}
 	},

@@ -1,6 +1,6 @@
 // the blacksmith charges the value of the war machine artifact
 {
-	"highlands-town:dwarftank": {
+	"highlands-town.04modern:dwarftank": {
 		"value": 3000
 	}
 }

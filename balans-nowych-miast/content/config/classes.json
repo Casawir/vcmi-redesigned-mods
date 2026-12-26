@@ -6,12 +6,12 @@
 	"tears-of-ashan.toa-cathedral-town:inquisitorClass": {
 		"commander": "cathedralCommander"
 	},
-	"highlands-town:bwarlord": {
+	"highlands-town.04modern:bwarlord": {
 		"secondarySkills": {
 			"tears-of-ashan:runelore": 6
 		}
 	},
-	"highlands-town:bpyromancer": {
+	"highlands-town.04modern:bpyromancer": {
 		"secondarySkills": {
 			"tears-of-ashan:runelore": 8
 		}

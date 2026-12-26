@@ -1,6 +1,6 @@
 // one Evasion skill; both rune towns learn the passive Runes and the rune spells of Runelore
 {
-	"ruins-town:evasion": {
+	"ruins-town.04modern:evasion": {
 		"gainChance": {
 			"might": 0,
 			"magic": 0
