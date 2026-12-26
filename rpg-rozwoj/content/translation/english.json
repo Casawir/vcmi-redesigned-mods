@@ -16,7 +16,7 @@
 	"vcmi.specialization.spellbreaker.name": "Spellbreaker",
 	"vcmi.specialization.spellbreaker.description": "Your troops have 20% magic resistance.",
 	"vcmi.specialization.archmage.name": "Archmage",
-	"vcmi.specialization.archmage.description": "You cast two spells in a combat round.",
+	"vcmi.specialization.archmage.description": "You cast two spells in a combat round. The second spell that does damage does half.",
 	"vcmi.specialization.elementalist.name": "Elementalist",
 	"vcmi.specialization.elementalist.description": "+30% damage of your spells.",
 	"vcmi.specialization.spellEcho.name": "Spell Echo",

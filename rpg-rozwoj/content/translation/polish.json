@@ -16,7 +16,7 @@
 	"vcmi.specialization.spellbreaker.name": "Łamacz zaklęć",
 	"vcmi.specialization.spellbreaker.description": "Twoje oddziały mają 20% odporności na magię.",
 	"vcmi.specialization.archmage.name": "Arcymag",
-	"vcmi.specialization.archmage.description": "Rzucasz dwa czary w rundzie walki.",
+	"vcmi.specialization.archmage.description": "Rzucasz dwa czary w rundzie walki. Drugi czar z obrażeniami zadaje połowę.",
 	"vcmi.specialization.elementalist.name": "Żywiołak",
 	"vcmi.specialization.elementalist.description": "+30% obrażeń zadawanych twoimi czarami.",
 	"vcmi.specialization.spellEcho.name": "Echo czaru",
