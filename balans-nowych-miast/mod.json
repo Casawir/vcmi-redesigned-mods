@@ -31,7 +31,7 @@
 	],
 	"creatures": [
 		"config/creatures.json",
-		"config/commanders.json"
+		"config/townCommanders.json"
 	],
 	"heroes": [
 		"config/heroes.json"
