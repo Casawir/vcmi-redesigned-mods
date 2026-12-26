@@ -1,0 +1,37 @@
+{
+	// Enchanter level 1: Bless is not massive below expert, so the unit blesses only itself
+	"highlands-town:amazonHigh": {
+		"abilities": {
+			"castsBless": {
+				"val": 1,
+				"description": "{Bless}\nBlesses itself every 3 rounds."
+			}
+		}
+	},
+	"highlands-town:valkyrieHigh": {
+		"abilities": {
+			"castsBless": {
+				"val": 1,
+				"description": "{Bless}\nBlesses itself every 3 rounds."
+			}
+		}
+	},
+	// OPENING_BATTLE_SPELL is read from the hero only; stacking keeps split stacks from adding more mines
+	"ruins-town:rn_creature_lvl3_up": {
+		"abilities": {
+			"trapper": {
+				"propagator": "HERO",
+				"stacking": "ruinsHuntsmanMines",
+				"addInfo": 2,
+				"description": "{Guerilla}\nCasts Advanced Land Mine at the beginning of the battle."
+			}
+		}
+	},
+	// Frenzy works on own units only, so casting it on the attacked unit never happened
+	"ruins-town:rn_creature_lvl6_up": {
+		"abilities": {
+			"frenzy": null,
+			"enemyDefenceReduction": { "val": 35 }
+		}
+	}
+}

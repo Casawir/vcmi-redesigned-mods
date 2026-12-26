@@ -1,0 +1,31 @@
+{
+	"spell.highlands-town.runeBas04.description.expert": "{Runa szybkości — poziom mistrzowski}\n\nWybrany sprzymierzony oddział atakuje w tej turze o jeden raz więcej.",
+	"spell.highlands-town.runeBas05.description.none": "{Runa szału}\n\nPrzez dwie tury zwiększa obrażenia wybranego sprzymierzonego oddziału o 30%.\nDo rzucenia wymaga {Zaawansowanego runoznawstwa}.",
+	"spell.highlands-town.runeBas05.description.basic": "{Runa szału — poziom podstawowy}\n\nPrzez dwie tury zwiększa obrażenia wybranego sprzymierzonego oddziału o 30%.\nDo rzucenia wymaga {Zaawansowanego runoznawstwa}.",
+	"spell.highlands-town.runeBas05.description.advanced": "{Runa szału — poziom zaawansowany}\n\nPrzez dwie tury zwiększa obrażenia wybranego sprzymierzonego oddziału o 30%.",
+	"spell.highlands-town.runeBas05.description.expert": "{Runa szału — poziom mistrzowski}\n\nPrzez trzy tury zwiększa obrażenia wybranego sprzymierzonego oddziału o 30%.",
+	"spell.highlands-town.runeBas06.description.advanced": "{Runa eteryczności — poziom zaawansowany}\n\nW tej turze zwiększa obronę wybranego sprzymierzonego oddziału o 30%.",
+	"spell.highlands-town.runeBas06.description.expert": "{Runa eteryczności — poziom mistrzowski}\n\nPrzez dwie tury zwiększa obronę wybranego sprzymierzonego oddziału o 40%.",
+	"spell.highlands-town.runeBas07.description.none": "{Runa smoczej postaci}\n\nNa jedną turę daje wybranemu sprzymierzonemu oddziałowi o 50% więcej ataku i o 30% więcej obrony oraz odporność na obrażenia od zaklęć.\nDo rzucenia wymaga {Zaawansowanego runoznawstwa}.",
+	"spell.highlands-town.runeBas07.description.basic": "{Runa smoczej postaci — poziom podstawowy}\n\nNa jedną turę daje wybranemu sprzymierzonemu oddziałowi o 50% więcej ataku i o 30% więcej obrony oraz odporność na obrażenia od zaklęć.\nDo rzucenia wymaga {Zaawansowanego runoznawstwa}.",
+	"spell.highlands-town.runeBas07.description.advanced": "{Runa smoczej postaci — poziom zaawansowany}\n\nNa jedną turę daje wybranemu sprzymierzonemu oddziałowi o 50% więcej ataku i o 30% więcej obrony oraz odporność na obrażenia od zaklęć.",
+	"spell.highlands-town.runeBas07.description.expert": "{Runa smoczej postaci — poziom mistrzowski}\n\nNa dwie tury daje wybranemu sprzymierzonemu oddziałowi o 50% więcej ataku i o 30% więcej obrony oraz odporność na obrażenia od zaklęć.",
+
+	"creatures.highlands-town.amazonHigh.bonus.castsBless": "{Błogosławieństwo}\nCo 3 rundy błogosławi siebie.",
+	"creatures.highlands-town.valkyrieHigh.bonus.castsBless": "{Błogosławieństwo}\nCo 3 rundy błogosławi siebie.",
+	"creatures.ruins-town.rn_creature_lvl3_up.bonus.trapper": "{Partyzantka}\nNa początku bitwy rzuca zaawansowaną Minę lądową.",
+
+	"creatures.balans-nowych-miast.cathedralCommander.name.singular": "Spowiednik",
+	"creatures.balans-nowych-miast.cathedralCommander.name.plural": "Spowiednicy",
+
+	"hero.highlands-town.a_daive.specialty.description": "Zwiększa szybkość Obrońców i Górskich strażników o 1 oraz ich atak i obronę o 10% za każdy poziom doświadczenia (zaokrąglone w górę).",
+	"hero.highlands-town.b_richmond.specialty.description": "Zwiększa szybkość Śnieżnych sokołów i Sokołów zamieciowych o 1 oraz ich atak i obronę o 20% co 4 poziomy doświadczenia (zaokrąglone w górę).",
+	"hero.highlands-town.c_harrigan.specialty.description": "Zwiększa szybkość Oszczepników i Harpunników o 1 oraz ich atak i obronę o 20% co 2 poziomy doświadczenia (zaokrąglone w górę).",
+	"hero.highlands-town.d_austin.specialty.description": "Zwiększa atak i obronę balisty o 30% co 5 poziomów doświadczenia (zaokrąglone w górę).",
+	"hero.highlands-town.f_gestalt.specialty.description": "Zwiększa szybkość Osiłków i Berserkerów o 1 oraz ich atak i obronę o 20% co 3 poziomy doświadczenia (zaokrąglone w górę).",
+	"hero.highlands-town.h_craighill.specialty.description": "Zwiększa szybkość Gladiatorów i Ognistych gladiatorów o 1 oraz ich atak i obronę o 20% co 5 poziomów doświadczenia (zaokrąglone w górę).",
+	"hero.highlands-town.11bulwarkSylphine.specialty.description": "Zwiększa szybkość i liczbę użyć zaklęć sprzymierzonych Śnieżnych wiedźm i Lodowych czarodziejek o 1 oraz ich atak i obronę o 20% co 6 poziomów doświadczenia (zaokrąglone w górę).",
+	"hero.highlands-town.o_melisa.specialty.description": "Sojusznicze oddziały oddają jako obrażenia od ognia 10% obrażeń otrzymanych w zwarciu.",
+	"hero.tears-of-ashan.toa-cathedral-town.01cordelia.specialty.description": "Sojusznicze oddziały oddają jako obrażenia od ognia 10% obrażeń otrzymanych w zwarciu.",
+	"hero.tears-of-ashan.toa-cathedral-town.05elisabeth.specialty.description": "Oprawcy i Kaci zyskują Zemstę."
+}

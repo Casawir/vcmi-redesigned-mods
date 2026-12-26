@@ -1,0 +1,14 @@
+{
+	// the Ruins had the most army strength per gold after a month of all towns
+	"ruins-town:ruins": {
+		"town": {
+			"buildings": {
+				"dwellingLvl6": { "cost": { "gold": 6000 } },
+				"dwellingLvl7": { "cost": { "gold": 15000, "mercury": 10 } },
+				"dwellingUpLvl4": { "cost": { "gold": 3000 } },
+				"dwellingUpLvl5": { "cost": { "gold": 3000 } },
+				"dwellingUpLvl6": { "cost": { "gold": 6000 } }
+			}
+		}
+	}
+}

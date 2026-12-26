@@ -39,6 +39,24 @@ z neutralnymi potworami. Skopiuj katalog `weaker-attack` do katalogu `Mods` gry 
 w launcherze przed rozpoczęciem nowej gry. Zapis gry rozpoczętej bez niego nie wczyta się, gdy mod
 jest włączony.
 
+## Balans nowych miast
+
+`balans-nowych-miast` zmienia mody Highlands Town (Gród Run), Ruins i Cathedral, nie ruszając ich
+plików. Wymaga tych trzech modów i `nowe-umiejetnosci`. Skopiuj katalog do `Mods` gry i włącz go razem
+z nimi przed rozpoczęciem nowej gry.
+
+- Runy: szału +30% zamiast +50%, eteryczności +30% / +40% obrony zamiast +80% / +100%, smoczej postaci
+  +50% ataku i +30% obrony zamiast +100%, szybkości na mistrzowskim jedna tura. Te cztery kamienie mają
+  jedno użycie.
+- Amazonki i Walkirie błogosławią tylko siebie.
+- Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
+- Ruiny: droższe siedliska, działające miny Łowców, Dziki wendigo obniża obronę o 35% zamiast rzucać
+  Szał, który nie działał, a Unik pochodzi z `nowe-umiejetnosci`.
+- Dowódcy: Kamienna skóra w Grodzie Run, Spowolnienie i Przyspieszenie w Ruinach, a w Katedrze nowy
+  dowódca (Spowiednik) zamiast zwykłego oddziału.
+- Melisa i Cordelia dają 10% Tarczy ognia, Zemsta Elisabeth dotyczy tylko Oprawców i Katów.
+- Opancerzone działo kosztuje 3000 zamiast 6000.
+
 ## Flankowanie i atak w plecy
 
 To zmiana silnika, a nie mod. Trzeba zbudować samemu forka

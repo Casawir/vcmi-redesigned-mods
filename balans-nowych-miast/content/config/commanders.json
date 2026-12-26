@@ -1,0 +1,70 @@
+{
+	"highlands-town:bcommander": {
+		"abilities": {
+			"canCast": { "subtype": "stoneSkin" }
+		}
+	},
+	"ruins-town:rn_creature_cm3": {
+		"abilities": {
+			"canCast": { "type": "SPELLCASTER", "subtype": "slow", "val": 1 }
+		}
+	},
+	"ruins-town:rn_creature_cm3_up": {
+		"damage": { "min": 6 },
+		"abilities": {
+			"trapper": null,
+			"canCast": { "type": "SPELLCASTER", "subtype": "haste", "val": 1 }
+		}
+	},
+	// the Cathedral used its level 3 unit as commander; this one has the numbers of the other commanders
+	"cathedralCommander": {
+		"name": {
+			"singular": "Confessor",
+			"plural": "Confessors"
+		},
+		"level": 0,
+		"special": true,
+		"faction": "tears-of-ashan.toa-cathedral-town:cathedralTOA",
+		"attack": 5,
+		"defense": 5,
+		"damage": { "min": 6, "max": 12 },
+		"hitPoints": 40,
+		"shots": 24,
+		"speed": 4,
+		"growth": 9,
+		"aiValue": 156,
+		"fightValue": 130,
+		"cost": { "gold": 140 },
+		"doubleWide": false,
+		"abilities": {
+			"magicResistance": { "type": "SPELL_DAMAGE_REDUCTION", "subtype": "any", "val": 5 },
+			"castsAmount": { "type": "CASTS", "val": 1 },
+			"enchant": { "type": "CREATURE_ENCHANT_POWER", "val": 1 },
+			"spellpower": { "type": "CREATURE_SPELL_POWER", "val": 100 },
+			"canCast": { "type": "SPELLCASTER", "subtype": "bless", "val": 1 }
+		},
+		// pictures and sounds of the Undead Slayer from toa-cathedral-town
+		"graphics": {
+			"animation": "creatures/cathedral/battle/lvl3Up.def",
+			"map": "creatures/cathedral/map/lvl3Up.def",
+			"iconSmall": "creatures/cathedral/iconsSmall/lvl3Up.png",
+			"iconLarge": "creatures/cathedral/iconsBig/lvl3Up.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": { "walk": 1.0, "idle": 10.0, "attack": 1.0 },
+			"missile": {
+				"projectile": "PLCBOWX.DEF",
+				"attackClimaxFrame": 7,
+				"offset": { "upperX": 38, "upperY": -65, "middleX": 36, "middleY": -59, "lowerX": 21, "lowerY": -50 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90, 0, 0, 0 ]
+			}
+		},
+		"sound": {
+			"attack": "HCRSATTK.wav",
+			"defend": "HCRSDFND.wav",
+			"killed": "HCRSKILL.wav",
+			"move": "HCRSMOVE.wav",
+			"shoot": "HCRSSHOT.wav",
+			"wince": "HCRSWNCE.wav"
+		}
+	}
+}

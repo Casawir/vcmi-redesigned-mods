@@ -1,0 +1,8 @@
+{
+	"tears-of-ashan.toa-cathedral-town:chaplainClass": {
+		"commander": "cathedralCommander"
+	},
+	"tears-of-ashan.toa-cathedral-town:inquisitorClass": {
+		"commander": "cathedralCommander"
+	}
+}

@@ -1,0 +1,56 @@
+{
+	"highlands-town:runeBas04": {
+		"levels": {
+			"expert": {
+				"description": "{Expert Rune of Swift}\n\nThe chosen friendly unit makes one more attack this turn.",
+				"effects": { "extraAttacks": { "turns": 1 } }
+			}
+		}
+	},
+	"highlands-town:runeBas05": {
+		"levels": {
+			"none": { "description": "{Rune of Rage}\n\nIncreases the damage of the chosen friendly unit by 30% for two turns.\nCasting it requires {Advanced Runes}." },
+			"basic": { "description": "{Basic Rune of Rage}\n\nIncreases the damage of the chosen friendly unit by 30% for two turns.\nCasting it requires {Advanced Runes}." },
+			"advanced": {
+				"description": "{Advanced Rune of Rage}\n\nIncreases the damage of the chosen friendly unit by 30% for two turns.",
+				"effects": { "damageBoost": { "val": 30 } }
+			},
+			"expert": {
+				"description": "{Expert Rune of Rage}\n\nIncreases the damage of the chosen friendly unit by 30% for three turns.",
+				"effects": { "damageBoost": { "val": 30 } }
+			}
+		}
+	},
+	"highlands-town:runeBas06": {
+		"levels": {
+			"advanced": {
+				"description": "{Advanced Rune of Etherealness}\n\nIncreases the defense of the chosen friendly unit by 30% this turn.",
+				"effects": { "boostDefense": { "val": 30 } }
+			},
+			"expert": {
+				"description": "{Expert Rune of Etherealness}\n\nIncreases the defense of the chosen friendly unit by 40% for two turns.",
+				"effects": { "boostDefense": { "val": 40 } }
+			}
+		}
+	},
+	"highlands-town:runeBas07": {
+		"levels": {
+			"none": { "description": "{Rune of Dragonform}\n\nFor one turn the chosen friendly unit gets 50% more attack and 30% more defense and takes no spell damage.\nCasting it requires {Advanced Runes}." },
+			"basic": { "description": "{Basic Rune of Dragonform}\n\nFor one turn the chosen friendly unit gets 50% more attack and 30% more defense and takes no spell damage.\nCasting it requires {Advanced Runes}." },
+			"advanced": {
+				"description": "{Advanced Rune of Dragonform}\n\nFor one turn the chosen friendly unit gets 50% more attack and 30% more defense and takes no spell damage.",
+				"effects": {
+					"boostAttack": { "val": 50 },
+					"boostDefense": { "val": 30 }
+				}
+			},
+			"expert": {
+				"description": "{Expert Rune of Dragonform}\n\nFor two turns the chosen friendly unit gets 50% more attack and 30% more defense and takes no spell damage.",
+				"effects": {
+					"boostAttack": { "val": 50 },
+					"boostDefense": { "val": 30 }
+				}
+			}
+		}
+	}
+}
