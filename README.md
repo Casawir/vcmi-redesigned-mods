@@ -1,4 +1,4 @@
-# Alternatywne ulepszenia dla siedmiu zamków (VCMI 1.8)
+# Alternatywne ulepszenia dla dziesięciu zamków (VCMI 1.8)
 
 `gen.py` tworzy mody z drugim ulepszeniem jednostek:
 
@@ -10,24 +10,36 @@
 | `alt-courtyard` | Dwór | 6 |
 | `alt-preserve` | Rezerwat | 7 |
 | `alt-forge` | Kuźnia | 6 |
+| `alt-highlands` | Gród Run | 8 |
+| `alt-ruins` | Ruiny | 6 |
+| `alt-cathedral` | Katedra | 7 |
 
-Dwór i Kuźnia mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
+Dwór, Kuźnia i Ruiny mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
 
 Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
 
-Grafik w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim komputerze.
+Grafik z gry i modów w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim
+komputerze. Jednostkom Grodu Run, Ruin i Katedry dodaje też nowy element (rogi, skrzydła, płomienie):
+kod jest w `altart`, a części pochodzą z pliku `H3sprite.lod` Twojej gry, z modów i z jednego zdjęcia
+na licencji CC0 (`altart/axe.txt`).
 
 ## Wymagania
 
 - VCMI 1.8; skrypty szukają modów w `~/.var/app/eu.vcmi.VCMI/data/vcmi/Mods`
 - mody HotA, Tears of Ashan, Asylum Town (z New Terrains: Stardust), Abyss Town, Courtyard,
   Preserve i Forge w wydaniach dla 1.8 (w Preserve podmod Forest Reborn)
+- mody Highlands Town i Ruins oraz włączony w Tears of Ashan podmod Cathedral
 - Tears of Ashan w 1.8 wymaga w HotA wyłączonego menu głównego i włączonych ikon premii Cove
 - Python 3 z biblioteką Pillow
 
 ## Instalacja
 
     python3 -I gen.py
+
+Trwa to kilka minut.
+
+Inny katalog `Mods` wskazuje zmienna `VCMI_MODS`. Obok niego musi być katalog `Data` z plikiem
+`H3sprite.lod`.
 
 Potem włącz te mody w launcherze. Ponowne uruchomienie kasuje je i tworzy od nowa.
 
@@ -66,14 +78,15 @@ Gałąź `main` silnika ma też atak okazyjny i dwie odporności, które `gen.py
 alternatywnych jednostek:
 
 - nieuchwytność (bez ataku okazyjnego): Tancerka jadu, Karmazynowa Modliszka, Wilk stadny,
-  Szponiasta ornia, Wysysacz krwi, Sabotażysta
+  Szponiasta ornia, Wysysacz krwi, Sabotażysta, Sokół nocny, Jadowity kuroliszek
 - czujność (bez premii za atak w plecy i flankowanie): Pawężnik niezłomny, Krab rafowy, Krwawa
-  ośmiornica, Żelazny Homunkul, Pancernik bastionowy, Automat strażniczy
+  ośmiornica, Żelazny Homunkul, Pancernik bastionowy, Automat strażniczy, Huskarl, Omszały kolos,
+  Rycerz pokutny
 
 ## Balans
 
 - `balance.py` porównuje w symulacji walk każde nowe ulepszenie ze standardowym.
-- `towns.py` porównuje armie siedemnastu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
+- `towns.py` porównuje armie dwudziestu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
 
 To uproszczony model, więc wyniki nie zastępują rozegrania partii.
 

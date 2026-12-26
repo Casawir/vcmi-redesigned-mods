@@ -1,0 +1,4 @@
+axe.png: cut out of a photograph of a double-bladed processional axe, The Metropolitan Museum of Art, 36.25.1844.
+
+Source:  https://commons.wikimedia.org/wiki/File:Double-bladed_Processional_Axe_MET_36.25.1844_003jan2015.jpg
+Licence: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/

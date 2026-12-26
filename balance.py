@@ -31,7 +31,11 @@ BOOSTED = {"halflingSharpshooter": 1.10, "bastionArmadillo": 1.10, "duneDevourer
            # Six alternates on seven levels (Courtyard, Forge): three of them, a little higher.
            "heartPiercer": 1.10, "flameSalamander": 1.10, "duskJabberwock": 1.10,
            "gnomeSlinger": 1.09, "packWolf": 1.09, "hunterMantis": 1.09, "emeraldDragon": 1.09,
-           "forgeSniper": 1.10, "siegeBombardier": 1.10, "assaultKnight": 1.10}
+           "forgeSniper": 1.10, "siegeBombardier": 1.10, "assaultKnight": 1.10,
+           "runeAxeman": 1.10, "whaler": 1.10, "nightFalcon": 1.10, "arenaChampion": 1.10,
+           "tribalWarrior": 1.10, "venomCockatrice": 1.10, "ravenousWendigo": 1.10,
+           "flagellant": 1.09, "tormentor": 1.09, "hereticHunter": 1.09,
+           "threeHeadedChimera": 1.09}
 BAND = 0.04  # how far from its target a unit may sit before the report flags it
 RESOURCES = "wood mercury ore sulfur crystal gems gold".split()
 SLACK = 0.015  # the tuning loop leaves units this close to their target alone
@@ -86,6 +90,28 @@ FACTION_UTILITY = {
     "forge": {
         "slayer": 1.02,
         "special": 1.04,  # its spell also slows the target
+    },
+    "highlands": {
+        "castsBless": 1.06,  # blesses the whole army
+        "thunderOnAttack": 1.04,  # ice bolt one attack in five
+        "castLiquidFlame": 1.08,  # leaves burning hexes behind
+    },
+    "ruins": {
+        "petrify": 1.08,  # the target may lose its turn
+        "slow": 1.05,  # grapples and halves the speed
+        "trapper": 1.05,  # land mines before the battle
+        "frenzy": 1.03,
+        "earthquake": 1.03,  # walls only
+    },
+    "cathedralTOA": {
+        "hatesDemonic": 1.04,  # Inferno is one opponent in ten
+        "hatesUndead": 1.04,
+        "castsBlind": 1.06,  # weakness and slow are simulated, these are not
+        "castsConfusion": 1.02,
+        "castsCurse": 1.02,
+        "castsDisruptingRay": 1.02,
+        "castsMisfortune": 1.01,
+        "castsSorrow": 1.01,
     },
 }
 
@@ -261,6 +287,12 @@ def hit(a, d, ranged, factor=1.0, moved=0):
     u = a.unit
     damage = a.pool / a.hp * (u["damage"]["min"] + u["damage"]["max"]) / 2
     attack = u["attack"] - a.weak
+    if not ranged:  # permanent Bloodlust: +3 basic, +6 above it
+        attack += sum(3 if x.get("val") == 1 else 6
+                      for x in a.abilities.get("BATTLE_EVENT_TRIGGER", ())
+                      if x.get("subtype") == "enchanted"
+                      and x.get("addInfo", {}).get("spell") == "bloodlust")
+    attack *= 1 - d.val("ENEMY_ATTACK_REDUCTION") / 100
     defense = d.unit["defense"] * (1 - a.val("ENEMY_DEFENCE_REDUCTION") / 100)
     # As in the engine: attack bonuses add up, reductions multiply one after another.
     bonus = min(0.05 * max(attack - defense, 0), 3.0)
