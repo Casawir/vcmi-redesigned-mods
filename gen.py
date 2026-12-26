@@ -396,7 +396,7 @@ ALTS = {
         dict(id="ravenousWendigo", level=6, base="rn_creature_lvl6", up="rn_creature_lvl6_up",
              en=("Ravenous Wendigo", "Ravenous Wendigos"),
              pl=("Nienasycony wendigo", "Nienasycone wendigo"),
-             set=dict(hitPoints=95, attack=18, defense=11), drop=["frenzy"],
+             set=dict(hitPoints=100, attack=18, defense=11), drop=["frenzy"],
              add={"drainsLife": life_drain(50)}),
         dict(id="mossColossus", level=7, base="rn_creature_lvl7", up="rn_creature_lvl7_up",
              en=("Mossy Colossus", "Mossy Colossi"), pl=("Omszały kolos", "Omszałe kolosy"),
