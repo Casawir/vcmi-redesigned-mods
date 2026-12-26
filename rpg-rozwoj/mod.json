@@ -2,7 +2,7 @@
 	"name": "RPG growth of heroes",
 	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. From level 15 a hero gains a specialization every 5 levels. In battle every hero can strike an enemy unit and might heroes give orders.",
 	"author": "local",
-	"version": "1.6.0",
+	"version": "1.7.0",
 	"modType": "Mechanics",
 	"compatibility": {
 		"min": "1.8.0"
@@ -27,7 +27,7 @@
 					"order": 1,
 					"requires": {
 						"skills": {
-							"core:leadership": 3
+							"core:leadership": 2
 						}
 					},
 					"bonuses": {
@@ -58,7 +58,7 @@
 					"bonuses": {
 						"melee": {
 							"type": "PERCENTAGE_DAMAGE_BOOST",
-							"val": 10,
+							"val": 20,
 							"valueType": "BASE_NUMBER",
 							"subtype": "damageTypeMelee"
 						}
@@ -77,10 +77,11 @@
 						}
 					},
 					"bonuses": {
-						"range": {
-							"type": "NO_DISTANCE_PENALTY",
-							"val": 0,
-							"valueType": "BASE_NUMBER"
+						"shots": {
+							"type": "PERCENTAGE_DAMAGE_BOOST",
+							"val": 20,
+							"valueType": "BASE_NUMBER",
+							"subtype": "damageTypeRanged"
 						}
 					},
 					"image": "rpgSpec/hunter",
@@ -100,7 +101,7 @@
 					"bonuses": {
 						"health": {
 							"type": "STACK_HEALTH",
-							"val": 10,
+							"val": 15,
 							"valueType": "PERCENT_TO_BASE"
 						}
 					},
@@ -122,6 +123,11 @@
 							"type": "ADDITIONAL_RETALIATION",
 							"val": 1,
 							"valueType": "BASE_NUMBER"
+						},
+						"health": {
+							"type": "STACK_HEALTH",
+							"val": 5,
+							"valueType": "PERCENT_TO_BASE"
 						}
 					},
 					"image": "rpgSpec/unyielding",
@@ -160,7 +166,7 @@
 					"bonuses": {
 						"flank": {
 							"type": "FLANKING_DAMAGE_PERCENTAGE",
-							"val": 50,
+							"val": 100,
 							"valueType": "BASE_NUMBER"
 						}
 					},
@@ -252,7 +258,7 @@
 					"bonuses": {
 						"damage": {
 							"type": "SPELL_DAMAGE",
-							"val": 15,
+							"val": 30,
 							"valueType": "BASE_NUMBER",
 							"subtype": "any"
 						}
@@ -282,7 +288,7 @@
 					"bonuses": {
 						"echo": {
 							"type": "SPELL_ECHO_CHANCE",
-							"val": 30,
+							"val": 50,
 							"valueType": "BASE_NUMBER"
 						}
 					},
@@ -334,7 +340,7 @@
 					"bonuses": {
 						"focus": {
 							"type": "SPELL_FOCUS_DAMAGE",
-							"val": 30,
+							"val": 50,
 							"valueType": "BASE_NUMBER"
 						}
 					},
@@ -423,7 +429,7 @@
 						"move": {
 							"type": "MOVEMENT",
 							"subtype": "heroMovementLand",
-							"val": 15,
+							"val": 20,
 							"valueType": "PERCENT_TO_BASE"
 						}
 					},
