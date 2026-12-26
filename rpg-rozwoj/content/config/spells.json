@@ -1,0 +1,25 @@
+{
+	// the descriptions promise these amounts, while the spell's own config gives 25 and 30
+	"new-old-spells-plus:vampirism" : {
+		"levels" : {
+			"advanced" : {
+				"battleEffects" : {
+					"timed" : {
+						"bonus" : {
+							"lifeDrain" : { "val" : 35 }
+						}
+					}
+				}
+			},
+			"expert" : {
+				"battleEffects" : {
+					"timed" : {
+						"bonus" : {
+							"lifeDrain" : { "val" : 50 }
+						}
+					}
+				}
+			}
+		}
+	}
+}
