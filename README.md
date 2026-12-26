@@ -81,8 +81,7 @@ rozpoczęciem nowej gry.
   dodają obronę tak, jak mówi ich opis.
 - Amazonki i Walkirie błogosławią tylko siebie.
 - Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
-- Ruiny: droższe siedliska, Dziki wendigo obniża obronę o 35% zamiast rzucać Szał, a Unik pochodzi
-  z `nowe-umiejetnosci`.
+- Ruiny: droższe siedliska, a Unik pochodzi z `nowe-umiejetnosci`.
 - Dowódcy: Kamienna skóra w Grodzie Run, Spowolnienie i Przyspieszenie w Ruinach, a w Katedrze nowy
   dowódca (Spowiednik) zamiast zwykłego oddziału.
 - Melisa i Cordelia dają 10% Tarczy ognia, Zemsta Elisabeth dotyczy tylko Oprawców i Katów.

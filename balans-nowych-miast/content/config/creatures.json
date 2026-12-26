@@ -15,12 +15,5 @@
 				"description": "{Bless}\nBlesses itself every 3 rounds."
 			}
 		}
-	},
-	// 35% defence reduction in place of the Frenzy the town mod gives it
-	"ruins-town.04modern:rn_creature_lvl6_up": {
-		"abilities": {
-			"frenzy": null,
-			"enemyDefenceReduction": { "val": 35 }
-		}
 	}
 }

@@ -100,8 +100,7 @@ FACTION_UTILITY = {
         "petrify": 1.08,  # the target may lose its turn
         "slow": 1.05,  # grapples and halves the speed
         "trapper": 1.05,  # land mines before the battle
-        "frenzy": 1.03,
-        "earthquake": 1.03,  # walls only
+        "wallCrasher": 1.06,  # walls only, at the start of a siege and after each attack
     },
     "cathedralTOA": {
         "hatesDemonic": 1.04,  # Inferno is one opponent in ten
@@ -292,6 +291,12 @@ def hit(a, d, ranged, factor=1.0, moved=0):
                       for x in a.abilities.get("BATTLE_EVENT_TRIGGER", ())
                       if x.get("subtype") == "enchanted"
                       and x.get("addInfo", {}).get("spell") == "bloodlust")
+    # Frenzy before the unit's own hit: its defence is added to the attack. The spell ends with that hit, so the
+    # enemy always meets the full defence.
+    attack += sum(x.get("val", 0) / 100 * u["defense"]
+                  for x in a.abilities.get("BATTLE_EVENT_TRIGGER", ())
+                  if x.get("subtype") == "rn_selfBuffBeforeAttack"
+                  and x.get("addInfo", {}).get("spell") == "frenzy")
     attack *= 1 - d.val("ENEMY_ATTACK_REDUCTION") / 100
     defense = d.unit["defense"] * (1 - a.val("ENEMY_DEFENCE_REDUCTION") / 100)
     # As in the engine: attack bonuses add up, reductions multiply one after another.
