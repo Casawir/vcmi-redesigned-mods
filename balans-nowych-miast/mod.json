@@ -1,8 +1,8 @@
 {
 	"name": "Balance of the new towns",
-	"description": "Balance changes for Highlands, Ruins and the Cathedral, and one rune system for both rune towns: Highlands and the HotA Bulwark get the passive Runes and the rune spells of Runelore, two more runes among them, all paid with resources instead of mana; the rune stones are gone. Also self-only Bless for Amazons and Valkyries, level with other towns unit specialists, dearer Ruins dwellings, new commander stats and spells, one Evasion skill, two Cathedral hero specialties narrowed and a cheaper Armored Cannon.",
+	"description": "Balance changes for Highlands, Ruins and the Cathedral, and one rune system for both rune towns: Highlands and the HotA Bulwark get the passive Runes and the rune spells of Runelore, two more runes among them, all paid with resources instead of mana; the rune stones are gone. Also self-only Bless for Amazons and Valkyries, level with other towns unit specialists, dearer Ruins dwellings, Impaling Stakes that add 1 Wendigo instead of 2, weaker Cathedral blessings with more Adepts, new commander stats and spells, one Evasion skill, two Cathedral hero specialties narrowed and a cheaper Armored Cannon.",
 	"author": "local",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"modType": "Mechanics",
 	"compatibility": {
 		"min": "1.8.0"
@@ -52,7 +52,7 @@
 	],
 	"polish": {
 		"name": "Balans nowych miast",
-		"description": "Poprawki balansu Grodu Run, Ruin i Katedry oraz jeden system run dla obu miast runicznych: Gród Run i Warownia z HotA mają runy pasywne i zaklęcia Znajomości run, w tym dwie nowe runy, płatne surowcami zamiast maną; kamienie runiczne znikają. Do tego Amazonki i Walkirie błogosławią tylko siebie, specjaliści od jednostek na równi z innymi zamkami, droższe siedliska Ruin, nowe statystyki i czary dowódców, jeden Unik, węższe specjalności dwojga bohaterów Katedry i tańsze Opancerzone działo.",
+		"description": "Poprawki balansu Grodu Run, Ruin i Katedry oraz jeden system run dla obu miast runicznych: Gród Run i Warownia z HotA mają runy pasywne i zaklęcia Znajomości run, w tym dwie nowe runy, płatne surowcami zamiast maną; kamienie runiczne znikają. Do tego Amazonki i Walkirie błogosławią tylko siebie, specjaliści od jednostek na równi z innymi zamkami, droższe siedliska Ruin, Zaostrzone pale dające 1 Wendigo zamiast 2, słabsze błogosławieństwa Katedry przy większym przyroście Adeptów, nowe statystyki i czary dowódców, jeden Unik, węższe specjalności dwojga bohaterów Katedry i tańsze Opancerzone działo.",
 		"translations": [
 			"translation/polish.json"
 		]

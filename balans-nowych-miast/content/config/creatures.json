@@ -17,5 +17,47 @@
 				"description": "{Bless}\nBlesses itself every 3 rounds."
 			}
 		}
+	},
+	// the blessings of the whole army are cut to the basic level, one unit at a time;
+	// the Acolyte too, so that upgrading it does not weaken its Prayer
+	"tears-of-ashan.toa-cathedral-town:acolyteAU": {
+		"abilities": {
+			"castPrayer": {
+				"val": 1,
+				"description": "{Spellcaster}\nCan cast Basic Prayer (3 Power)."
+			}
+		}
+	},
+	"tears-of-ashan.toa-cathedral-town:adeptAU": {
+		"growth": 3,
+		"abilities": {
+			"castPrayer": {
+				"val": 1,
+				"description": "{Spellcaster}\nCan cast Basic Prayer (3 Power)."
+			}
+		}
+	},
+	"tears-of-ashan.toa-cathedral-town:darkPaladinAU": {
+		"abilities": {
+			"castBless": {
+				"val": 1,
+				"description": "{Spellcaster}\nCan cast Basic Divine Strength (6 Power)."
+			}
+		}
+	},
+	"tears-of-ashan.toa-cathedral-town:darkTemplarAU": {
+		"abilities": {
+			"castBless": {
+				"val": 1,
+				"description": "{Spellcaster}\nCan cast Basic Divine Strength (6 Power)."
+			}
+		}
+	},
+	// Impaling Stakes add 1 Wendigo a week instead of 2
+	"ruins-town.04modern:rn_creature_lvl6": {
+		"horde": 1
+	},
+	"ruins-town.04modern:rn_creature_lvl6_up": {
+		"horde": 1
 	}
 }

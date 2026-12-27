@@ -4,7 +4,7 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"wood": 2
+					"wood": 4
 				}
 			}
 		}
@@ -13,7 +13,7 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"mercury": 1
+					"mercury": 2
 				}
 			}
 		}
@@ -22,7 +22,7 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"sulfur": 1
+					"sulfur": 2
 				}
 			}
 		}
@@ -31,7 +31,7 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"ore": 3
+					"ore": 6
 				},
 				"battleEffects": {
 					"attackBonus": {
@@ -52,8 +52,8 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"sulfur": 1,
-					"wood": 1
+					"sulfur": 2,
+					"wood": 2
 				}
 			}
 		}
@@ -62,8 +62,8 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"mercury": 1,
-					"ore": 1
+					"mercury": 2,
+					"ore": 2
 				}
 			}
 		}
@@ -72,8 +72,8 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"crystal": 1,
-					"wood": 2
+					"crystal": 2,
+					"wood": 4
 				}
 			}
 		}
@@ -82,7 +82,7 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"sulfur": 2
+					"sulfur": 4
 				}
 			}
 		}
@@ -91,10 +91,10 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"mercury": 2,
-					"sulfur": 2,
-					"crystal": 1,
-					"gems": 1
+					"mercury": 4,
+					"sulfur": 4,
+					"crystal": 2,
+					"gems": 2
 				},
 				"battleEffects": {
 					"dragonBonus": {
@@ -112,8 +112,8 @@
 		"levels": {
 			"base": {
 				"resourceCost": {
-					"crystal": 3,
-					"gems": 3
+					"crystal": 6,
+					"gems": 6
 				}
 			},
 			"none": {

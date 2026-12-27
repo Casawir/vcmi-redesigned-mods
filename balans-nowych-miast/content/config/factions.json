@@ -3,6 +3,12 @@
 	"ruins-town.04modern:ruins": {
 		"town": {
 			"buildings": {
+				"hordeLvl6": {
+					"description": "The Impaling Stakes increase Wendigo production by 1 per week."
+				},
+				"hordeUpLvl6": {
+					"description": "The Impaling Stakes increase Feral Wendigo production by 1 per week."
+				},
 				"dwellingLvl6": {
 					"cost": {
 						"gold": 6000

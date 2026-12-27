@@ -110,5 +110,11 @@
 	"building.highlands-town.04modern.highlands.special3.description": "Twoje oddziały zaczynają bitwę z 1 poziomem run więcej, w granicach Runoznawstwa bohatera.",
 	"building.highlands-town.04modern.highlands.special4.description": "Twoje oddziały zaczynają bitwę z 1 poziomem run więcej, w granicach Runoznawstwa bohatera.",
 	"building.highlands-town.04modern.highlands.special5.description": "Twoje oddziały zaczynają bitwę z 1 poziomem run więcej, w granicach Runoznawstwa bohatera. Odwiedzający bohater dostaje +1 do obrony.",
-	"building.hota.bulwark.bulwark.special3.description": "Ołtarz run daje twoim oddziałom 1 poziom run na początku bitwy. Bohater broniący tego miasta, który ma księgę czarów, może rzucać wszystkie mistrzowskie runy, także bez Znajomości run."
+	"building.hota.bulwark.bulwark.special3.description": "Ołtarz run daje twoim oddziałom 1 poziom run na początku bitwy. Bohater broniący tego miasta, który ma księgę czarów, może rzucać wszystkie mistrzowskie runy, także bez Znajomości run.",
+	"creatures.tears-of-ashan.toa-cathedral-town.acolyteAU.bonus.castPrayer": "{Czarodziej}\nMoże rzucać podstawową Modlitwę (moc 3).",
+	"creatures.tears-of-ashan.toa-cathedral-town.adeptAU.bonus.castPrayer": "{Czarodziej}\nMoże rzucać podstawową Modlitwę (moc 3).",
+	"creatures.tears-of-ashan.toa-cathedral-town.darkPaladinAU.bonus.castBless": "{Czarodziej}\nMoże rzucać podstawową Boską siłę (moc 6).",
+	"creatures.tears-of-ashan.toa-cathedral-town.darkTemplarAU.bonus.castBless": "{Czarodziej}\nMoże rzucać podstawową Boską siłę (moc 6).",
+	"building.ruins-town.04modern.ruins.hordeLvl6.description": "Zaostrzone pale zwiększają tygodniowy przyrost Wendigo o 1.",
+	"building.ruins-town.04modern.ruins.hordeUpLvl6.description": "Zaostrzone pale zwiększają tygodniowy przyrost Dzikich wendigo o 1."
 }

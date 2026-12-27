@@ -40,8 +40,8 @@
 				"range": "0",
 				"power": 20,
 				"resourceCost": {
-					"wood": 1,
-					"ore": 1
+					"wood": 2,
+					"ore": 2
 				},
 				"targetModifier": {
 					"smart": true
@@ -124,8 +124,8 @@
 				"range": "0",
 				"power": 0,
 				"resourceCost": {
-					"crystal": 1,
-					"gems": 1
+					"crystal": 2,
+					"gems": 2
 				},
 				"targetModifier": {
 					"smart": true
