@@ -1,0 +1,60 @@
+{
+	"name": "Polish texts for other mods",
+	"description": "Polish names and descriptions that the installed mods lack. In a game in another language it changes nothing.",
+	"author": "local",
+	"version": "1.0.0",
+	"modType": "Other",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"softDepends": [
+		"abyss-town",
+		"an-expansion.heroes.gold.hpp-halls-compat.bulwark",
+		"asylum-town",
+		"asylum-town.hotagamebalance",
+		"asylum-town.legacy108",
+		"courtyard",
+		"forge",
+		"highlands-town.04modern",
+		"highlands-town.04modern.bulwarkcompat",
+		"highlands-town.04modern.hotagamebalance",
+		"hirki-plus-patch.artifacts.golden goose",
+		"hirki-plus-patch.towns.gold specialist halls",
+		"hota",
+		"hota.cove.bonuses icons",
+		"hota.gamebalance.objects",
+		"hota.maps.famousmaps",
+		"hota.maps.officialcampaigns",
+		"hota.maps.officialmaps",
+		"hota.textpolishing",
+		"kartenarchiv",
+		"market-of-time",
+		"mighty-heroes-iii",
+		"newtown-terrains",
+		"polish-translation",
+		"preserve-town",
+		"preserve-town.modern",
+		"reworked-commanders",
+		"ruins-town",
+		"ruins-town.04modern",
+		"ruins-town.04modern.hota",
+		"ruins-town.04modern.hotagamebalance",
+		"ruins-town.04modern.legacy",
+		"tears-of-ashan",
+		"vcmi-extras",
+		"vcmi-extras.extendedlobby",
+		"wake-of-gods",
+		"wake-of-gods.commanders",
+		"wog-commanders"
+	],
+	"conflicts": [
+		"polish-extra"
+	],
+	"polish": {
+		"name": "Polskie teksty do innych modów",
+		"description": "Polskie nazwy i opisy, których brakuje w zainstalowanych modach. W grze w innym języku nic nie zmienia.",
+		"translations": [
+			"translation/polish.json"
+		]
+	}
+}

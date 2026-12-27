@@ -1,7 +1,9 @@
 __pycache__/
 # commander pictures and sounds gen.py makes from other mods
-balans-nowych-miast/content/sprites/balans/
-balans-nowych-miast/content/sounds/balans/
+antagarich-reforged/mods/new-towns-balance/content/sprites/balans/
+antagarich-reforged/mods/new-towns-balance/content/sounds/balans/
+# second upgrades built by gen.py
+antagarich-reforged/mods/alt-*/
 # icons built from game files by ikony/build.py
-nowe-umiejetnosci/content/Sprites/
-rpg-rozwoj/content/Sprites/
+antagarich-reforged/mods/new-skills/content/Sprites/
+antagarich-reforged/mods/hero-growth/content/Sprites/

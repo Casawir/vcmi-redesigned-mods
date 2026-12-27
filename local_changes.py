@@ -3,13 +3,18 @@
     python3 -I local_changes.py MODS
 
 MODS is the game's Mods directory. A mod that is not installed is skipped. Running it again changes nothing.
+The texts of our own mod, antagarich-reforged, are in its submods and not here.
 - Polish texts from polskie/pliki, and their entry in the mod.json,
 - Polish names and descriptions from polskie/nazwy.json,
 - hota: the Community Expansion depends on Cove,
-- tears-of-ashan: the chances of the guards of the temple of Uriel, and no adventure map sounds of its own.
+- tears-of-ashan: the chances of the guards of the temple of Uriel, and no adventure map sounds of its own,
+- wog-commanders: the commanders of Wake of Gods as a mod of their own, made from wake-of-gods.zip, because Tears of
+  Ashan does not work with Wake of Gods. The archive is in the directory gen.py reads (VCMI_ART_SOURCES).
 """
 import json
+import os
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -18,6 +23,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from apply_updates import REMOVED_SOUNDS, read_json, rewrite_zip, write_json  # noqa: E402
 
+SOURCES = Path(os.environ.get("VCMI_ART_SOURCES") or Path.home() / ".cache/vcmi-mods-sources")
+# later versions have a config/commanders.json, which would replace the game's own file
+WOG = "https://github.com/vcmi-mods/wake-of-gods/archive/5b852110a7e1c4c988e82c7c7db51f853e7e1889.zip"
 URIEL = ("tears-of-ashan/mods/toa-boss-encounters/content.zip", "config/banks/urielBossBank.json")
 
 
@@ -88,6 +96,31 @@ def drop_sounds(mods):
             rewrite_zip(path, drop=present)
 
 
+def make_commanders(mods):
+    target = mods / "wog-commanders"
+    if target.exists():
+        return
+    archive = SOURCES / "wake-of-gods.zip"
+    if not archive.exists():
+        print(f"  no commanders: wog-commanders is made from {archive}, download {WOG}")
+        return
+    with tempfile.TemporaryDirectory(dir=mods.resolve().parent) as folder, zipfile.ZipFile(archive) as z:
+        inside = [name for name in z.namelist() if name.split("/")[1:3] == ["Mods", "Commanders"]]
+        z.extractall(folder, inside)
+        built = Path(folder, inside[0].split("/")[0], "Mods/Commanders")
+        for path in built.rglob("*.json"):
+            text = path.read_bytes()
+            path.write_bytes(text.replace(b'"wake-of-gods.commanders:', b'"wog-commanders:'))
+        info = read_json(built / "mod.json")
+        info["name"] = "Commanders (standalone)"
+        info["description"] = "Commanders from WoG, without the rest of the WoG mod."
+        info["polish"].update(name="Dowódcy (bez WoG)", description="Dowódcy z WoG bez reszty moda.")
+        info["softDepends"].remove("wake-of-gods.artifacts")
+        info["conflicts"] = ["wake-of-gods"]
+        write_json(built / "mod.json", info)
+        built.rename(target)
+
+
 def main():
     if len(sys.argv) != 2 or not (mods := Path(sys.argv[1])).is_dir():
         sys.exit(__doc__)
@@ -96,6 +129,7 @@ def main():
     need_cove(mods)
     fix_temple_chances(mods)
     drop_sounds(mods)
+    make_commanders(mods)
 
 
 if __name__ == "__main__":

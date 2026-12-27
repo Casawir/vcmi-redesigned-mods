@@ -4,15 +4,15 @@
 
 NAME is the mod's directory name. The old directory is replaced as a whole, so files that are hard links to another copy
 of the game stay as they are there. All mods are prepared first and then replaced together; a run that fails leaves
-them, polish-extra and the settings as they were. Local changes carried over:
+them and the settings as they were. Local changes carried over:
 - translation/polish-local.json files and their entry in mod.json,
 - hota: the Community Expansion depends on Cove, or random maps with its Anchor Bay fail,
 - tears-of-ashan: our temple of Uriel guards, taken from the old archive, and the adventure map sounds listed in
   REMOVED_SOUNDS stay removed,
 - tears-of-ashan: a Polish text for the new description of the Angelic Alliance,
 - highlands-town and ruins-town: the Polish name and description in each mod.json replace the new version's,
-- highlands-town and ruins-town moved their content into the submod 04modern: the texts of polish-extra and the
-  switches of the submods follow.
+- highlands-town and ruins-town moved their content into the submod 04modern: the switches of the submods follow. The
+  texts of polish-texts name 04modern already.
 """
 import json
 import re
@@ -187,15 +187,13 @@ def prepare(mods, name, unpacked, staging):
 
 
 def swap(mods, settings, names, staging):
-    """Put the prepared mods in place, each old one aside as NAME.old, and update the files that follow them.
+    """Put the prepared mods in place, each old one aside as NAME.old, and update the settings that follow them.
     On a failure everything is put back."""
-    texts = [settings, mods / "polish-extra/Content/translation/polish.json", mods / "polish-extra/mod.json"]
-    saved = {path: path.read_bytes() for path in texts if path.exists()}
+    saved = settings.read_bytes()
     try:
         for name in names:
             (mods / name).rename(mods / f"{name}.old")
             (staging / name).rename(mods / name)
-        update_polish_extra(mods, names)
         update_settings(settings, names)
     except BaseException:
         for name in names:
@@ -204,24 +202,9 @@ def swap(mods, settings, names, staging):
                 if old.exists():
                     old.rename(staging / name)
                 aside.rename(old)
-        for path, data in saved.items():
-            if path.read_bytes() != data:
-                path.write_bytes(data)
+        if settings.read_bytes() != saved:
+            settings.write_bytes(saved)
         raise
-
-
-def update_polish_extra(mods, names):
-    names = [n for n in names if n in RESCOPED]
-    root = mods / "polish-extra"
-    if not names or not root.exists():
-        return
-    path = root / "Content/translation/polish.json"
-    write_json(path, {rescope(k): v for k, v in read_json(path).items()})
-    info = read_json(root / "mod.json")
-    info["softDepends"] = sorted({d for d in info["softDepends"] if d.split(".")[0] not in names}
-                                 | {n for n in names}
-                                 | {f"{n}.{s}" for n in names for s in SWITCHES[n] if s.startswith(EDITION)})
-    write_json(root / "mod.json", info)
 
 
 def update_settings(path, names):

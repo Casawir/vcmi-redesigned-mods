@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the VCMI mods with a second upgrade for the creatures of ten towns: Factory,
+"""Generate the submods of antagarich-reforged with a second upgrade for the creatures of ten towns: Factory,
 Bulwark, Asylum, Abyss, Courtyard, Preserve, Forge, Highlands, Ruins and Cathedral.
 
 Edit ALTS to change balance, then run: python3 -I gen.py
@@ -31,6 +31,10 @@ from altart import commanders, souleater  # noqa: E402
 MODS = Path(os.environ.get("VCMI_MODS") or Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods")
 # archives of the mods whose figures the commanders of altart/commanders.py are made from
 SOURCES = Path(os.environ.get("VCMI_ART_SOURCES") or Path.home() / ".cache/vcmi-mods-sources")
+
+# our mod in the Mods directory; every mod built here is a submod of it
+REFORGED = "antagarich-reforged"
+SUBMODS = Path(REFORGED, "mods")
 
 SPELL_AFTER = "SPELL_AFTER_ATTACK"
 
@@ -558,7 +562,7 @@ PATCHES = {
     "cathedralTOA": ["tears-of-ashan.toa-ashan-sounds.toa-cathedral-compatibility-sounds"],
 }
 # the mods with the pictures and sounds those changes name: a mod sees only its hard dependencies
-# (alt-factory-bulwark lists its own below)
+# (alt-factory and alt-bulwark list their own below)
 PATCH_FILES = {"ruins": ["ruins-town.05bonusicons"], "cathedralTOA": ["tears-of-ashan.toa-ashan-sounds"]}
 
 # HotA keeps the stack experience of a town's creatures apart, in one file beside them
@@ -567,28 +571,37 @@ STACK_EXPERIENCE_FILES = {"factory": "stackExperience.json", "bulwark": "stackex
 # horde building number -> level of the creature whose growth it raises
 HORDE_LEVEL = {"factory": {1: 3}, "bulwark": {1: 6}, "asylum": {1: 1, 2: 4}}
 
+# conflicts: the separate mods with the same units that were built before antagarich-reforged, and the mods
+# that replace the same creatures of a town. softDepends: the mods that change the same value, so ours wins
 OUTPUTS = [
-    dict(id="alt-factory-bulwark", prefix="altfb", factions=["factory", "bulwark"],
-         name="Factory and Bulwark alternate upgrades",
-         description="A second upgrade for every Factory and Bulwark creature "
-                     "(recoloured, with a new element).",
-         pl_name="Alternatywne ulepszenia Fabryki i Warowni",
-         pl_description="Drugie ulepszenie każdej jednostki Fabryki i Warowni "
-                        "(przekolorowane, z nowym elementem).",
+    dict(id="alt-factory", prefix="altfb", factions=["factory"],
+         name="Factory alternate upgrades",
+         description="A second upgrade for every Factory creature (recoloured, with a new element).",
+         pl_name="Alternatywne ulepszenia Fabryki",
+         pl_description="Drugie ulepszenie każdej jednostki Fabryki (przekolorowane, z nowym elementem).",
          # hota: pirate projectile; vcmi-extras icons and wasteland: the Tears of Ashan
-         # wasteland movement ability copied from the Factory creatures; new-old-spells-plus:
-         # the deepFreeze immunity copied from the Tears of Ashan rebalance; hota.factory.bonuses
+         # wasteland movement ability copied from the Factory creatures; hota.factory.bonuses
          # icons: the ability icons of the Factory creatures.
-         depends=["tears-of-ashan", "hota", "hota.factory", "hota.bulwark", "new-old-spells-plus",
-                  "hota.wastelandterrain", "vcmi-extras.bonusicons.bonus icons",
-                  "hota.factory.bonuses icons"]),
+         depends=["tears-of-ashan", "hota", "hota.factory", "hota.wastelandterrain",
+                  "vcmi-extras.bonusicons.bonus icons", "hota.factory.bonuses icons"],
+         conflicts=["alt-factory-bulwark"]),
+    dict(id="alt-bulwark", prefix="altfb", factions=["bulwark"],
+         name="Bulwark alternate upgrades",
+         description="A second upgrade for every Bulwark creature (recoloured, with a new element).",
+         pl_name="Alternatywne ulepszenia Warowni",
+         pl_description="Drugie ulepszenie każdej jednostki Warowni (przekolorowane, z nowym elementem).",
+         # new-old-spells-plus: the deepFreeze immunity copied from the Tears of Ashan rebalance
+         depends=["tears-of-ashan", "hota.bulwark", "new-old-spells-plus"],
+         # toa-dwarven-bulwark replaces the creatures of the Bulwark and has a dwellingUp2Lvl2 of its own
+         conflicts=["alt-factory-bulwark", "tears-of-ashan.toa-dwarven-bulwark"]),
     dict(id="alt-asylum", prefix="altas", factions=["asylum"],
          name="Asylum alternate upgrades",
          description="A second upgrade for every Asylum creature (recoloured, with a new element).",
          pl_name="Alternatywne ulepszenia Azylu",
          pl_description="Drugie ulepszenie każdej jednostki Azylu (przekolorowane, z nowym elementem).",
          # tears-of-ashan: the empty town-screen animation of the new dwellings.
-         depends=["tears-of-ashan", "asylum-town"]),
+         depends=["tears-of-ashan", "asylum-town"],
+         conflicts=["alt-asylum"]),
 ] + [
     dict(id=f"alt-{en.lower()}", prefix=prefix, factions=[faction],
          name=f"{en} alternate upgrades",
@@ -598,7 +611,10 @@ OUTPUTS = [
          # a submod sees the files of its parent mod, a mod that depends on it does not
         depends=["tears-of-ashan", MOD_TOWNS[faction]]
         + ([MOD_TOWNS[faction].split(".")[0]] if faction in ("preserve", "highlands", "ruins") else [])
-        + PATCH_FILES.get(faction, []))
+        + PATCH_FILES.get(faction, []),
+         # it changes the upgrades of the Peasant, whose upgrade is the first unit of the Cathedral
+         softDepends=["an-expansion.neutral-upgrade"] if faction == "cathedralTOA" else [],
+         conflicts=[f"alt-{en.lower()}"])
     for faction, prefix, en, pl in (("abyss", "altab", "Abyss", "Głębia"),
                                     ("courtyard", "altco", "Courtyard", "Dwór"),
                                     ("preserve", "altpr", "Preserve", "Rezerwat"),
@@ -1292,14 +1308,14 @@ def polish_strings():
             if name.endswith("polish.json"):
                 strings.update(loads(archive.read(name)))
     # translations added next to the installed mods' archives
-    for mod in ("highlands-town", "ruins-town", "tears-of-ashan", "polish-extra"):
+    for mod in ("highlands-town", "ruins-town", "tears-of-ashan", SUBMODS / "polish-texts"):
         for path in sorted(MODS.glob(f"{mod}/**/Content/translation/polish*.json")):
             strings.update(loads(path.read_bytes()))
     return strings
 
 
 def generate(output, out):
-    mod_id = output["id"]
+    mod_id = f"{REFORGED}.{output['id']}"
     toa = Archive(MODS / "tears-of-ashan/content.zip")
     polish_in = polish_strings()
     polish = {}
@@ -1461,6 +1477,8 @@ def generate(output, out):
         "modType": "Creatures",
         "compatibility": {"min": "1.8.0"},
         "depends": output["depends"],
+        **({"softDepends": output["softDepends"]} if output.get("softDepends") else {}),
+        "conflicts": output["conflicts"],
         "creatures": creature_files,
         "factions": faction_files,
         "polish": {
@@ -1476,25 +1494,25 @@ def generate(output, out):
 def check_mods(extra=()):
     """Exit naming every mod that is read and not installed."""
     needed = [*MOD_TOWNS.values(), "asylum-town", "hota.factory", "hota.bulwark", "tears-of-ashan",
-              *commanders.MODS, *extra]
+              *commanders.MODS, f"{REFORGED}.new-towns-balance", *extra]
     needed += [mod for table in (PATCHES, PATCH_FILES) for mods in table.values() for mod in mods]
     missing = [mod for mod in dict.fromkeys(needed) if not (mod_dir(mod) / "mod.json").is_file()]
     if missing:
         sys.exit(f"mods not installed in {MODS}: {', '.join(missing)}\n"
-                 "VCMI_MODS names another Mods directory; gen.py builds the alt-* mods")
+                 "VCMI_MODS names another Mods directory; gen.py builds the alt-* submods")
 
 
 def check_commander_archives():
     missing = [name for name in commanders.ARCHIVES if not (SOURCES / f"{name}.zip").is_file()]
     if missing:
-        sys.exit("the commanders of balans-nowych-miast have no pictures without these archives in "
+        sys.exit("the commanders of new-towns-balance have no pictures without these archives in "
                  f"{SOURCES}: " + ", ".join(f"{name}.zip from {commanders.ARCHIVES[name]}" for name in missing))
 
 
 def commander_art(staging):
-    """Pictures and sounds of the commanders that balans-nowych-miast/content/config/townCommanders.json names.
+    """Pictures and sounds of the commanders that townCommanders.json of new-towns-balance names.
     Returns the folders it built, relative to `staging`."""
-    content = Path("balans-nowych-miast/content")
+    content = SUBMODS / "new-towns-balance/content"
     for path, data in commanders.build(MODS, SOURCES).items():
         write(staging / content / path, data)
     return [content / kind / Path(commanders.FOLDER).parts[0] for kind in ("sprites", "sounds")]
@@ -1530,9 +1548,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix="gen-staging-", dir=MODS.resolve().parent) as folder:
         staging = Path(folder)
         for output in OUTPUTS:
-            generate(output, staging / output["id"])
+            generate(output, staging / SUBMODS / output["id"])
         art = commander_art(staging)
-        install(staging, [*(Path(output["id"]) for output in OUTPUTS), *art])
+        install(staging, [*(SUBMODS / output["id"] for output in OUTPUTS), *art])
     print(f"installed into {MODS}")
 
 

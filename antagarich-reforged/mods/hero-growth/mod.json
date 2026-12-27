@@ -1,0 +1,552 @@
+{
+	"name": "RPG growth of heroes",
+	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. From level 8 a hero gains a specialization every 8 levels. Estates gives 125, 250 or 500 gold a day. In battle every hero can strike an enemy unit and give orders.",
+	"author": "local",
+	"version": "1.8.0",
+	"modType": "Mechanics",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"softDepends": [
+		"tears-of-ashan",
+		"new-old-spells-plus",
+		"hota.gamebalance.skills.estates"
+	],
+	"conflicts": [
+		"rpg-rozwoj",
+		"skills-12",
+		"more-secondary.10",
+		"more-secondary.12",
+		"more-secondary.14",
+		"more-secondary.16",
+		"an-expansion.skills.more-skill",
+		"an-expansion.skills.estates",
+		"hirki-plus-patch.skills.estates"
+	],
+	"spells": [
+		"config/spells.json"
+	],
+	"skills": [
+		"config/skills.json"
+	],
+	"settings": {
+		"combat": {
+			"heroOrders": true
+		},
+		"heroes": {
+			"levelupChoosePrimarySkill": true,
+			"levelupOfferAllSkills": true,
+			"chooseStartingSkills": true,
+			"skillPerHero": 100,
+			"specializationFirstLevel": 8,
+			"specializationLevelStep": 8,
+			"specializations": {
+				"marshal": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:leadership": 2
+						}
+					},
+					"bonuses": {
+						"morale": {
+							"type": "MORALE",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						},
+						"speed": {
+							"type": "STACKS_SPEED",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/marshal",
+					"aiValue": {
+						"might": 9,
+						"magic": 3
+					}
+				},
+				"butcher": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:offence": 3
+						}
+					},
+					"bonuses": {
+						"melee": {
+							"type": "PERCENTAGE_DAMAGE_BOOST",
+							"val": 20,
+							"valueType": "BASE_NUMBER",
+							"subtype": "damageTypeMelee"
+						}
+					},
+					"image": "rpgSpec/butcher",
+					"aiValue": {
+						"might": 9,
+						"magic": 2
+					}
+				},
+				"hunter": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:archery": 3
+						}
+					},
+					"bonuses": {
+						"shots": {
+							"type": "PERCENTAGE_DAMAGE_BOOST",
+							"val": 20,
+							"valueType": "BASE_NUMBER",
+							"subtype": "damageTypeRanged"
+						}
+					},
+					"image": "rpgSpec/hunter",
+					"aiValue": {
+						"might": 12,
+						"magic": 6,
+						"scaleByShooters": true
+					}
+				},
+				"armorsmith": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:armorer": 3
+						}
+					},
+					"bonuses": {
+						"health": {
+							"type": "STACK_HEALTH",
+							"val": 15,
+							"valueType": "PERCENT_TO_BASE"
+						}
+					},
+					"image": "rpgSpec/armorsmith",
+					"aiValue": {
+						"might": 8,
+						"magic": 4
+					}
+				},
+				"unyielding": {
+					"order": 1,
+					"requires": {
+						"primary": {
+							"defence": 12
+						}
+					},
+					"bonuses": {
+						"retaliation": {
+							"type": "ADDITIONAL_RETALIATION",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						},
+						"health": {
+							"type": "STACK_HEALTH",
+							"val": 5,
+							"valueType": "PERCENT_TO_BASE"
+						}
+					},
+					"image": "rpgSpec/unyielding",
+					"aiValue": {
+						"might": 7,
+						"magic": 3
+					}
+				},
+				"charge": {
+					"order": 1,
+					"requires": {
+						"primary": {
+							"attack": 12
+						}
+					},
+					"bonuses": {
+						"jousting": {
+							"type": "JOUSTING",
+							"val": 5,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/charge",
+					"aiValue": {
+						"might": 6,
+						"magic": 2
+					}
+				},
+				"maneuver": {
+					"order": 1,
+					"requires": {
+						"skills": {
+							"core:tactics": 3
+						}
+					},
+					"bonuses": {
+						"flank": {
+							"type": "FLANKING_DAMAGE_PERCENTAGE",
+							"val": 100,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/maneuver",
+					"aiValue": {
+						"might": 7,
+						"magic": 2
+					}
+				},
+				"spellbreaker": {
+					"order": 1,
+					"requires": {
+						"anyOf": [
+							{
+								"skills": {
+									"core:resistance": 3
+								}
+							},
+							{
+								"primary": {
+									"defence": 10
+								}
+							}
+						]
+					},
+					"bonuses": {
+						"resist": {
+							"type": "MAGIC_RESISTANCE",
+							"val": 20,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/spellbreaker",
+					"aiValue": {
+						"might": 6,
+						"magic": 3
+					}
+				},
+				"archmage": {
+					"order": 2,
+					"requires": {
+						"level": 24,
+						"skills": {
+							"core:wisdom": 3
+						},
+						"primary": {
+							"knowledge": 10
+						}
+					},
+					"bonuses": {
+						"casts": {
+							"type": "HERO_SPELL_CASTS_PER_COMBAT_TURN",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						},
+						"damage": {
+							"type": "SPELL_DAMAGE",
+							"val": -35,
+							"valueType": "BASE_NUMBER",
+							"subtype": "any"
+						}
+					},
+					"image": "rpgSpec/archmage",
+					"aiValue": {
+						"might": 4,
+						"magic": 14
+					}
+				},
+				"elementalist": {
+					"order": 2,
+					"requires": {
+						"anyOf": [
+							{
+								"skills": {
+									"core:fireMagic": 3
+								}
+							},
+							{
+								"skills": {
+									"core:airMagic": 3
+								}
+							},
+							{
+								"skills": {
+									"core:waterMagic": 3
+								}
+							},
+							{
+								"skills": {
+									"core:earthMagic": 3
+								}
+							}
+						]
+					},
+					"bonuses": {
+						"damage": {
+							"type": "SPELL_DAMAGE",
+							"val": 30,
+							"valueType": "BASE_NUMBER",
+							"subtype": "any"
+						}
+					},
+					"image": "rpgSpec/elementalist",
+					"aiValue": {
+						"might": 2,
+						"magic": 9
+					}
+				},
+				"spellEcho": {
+					"order": 2,
+					"requires": {
+						"anyOf": [
+							{
+								"skills": {
+									"core:sorcery": 3
+								}
+							},
+							{
+								"primary": {
+									"spellpower": 12
+								}
+							}
+						]
+					},
+					"bonuses": {
+						"echo": {
+							"type": "SPELL_ECHO_CHANCE",
+							"val": 50,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/spellEcho",
+					"aiValue": {
+						"might": 2,
+						"magic": 10
+					}
+				},
+				"schoolSwitch": {
+					"order": 2,
+					"requires": {
+						"skills": {
+							"core:wisdom": 2
+						},
+						"primary": {
+							"spellpower": 8
+						}
+					},
+					"bonuses": {
+						"change": {
+							"type": "SPELL_SCHOOL_SWITCH_DAMAGE",
+							"val": 30,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/schoolSwitch",
+					"aiValue": {
+						"might": 2,
+						"magic": 8
+					}
+				},
+				"focus": {
+					"order": 2,
+					"requires": {
+						"anyOf": [
+							{
+								"skills": {
+									"core:intelligence": 3
+								}
+							},
+							{
+								"skills": {
+									"core:mysticism": 3
+								}
+							}
+						]
+					},
+					"bonuses": {
+						"focus": {
+							"type": "SPELL_FOCUS_DAMAGE",
+							"val": 50,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/focus",
+					"aiValue": {
+						"might": 3,
+						"magic": 7
+					}
+				},
+				"counterspell": {
+					"order": 2,
+					"requires": {
+						"skills": {
+							"core:wisdom": 3
+						},
+						"primary": {
+							"knowledge": 8
+						}
+					},
+					"bonuses": {
+						"counter": {
+							"type": "COUNTERSPELL",
+							"val": 1,
+							"valueType": "BASE_NUMBER"
+						}
+					},
+					"image": "rpgSpec/counterspell",
+					"aiValue": {
+						"might": 4,
+						"magic": 11
+					}
+				},
+				"imbuedArrows": {
+					"order": 2,
+					"requires": {
+						"skills": {
+							"core:archery": 3
+						}
+					},
+					"bonuses": {
+						"curse": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.curse"
+						},
+						"weakness": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.weakness"
+						},
+						"slow": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.slow"
+						},
+						"misfortune": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.misfortune"
+						},
+						"sorrow": {
+							"type": "IMBUED_ARROWS",
+							"val": 100,
+							"valueType": "BASE_NUMBER",
+							"subtype": "spell.sorrow"
+						}
+					},
+					"image": "rpgSpec/imbuedArrows",
+					"aiValue": {
+						"might": 7,
+						"magic": 8
+					}
+				},
+				"pathfinder": {
+					"order": 3,
+					"requires": {
+						"skills": {
+							"core:logistics": 3
+						}
+					},
+					"bonuses": {
+						"move": {
+							"type": "MOVEMENT",
+							"subtype": "heroMovementLand",
+							"val": 20,
+							"valueType": "PERCENT_TO_BASE"
+						}
+					},
+					"image": "rpgSpec/pathfinder",
+					"aiValue": {
+						"might": 8,
+						"magic": 7
+					}
+				},
+				"treasurer": {
+					"order": 3,
+					"requires": {
+						"skills": {
+							"core:estates": 3
+						}
+					},
+					"bonuses": {
+						"gold": {
+							"type": "GENERATE_RESOURCE",
+							"val": 500,
+							"valueType": "BASE_NUMBER",
+							"subtype": "resource.gold"
+						}
+					},
+					"image": "rpgSpec/treasurer",
+					"aiValue": {
+						"might": 5,
+						"magic": 5
+					}
+				},
+				"heroOrrin": {
+					"order": 4,
+					"hero": "core:orrin",
+					"requires": {
+						"skills": {
+							"core:archery": 3
+						}
+					},
+					"aiValue": {
+						"might": 8,
+						"magic": 3
+					}
+				},
+				"heroCragHack": {
+					"order": 4,
+					"hero": "core:cragHack",
+					"requires": {
+						"skills": {
+							"core:offence": 3
+						}
+					},
+					"aiValue": {
+						"might": 8,
+						"magic": 3
+					}
+				},
+				"heroMephala": {
+					"order": 4,
+					"hero": "core:mephala",
+					"requires": {
+						"skills": {
+							"core:armorer": 3
+						}
+					},
+					"aiValue": {
+						"might": 8,
+						"magic": 3
+					}
+				},
+				"heroKyrre": {
+					"order": 4,
+					"hero": "core:kyrre",
+					"requires": {
+						"skills": {
+							"core:logistics": 3
+						}
+					},
+					"aiValue": {
+						"might": 8,
+						"magic": 3
+					}
+				}
+			}
+		}
+	},
+	"translations": [
+		"translation/english.json"
+	],
+	"polish": {
+		"name": "Rozwój RPG",
+		"description": "Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera. Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom. Od 8. poziomu bohater co 8 poziomów dobiera specjalizację. Finanse dają 125, 250 albo 500 złota dziennie. W bitwie każdy bohater może uderzyć oddział wroga i wydawać rozkazy.",
+		"translations": [
+			"translation/polish.json"
+		]
+	}
+}

@@ -1,10 +1,35 @@
-# Alternatywne ulepszenia dla dziesięciu zamków (VCMI 1.8)
+# Antagarich Reforged (VCMI 1.8)
 
-`gen.py` tworzy mody z drugim ulepszeniem jednostek:
+Jeden mod `antagarich-reforged` ze wszystkimi naszymi zmianami. Każda część to podmod, który włączasz
+i wyłączasz osobno w launcherze:
 
-| Mod | Zamek w grze | Nowe jednostki |
+| Podmod | Nazwa w launcherze | Czego wymaga | Nie działa razem z |
+|---|---|---|---|
+| `hero-growth` | Rozwój RPG | silnika z forka | innymi limitami umiejętności (`skills-12`, `more-secondary`, `an-expansion.skills.more-skill`) i innymi Finansami (`an-expansion.skills.estates`, `hirki-plus-patch.skills.estates`) |
+| `new-skills` | Nowe umiejętności | - | modami z tymi samymi umiejętnościami: `the-great-expansion`, `tides-of-war.skills`, `an-expansion.skills.warfare`, `andruids-expansion.powerbond` i trzema podmodami `new-skills-pack` |
+| `new-towns-balance` | Balans nowych miast | silnika z forka, `new-skills`, `wog-commanders`, Highlands Town i Ruins (Modern), Tears of Ashan z Cathedral, Warowni z HotA | - |
+| `weaker-attack` | Słabszy atak | - | - |
+| `uriel-temple` | Świątynia Uriela | Tears of Ashan z podmodem `toa-boss-encounters` | - |
+| `polish-texts` | Polskie teksty | - | - |
+| `alt-factory` | Alternatywne ulepszenia Fabryki | HotA, Tears of Ashan, ikon premii z VCMI Extras | - |
+| `alt-bulwark` | Alternatywne ulepszenia Warowni | HotA, Tears of Ashan, `new-old-spells-plus` | `tears-of-ashan.toa-dwarven-bulwark` |
+| `alt-asylum`, `alt-abyss`, `alt-courtyard`, `alt-preserve`, `alt-forge`, `alt-highlands`, `alt-ruins`, `alt-cathedral` | Alternatywne ulepszenia: nazwa zamku | Tears of Ashan i moda zamku | - |
+
+Podmod, któremu brakuje potrzebnego moda, gra wyłącza, a reszta działa. Gdy później dodasz brakujący mod,
+włącz podmod ręcznie. Dokładne listy są w polach `depends`, `softDepends` i `conflicts` plików `mod.json`.
+
+Wszystkie podmody mają też w `conflicts` swoje stare wersje, które były osobnymi modami.
+
+Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
+
+## Alternatywne ulepszenia
+
+`gen.py` tworzy podmody `alt-*` z drugim ulepszeniem jednostek:
+
+| Podmod | Zamek w grze | Nowe jednostki |
 |---|---|---|
-| `alt-factory-bulwark` | Fabryka i Warownia | 15 |
+| `alt-factory` | Fabryka | 8 |
+| `alt-bulwark` | Warownia | 7 |
 | `alt-asylum` | Azyl | 7 |
 | `alt-abyss` | Głębia | 7 |
 | `alt-courtyard` | Dwór | 6 |
@@ -15,8 +40,6 @@
 | `alt-cathedral` | Katedra | 7 |
 
 Dwór, Kuźnia i Ruiny mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
-
-Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
 
 Grafik z gry i modów w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim
 komputerze. Jednostkom Fabryki, Warowni, Azylu, Rezerwatu, Grodu Run, Ruin i Katedry dodaje też nowy
@@ -30,9 +53,11 @@ tego modu się nie zmieniają.
 
 ## Wymagania
 
-- VCMI 1.8; skrypty szukają modów w `~/.var/app/eu.vcmi.VCMI/data/vcmi/Mods`
-- mody HotA, Tears of Ashan, Asylum Town (z New Terrains: Stardust), Abyss Town, Courtyard,
-  Preserve i Forge w wydaniach dla 1.8 (w Preserve podmod Forest Reborn)
+- VCMI 1.8; `hero-growth` i `new-towns-balance` wymagają silnika z forka
+  [vcmi-redesigned](https://github.com/Casawir/vcmi-redesigned)
+- mody HotA, Tears of Ashan (z modami, których wymaga: VCMI Extras, New Old Spells Plus, Market of Time
+  i Reinforcements Spell), Asylum Town (z New Terrains: Stardust), Abyss Town, Courtyard, Preserve i Forge
+  w wydaniach dla 1.8 (w Preserve podmod Forest Reborn)
 - mody Highlands Town (od 3.06) i Ruins (od 2.0.39), oba w odsłonie Modern, oraz włączony w Tears of Ashan
   podmod Cathedral
 - włączone podmody „Dodatkowe ikonki umiejek” w Ruins i „Dźwięki Ashan” w Tears of Ashan
@@ -44,8 +69,11 @@ tego modu się nie zmieniają.
 Wykonaj kroki po kolei. `KATALOG_MODS` to katalog `Mods` gry; obok niego musi być katalog `Data`
 z plikiem `H3sprite.lod`.
 
-1. Pobierz cztery archiwa, z których `gen.py` bierze obrazki i dźwięki dowódców, i zapisz je w
-   `~/.cache/vcmi-mods-sources` (inny katalog: `VCMI_ART_SOURCES`). Bez nich skrypt nic nie zbuduje.
+Najpierw zainstaluj w launcherze mody z listy wyżej.
+
+1. Pobierz pięć archiwów i zapisz je pod tymi nazwami w `~/.cache/vcmi-mods-sources` (inny katalog:
+   `VCMI_ART_SOURCES`). Z czterech pierwszych `gen.py` bierze obrazki i dźwięki dowódców i bez nich nic nie
+   zbuduje. Z piątego powstaje w kroku 3 mod `wog-commanders`.
 
    | Plik | Autor moda |
    |---|---|
@@ -53,32 +81,51 @@ z plikiem `H3sprite.lod`.
    | [`cradle-town.zip`](https://github.com/vcmi-mods/cradle-town/archive/31038efcd430ea71060f5000fbb0ddb2ea012f61.zip) | Vovan1698 |
    | [`kremlin-town.zip`](https://github.com/vcmi-mods/kremlin-town/archive/4b9419ee7621b99a02cb883df47ef4c90cba2d82.zip) | Olegmods.INC i inni |
    | [`nevermore-town.zip`](https://github.com/vcmi-mods/nevermore-town/archive/138c508e60a2a0024f80da4dc92bec15c7aaa3cf.zip) | Vovan1698 |
+   | [`wake-of-gods.zip`](https://github.com/vcmi-mods/wake-of-gods/archive/5b852110a7e1c4c988e82c7c7db51f853e7e1889.zip) | WoG Team |
 
-2. Skopiuj katalogi `polish-extra` i `balans-nowych-miast` do `KATALOG_MODS`. `polish-extra` to osobny
-   mod z brakującymi polskimi napisami.
+2. Skopiuj katalog `antagarich-reforged` do `KATALOG_MODS`.
 
 3. Dołóż polskie teksty i poprawki w cudzych modach:
 
        python3 -I local_changes.py KATALOG_MODS
 
    Skrypt kopiuje teksty z `polskie/`, naprawia szanse strażników świątyni Uriela, dodaje w HotA
-   zależność od Przystani i usuwa z Tears of Ashan dźwięki mapy przygody. Można go uruchomić ponownie.
+   zależność od Przystani, usuwa z Tears of Ashan dźwięki mapy przygody i tworzy mod `wog-commanders`, czyli
+   dowódców z Wake of Gods bez reszty tego moda. Można go uruchomić ponownie.
 
-4. Zbuduj mody `alt-*`. Trwa to od 10 do 25 minut. Krok 2 i 3 muszą być wcześniej, bo skrypt przepisuje
+4. Zbuduj podmody `alt-*`. Trwa to od 10 do 30 minut. Krok 2 i 3 muszą być wcześniej, bo skrypt przepisuje
    z nich polskie opisy zdolności.
 
-       python3 -I gen.py
+       VCMI_MODS=KATALOG_MODS python3 -I gen.py
 
-   Katalog `Mods` inny niż flatpakowy wskaż zmienną `VCMI_MODS`.
+   Bez `VCMI_MODS` skrypt bierze `~/.var/app/eu.vcmi.VCMI/data/vcmi/Mods`.
 
-   Skrypt zapisuje też obrazki i dźwięki dowódców w `Mods/balans-nowych-miast`, w katalogach
-   `content/sprites/balans` i `content/sounds/balans`. Jeśli kopiujesz mody `alt-*` do innego katalogu
-   `Mods`, skopiuj też te dwa.
+   Skrypt zapisuje też obrazki i dźwięki dowódców w podmodzie `new-towns-balance`, w katalogach
+   `content/sprites/balans` i `content/sounds/balans`.
 
-5. Włącz w launcherze mody `alt-*` i `polish-extra`.
+5. Zbuduj ikony umiejętności i specjalizacji:
+
+       python3 -I ikony/build.py KATALOG_MODS
+
+   Skrypt zapisuje 161 ikon w podmodach `new-skills` i `hero-growth` i niczego nie kasuje. Bez nich oba podmody
+   nie mają obrazków. Za pierwszym razem potrzebny jest internet: 85 obrazków z czterech modów
+   z [vcmi-mods](https://github.com/vcmi-mods) skrypt pobiera do `~/.cache/vcmi-mods-sources/ikony` (inny katalog:
+   `VCMI_ART_SOURCES`). Tych modów nie trzeba instalować. Zdjęcia w `ikony/zdjecia` są na licencji CC0, a źródło
+   każdego jest w pliku `.txt` obok niego.
+
+6. Włącz w launcherze `wog-commanders` i pozostałe mody z listy wymagań, a na końcu `antagarich-reforged`.
+   W tej kolejności, bo podmod włączony przed modem, którego wymaga, gra wyłącza na stałe.
+
+7. Zacznij nową grę.
 
 Ponowne uruchomienie `gen.py` tworzy mody od nowa i podmienia na końcu, więc nieudane nie zmienia
 zainstalowanych.
+
+### Przejście ze starych, osobnych modów
+
+Usuń z `KATALOG_MODS` katalogi `alt-*`, `polish-extra`, `balans-nowych-miast`, `nowe-umiejetnosci`,
+`rpg-rozwoj`, `weaker-attack`, `swiatynia-uriela` i `skills-12`, a potem wykonaj instalację od kroku 2. Zapisy gier
+ze starymi modami się nie wczytają, więc zacznij nową grę.
 
 ## Nowe wersje cudzych modów
 
@@ -88,59 +135,46 @@ Skrypt wymienia katalogi modów `hota`, `highlands-town`, `ruins-town` i `tears-
 a zachowuje lokalne zmiany: polskie teksty (w `highlands-town` i `ruins-town` także nazwy i opisy
 modów), poprawkę Przystani w HotA, strażników świątyni Uriela i usunięte dźwięki. Gdy nowa wersja nie ma
 już pliku ze strażnikami, skrypt przerywa i nie rusza tego moda. Aktualizacja w launcherze te zmiany
-kasuje. Potem skopiuj `balans-nowych-miast`, uruchom `gen.py` i zacznij nową grę.
+kasuje. Potem uruchom `gen.py` i zacznij nową grę.
 
 ## Słabszy atak
 
-`weaker-attack` to osobny mod, który nie wymaga generatora ani innych modów. Atak ponad obronę celu
-dodaje 2,5% obrażeń za punkt zamiast 5%, najwyżej +150% zamiast +300%, więc bitwy trwają dłużej, także
-z neutralnymi potworami. Skopiuj katalog `weaker-attack` do katalogu `Mods` gry i włącz mod
-w launcherze przed rozpoczęciem nowej gry. Przy wczytywaniu zapisu gry rozpoczętej bez niego gra
-zapyta, czy użyć modów z zapisu.
+W `weaker-attack` atak ponad obronę celu dodaje 2,5% obrażeń za punkt zamiast 5%, najwyżej +150% zamiast
++300%, więc bitwy trwają dłużej, także z neutralnymi potworami. Podmod nie wymaga generatora ani innych modów.
+Przy wczytywaniu zapisu gry rozpoczętej bez niego gra zapyta, czy użyć modów z zapisu.
 
 ## Rozwój RPG
 
-`rpg-rozwoj` wymaga silnika z forka. Skopiuj katalog do `Mods` gry i włącz mod przed rozpoczęciem
-nowej gry.
+`hero-growth` wymaga silnika z forka.
 
 - Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera.
 - Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom.
-- Od 15. poziomu bohater co 5 poziomów dobiera specjalizację.
+- Od 8. poziomu bohater co 8 poziomów dobiera specjalizację.
+- Arcymag jest dostępny od 24. poziomu i rzuca dwa czary w rundzie, ale czary bohatera zadają 35% mniej obrażeń.
+- Finanse dają 125, 250 i 500 złota dziennie, a specjalizacja Skarbnik 500.
 - W bitwie każdy bohater może zamiast czaru uderzyć oddział wroga i wydawać rozkazy.
 
 ## Nowe umiejętności
 
-`nowe-umiejetnosci` dodaje 16 umiejętności pobocznych: Zastraszanie, Zły urok, Anatomia, Uderzenie,
+`new-skills` dodaje 16 umiejętności pobocznych: Zastraszanie, Zły urok, Anatomia, Uderzenie,
 Zwinność, Natarcie, Zemsta, Unik, Sztuka wojenna, Szkolenie czempiona, Szkolenie elitarne, Tłumienie,
 Siła magii, Elektromancja, Więź Mocy i Rezerwy many. Ustawia też szansę pecha na 1/24, 2/24 i 3/24 przy
-szczęściu -1, -2 i -3, także z włączonym Tears of Ashan. Skopiuj katalog do `Mods` gry i włącz mod przed
-rozpoczęciem nowej gry.
+szczęściu -1, -2 i -3, także z włączonym Tears of Ashan.
 
-## Ikony umiejętności i specjalizacji
+Atakujący nie może uciec ani się poddać w 1. rundzie po swoim czarze, gdy wróg ma bohatera. Po
+Elektromancji działa to tylko na silniku z forka.
 
-Ikon modów `nowe-umiejetnosci` i `rpg-rozwoj` nie ma w repo. Najpierw skopiuj oba katalogi do `Mods` gry,
-potem zbuduj ikony:
-
-    python3 -I ikony/build.py KATALOG_MODS
-
-Bez argumentu skrypt bierze `VCMI_MODS`, a potem katalog z flatpaka, tak jak `gen.py`. Obok `Mods` musi być
-katalog `Data` z plikiem `H3sprite.lod`. Potrzebne są Python 3 z biblioteką Pillow, a za pierwszym razem
-internet: 85 obrazków z czterech modów z [vcmi-mods](https://github.com/vcmi-mods) skrypt pobiera do
-`~/.cache/vcmi-mods-sources/ikony` (inny katalog: `VCMI_ART_SOURCES`). Tych modów nie trzeba instalować.
-Skrypt zapisuje 161 ikon i niczego nie kasuje. Bez nich oba mody nie mają obrazków, więc zbuduj je przed grą.
-
-Zdjęcia w `ikony/zdjecia` są na licencji CC0. Źródło każdego jest w pliku `.txt` obok niego.
+Ruins ma własny Unik. `new-towns-balance` go chowa, a bez tego podmodu w grze są dwie umiejętności o tej nazwie.
 
 ## Balans nowych miast
 
-`balans-nowych-miast` zmienia mody Highlands Town (Gród Run), Ruins, Cathedral i Warownię z HotA, nie
-ruszając ich plików. Wymaga tych modów, `tears-of-ashan` i `nowe-umiejetnosci`, a silnik musi być
-z forka (zaklęcia płatne surowcami). Katalog kopiuje krok 2 instalacji. Włącz mod razem z nimi przed
-rozpoczęciem nowej gry.
+`new-towns-balance` zmienia mody Highlands Town (Gród Run), Ruins, Cathedral i Warownię z HotA, nie
+ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
 
 - Gród Run i Warownia mają te same runy: Runoznawstwo (poziomy run w walce) i Znajomość run
   (12 zaklęć run, w tym leczenia i szybkości). Za runę płaci się surowcami zamiast maną, a rzucenie
-  liczy się jako czar bohatera w turze. Kamieni runicznych i ich sklepu nie ma.
+  liczy się jako czar bohatera w turze. Runy kosztują od 1 do 3 sztuk każdego potrzebnego surowca. Kamieni
+  runicznych i ich sklepu nie ma.
 - W Grodzie Run Znajomości run uczy Dom znajomości run, a runiczne świątynie dają po 1 startowym
   poziomie run, w granicach Runoznawstwa.
 - Runy wskrzeszenia przywracają mniej zdrowia (Moc x 50 zamiast x 100), a Runy smoka
@@ -148,7 +182,7 @@ rozpoczęciem nowej gry.
 - Amazonki i Walkirie rzucają Boską siłę tylko na siebie.
 - Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
 - Ruiny: droższe siedliska, Zaostrzone pale dają +1 Wendigo tygodniowo (zamiast +2), a Unik pochodzi
-  z `nowe-umiejetnosci`.
+  z `new-skills`.
 - Katedra: Akolita, Adept, Mroczny Paladyn i Mroczny Templariusz rzucają Modlitwę i Boską siłę na poziomie
   podstawowym, czyli na jeden oddział, a przyrost Adepta i Egzorcysty to 3 tygodniowo.
 - Dowódcy: Kamienna skóra w Grodzie Run, Spowolnienie i Przyspieszenie w Ruinach, a w Katedrze nowy
@@ -182,11 +216,17 @@ opisanymi wyżej.
 Podmody z tabeli nie muszą być włączone, wystarczy, że są zainstalowane. Postacie z `ark-town`,
 `cradle-town`, `kremlin-town` i `nevermore-town` skrypt bierze z archiwów z kroku 1 instalacji.
 
+## Świątynia Uriela
+
+`uriel-temple` zmienia strażników i nagrodę świątyni z podmodu `toa-boss-encounters` w Tears of Ashan. Broni jej Uriel
+ze Strzelcem i Pretorianinem. Zwycięzca dostaje Strzelca Uriela do armii, jeden z dziesięciu złożonych artefaktów
+i 30 000 złota.
+
 ## Flankowanie i atak w plecy
 
 To zmiana silnika, a nie mod. Trzeba zbudować samemu forka
-[vcmi-redesigned](https://github.com/Casawir/vcmi-redesigned). Forka wymagają też `rpg-rozwoj`
-i `balans-nowych-miast`. Alternatywne ulepszenia, Nowe umiejętności i Słabszy atak działają bez niego.
+[vcmi-redesigned](https://github.com/Casawir/vcmi-redesigned). Forka wymagają też `hero-growth`
+i `new-towns-balance`. Alternatywne ulepszenia, Nowe umiejętności i Słabszy atak działają bez niego.
 
 Gałąź `main` silnika ma też atak okazyjny i dwie odporności, które `gen.py` daje części
 alternatywnych jednostek:
@@ -203,7 +243,7 @@ alternatywnych jednostek:
 - `towns.py` porównuje armie dwudziestu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
 
 Oba liczą obrażenia tak jak przy włączonym `weaker-attack`, a zmiany jednostek biorą też
-z `balans-nowych-miast` (`towns.py` także koszty siedlisk). To uproszczony model, więc wyniki nie
+z `new-towns-balance` (`towns.py` także koszty siedlisk). To uproszczony model, więc wyniki nie
 zastępują rozegrania partii.
 
 `core-creatures/`, `core-factions/` i `core-heroclasses.json` to kopie konfiguracji z

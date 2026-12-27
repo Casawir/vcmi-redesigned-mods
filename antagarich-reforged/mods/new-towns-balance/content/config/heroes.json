@@ -1,0 +1,73 @@
+{
+	// Tears of Ashan and the other towns give unit specialists 20% per step, 10% for level 1 units
+	"highlands-town.04modern:a_daive": {
+		"specialty": { "stepSize": 10 },
+		"texts": { "specialty": { "description": "Increases the Speed of any Defenders and all their upgrades by 1 and their Attack and Defense skills by 10% for every level (rounded up)." } }
+	},
+	"highlands-town.04modern:b_richmond": {
+		"specialty": { "stepSize": 20 },
+		"texts": { "specialty": { "description": "Increases the Speed of any Snow Falcons and all their upgrades by 1 and their Attack and Defense skills by 20% for every 4 levels (rounded up)." } }
+	},
+	"highlands-town.04modern:c_harrigan": {
+		"specialty": { "stepSize": 20 },
+		"texts": { "specialty": { "description": "Increases the Speed of any Javelin Throwers and all their upgrades by 1 and their Attack and Defense skills by 20% for every 2 levels (rounded up)." } }
+	},
+	"highlands-town.04modern:d_austin": {
+		"specialty": { "stepSize": 30, "creatureLevel": 5 },
+		"texts": { "specialty": { "description": "Increases the Attack and Defense skills of the Ballista by 30% for every 5 levels (rounded up)." } }
+	},
+	"highlands-town.04modern:f_gestalt": {
+		"specialty": { "stepSize": 20, "creatureLevel": 3 },
+		"texts": { "specialty": { "description": "Increases the Speed of any Brutes and all their upgrades by 1 and their Attack and Defense skills by 20% for every 3 levels (rounded up)." } }
+	},
+	"highlands-town.04modern:h_craighill": {
+		"specialty": { "stepSize": 20, "creatureLevel": 5 },
+		"texts": { "specialty": { "description": "Increases the Speed of any Gladiators and all their upgrades by 1 and their Attack and Defense skills by 20% for every 5 levels (rounded up)." } }
+	},
+	// 10% Fire Shield for the whole army in place of a stronger Fire Shield spell
+	"highlands-town.04modern:o_melisa": {
+		"specialty#override": {
+			"bonuses": {
+				"fireShield": { "type": "BATTLE_EVENT_TRIGGER", "subtype": "fireShield", "val": 10 }
+			}
+		},
+		"texts": { "specialty": { "tooltip": "Army Bonus: Fire Shield", "description": "Allied units return 10% of the melee damage they take as fire damage." } }
+	},
+	"tears-of-ashan.toa-cathedral-town:01cordelia": {
+		"specialty": { "bonuses": { "fireShield": { "val": 10 } } },
+		"texts": { "specialty": { "description": "Allied units return 10% of the melee damage they take as fire damage." } }
+	},
+	"tears-of-ashan.toa-cathedral-town:05elisabeth": {
+		"specialty#override": {
+			"bonuses": {
+				"revenge": {
+					"type": "REVENGE",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+							"includeUpgrades": true
+						}
+					]
+				}
+			}
+		},
+		"texts": { "specialty": { "description": "Torturers, Executioners and Tormentors deal more damage the more health their stack has lost." } }
+	},
+	// the Ruins had their own Evasion that added up with the one from antagarich-reforged.new-skills
+	"ruins-town.04modern:03rn_grimm": {
+		"skills": [ { "skill": "logistics", "level": "basic" }, { "skill": "antagarich-reforged.new-skills:evasion", "level": "basic" } ]
+	},
+	"ruins-town.04modern:05rn_herian": {
+		"skills": [ { "skill": "archery", "level": "basic" }, { "skill": "antagarich-reforged.new-skills:evasion", "level": "basic" } ]
+	},
+	"ruins-town.04modern:06rn_hughes": {
+		"skills": [ { "skill": "antagarich-reforged.new-skills:evasion", "level": "basic" }, { "skill": "tactics", "level": "basic" } ]
+	},
+	"ruins-town.04modern:rn_neit": {
+		"skills": [ { "skill": "offence", "level": "basic" }, { "skill": "antagarich-reforged.new-skills:evasion", "level": "basic" } ]
+	},
+	"ruins-town.04modern:rn_nodens": {
+		"skills": [ { "skill": "antagarich-reforged.new-skills:evasion", "level": "basic" }, { "skill": "armorer", "level": "basic" } ]
+	}
+}

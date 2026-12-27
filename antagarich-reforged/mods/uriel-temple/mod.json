@@ -1,0 +1,24 @@
+{
+	"name": "Temple of Uriel",
+	"description": "Uriel guards his temple with a Marksman and a Praetorian. The winner gets a Marksman of Uriel for the army, one of ten assembled artifacts and 30,000 gold.",
+	"author": "local",
+	"version": "1.5.0",
+	"modType": "Mechanics",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"tears-of-ashan",
+		"tears-of-ashan.toa-boss-encounters"
+	],
+	"conflicts": [
+		"swiatynia-uriela"
+	],
+	"objects": [
+		"config/urielTemple.json"
+	],
+	"polish": {
+		"name": "Świątynia Uriela",
+		"description": "Świątyni broni Uriel ze Strzelcem i Pretorianinem. Zwycięzca dostaje Strzelca Uriela do armii, jeden z dziesięciu złożonych artefaktów i 30 000 złota."
+	}
+}

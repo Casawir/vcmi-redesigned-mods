@@ -1,4 +1,4 @@
-"""Builds the icons of the mods nowe-umiejetnosci and rpg-rozwoj.
+"""Builds the icons of new-skills and hero-growth, submods of antagarich-reforged.
 
     python3 -I ikony/build.py [MODS]
 
@@ -26,7 +26,8 @@ import skills  # noqa: E402
 import specs  # noqa: E402
 
 CACHE = Path(os.environ.get("VCMI_ART_SOURCES") or Path.home() / ".cache/vcmi-mods-sources") / "ikony"
-OUT = {"nowe-umiejetnosci": "content/Sprites/noweSkill", "rpg-rozwoj": "content/Sprites/rpgSpec"}
+REFORGED = "antagarich-reforged"
+OUT = {"new-skills": "content/Sprites/noweSkill", "hero-growth": "content/Sprites/rpgSpec"}
 
 
 def fetch(job):
@@ -67,8 +68,8 @@ def main():
     mods = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("VCMI_MODS")
                 or Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods")
     for mod in OUT:
-        if not (mods / mod / "mod.json").exists():
-            sys.exit(f"{mods / mod} not found: copy the directory {mod} of this repository there first")
+        if not (mods / REFORGED / "mods" / mod / "mod.json").exists():
+            sys.exit(f"{mods / REFORGED / 'mods' / mod} not found: copy the directory {REFORGED} of this repository to Mods first")
     lod = next((p for p in (mods.parent / "Data").glob("*") if p.name.lower() == "h3sprite.lod"), None)
     if not lod:
         sys.exit(f"{mods.parent / 'Data'}/H3sprite.lod not found: the icons are made from the pictures of your game")
@@ -81,13 +82,14 @@ def main():
     def source(name):
         return Image.open(io.BytesIO(files[name])).convert("RGBA")
 
-    pictures = {"nowe-umiejetnosci": skills.build(source), "rpg-rozwoj": specs.build(source)}
+    pictures = {"new-skills": skills.build(source), "hero-growth": specs.build(source)}
     for mod, icons in pictures.items():
+        folder = mods / REFORGED / "mods" / mod / OUT[mod]
         for name, im in icons.items():
             data = io.BytesIO()
             im.convert("RGBA").save(data, "PNG")
-            write(mods / mod / OUT[mod] / f"{name}.png", data.getvalue())
-        print(f"{mods / mod / OUT[mod]}: {len(icons)} icons")
+            write(folder / f"{name}.png", data.getvalue())
+        print(f"{folder}: {len(icons)} icons")
 
 
 if __name__ == "__main__":

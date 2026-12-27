@@ -1,0 +1,46 @@
+{
+	"name": "New secondary skills",
+	"description": "Sixteen new secondary skills for heroes.",
+	"author": "local",
+	"version": "1.0.0",
+	"modType": "Skills",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"softDepends": [
+		"tears-of-ashan",
+		"hota.gamebalance",
+		"tides-of-war",
+		"an-expansion",
+		"reworked-commanders"
+	],
+	"conflicts": [
+		"nowe-umiejetnosci",
+		"the-great-expansion",
+		"tides-of-war.skills",
+		"new-skills-pack.anatomy",
+		"new-skills-pack.impact",
+		"new-skills-pack.nimbleness",
+		"an-expansion.skills.warfare",
+		"andruids-expansion.powerbond"
+	],
+	"skills": [
+		"config/skills.json"
+	],
+	"spells": [
+		"config/spells.json"
+	],
+	"settings": {
+		"combat": {
+			"badLuckChance": [1, 2, 3],
+			"noSpellHitAndRunRounds": 1
+		}
+	},
+	"polish": {
+		"name": "Nowe umiejętności",
+		"description": "Szesnaście nowych umiejętności pobocznych dla bohaterów.",
+		"translations": [
+			"translation/polish.json"
+		]
+	}
+}

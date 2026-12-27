@@ -1,0 +1,14 @@
+{
+	"name": "Antagarich Reforged",
+	"description": "Our changes to the game in one mod. Each part is a submod that can be switched off on its own: heroes who grow the way the player picks, sixteen new secondary skills, one more upgrade for the units of ten towns, balance of the new towns, a weaker attack, the Temple of Uriel and Polish texts. A submod that needs a mod you do not have stays off, and the others work.",
+	"author": "local",
+	"version": "1.0.0",
+	"modType": "Expansion",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"polish": {
+		"name": "Antagarich Reforged",
+		"description": "Nasze zmiany w grze w jednym modzie. Każda część to podmod, który można osobno wyłączyć: rozwój bohaterów wybierany przez gracza, szesnaście nowych umiejętności pobocznych, dodatkowe ulepszenia jednostek dziesięciu zamków, balans nowych miast, słabszy atak, Świątynia Uriela i polskie teksty. Podmod, któremu brakuje potrzebnego moda, pozostaje wyłączony, a reszta działa."
+	}
+}

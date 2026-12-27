@@ -22,7 +22,7 @@ VCMI = gen.MODS.parent
 HERE = Path(__file__).resolve().parent
 CORE_JSON = HERE / "core-creatures"  # copy of VCMI config/creatures
 # games are played with weaker-attack: what an attack above the defence adds comes from that mod
-COMBAT = gen.loads((HERE / "weaker-attack/mod.json").read_bytes())["settings"]["combat"]
+COMBAT = gen.loads((HERE / gen.SUBMODS / "weaker-attack/mod.json").read_bytes())["settings"]["combat"]
 CORE_TOWNS = "castle rampart tower inferno necropolis dungeon stronghold fortress conflux".split()
 # Picking the better upgrade should pay about 5% per level, as with Tears of Ashan's own
 # alternates. These are meant to beat the standard upgrade; the rest are meant to equal it.
@@ -155,7 +155,7 @@ def patched(unit, patches, *keys):
 
 def load_units():
     """Return {id: unit} and the list of opponents: upgraded creatures of the other towns."""
-    gen.check_mods(output["id"] for output in gen.OUTPUTS)
+    gen.check_mods(f"{gen.REFORGED}.{output['id']}" for output in gen.OUTPUTS)
     toa = gen.Archive(gen.MODS / "tears-of-ashan/content.zip")
     rows, units, opponents = core_stats(), {}, []
     balance_mod = gen.Archive(gen.MODS / "hota/mods/gameBalance/mods/creatures/content.zip")
@@ -207,12 +207,12 @@ def load_units():
                 if cid in units:
                     sys.exit(f"{faction}: creature id {cid} is already taken")
                 units[cid] = dict(source["creatures"][cid], faction=faction)
-    # games are played with balans-nowych-miast, whose creature changes come after the towns' own
-    ours = gen.loads((HERE / "balans-nowych-miast/content/config/creatures.json").read_bytes())
+    # games are played with new-towns-balance, whose creature changes come after the towns' own
+    ours = gen.loads((HERE / gen.SUBMODS / "new-towns-balance/content/config/creatures.json").read_bytes())
     for key, patch in ours.items():
         gen.merge(units[key.split(":")[-1]], patch)
     for faction in gen.ALTS:
-        out = gen.MODS / gen.output_of(faction)["id"]
+        out = gen.MODS / gen.SUBMODS / gen.output_of(faction)["id"]
         alts = gen.loads((out / f"content/config/{faction}-creatures.json").read_bytes())
         new = {k: v for k, v in alts.items() if "hitPoints" in v}
         if taken := sorted(units.keys() & new):
