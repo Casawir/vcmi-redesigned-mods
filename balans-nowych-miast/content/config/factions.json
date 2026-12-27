@@ -152,7 +152,7 @@
 		"town": {
 			"buildings": {
 				"special3": {
-					"description": "The Altar of Runes gives your units 1 starting Rune Level and grants heroes with Runelore Expert runes when defending this town.",
+					"description": "The Altar of Runes gives your units 1 starting Rune Level. A hero defending this town who has a spell book can cast all Expert runes, with or without Runelore.",
 					"bonuses#override": [
 						{
 							"type": "STARTING_RUNE_LEVEL",

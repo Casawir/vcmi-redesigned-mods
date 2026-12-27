@@ -1,0 +1,359 @@
+"""The added elements of the Factory and Bulwark units."""
+import functools
+import math
+
+from PIL import Image, ImageDraw
+
+from . import engine, pieces
+from .engine import luma, noise
+from .more import pixels, turned
+from .units import RAMPS, burn, h3, ramp
+
+IVORY = (60, 142, 224)
+
+
+def place(key):
+    return tuple(map(int, key.split(".")))
+
+
+# ------------------------------------------------------------------------------------- Factory
+@functools.lru_cache(maxsize=None)
+def quill(colour, narrow, amount=0.85):
+    """The feather of artifact 90 in another colour and narrower."""
+    im, (px, py) = pieces.tinted(pieces.feather(), colour, amount)
+    thin = im.rotate(-8, Image.Resampling.BICUBIC, center=(px, py)).resize((round(im.width * narrow), im.height), Image.Resampling.LANCZOS)
+    return thin, (px * narrow, py)
+
+
+def sharpshooter(key, layer, plain, ctx):
+    """Two long pheasant feathers in the band of his hat."""
+    x, y, angle, view = ctx.at
+    for colour, lean, size in (((138, 58, 36), -64, 0.17), ((176, 128, 74), -44, 0.2)):
+        im, pivot = quill(colour, 0.6)
+        layer.stamp(im, size, angle + lean, pivot, turned((x, y), -4, -4, angle), cover=0.38, tone=(34, 86, 176))
+
+
+@functools.lru_cache(maxsize=None)
+def dynamite():
+    """A bundle of five sticks, eight times the size it has on the portrait. The red is the glass of artifact 96, the
+    cord round them the rope of artifact 61."""
+    tube = h3("artifact.def")[96].convert("RGB").resize((352, 352), Image.Resampling.BICUBIC).rotate(-39, Image.Resampling.BICUBIC, expand=True)
+    red = tube.crop((213, 200, 299, 340))
+    rope = h3("artifact.def")[61].convert("RGB")
+    cord = [c for c in rope.getdata() if c[0] > 90 and c[0] > c[2] * 1.2][:40:7]
+    out = Image.new("RGBA", (176, 250))
+    pen = ImageDraw.Draw(out)
+    for x, y, tall, light in ((34, 40, 176, 0.62), (92, 36, 180, 0.66), (4, 58, 164, 0.9), (62, 62, 164, 1.0), (118, 56, 162, 0.94)):
+        shade = lambda c, k=1.0: tuple(min(255, round(v * light * k)) for v in c)
+        for i in range(2):          # the fuse, a light and a dark side
+            pen.line([(x + 27 + i * 5, y), (x + 25 + i * 5, y - 16), (x + 32 + i * 5, y - 32), (x + 44 + i * 4, y - 40)], fill=(*shade((176, 156, 118), (1, 0.45)[i]), 255), width=6)
+        stick = red.resize((54, tall), Image.Resampling.BICUBIC)
+        stick = Image.eval(stick, lambda v: round(v * light)).convert("RGBA")
+        ends = Image.new("L", stick.size)
+        ImageDraw.Draw(ends).rectangle((0, 0, 54, tall - 14), fill=255)
+        ImageDraw.Draw(ends).ellipse((0, tall - 28, 53, tall - 1), fill=255)
+        out.paste(stick, (x, y), ends)
+        pen.ellipse((x, y - 11, x + 53, y + 11), fill=(*shade((116, 74, 48)), 255))         # the paper turned in at the end
+        pen.ellipse((x + 6, y - 8, x + 48, y + 7), fill=(*shade((196, 158, 112)), 255))
+    for top in (112, 172):          # tied twice; the cord goes round the front sticks
+        for x in range(2, 174):
+            stick = min(abs(x - c) for c in (31, 89, 145)) / 29
+            y = top + 9 * (1 - ((x - 88) / 88) ** 2) - 5 * stick
+            for j in range(15):
+                c = cord[(x // 5 + j // 4) % len(cord)]
+                k = (1.05 - 0.6 * stick ** 2) * (1.1 - 0.05 * j)
+                out.putpixel((x, round(y) + j), (*(min(255, round(v * k)) for v in c), 255))
+    return out, (88, 236)
+
+
+def saboteur(key, layer, plain, ctx):
+    """A bundle of dynamite on her back."""
+    x, y, angle, view = ctx.at
+    im, pivot = dynamite()
+    side = 0 if view == "f" else -12
+    layer.stamp(im, 0.1, angle - 14, pivot, turned((x, y), side, 14, angle), behind=True, cover=0.4)
+
+
+@functools.lru_cache(maxsize=None)
+def spike():
+    """One horn of the Arch Devil, upright."""
+    im, _ = pieces.bull_horns()
+    im = im.crop((0, 0, 15, 20))
+    return im, (12, 15)
+
+
+def armadillo(key, layer, plain, ctx):
+    """Long bone spikes along the back of the shell."""
+    x, y, angle, view = ctx.at
+    if place(key)[0] == 15 or place(key) in ((14, 1), (7, 1), (7, 2)):
+        return
+    im, pivot = spike()
+    for along, size in ((-30, 0.9), (-16, 1.25), (0, 1.5), (16, 1.35)):
+        px, _ = turned((x, y), along, -20, angle)
+        top = next((j for j in range(y - 40, y + 20) if plain.solid(px, j) and plain.solid(px, j + 3)), None)
+        if top is None or top > y + 12:
+            continue
+        layer.stamp(im, size, angle + 14 + along * 0.5, pivot, (px, top + 3), squash=0.86, behind=True, cover=0.4, tone=IVORY)
+
+
+def automaton(key, layer, plain, ctx):
+    """A blue gas flame at the mouth of the chimney."""
+    x, y, angle, view = ctx.at
+    group, number = place(key)
+    mouth = [turned((x, y), d, -7, angle) for d in range(-3, 4)]
+    burn(layer, mouth, 7.5, group * 7 + number, "cold", sway=2.0, fine=2.2)
+
+
+def duelist(key, layer, plain, ctx):
+    """An ostrich plume beside the feather, which turns white too."""
+    x, y, angle, view = ctx.at
+    for p in pixels(plain, lambda r, g, b: r > g * 1.7 and r > b * 1.45 and r > 60, (x - 28, y - 30, x + 22, y + 1)):
+        l = 40 + luma(plain.rgb(*p)) * 1.9
+        layer.put(*p, (l, l, l * 1.04))
+    im, pivot = pieces.tinted(pieces.plume(), (226, 226, 232))
+    layer.stamp(im, 1.15, angle - 52, pivot, turned((x, y), -1, -2, angle), cover=0.35, tone=(74, 150, 232))
+
+
+def couatl(key, layer, plain, ctx):
+    """A fan of long quetzal plumes behind the head."""
+    x, y, angle, view = ctx.at
+    for p in pixels(plain, lambda r, g, b: r > g * 1.3 and r > b * 1.12, (x - 40, y - 50, x + 60, y + 60)):
+        dx, dy = turned((0, 0), p[0] - x, p[1] - y, -angle)
+        if 11 < dx < 30 and 8 < dy < 26 and not view and place(key)[0] != 4 and place(key) not in ((20, 2), (20, 3), (20, 4)):       # the mouth stays red
+            layer.put(*p, plain.rgb(*p))
+    angle *= 0.4
+    fan = range(-72, 73, 18) if view == "f" else range(-122, -9, 16)
+    for n, lean in enumerate(fan):
+        im, pivot = quill(((16, 110, 104), (30, 146, 116))[n % 2], 0.5, 0.92)
+        root = turned((x, y), 0 if view == "f" else -5, 0, angle)
+        long = (1.5, 1.8)[n % 2]
+        layer.stamp(im, 0.24, angle + lean, pivot, turned(root, 0, -8, angle + lean), squash=long, behind=True, cover=0.36, tone=(22, 66, 168))
+
+
+def contour(plain, long):
+    """The outline of the unit from its topmost pixel down its back, at most `long` pixels of it."""
+    solid = plain.solid
+    y, x = min((y, x) for x, y in pixels(plain, lambda r, g, b: True))
+    ring = (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)       # clockwise on the screen
+    out, at = [(x, y)], 2
+    while len(out) < long:
+        for turn in range(8):       # keep the empty side on the right hand: against the clock round the unit
+            i, j = ring[(at + 2 - turn) % 8]
+            if solid(x + i, y + j):
+                x, y, at = x + i, y + j, (at + 2 - turn) % 8
+                break
+        else:
+            break
+        if (x, y) == out[0]:
+            break
+        out.append((x, y))
+    return out
+
+
+def devourer(key, layer, plain, ctx):
+    """A ridge of spines grows out of its back, in the colours of the skin beside each one."""
+    if not pixels(plain, lambda r, g, b: True):
+        return
+    line = contour(plain, 128)
+    for n, s in enumerate(range(14, len(line) - 8, 11)):
+        (x0, y0), (x1, y1), (cx, cy) = line[s - 6], line[s + 6], line[s]
+        along = math.hypot(x1 - x0, y1 - y0)
+        if along < 7:
+            continue
+        tx, ty = (x1 - x0) / along, (y1 - y0) / along       # towards the tail
+        nx, ny = ty, -tx
+        if plain.solid(round(cx + nx * 5), round(cy + ny * 5)):
+            nx, ny = -nx, -ny
+        if plain.solid(round(cx + nx * 6), round(cy + ny * 6)) or plain.solid(round(cx + nx * 12), round(cy + ny * 12)):
+            continue                # a fold of the body
+        tall = (7.5 if ctx.small else 10.5) * (1 - 0.5 * s / 128) * (1, 0.8)[n % 2]
+        skin = [c for d in range(2, 7) for e in (-2, 0, 2) if (c := layer.rgb(round(cx - nx * d + tx * e), round(cy - ny * d + ty * e)))]
+        if not skin:
+            continue
+        skin = sorted(skin, key=luma)[len(skin) // 2]
+        shape = {}
+        for j in range(-14, 15):
+            for i in range(-14, 15):
+                up, side = i * nx + j * ny, i * tx + j * ty
+                t = (up + 1.5) / (tall + 1.5)
+                if 0 <= t <= 1:
+                    across = (side - tall * 0.55 * t * t) / (3.6 * (1 - t) ** 0.8 + 0.5)
+                    if abs(across) <= 1:
+                        shape[cx + i, cy + j] = t, across
+        for (x, y), (t, across) in shape.items():
+            if plain.solid(x, y):
+                continue
+            light = 0.78 - 0.42 * across * (1 if tx - ty < 0 else -1) + 0.25 * (noise(x, y) - 0.5)
+            pale = 0.65 * t * t
+            k = engine.edge(shape, x, y) * light
+            l = max(1.0, luma(skin))
+            layer.put(x, y, [(v * 88 / l * (1 - pale) + w * pale) * k for v, w in zip(skin, (232, 214, 176))])
+
+
+def dreadnought(key, layer, plain, ctx):
+    """A second smokestack behind the first one, and fire in the mouths of both."""
+    x, y, angle, view = ctx.at
+    group, number = place(key)
+    im = Image.new("RGBA", (15, 34))
+    for j in range(34):
+        for i in range(15):
+            c = layer.rgb(x - 7 + i, y - 22 + j)
+            if c and max(plain.rgb(x - 7 + i, y - 22 + j)) < 150:
+                im.putpixel((i, j), (*c, 255))
+    second = x - 9, y + 5
+    layer.stamp(im, 0.9, 0, (7.5, 22.5), second, behind=True, cover=0.5)
+    top = lambda at, up: [turned(at, d, up, angle) for d in range(-3, 4)]
+    burn(layer, top(second, -11), 5, group * 7 + number, "fire", sway=1.6, fine=2.4, behind=plain.solid)
+    burn(layer, top((x, y), -12), 6.5, group * 7 + number + 3, "fire", sway=1.6, fine=2.4)
+
+
+# ------------------------------------------------------------------------------------- Bulwark
+@functools.lru_cache(maxsize=None)
+def round_shield():
+    """The wooden shield of artifact 13."""
+    im = h3("artifact.def")[13]
+    return pieces.tinted((im.crop(im.getbbox()), (18, 20)), (112, 84, 58), 0.7)
+
+
+def kobold(key, layer, plain, ctx):
+    """A round shield slung over his backpack."""
+    x, y, angle, view = ctx.at
+    im, pivot = round_shield()
+    if view == "f":
+        layer.stamp(im, 0.66, 0, pivot, (x - 4, y - 4), behind=True, cover=0.5, tone=OAK)
+    else:
+        layer.stamp(im, 0.6, angle + 8, pivot, turned((x, y), -7, 3, angle), cover=0.5, tone=OAK)
+
+
+OAK = (40, 84, 176)
+
+
+def frost_elf(key, layer, plain, ctx):
+    """A crest of ice crystals on the helmet."""
+    x, y, angle, view = ctx.at
+    im, pivot = crystals((150, 214, 236))
+    layer.stamp(im, 0.5, angle - 8, pivot, turned((x, y), -3, -7, angle), behind=True, cover=0.4, tone=(54, 140, 240))
+
+
+@functools.lru_cache(maxsize=None)
+def crystals(colour, amount=0.9):
+    """The crystals of the adventure map, in another colour."""
+    return pieces.tinted((h3("avtcrys0.def")[0].crop((30, 0, 66, 32)), (17, 27)), colour, amount)
+
+
+def yeti(key, layer, plain, ctx):
+    """Black bull horns at his temples."""
+    x, y, angle, view = ctx.at
+    near = spike()
+    far = pieces.flip(near)
+    if view == "b":
+        near, far = far, near
+    layer.stamp(far[0], 1.05, angle + 4, far[1], turned((x, y), 6, -5, angle), behind=True, cover=0.4, tone=[v * 0.8 for v in BLACK_HORN])
+    layer.stamp(near[0], 1.3, angle - 6, near[1], turned((x, y), -7, -3, angle), behind=view != "", cover=0.4, tone=BLACK_HORN)
+
+
+BLACK_HORN = (24, 58, 158)
+
+
+DISC = [(i, j) for i in range(-3, 4) for j in range(-3, 4) if i * i + j * j < 11]
+
+
+def antlers(plain, x, y, angle, view):
+    """The pixels of the shaman's antlers: thin, pale and above his head, unlike the staff's knobs and handle, his arm and robe."""
+    box = [(i, j) for j in range(y - 42, y + 9) for i in range(x - 42, x + 43)]
+    solid = {p for p in ((i, j) for j in range(y - 46, y + 13) for i in range(x - 46, x + 47)) if plain.solid(*p)}
+    cores = {(i, j) for i, j in box if all((i + a, j + b) in solid for a, b in DISC)}
+
+    def above(px, py):
+        dx, dy = turned((0, 0), px - x, py - y, -angle)
+        return (dx / 11) ** 2 + ((dy + 2) / 10) ** 2 > 1 and dy < -abs(dx + 4) * 0.12 - 2
+
+    def palm(px, py):       # the broad part of the near antler
+        dx, dy = turned((0, 0), px - x, py - y, -angle)
+        return 6 <= dx <= 18 and -24 <= dy <= -7
+    cores = {p for p in cores if view or not palm(*p)}
+    thick = {(i + a, j + b) for i, j in cores for a, b in DISC}
+    knobs = [p for p in cores if above(*p)]
+    for i, (ax, ay) in enumerate(knobs):         # the handle runs from one knob to the other or to the fist
+        for bx, by in knobs[i + 1:]:
+            long = math.hypot(bx - ax, by - ay)
+            if 10 < long < 30:
+                thick.update((round(ax + (bx - ax) * t / long) + a, round(ay + (by - ay) * t / long) + b)
+                             for t in range(int(long)) for a, b in DISC)
+    thin = {p for p in box if p not in thick and p in solid and above(*p)}
+    pale = {p for p in thin if luma(plain.rgb(*p)) > 62}
+    return pale | {(px, py) for px, py in thin - pale
+                   if sum((px + i, py + j) in pale for i in (-1, 0, 1) for j in (-1, 0, 1)) > 1}
+
+
+def shaman(key, layer, plain, ctx):
+    """The curled horns of the argali in place of the antlers."""
+    x, y, angle, view = ctx.at
+    for p in antlers(plain, x, y, angle, view):
+        layer.erase(*p)
+    im, pivot = pieces.ram_horn()
+    layer.stamp(im, 1.0, angle, pivot, turned((x, y), -2, -4, angle), cover=0.4, tone=IVORY)
+
+
+def mammoth(key, layer, plain, ctx):
+    """A second pair of tusks, long and pointed forwards."""
+    x, y, angle, view = ctx.at
+    im, pivot = pieces.tinted(pieces.flip(spike()), (214, 188, 146), 0.6)
+    if view == "f":
+        left = pieces.flip((im, pivot))
+        layer.stamp(im, 1.7, 60, pivot, turned((x, y), 8, 20, angle), cover=0.4, tone=IVORY)
+        layer.stamp(left[0], 1.7, -60, left[1], turned((x, y), -12, 20, angle), cover=0.4, tone=IVORY)
+        return
+    layer.stamp(im, 1.7, angle + 52, pivot, turned((x, y), 6, 18, angle), behind=True, cover=0.4, tone=[v * 0.8 for v in IVORY])
+    layer.stamp(im, 2.1, angle + 58, pivot, turned((x, y), -6, 25, angle), cover=0.4, tone=IVORY)
+
+
+def jotunn(key, layer, plain, ctx):
+    """The wings of his helmet are ice, and crystals grow on his shoulder."""
+    x, y, angle, view = ctx.at
+    wings = {}
+    for i, j in pixels(plain, lambda r, g, b: r > b * 1.12, (x - 34, y - 42, x + 24, y + 2)):
+        dx, dy = turned((0, 0), i - x, j - y, -angle)
+        if dy < -4 - max(0, -dx - 8) * 0.2 and abs(dx + 4) < 24 and not (abs(dx) < 7 and dy > -9):
+            wings[i, j] = luma(plain.rgb(i, j))
+    ordered = sorted(wings.values()) or [1]
+    low, high = ordered[len(ordered) // 12], ordered[-len(ordered) // 12]
+    for p, l in wings.items():
+        layer.put(*p, RAMPS["glacier"](max(0.0, min(1.0, (l - low) / (high - low + 1)))))
+    im, pivot = crystals((140, 206, 238))
+    side = 1 if view != "b" else -1
+    layer.stamp(im, 0.75, angle - 24, pivot, turned((x, y), -24 * side, 16, 0), behind=True, cover=0.4, tone=(50, 134, 240))
+
+
+RAMPS["glacier"] = ramp((18, 52, 92), (44, 108, 160), (98, 172, 214), (170, 224, 244), (240, 252, 255))
+
+
+def ram(key, layer, plain, ctx):
+    """Horns of dark iron with brass rings, and a black mane."""
+    horns = {p: luma(plain.rgb(*p)) for p in pixels(plain, lambda r, g, b: r > b * 1.18 and g > b * 1.05 and r > 70)}
+    horns = {p: l for p, l in horns.items() if sum((p[0] + i, p[1] + j) in horns for i in (-1, 0, 1) for j in (-1, 0, 1)) > 3}
+    if len(horns) < 40:
+        return
+    cx, cy = (sum(v) / len(horns) for v in zip(*horns))
+    fleece = lambda x, y: layer.rgb(x, y) if (x, y) not in horns and (c := plain.rgb(x, y)) and c[2] > c[0] else None
+    for y in range(int(cy) - 20, int(cy) + 48):
+        for x in range(int(cx) - 26, int(cx) + 36):
+            if c := fleece(x, y):
+                far = math.hypot((x - cx - 4) / 25, (y - cy - 14) / 31) + 0.35 * (noise(x // 2, y // 5) - 0.5)
+                if far < 1:
+                    k = 0.36 + 0.64 * max(0.0, far - 0.75) * 4
+                    layer.put(x, y, (c[0] * k, c[1] * k, c[2] * k * 1.08))
+    for (x, y), l in horns.items():
+        ring = math.degrees(math.atan2(y - cy, x - cx)) % 60 < 14
+        t = min(1.0, l / 235)
+        layer.put(x, y, RAMPS["brass" if ring else "iron"](t))
+
+
+RAMPS["iron"] = ramp((10, 10, 12), (32, 33, 37), (62, 64, 70), (104, 107, 114), (176, 180, 188))
+RAMPS["brass"] = ramp((22, 15, 9), (66, 48, 30), (112, 86, 54), (158, 128, 84), (206, 184, 140))
+
+
+UNITS = {"halflingSharpshooter": sharpshooter, "saboteur": saboteur, "bastionArmadillo": armadillo, "guardianAutomaton": automaton,
+         "duneDevourer": devourer, "duelist": duelist, "azureCouatl": couatl, "bulwarkDreadnought": dreadnought,
+         "koboldGuard": kobold, "warRam": ram, "frostElf": frost_elf, "yetiBerserker": yeti, "warShaman": shaman, "ragingMammoth": mammoth,
+         "glacierJotunn": jotunn}

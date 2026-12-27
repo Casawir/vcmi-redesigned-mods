@@ -1,11 +1,49 @@
 {
 	"highlands-town.04modern:bcommander": {
+		"name": { "singular": "Runesmith", "plural": "Runesmiths" },
+		"description": "Runesmiths serve as commanders trained in magic. Their spell protection and Stone Skin help the army hold its ground on a contested battlefield.",
+		"graphics": {
+			"animation": "balans/commanders/smith.def",
+			"map": "balans/commanders/smithMap.def",
+			"iconSmall": "balans/commanders/smithSmall.png",
+			"iconLarge": "balans/commanders/smithLarge.png",
+			"missile": {
+				"projectile": "balans/commanders/smithShot.def",
+				"attackClimaxFrame": 7,
+				"offset": { "upperX": 12, "upperY": -108, "middleX": 12, "middleY": -108, "lowerX": 12, "lowerY": -108 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90, 0, 0, 0 ]
+			}
+		},
+		"sound": {
+			"attack": "SWRDATTK.wav",
+			"defend": "ORCCDFND.wav",
+			"killed": "SWRDKILL.wav",
+			"move": "SWRDMOVE.wav",
+			"wince": "SWRDWNCE.wav",
+			"shoot": "ORCCSHOT.wav"
+		},
 		"abilities": {
 			"canCast": { "subtype": "stoneSkin" }
 		}
 	},
 	// the Ruins commanders come without what casting needs
 	"ruins-town.04modern:rn_creature_cm3": {
+		"description": "{Tracker}\n\n{gold|Abilities}\nModern Hermit commander. 5% spell damage reduction; no obstacle penalty once able to shoot. Casts Slow.",
+		"graphics": {
+			"animation": "balans/commanders/tracker.def",
+			"map": "balans/commanders/trackerMap.def",
+			"iconSmall": "balans/commanders/trackerSmall.png",
+			"iconLarge": "balans/commanders/trackerLarge.png",
+			"missile": {
+				"projectile": "balans/commanders/trackerShot.def",
+				"attackClimaxFrame": 8,
+				"offset": { "upperX": 39, "upperY": -51, "middleX": 28, "middleY": -52, "lowerX": 2, "lowerY": -50 },
+				"frameAngles": [ -90, -45, 0, 45, 90 ]
+			}
+		},
+		"sound": {
+			"shoot": "HALFATTK.wav"
+		},
 		"abilities": {
 			"castsAmount": { "type": "CASTS", "val": 1 },
 			"enchant": { "type": "CREATURE_ENCHANT_POWER", "val": 1 },
@@ -14,6 +52,22 @@
 		}
 	},
 	"ruins-town.04modern:rn_creature_cm3_up": {
+		"description": "{Huntsman}\n\n{gold|Abilities}\nModern Hunter commander. 5% spell damage reduction; no obstacle penalty once able to shoot. Casts Haste.",
+		"graphics": {
+			"animation": "balans/commanders/tracker.def",
+			"map": "balans/commanders/trackerMap.def",
+			"iconSmall": "balans/commanders/trackerSmall.png",
+			"iconLarge": "balans/commanders/trackerLarge.png",
+			"missile": {
+				"projectile": "balans/commanders/trackerShot.def",
+				"attackClimaxFrame": 8,
+				"offset": { "upperX": 39, "upperY": -51, "middleX": 28, "middleY": -52, "lowerX": 2, "lowerY": -50 },
+				"frameAngles": [ -90, -45, 0, 45, 90 ]
+			}
+		},
+		"sound": {
+			"shoot": "HALFATTK.wav"
+		},
 		"damage": { "min": 6 },
 		"abilities": {
 			"trapper": null,
@@ -51,28 +105,242 @@
 			"spellpower": { "type": "CREATURE_SPELL_POWER", "val": 100 },
 			"canCast": { "type": "SPELLCASTER", "subtype": "bless", "val": 1 }
 		},
-		// pictures and sounds of the Undead Slayer from toa-cathedral-town
 		"graphics": {
-			"animation": "creatures/cathedral/battle/lvl3Up.def",
-			"map": "creatures/cathedral/map/lvl3Up.def",
-			"iconSmall": "creatures/cathedral/iconsSmall/lvl3Up.png",
-			"iconLarge": "creatures/cathedral/iconsBig/lvl3Up.png",
+			"animation": "balans/commanders/confessor.def",
+			"map": "balans/commanders/confessorMap.def",
+			"iconSmall": "balans/commanders/confessorSmall.png",
+			"iconLarge": "balans/commanders/confessorLarge.png",
 			"timeBetweenFidgets": 1,
 			"animationTime": { "walk": 1.0, "idle": 10.0, "attack": 1.0 },
 			"missile": {
-				"projectile": "PLCBOWX.DEF",
-				"attackClimaxFrame": 7,
-				"offset": { "upperX": 38, "upperY": -65, "middleX": 36, "middleY": -59, "lowerX": 21, "lowerY": -50 },
+				"projectile": "balans/commanders/confessorShot.def",
+				"attackClimaxFrame": 4,
+				"offset": { "upperX": 34, "upperY": -76, "middleX": 36, "middleY": -59, "lowerX": 24, "lowerY": -40 },
 				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90, 0, 0, 0 ]
 			}
 		},
 		"sound": {
-			"attack": "HCRSATTK.wav",
-			"defend": "HCRSDFND.wav",
-			"killed": "HCRSKILL.wav",
-			"move": "HCRSMOVE.wav",
-			"shoot": "HCRSSHOT.wav",
-			"wince": "HCRSWNCE.wav"
+			"attack": "AMAGATTK.wav",
+			"defend": "AMAGDFND.wav",
+			"killed": "AMAGKILL.wav",
+			"move": "AMAGMOVE.wav",
+			"shoot": "balans/commanders/confessorShot.wav",
+			"wince": "AMAGWNCE.wav"
+		}
+	},
+	"hota.bulwark:grandshaman": {
+		"graphics": {
+			"animation": "balans/commanders/drummer.def",
+			"map": "balans/commanders/drummerMap.def",
+			"iconSmall": "balans/commanders/drummerSmall.png",
+			"iconLarge": "balans/commanders/drummerLarge.png",
+			"missile": {
+				"projectile": "hota/bulwark/creatures/battle/projectile/PSHAM.def",
+				"attackClimaxFrame": 8,
+				"offset": { "upperX": 28, "upperY": -43, "middleX": 28, "middleY": -43, "lowerX": 28, "lowerY": -43 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90 ]
+			},
+			"mapAttackFromRight": "balans/commanders/drummerRight.png",
+			"mapAttackFromLeft": "balans/commanders/drummerLeft.png"
+		}
+	},
+	// commanders of the other towns: only look, sound and name differ
+	"wog-commanders:paladin1": {
+		"graphics": {
+			"animation": "balans/commanders/paladin.def",
+			"iconSmall": "balans/commanders/paladinSmall.png",
+			"iconLarge": "balans/commanders/paladinLarge.png",
+			"missile": {
+				"projectile": "CPRZEAX.def",
+				"attackClimaxFrame": 4,
+				"offset": { "upperX": 44, "upperY": -88, "middleX": 52, "middleY": -70, "lowerX": 48, "lowerY": -40 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90, 0, 0, 0 ]
+			}
+		}
+	},
+	"wog-commanders:hierophant1": {
+		"name": { "singular": "Leshy", "plural": "Leshies" },
+		"graphics": {
+			"animation": "balans/commanders/leshy.def",
+			"iconSmall": "balans/commanders/leshySmall.png",
+			"iconLarge": "balans/commanders/leshyLarge.png",
+			"missile": {
+				"projectile": "PMAGEX.def",
+				"attackClimaxFrame": 7,
+				"offset": { "upperX": 28, "upperY": -62, "middleX": 32, "middleY": -52, "lowerX": 30, "lowerY": -36 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90 ]
+			}
+		},
+		"sound": {
+			"attack": "LICHATTK.wav",
+			"defend": "TREEDFND.wav",
+			"killed": "PSYCKILL.wav",
+			"move": "MAGEMOVE.wav",
+			"wince": "MAGEWNCE.wav",
+			"shoot": "MAGESHOT.wav"
+		}
+	},
+	"wog-commanders:templeGuardian1": {
+		"name": { "singular": "Snow Queen", "plural": "Snow Queens" },
+		"graphics": {
+			"animation": "balans/commanders/queen.def",
+			"iconSmall": "balans/commanders/queenSmall.png",
+			"iconLarge": "balans/commanders/queenLarge.png",
+			"missile": {
+				"projectile": "PICEE.def",
+				"attackClimaxFrame": 6,
+				"offset": { "upperX": 30, "upperY": -84, "middleX": 36, "middleY": -76, "lowerX": 30, "lowerY": -64 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90 ]
+			}
+		},
+		"sound": {
+			"attack": "balans/commanders/queenAttack.mp3",
+			"defend": "balans/commanders/queenDefend.mp3",
+			"killed": "balans/commanders/queenKilled.mp3",
+			"move": "balans/commanders/queenMove.mp3",
+			"wince": "balans/commanders/queenWince.mp3",
+			"shoot": "balans/commanders/queenShoot.mp3"
+		}
+	},
+	"wog-commanders:succubus1": {
+		"name": { "singular": "Asmodeus", "plural": "Asmodeus" },
+		"graphics": {
+			"animation": "balans/commanders/asmodeus.def",
+			"iconSmall": "balans/commanders/asmodeusSmall.png",
+			"iconLarge": "balans/commanders/asmodeusLarge.png",
+			"missile": {
+				"projectile": "CPRGOGX.def",
+				"attackClimaxFrame": 5,
+				"offset": { "upperX": 40, "upperY": -60, "middleX": 46, "middleY": -36, "lowerX": 40, "lowerY": -20 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90, 0, 0, 0 ]
+			}
+		},
+		"sound": {
+			"attack": "balans/commanders/asmodeusAttack.mp3",
+			"defend": "balans/commanders/asmodeusWince.mp3",
+			"killed": "balans/commanders/asmodeusKilled.mp3",
+			"move": "balans/commanders/asmodeusMove.mp3",
+			"wince": "balans/commanders/asmodeusWince.mp3",
+			"shoot": "MGOGSHOT.wav"
+		}
+	},
+	"wog-commanders:soulEater1": {
+		"name": { "singular": "White Lady", "plural": "White Ladies" },
+		"graphics": {
+			"animation": "balans/commanders/lady.def",
+			"iconSmall": "balans/commanders/ladySmall.png",
+			"iconLarge": "balans/commanders/ladyLarge.png",
+			"missile": {
+				"projectile": "balans/commanders/ladyShot.def",
+				"attackClimaxFrame": 6,
+				"offset": { "upperX": 52, "upperY": -72, "middleX": 56, "middleY": -60, "lowerX": 36, "lowerY": -36 },
+				"frameAngles": [ 0, 0, 0, 0, 0, 0, 0, 0 ]
+			},
+			"animationTime": { "attack": 1 }
+		},
+		"sound": {
+			"attack": "balans/commanders/ladyAttack.wav",
+			"defend": "MONKDFND.wav",
+			"killed": "balans/commanders/ladyKilled.wav",
+			"move": "MONKMOVE.wav",
+			"wince": "balans/commanders/ladyWince.wav",
+			"shoot": "LICHSHOT.wav"
+		}
+	},
+	"wog-commanders:brute1": {
+		"name": { "singular": "Dark Sorceress", "plural": "Dark Sorceresses" },
+		"graphics": {
+			"animation": "balans/commanders/sorceress.def",
+			"iconSmall": "balans/commanders/sorceressSmall.png",
+			"iconLarge": "balans/commanders/sorceressLarge.png",
+			"missile": {
+				"projectile": "balans/commanders/sorceressShot.def",
+				"attackClimaxFrame": 6,
+				"offset": { "upperX": 40, "upperY": -72, "middleX": 40, "middleY": -62, "lowerX": 40, "lowerY": -44 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90 ]
+			}
+		},
+		"sound": {
+			"attack": "balans/commanders/sorceressAttack.wav",
+			"defend": "balans/commanders/sorceressDefend.wav",
+			"killed": "PHOEKILL.wav",
+			"move": "balans/commanders/sorceressMove.wav",
+			"wince": "balans/commanders/sorceressWince.wav",
+			"shoot": "balans/commanders/sorceressShoot.wav"
+		}
+	},
+	"wog-commanders:ogreLeader1": {
+		"name": { "singular": "Wolverine Shaman", "plural": "Wolverine Shamans" },
+		"graphics": {
+			"animation": "balans/commanders/wolverine.def",
+			"iconSmall": "balans/commanders/wolverineSmall.png",
+			"iconLarge": "balans/commanders/wolverineLarge.png",
+			"missile": {
+				"projectile": "CPRGTIX.def",
+				"attackClimaxFrame": 5,
+				"offset": { "upperX": 28, "upperY": -90, "middleX": 28, "middleY": -88, "lowerX": 28, "lowerY": -84 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90, 0, 0, 0 ]
+			}
+		},
+		"sound": {
+			"attack": "MUMYATTK.wav",
+			"defend": "AMAGDFND.wav",
+			"killed": "GNOLKILL.wav",
+			"move": "WELFMOVE.wav",
+			"wince": "GNOLWNCE.wav",
+			"shoot": "OGRMSHOT.wav"
+		}
+	},
+	"wog-commanders:astralSpirit1": {
+		"name": { "singular": "Alconost", "plural": "Alconosts" },
+		"graphics": {
+			"animation": "balans/commanders/alconost.def",
+			"iconSmall": "balans/commanders/alconostSmall.png",
+			"iconLarge": "balans/commanders/alconostLarge.png",
+			"missile": {
+				"projectile": "CPRZEAX.def",
+				"attackClimaxFrame": 5,
+				"offset": { "upperX": 26, "upperY": -90, "middleX": 30, "middleY": -84, "lowerX": 26, "lowerY": -72 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90, 0, 0, 0 ]
+			}
+		},
+		"sound": {
+			"attack": "balans/commanders/alconostAttack.wav",
+			"defend": "balans/commanders/alconostDefend.wav",
+			"killed": "balans/commanders/alconostKilled.wav",
+			"move": "ANGLMOVE.wav",
+			"wince": "balans/commanders/alconostWince.wav",
+			"shoot": "balans/commanders/alconostAttack.wav"
+		}
+	},
+	"preserve-town.modern:fcommander": {
+		"name": { "singular": "Mole Druid", "plural": "Mole Druids" },
+		"description": "Mole Druids lead the army as commanders. They fly, reduce incoming spell damage and can cast Air Shield; their growth follows commander experience.",
+		"graphics": {
+			"animation": "balans/commanders/mole.def",
+			"iconSmall": "balans/commanders/moleSmall.png",
+			"iconLarge": "balans/commanders/moleLarge.png",
+			"missile": {
+				"projectile": "PMAGEX.def",
+				"attackClimaxFrame": 6,
+				"offset": { "upperX": 38, "upperY": -89, "middleX": 36, "middleY": -89, "lowerX": 24, "lowerY": -89 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90 ]
+			}
+		},
+		"sound": {
+			"attack": "preserve/S170ATTK.wav",
+			"defend": "preserve/S170DFND.wav",
+			"killed": "preserve/S170KILL.wav",
+			"move": "preserve/S170MOVE.wav",
+			"wince": "preserve/S170WNCE.wav",
+			"shoot": "preserve/S170SHOT.wav"
+		}
+	},
+	"asylum-town:acommander": {
+		"graphics": {
+			"animation": "balans/commanders/demon.def",
+			"iconSmall": "balans/commanders/demonSmall.png",
+			"iconLarge": "balans/commanders/demonLarge.png"
 		}
 	}
 }

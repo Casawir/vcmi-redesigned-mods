@@ -6,7 +6,8 @@ Edit ALTS to change balance, then run: python3 -I gen.py
 Set VCMI_MODS to read and write another Mods directory.
 Each alternate starts as a copy of the standard upgrade (HotA stats plus the Tears of Ashan
 rebalance, or the town mod's stats) and keeps its cost, growth, aiValue and fightValue.
-The Highlands, Ruins and Cathedral units also get a new element, drawn by altart.
+The Highlands, Ruins, Cathedral, Factory, Bulwark, Asylum and Preserve units also get a new
+element, drawn by altart.
 """
 import collections
 import colorsys
@@ -16,8 +17,8 @@ import io
 import json
 import os
 import re
-import shutil
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -25,8 +26,11 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I leaves this directory out
 import altart  # noqa: E402
+from altart import commanders, souleater  # noqa: E402
 
 MODS = Path(os.environ.get("VCMI_MODS") or Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods")
+# archives of the mods whose figures the commanders of altart/commanders.py are made from
+SOURCES = Path(os.environ.get("VCMI_ART_SOURCES") or Path.home() / ".cache/vcmi-mods-sources")
 
 SPELL_AFTER = "SPELL_AFTER_ATTACK"
 
@@ -459,15 +463,20 @@ MOD_TOWNS = {"abyss": "abyss-town", "courtyard": "courtyard", "preserve": "prese
 # Editions whose pictures are in the parent mod, for all of its editions together.
 PICTURES_IN_PARENT = {"ruins-town.04modern"}
 
+# HotA keeps the stack experience of a town's creatures apart, in one file beside them
+STACK_EXPERIENCE_FILES = {"factory": "stackExperience.json", "bulwark": "stackexp.json"}
+
 # horde building number -> level of the creature whose growth it raises
 HORDE_LEVEL = {"factory": {1: 3}, "bulwark": {1: 6}, "asylum": {1: 1, 2: 4}}
 
 OUTPUTS = [
     dict(id="alt-factory-bulwark", prefix="altfb", factions=["factory", "bulwark"],
          name="Factory and Bulwark alternate upgrades",
-         description="A second upgrade for every Factory and Bulwark creature (recoloured).",
+         description="A second upgrade for every Factory and Bulwark creature "
+                     "(recoloured, with a new element).",
          pl_name="Alternatywne ulepszenia Fabryki i Warowni",
-         pl_description="Drugie ulepszenie każdej jednostki Fabryki i Warowni (przekolorowane).",
+         pl_description="Drugie ulepszenie każdej jednostki Fabryki i Warowni "
+                        "(przekolorowane, z nowym elementem).",
          # hota: pirate projectile; vcmi-extras icons and wasteland: the Tears of Ashan
          # wasteland movement ability copied from the Factory creatures; new-old-spells-plus:
          # the deepFreeze immunity copied from the Tears of Ashan rebalance.
@@ -475,9 +484,9 @@ OUTPUTS = [
                   "hota.wastelandterrain", "vcmi-extras.bonusicons.bonus icons"]),
     dict(id="alt-asylum", prefix="altas", factions=["asylum"],
          name="Asylum alternate upgrades",
-         description="A second upgrade for every Asylum creature (recoloured).",
+         description="A second upgrade for every Asylum creature (recoloured, with a new element).",
          pl_name="Alternatywne ulepszenia Azylu",
-         pl_description="Drugie ulepszenie każdej jednostki Azylu (przekolorowane).",
+         pl_description="Drugie ulepszenie każdej jednostki Azylu (przekolorowane, z nowym elementem).",
          # tears-of-ashan: the empty town-screen animation of the new dwellings.
          depends=["tears-of-ashan", "asylum-town"]),
 ] + [
@@ -522,8 +531,12 @@ def config_folder(faction):
 def upgraded_creature(faction, archive, creature):
     if faction in MOD_TOWNS:
         return mod_source(faction)["creatures"][creature]
-    path = f"config/{config_folder(faction)}/creatures/{creature}.json"
-    return loads(archive.read(path))[creature]
+    folder = f"config/{config_folder(faction)}/creatures"
+    unit = loads(archive.read(f"{folder}/{creature}.json"))[creature]
+    if faction in STACK_EXPERIENCE_FILES:
+        experience = loads(archive.read(f"{folder}/{STACK_EXPERIENCE_FILES[faction]}"))
+        merge(unit, experience.get(creature, {}))
+    return unit
 
 
 def mod_dir(mod_id):
@@ -647,7 +660,8 @@ def paint(hue=None, width=20, to=None, shift=0.5, sat=(0.0, 1.0), val=(0.0, 1.0)
 
 # The town's own upgrades that get new pictures, with the name altart and PAINT know them by. The new mod changes the
 # pictures of the town's creature, which stays the same otherwise.
-REDRAWN = {"highlands": {"bflameglad": "flameGladiator"}}
+REDRAWN = {"highlands": {"bflameglad": "flameGladiator"},
+           "asylum": {"sadphanton": "apparition", "sorrowphanton": "willOWisp"}}
 
 # units whose map picture is made from another creature of the town: their own is hidden by fire
 ON_MAP_AS = {"flameGladiator": "bgladiator", "arenaChampion": "bgladiator"}
@@ -655,7 +669,7 @@ ON_MAP_AS = {"flameGladiator": "bgladiator", "arenaChampion": "bgladiator"}
 # Only the listed materials change; skin, wood, horns and highlights keep their colours.
 PAINT = {
     # red vest -> forest green
-    "halflingSharpshooter": [paint(hue=6, width=11, sat=(0.5, 1), to=115, s=0.75, v=0.92)],
+    "halflingSharpshooter": [paint(hue=5, width=7, sat=(0.66, 1), val=(0.4, 1), to=115, s=0.75, v=0.92)],
     # black leather -> oxblood; hair and skin share their hues, so both stay
     "saboteur": [paint(sat=(0, 0.28), val=(0.07, 0.36), to=358, set_s=0.6, alpha=0.8)],
     # rust shell -> slate blue
@@ -679,7 +693,8 @@ PAINT = {
     # blue skin -> moss green
     "koboldGuard": [paint(hue=213, width=26, sat=(0.22, 1), val=(0.2, 1), to=92, s=0.8, v=0.95)],
     # pale blue fleece -> chestnut
-    "warRam": [paint(hue=208, width=30, sat=(0.05, 1), to=24, set_s=0.42, v=0.68, alpha=0.93)],
+    "warRam": [paint(hue=208, width=30, sat=(0.05, 1), to=27, set_s=0.5, v=0.66, alpha=0.95),
+               paint(sat=(0, 0.12), val=(0.4, 1), to=27, set_s=0.36, v=0.72)],
     # tan fur -> hoarfrost, blue shield and plume -> ice cyan
     "frostElf": [paint(hue=36, width=15, sat=(0.15, 0.75), val=(0.3, 1), to=205, s=0.22, v=1.18,
                        alpha=0.85),
@@ -691,7 +706,7 @@ PAINT = {
     "warShaman": [paint(sat=(0, 0.3), val=(0.07, 0.36), to=355, set_s=0.6, alpha=0.75)],
     # blue caparison -> war red, brown fur -> almost black
     "ragingMammoth": [paint(hue=212, width=28, sat=(0.25, 1), to=2, s=0.95),
-                      paint(hue=24, width=17, sat=(0.3, 1), val=(0, 0.75), s=0.45, v=0.66)],
+                      paint(hue=24, width=17, sat=(0.3, 1), val=(0, 0.88), s=0.45, v=0.66)],
     # bronze -> frosted steel
     "glacierJotunn": [paint(hue=28, width=19, sat=(0.22, 1), to=208, s=0.42, v=1.05,
                             alpha=0.92)],
@@ -705,8 +720,6 @@ PAINT = {
                     paint(sat=(0, 0.45), val=(0.07, 0.28), to=130, set_s=0.45, alpha=0.7)],
     # violet cloak -> teal
     "rendingHunter": [paint(hue=298, width=38, sat=(0.25, 1), to=178, s=0.95)],
-    # pink fire -> spectral green
-    "soulEater": [paint(hue=330, width=50, sat=(0.08, 1), to=140, s=0.9)],
     # silver plate -> gold, violet cape -> crimson
     "oathCrusader": [paint(sat=(0, 0.24), val=(0.3, 1), to=42, set_s=0.55, alpha=0.8),
                      paint(hue=298, width=40, sat=(0.25, 1), to=356, s=0.95)],
@@ -751,21 +764,20 @@ PAINT = {
     # red hide -> dusk blue
     "duskJabberwock": [paint(hue=8, width=18, sat=(0.3, 1), to=235, s=0.75, v=1.05)],
 
-    # tan and brown clothes -> moss green
-    "gnomeSlinger": [paint(hue=34, width=16, sat=(0.45, 1), val=(0.2, 0.9), to=105, s=0.8)],
+    # altart.repaint paints these two by region
+    "gnomeSlinger": [],
+    "sabretooth": [],
     # grey fur -> russet
     "packWolf": [paint(sat=(0, 0.22), val=(0.08, 0.8), to=22, set_s=0.55, v=0.9, alpha=0.85)],
-    # white fur -> tawny orange
-    "sabretooth": [paint(sat=(0, 0.2), val=(0.35, 1), to=30, set_s=0.65, v=0.85, alpha=0.9)],
     # pink petals -> ice blue
     "thornWaspwort": [paint(hue=336, width=30, sat=(0.2, 1), to=205, s=1.1, v=1.05)],
     # gold chitin -> crimson
-    "hunterMantis": [paint(hue=54, width=20, sat=(0.45, 1), to=358, s=0.95)],
+    "hunterMantis": [paint(hue=54, width=20, sat=(0.45, 1), to=358, s=0.82, v=0.74)],
     # olive and gold robe -> deep blue, hair stays
-    "groveArcher": [paint(hue=58, width=24, sat=(0.3, 1), val=(0.05, 0.62), to=222, s=0.85,
-                          v=1.1)],
+    "groveArcher": [paint(hue=62, width=36, sat=(0.2, 1), val=(0.05, 0.62), to=222, set_s=0.5, shift=0.15,
+                          v=0.95)],
     # gold scales -> emerald
-    "emeraldDragon": [paint(hue=44, width=20, sat=(0.3, 1), to=138, s=0.85)],
+    "emeraldDragon": [paint(hue=44, width=20, sat=(0.3, 1), to=146, s=0.72, v=0.88)],
 
     # red marks -> blue, black plate -> dark bronze
     "towerShield": [paint(hue=6, width=16, sat=(0.45, 1), to=210, s=0.95, v=1.2),
@@ -853,25 +865,9 @@ PAINT = {
     "arbiter": [paint(sat=(0, 0.42), val=(0.14, 0.9), to=44, set_s=0.42, v=1.55, alpha=0.9)],
 }
 
-# Portraits whose scenery cannot be subtracted (all of Asylum's, and two whose scenery differs
-# from their town's) have the creature outlined by hand (58x64 pixels). The small icons sit on a
-# transparent background and need no outline.
+# Portraits whose scenery differs from their town's have the creature outlined by hand (58x64
+# pixels). The small icons sit on a transparent background and need no outline.
 OUTLINE = {
-    "nightWarden": [(20, 2), (38, 2), (40, 12), (42, 20), (44, 35), (53, 52), (50, 56), (46, 50),
-                    (46, 64), (10, 64), (14, 40), (12, 32), (16, 20), (22, 12)],
-    "venomDancer": [(20, 2), (40, 2), (40, 24), (44, 40), (58, 50), (58, 54), (40, 52), (46, 64),
-                    (14, 64), (8, 46), (0, 50), (0, 40), (12, 30), (20, 24), (22, 10)],
-    "rendingHunter": [(12, 6), (26, 6), (30, 20), (40, 30), (50, 32), (54, 30), (54, 35),
-                      (46, 40), (42, 46), (38, 64), (4, 64), (8, 40), (10, 24)],
-    "soulEater": [(0, 0), (58, 0), (58, 64), (0, 64)],
-    "oathCrusader": [(26, 0), (44, 0), (40, 14), (48, 22), (54, 40), (58, 50), (56, 64),
-                     (10, 64), (0, 60), (10, 46), (10, 28), (10, 14), (22, 14), (26, 8)],
-    "dreadMare": [(36, 4), (50, 8), (52, 20), (52, 34), (58, 32), (58, 46), (48, 48), (58, 56),
-                  (58, 64), (0, 64), (0, 38), (8, 24), (16, 10), (30, 4)],
-    "starWalker": [(10, 4), (52, 4), (58, 14), (58, 64), (0, 64), (0, 28)],
-    "packWolf": [(7, 30), (9, 20), (12, 11), (16, 14), (20, 19), (25, 15), (29, 11), (33, 14),
-                 (34, 22), (40, 28), (46, 36), (52, 44), (58, 54), (58, 64), (18, 64), (14, 54),
-                 (6, 48), (3, 42), (5, 34)],
     "duskJabberwock": [(0, 64), (0, 46), (3, 40), (8, 22), (12, 13), (17, 8), (17, 1), (20, 0),
                        (22, 9), (27, 10), (32, 8), (33, 1), (37, 1), (38, 14), (44, 13), (52, 10),
                        (52, 14), (48, 22), (50, 34), (53, 50), (55, 64)],
@@ -971,24 +967,21 @@ def mod_portrait_background(faction):
     return out
 
 
-def portrait_background(archive, faction, folder):
-    """The scenery behind a town's portraits is the same picture in every one of them, so the
-    per-pixel median over all of the town's portraits is that scenery without any creature."""
-    images = [Image.open(io.BytesIO(archive.read(n))).convert("RGB")
-              for n in archive.names
-              if f"hota/{faction}/creatures/{folder.lower()}/" in n and n.endswith(".png")]
-    size = max((i.size for i in images), key=[i.size for i in images].count)
-    columns = zip(*(list(i.getdata()) for i in images if i.size == size))
-    out = Image.new("RGB", size)
-    out.putdata([tuple(sorted(c)[len(c) // 2] for c in zip(*pixel)) for pixel in columns])
-    return out
+def portrait_scenery(faction):
+    """The scenery of a town's portraits without any unit, from all the files in their folder."""
+    archive = town_archive(faction)
+    ref = upgraded_creature(faction, archive, ALTS[faction][0]["up"])["graphics"]["iconLarge"]
+    folder = f"/{ref.lower().rsplit('/', 1)[0]}/"
+    return altart.portraits4.scenery_of([
+        Image.open(io.BytesIO(archive.read(name))) for name in sorted(archive.names)
+        if folder in f"/{name}" and name.endswith((".png", ".bmp"))])
 
 
-def recolor_icon(data, materials, background, outline=None, mod_town=False):
+def recolor_icon(data, materials, background, outline=None):
     """Repaint the creature on a portrait and leave the town scenery alone."""
     source = Image.open(io.BytesIO(data))
     # The game keys cyan out of paletted images too; the town mods ship such portraits.
-    keyed = source.mode == "RGB" or (mod_town and source.mode == "P")
+    keyed = source.mode in ("RGB", "P")
     image = source.convert("RGBA")
     pixels = list(image.getdata())
     clear = [keyed and p[:3] == KEY_COLOR for p in pixels]
@@ -999,9 +992,9 @@ def recolor_icon(data, materials, background, outline=None, mod_town=False):
         figure = figure.filter(ImageFilter.GaussianBlur(0.8))
     elif not any(clear) and background and background.size == image.size:
         diff = ImageChops.difference(image.convert("RGB"), background)
-        figure.putdata([255 if max(p) > (10 if mod_town else 22) else 0 for p in diff.getdata()])
-        if mod_town:  # close the holes where the creature has the colour of the scenery
-            figure = figure.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
+        figure.putdata([255 if max(p) > 10 else 0 for p in diff.getdata()])
+        # close the holes where the creature has the colour of the scenery
+        figure = figure.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
         figure = figure.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(0.6))
     painted = image.copy()
     painted.putdata([(*repaint(r, g, b, materials), a) for r, g, b, a in pixels])
@@ -1019,16 +1012,18 @@ def altart_town(faction):
     if not lod:
         sys.exit(f"{data}/H3sprite.lod not found: the added elements of the units are cut out of it")
     altart.setup(lod)
-    source = mod_source(faction)
-    return altart.Town(source["archive"].read, functools.partial(battle_def, faction),
-                       mod_portrait_background(faction))
+    scenery = (portrait_scenery if ALTS[faction][0]["id"] in altart.OWN_SCENERY
+               else mod_portrait_background)
+    return altart.Town(town_archive(faction).read, functools.partial(battle_def, faction),
+                       scenery(faction))
 
 
 def battle_def(faction, unit):
     """The battle sprite as the town mod has it. unit: a creature of the town, or the alternate made from one."""
-    source = mod_source(faction)
-    creature = source["creatures"][original_of(faction, unit)]
-    return source["archive"].read(f"sprites/{creature['graphics']['animation']}")
+    archive = town_archive(faction)
+    creature = upgraded_creature(faction, archive, original_of(faction, unit))
+    stem = re.sub(r"\.def$", "", creature["graphics"]["animation"], flags=re.I)
+    return archive.read(f"sprites/{stem}.def")
 
 
 def original_of(faction, unit):
@@ -1049,18 +1044,24 @@ def altart_sprite(faction, alt_id):
 def altart_icons(faction, alt_id):
     """The large and the small portrait with the added element. The small one is made from the large one or, as the
     Highlands mod does it, cut out of the battle sprite."""
-    source = mod_source(faction)
-    archive, up = source["archive"], original_of(faction, alt_id)
-    stem = re.sub(r"\.(png|bmp)$", "", source["creatures"][up]["graphics"]["iconLarge"], flags=re.I)
+    archive = town_archive(faction)
+    creature = upgraded_creature(faction, archive, original_of(faction, alt_id))
+    stem = re.sub(r"\.(png|bmp)$", "", creature["graphics"]["iconLarge"], flags=re.I)
     data = archive.read(next(n for n in (f"{root}/{stem}{ext}" for root in ("sprites", "data")
                                          for ext in (".png", ".bmp")) if archive.has(n)))
     town = altart_town(faction)
-    painted = recolor_icon(data, PAINT[alt_id], town.scenery, OUTLINE.get(alt_id), True)
+    if alt_id in altart.OWN_SCENERY:
+        painted = recolor_frame(save_png(Image.open(io.BytesIO(data)).convert("RGB")), PAINT[alt_id])
+    else:
+        painted = recolor_icon(data, PAINT[alt_id], town.scenery, OUTLINE.get(alt_id))
     battle = altart_sprite(faction, alt_id) if alt_id in altart.ICON_FROM_BATTLE else None
     return altart.icons(alt_id, data, painted, town, battle)
 
 
 def write(path, data):
+    # file names come from the other mods: one with ".." would be written outside the mod being built
+    if ".." in path.parts:
+        sys.exit(f"{path}: a file name from a mod leads out of its folder")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
 
@@ -1071,7 +1072,7 @@ def write_json(path, obj):
 
 def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
     """Copy the sprite(s) behind `ref` under a new name, repainted. Returns the new ref."""
-    materials = PAINT[alt_id]
+    materials = PAINT.get(alt_id)
     stem = re.sub(r"\.(def|png|bmp|json)$", "", ref, flags=re.I)
     ext = ref[len(stem):]
     # Keep the folder name: Bulwark's small and large portraits share their file names.
@@ -1080,6 +1081,10 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
     kept = parts[-3:] if parts[-2].lower() == "creatures" else parts[-2:]
     folder, name = kept[0], kept[-1]
     new_stem = "/".join([prefix, alt_id, *kept])
+    if alt_id in souleater.UNITS:
+        scenery = portrait_scenery(faction) if key == "iconLarge" else None
+        write(out / f"content/sprites/{new_stem}{ext}", souleater.picture(alt_id, key, scenery))
+        return new_stem + ext
     found = False
     for root in ("sprites", "data"):
         if archive.has(f"{root}/{stem}.def"):
@@ -1087,7 +1092,7 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
             painted = (altart_sprite(faction, alt_id) if key == "animation" and alt_id in altart.UNITS
                        else recolor_def(data, materials))
             if key == "map" and alt_id in altart.ON_MAP:
-                painted = altart.map_sprite(alt_id, data, painted)
+                painted = altart.map_sprite(alt_id, data, painted, altart_town(faction))
             write(out / f"content/{root}/{new_stem}.def", painted)
             found = True
         image = f"{root}/{stem}.png"
@@ -1096,17 +1101,15 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
         if archive.has(image):
             data = archive.read(image)
             if folder.lower().startswith("icons") or key.startswith("icon"):
-                mod_town = faction in MOD_TOWNS
-                if mod_town:
-                    background = mod_portrait_background(faction)
-                else:
-                    background = (None if faction == "asylum"
-                                  else portrait_background(archive, faction, folder))
-                data = recolor_icon(data, materials, background, OUTLINE.get(alt_id), mod_town)
                 if alt_id in altart.UNITS:
                     data = altart_icons(faction, alt_id)[key == "iconSmall"]
+                else:
+                    data = recolor_icon(data, materials, mod_portrait_background(faction),
+                                        OUTLINE.get(alt_id))
             else:
-                data = recolor_frame(data, materials)
+                plain, data = data, recolor_frame(data, materials)
+                if key.startswith("mapAttack") and alt_id in altart.ON_MAP:
+                    data = altart.fight(alt_id, plain, data, altart_town(faction), key.endswith("Left"))
             write(out / f"content/{root}/{new_stem}.png", data)
             found = True
         if archive.has(f"{root}/{stem}.json"):
@@ -1172,10 +1175,8 @@ def polish_strings():
     return strings
 
 
-def generate(output):
-    mod_id, out = output["id"], MODS / output["id"]
-    if out.exists():
-        shutil.rmtree(out)
+def generate(output, out):
+    mod_id = output["id"]
     toa = Archive(MODS / "tears-of-ashan/content.zip")
     polish_in = polish_strings()
     polish = {}
@@ -1332,13 +1333,47 @@ def generate(output):
             "translations": ["translation/polish.json"],
         },
     })
-    print(f"wrote {out}: {sum(len(ALTS[f]) for f in output['factions'])} creatures, "
+    print(f"built {mod_id}: {sum(len(ALTS[f]) for f in output['factions'])} creatures, "
           f"{len(polish)} Polish strings")
 
 
+def check_commander_archives():
+    missing = [name for name in commanders.ARCHIVES if not (SOURCES / f"{name}.zip").is_file()]
+    if missing:
+        sys.exit("the commanders of balans-nowych-miast have no pictures without these archives in "
+                 f"{SOURCES}: " + ", ".join(f"{name}.zip from {commanders.ARCHIVES[name]}" for name in missing))
+
+
+def commander_art(staging):
+    """Pictures and sounds of the commanders that balans-nowych-miast/content/config/townCommanders.json names.
+    Returns the folders it built, relative to `staging`."""
+    content = Path("balans-nowych-miast/content")
+    for path, data in commanders.build(MODS, SOURCES).items():
+        write(staging / content / path, data)
+    return [content / kind / Path(commanders.FOLDER).parts[0] for kind in ("sprites", "sounds")]
+
+
+def install(staging, paths):
+    """Move the built folders into MODS. The installed ones move into the staging folder and go with it."""
+    for path in paths:
+        target, aside = MODS / path, staging / "old" / path
+        if target.exists():
+            aside.parent.mkdir(parents=True, exist_ok=True)
+            target.rename(aside)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        (staging / path).rename(target)
+
+
 def main():
-    for output in OUTPUTS:
-        generate(output)
+    check_commander_archives()
+    # Build beside Mods, on the same filesystem, and swap at the end: a run that fails changes nothing.
+    with tempfile.TemporaryDirectory(prefix="gen-staging-", dir=MODS.resolve().parent) as folder:
+        staging = Path(folder)
+        for output in OUTPUTS:
+            generate(output, staging / output["id"])
+        art = commander_art(staging)
+        install(staging, [*(Path(output["id"]) for output in OUTPUTS), *art])
+    print(f"installed into {MODS}")
 
 
 if __name__ == "__main__":

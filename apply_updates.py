@@ -6,8 +6,10 @@ NAME is the mod's directory name. The old directory is replaced as a whole, so f
 of the game stay as they are there. Local changes carried over:
 - translation/polish-local.json files and their entry in mod.json,
 - hota: the Community Expansion depends on Cove, or random maps with its Anchor Bay fail,
-- tears-of-ashan: the removed adventure map sounds and our temple of Uriel guards, taken from the old archives,
+- tears-of-ashan: our temple of Uriel guards, taken from the old archive, and the adventure map sounds listed in
+  REMOVED_SOUNDS stay removed,
 - tears-of-ashan: a Polish text for the new description of the Angelic Alliance,
+- highlands-town and ruins-town: the Polish name and description in each mod.json replace the new version's,
 - highlands-town and ruins-town moved their content into the submod 04modern: the texts of polish-extra and the
   switches of the submods follow.
 """
@@ -44,7 +46,10 @@ NEW_TEXTS = {"tears-of-ashan": {
         "stworzenia z miast dobrych (Zamek, Bastion, Forteca, Sanktuarium) i neutralnych (Twierdza, Cytadela, Wrota "
         "Żywiołów, Przystań, Fabryka, Warownia). Na początku bitwy rzuca też mistrzowską Modlitwę na 10 rund.",
 }}
-REMOVED_AS_IN_OLD = ["tears-of-ashan/mods/toa-ashan-sounds/content.zip"]
+# we removed these, so the game plays its own; sounds that a new version adds stay
+REMOVED_SOUNDS = {"tears-of-ashan/mods/toa-ashan-sounds/content.zip": [f"sounds/{name}.mp3" for name in (
+    "BUILDTWN CHEST NEWMONTH NEWWEEK NWHEROLV PICKUP01 PICKUP02 PICKUP03 PICKUP04 PICKUP05 PICKUP06 PICKUP07 "
+    "TREASURE").split()]}
 
 
 def loads(text):
@@ -74,7 +79,15 @@ def rescope(key):
     return key
 
 
+def submods(root):
+    """The folder of a mod's submods."""
+    return root / ("Mods" if (root / "Mods").is_dir() else "mods")
+
+
 def carry_polish(old, new, name):
+    # The first update of a rescoped mod moves its texts into the edition; later ones keep every file in its place.
+    first = name in RESCOPED and not (submods(old) / EDITION).is_dir()
+    carried = {}
     for source in sorted(old.rglob("polish-local.json")):
         sub = source.relative_to(old).parent.parent.parent  # .../Content/translation/polish-local.json
         place = f"{name}/{sub}".removesuffix("/.")
@@ -83,13 +96,14 @@ def carry_polish(old, new, name):
                 print(f"  not carried, the new version has its own: {place}")
                 continue
             target = new.parent / MOVED_SUBMODS[place]
-        elif name in RESCOPED:
-            target = new / ("Mods" if (new / "Mods").is_dir() else "mods") / EDITION
+        elif first:
+            target = submods(new) / EDITION
         else:
             target = new / sub
         if not (target / "mod.json").exists():
             sys.exit(f"{place}: no submod {target} in the new version")
-        texts = {rescope(k): v for k, v in read_json(source).items()}
+        carried.setdefault(target, {}).update({rescope(k): v for k, v in read_json(source).items()})
+    for target, texts in carried.items():
         if target == new:
             texts.update(NEW_TEXTS.get(name, {}))
         write_json(target / "Content/translation/polish-local.json", texts)
@@ -98,6 +112,26 @@ def carry_polish(old, new, name):
         if "translation/polish-local.json" not in files:
             files.append("translation/polish-local.json")
         write_json(target / "mod.json", info)
+
+
+def carry_names(old, new, name):
+    """The Polish names and descriptions the launcher shows: ours were edited in the mod.json files."""
+    if name not in RESCOPED:
+        return
+    for source in sorted(old.rglob("mod.json")):
+        ref = source.relative_to(old)
+        ours = {k: v for k, v in read_json(source).get("polish", {}).items() if k in ("name", "description")}
+        if not ours:
+            continue
+        if not (new / ref).exists():
+            print(f"  Polish name not carried, the new version has no {name}/{ref}")
+            continue
+        info = read_json(new / ref)
+        polish = info.setdefault("polish", {})
+        if any(polish.get(k) != v for k, v in ours.items()):
+            polish.update(ours)
+            write_json(new / ref, info)
+            print(f"  our Polish name and description kept: {name}/{ref}")
 
 
 def rewrite_zip(path, drop=(), replace=None):
@@ -113,14 +147,19 @@ def rewrite_zip(path, drop=(), replace=None):
 def carry_archives(old, new, name):
     for ref, files in KEPT_FROM_OLD.items():
         if ref.startswith(name + "/"):
+            with zipfile.ZipFile(new.parent / ref) as z:
+                if missing := set(files) - set(z.namelist()):
+                    sys.exit(f"{ref}: the new version has no {', '.join(sorted(missing))}, so ours would be lost")
             with zipfile.ZipFile(old.parent / ref) as z:
                 rewrite_zip(new.parent / ref, replace={f: z.read(f) for f in files})
-    for ref in REMOVED_AS_IN_OLD:
+    for ref, sounds in REMOVED_SOUNDS.items():
         if ref.startswith(name + "/"):
-            with zipfile.ZipFile(old.parent / ref) as a, zipfile.ZipFile(new.parent / ref) as b:
-                gone = {f for f in b.namelist() if f.startswith("sounds/")} - set(a.namelist())
-            print(f"  sounds left out: {len(gone)}")
-            rewrite_zip(new.parent / ref, drop=gone)
+            with zipfile.ZipFile(new.parent / ref) as z:
+                missing = [f for f in sounds if f not in z.namelist()]
+            print(f"  sounds left out: {len(sounds) - len(missing)}")
+            if missing:
+                print(f"  not in the new version (renamed?): {', '.join(missing)}")
+            rewrite_zip(new.parent / ref, drop=sounds)
 
 
 def update(mods, name, unpacked):
@@ -136,6 +175,7 @@ def update(mods, name, unpacked):
         shutil.rmtree(staging)
     shutil.copytree(unpacked, staging / name)
     carry_polish(old, staging / name, name)
+    carry_names(old, staging / name, name)
     carry_archives(old, staging / name, name)
     if name == "hota":
         path = staging / "hota/mods/supplementary/mod.json"
@@ -170,16 +210,17 @@ def update_settings(path, names):
         for name in names:
             if name in SWITCHES and name in preset.get("settings", {}):
                 old = preset["settings"][name]
-                preset["settings"][name] = {
-                    k: old.get(v, False) if isinstance(v, str) else v for k, v in SWITCHES[name].items()}
+                if EDITION not in old:  # else its switches already name the submods of the new layout
+                    preset["settings"][name] = {
+                        k: old.get(v, False) if isinstance(v, str) else v for k, v in SWITCHES[name].items()}
     write_json(path, data)
 
 
 def main():
+    if len(sys.argv) < 4:
+        sys.exit(__doc__)
     mods, settings = Path(sys.argv[1]), Path(sys.argv[2])
     pairs = [a.split("=", 1) for a in sys.argv[3:]]
-    if not pairs:
-        sys.exit(__doc__)
     for name, unpacked in pairs:
         update(mods, name, Path(unpacked))
     names = [n for n, _ in pairs]

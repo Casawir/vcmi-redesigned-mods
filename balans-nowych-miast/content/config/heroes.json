@@ -17,11 +17,11 @@
 		"texts": { "specialty": { "description": "Increases the Attack and Defense skills of the Ballista by 30% for every 5 levels (rounded up)." } }
 	},
 	"highlands-town.04modern:f_gestalt": {
-		"specialty": { "stepSize": 20 },
+		"specialty": { "stepSize": 20, "creatureLevel": 3 },
 		"texts": { "specialty": { "description": "Increases the Speed of any Brutes and Berserkers by 1 and their Attack and Defense skills by 20% for every 3 levels (rounded up)." } }
 	},
 	"highlands-town.04modern:h_craighill": {
-		"specialty": { "stepSize": 20 },
+		"specialty": { "stepSize": 20, "creatureLevel": 5 },
 		"texts": { "specialty": { "description": "Increases the Speed of any Gladiators and Flame Gladiators by 1 and their Attack and Defense skills by 20% for every 5 levels (rounded up)." } }
 	},
 	// 10% Fire Shield for the whole army in place of a stronger Fire Shield spell

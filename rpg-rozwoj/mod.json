@@ -524,7 +524,7 @@
 	],
 	"polish": {
 		"name": "Rozwój RPG",
-		"description": "Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera. Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom. Od 15. poziomu bohater co 5 poziomów dobiera specjalizację.",
+		"description": "Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera. Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom. Od 15. poziomu bohater co 5 poziomów dobiera specjalizację. W bitwie każdy bohater może uderzyć oddział wroga i wydawać rozkazy.",
 		"translations": [
 			"translation/polish.json"
 		]

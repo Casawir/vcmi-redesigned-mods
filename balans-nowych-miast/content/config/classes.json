@@ -1,5 +1,24 @@
-// Cathedral commanders; Runelore for the classes of the Highlands
+// One commander per town; Runelore for the classes of the Highlands
 {
+	// the classes of Tears of Ashan used army units; they take the commander of their town
+	"tears-of-ashan:gatekeeper": {
+		"commander": "wog-commanders:succubus1"
+	},
+	"tears-of-ashan:gatekeeperDevilSpec": {
+		"commander": "wog-commanders:succubus1"
+	},
+	"tears-of-ashan:gatekeeperNightmareSpec": {
+		"commander": "wog-commanders:succubus1"
+	},
+	"tears-of-ashan:gatekeeperSuccubusSpec": {
+		"commander": "wog-commanders:succubus1"
+	},
+	"tears-of-ashan:plaguespreader": {
+		"commander": "wog-commanders:soulEater1"
+	},
+	"tears-of-ashan:deathKnightNew": {
+		"commander": "wog-commanders:soulEater1"
+	},
 	"tears-of-ashan.toa-cathedral-town:chaplainClass": {
 		"commander": "cathedralCommander"
 	},

@@ -1,0 +1,34 @@
+{
+	"name": "Spellbreaker accepts Interference",
+	"description": "With HotA's Interference skill in the game, Expert Interference also earns the Spellbreaker specialization.",
+	"author": "local",
+	"version": "1.8.0",
+	"modType": "Mechanics",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"hota.interference"
+	],
+	"settings": {
+		"heroes": {
+			"specializations": {
+				"spellbreaker": {
+					"requires": {
+						"anyOf": {
+							"append": {
+								"skills": {
+									"hota.interference:interference": 3
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"polish": {
+		"name": "Łamacz zaklęć z Zakłócaniem",
+		"description": "Gdy w grze jest umiejętność Zakłócanie z HotA, także mistrzowskie Zakłócanie daje specjalizację Łamacz zaklęć."
+	}
+}

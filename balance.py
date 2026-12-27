@@ -19,7 +19,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen
 
 VCMI = gen.MODS.parent
-CORE_JSON = Path(__file__).resolve().parent / "core-creatures"  # copy of VCMI config/creatures
+HERE = Path(__file__).resolve().parent
+CORE_JSON = HERE / "core-creatures"  # copy of VCMI config/creatures
+# games are played with weaker-attack: what an attack above the defence adds comes from that mod
+COMBAT = gen.loads((HERE / "weaker-attack/mod.json").read_bytes())["settings"]["combat"]
 CORE_TOWNS = "castle rampart tower inferno necropolis dungeon stronghold fortress conflux".split()
 # Picking the better upgrade should pay about 5% per level, as with Tears of Ashan's own
 # alternates. These are meant to beat the standard upgrade; the rest are meant to equal it.
@@ -300,7 +303,7 @@ def hit(a, d, ranged, factor=1.0, moved=0):
     attack *= 1 - d.val("ENEMY_ATTACK_REDUCTION") / 100
     defense = d.unit["defense"] * (1 - a.val("ENEMY_DEFENCE_REDUCTION") / 100)
     # As in the engine: attack bonuses add up, reductions multiply one after another.
-    bonus = min(0.05 * max(attack - defense, 0), 3.0)
+    bonus = min(COMBAT["attackPointDamageFactor"] * max(attack - defense, 0), COMBAT["attackPointDamageFactorCap"])
     if moved and a.has("JOUSTING") and not d.has("CHARGE_IMMUNITY"):
         bonus += a.val("JOUSTING") * moved / 100
     if a.val("LUCK") > 0:

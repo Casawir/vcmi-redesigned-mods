@@ -12,11 +12,14 @@
 		"ruins-town.04modern",
 		"tears-of-ashan.toa-cathedral-town",
 		"nowe-umiejetnosci",
+		"wog-commanders",
 		"tears-of-ashan",
 		"hota.bulwark"
 	],
 	"softDepends": [
 		"polish-extra",
+		"asylum-town",
+		"preserve-town.modern",
 		"ruins-town.04modern.hota",
 		"ruins-town.04modern.hotagamebalance",
 		"ruins-town.04modern.hotafirstaid",

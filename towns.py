@@ -43,7 +43,7 @@ def lod_table(wanted):
 
 def town_json(town, key):
     """Merged `town` block of a faction: base game, HotA or a town mod, then HotA balance, then
-    Ashan."""
+    Ashan, then balans-nowych-miast."""
     merged = {}
     if town in HOTA_TOWNS:
         archive = gen.Archive(gen.MODS / f"hota/mods/{town}/content.zip")
@@ -60,11 +60,11 @@ def town_json(town, key):
     else:
         data = gen.loads((HERE / f"core-factions/{town}.json").read_bytes())
         gen.merge(merged, data[town]["town"])
-    patches = [(gen.MODS / "hota/mods/gameBalance/mods/factions/content.zip",
+    patches = [(gen.Archive(gen.MODS / "hota/mods/gameBalance/mods/factions/content.zip"),
                 "config/hotaGameBalance/factions.json"),
-               (gen.MODS / "tears-of-ashan/content.zip", f"config/town-screen/{town}.json")]
-    for archive_path, name in patches:
-        archive = gen.Archive(archive_path)
+               (gen.Archive(gen.MODS / "tears-of-ashan/content.zip"), f"config/town-screen/{town}.json"),
+               (gen.Folder(HERE / "balans-nowych-miast/content"), "config/factions.json")]
+    for archive, name in patches:
         if archive.has(name):
             for faction, block in gen.loads(archive.read(name)).items():
                 if faction.split(":")[-1] == town:

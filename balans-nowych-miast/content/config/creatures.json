@@ -1,6 +1,7 @@
 {
 	// Enchanter level 1: Bless is not massive below expert, so the unit blesses only itself
 	"highlands-town.04modern:amazonHigh": {
+		"description": "Amazons are formidable ranged warriors who fight without a melee penalty. Every 3 rounds they cast Bless on themselves.",
 		"abilities": {
 			"castsBless": {
 				"val": 1,
@@ -9,6 +10,7 @@
 		}
 	},
 	"highlands-town.04modern:valkyrieHigh": {
+		"description": "Valkyries combine powerful ranged attacks with fiery missiles. Every 3 rounds they cast Bless on themselves. Their close-combat training lets them fight without a melee penalty.",
 		"abilities": {
 			"castsBless": {
 				"val": 1,

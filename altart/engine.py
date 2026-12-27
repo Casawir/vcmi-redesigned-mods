@@ -138,8 +138,15 @@ def edge(shape, x, y):
 
 
 def finish(sprite, layers, slots=48):
-    """Write the layers back. `slots` palette entries are taken over by the new colours."""
-    pal = list(sprite["palette"])
+    """Write the layers back into a DEF. `slots` palette entries are taken over by the new colours."""
+    pal = settle(sprite["palette"], layers, slots)
+    frames = {off: (layer.w, layer.h, layer.px) for off, layer in layers.items()}
+    return defio.write_def(dict(sprite, palette=pal, frames=frames))
+
+
+def settle(palette, layers, slots=48):
+    """Turn the new pixels of the layers into indices of one palette, and return that palette."""
+    pal = list(palette)
     use = Counter()
     for layer in layers.values():
         use.update(layer.px)
@@ -178,11 +185,9 @@ def finish(sprite, layers, slots=48):
         for layer in layers.values():
             for (x, y), c in layer.new.items():
                 layer.px[y * layer.w + x] = index[c]
-    frames = {}
-    for off, layer in layers.items():
+    for layer in layers.values():
         mend_outline(layer)
-        frames[off] = (layer.w, layer.h, layer.px)
-    return defio.write_def(dict(sprite, palette=pal, frames=frames))
+    return pal
 
 
 def mend_outline(layer):
