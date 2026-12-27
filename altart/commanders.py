@@ -144,7 +144,7 @@ CONFIG = {
     "preserve-town.modern:fcommander": dict(
         name=named("Mole Druid", "Mole Druids"),
         graphics=look("mole", 6, (38, -89), (36, -89), (24, -89), "PMAGEX.def", NINE, on_map=False),
-        sound=heard(*(f"preserve/S170{n}.wav" for n in ("ATTK", "DFND", "KILL", "MOVE", "WNCE", "SHOT")))),
+        sound=heard(*(f"{FOLDER}mole{n}.wav" for n in ("Attack", "Defend", "Killed", "Move", "Wince", "Shoot")))),
     "asylum-town:acommander": dict(
         graphics={"animation": f"{FOLDER}demon.def", "iconSmall": f"{FOLDER}demonSmall.png", "iconLarge": f"{FOLDER}demonLarge.png"}),
 }
@@ -693,7 +693,11 @@ def mole(mods, sources):
     # he shoots with the orb of his staff, without the ball of noise that hides his face
     sprite = many(sprite, {14: [(14, n) for n in (0, 1, 2, 3, 4, 4, 4, 4, 11, 12, 13, 14)], 15: [(15, n) for n in (0, 1, 2, 3, 3, 3, 3, 10, 11, 12)],
                            16: [(16, n) for n in (0, 1, 2, 3, 4, 4, 4, 4, 11, 12, 13)]})
-    return {"mole.def": defio.write_def(sprite),
+    # copied: validation shows a mod only the files of its hard dependencies, and the Preserve is a soft one
+    voices = mods / "preserve-town/content.zip"
+    return {**{f"mole{to}.wav": read(voices, f"/preserve/S170{name}.wav") for to, name in
+               (("Attack", "ATTK"), ("Defend", "DFND"), ("Killed", "KILL"), ("Move", "MOVE"), ("Wince", "WNCE"), ("Shoot", "SHOT"))},
+            "mole.def": defio.write_def(sprite),
             "moleLarge.png": saved(picture(read(archive, "/iconsBig/creatures/CPrL170P.png"))),
             "moleSmall.png": saved(picture(read(archive, "/iconsSmall/creatures/CPRS170P.png")))}
 

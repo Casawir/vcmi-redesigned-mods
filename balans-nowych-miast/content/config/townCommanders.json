@@ -328,12 +328,12 @@
 			}
 		},
 		"sound": {
-			"attack": "preserve/S170ATTK.wav",
-			"defend": "preserve/S170DFND.wav",
-			"killed": "preserve/S170KILL.wav",
-			"move": "preserve/S170MOVE.wav",
-			"wince": "preserve/S170WNCE.wav",
-			"shoot": "preserve/S170SHOT.wav"
+			"attack": "balans/commanders/moleAttack.wav",
+			"defend": "balans/commanders/moleDefend.wav",
+			"killed": "balans/commanders/moleKilled.wav",
+			"move": "balans/commanders/moleMove.wav",
+			"wince": "balans/commanders/moleWince.wav",
+			"shoot": "balans/commanders/moleShoot.wav"
 		}
 	},
 	"asylum-town:acommander": {
