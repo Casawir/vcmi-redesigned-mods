@@ -1,0 +1,10 @@
+{
+	"creatures.abyss-town.abyssHarpoon.bonus.warmachine": "{Harpun}\nBroń miotająca, która wystrzeliwuje pociski w oddziały wroga.",
+	"creatures.abyss-town.abyssHyppocamph.bonus.lucky": "{Pozytywne Szczęście}\nSzczęście jednostki nie może spaść poniżej +1.",
+	"creatures.abyss-town.abyssOceanWorm.bonus.flying": "{Drążenie}\nJednostka porusza się pod ziemią i ignoruje przeszkody na polu bitwy.",
+	"creatures.abyss-town.abyssSeaWorm.bonus.flying": "{Drążenie}\nJednostka porusza się pod ziemią i ignoruje przeszkody na polu bitwy.",
+	"creatures.abyss-town.abyssSeahorse.bonus.lucky": "{Pozytywne Szczęście}\nSzczęście jednostki nie może spaść poniżej +1.",
+	"creatures.abyss-town.goldenHyppocamph.bonus.lucky": "{Pozytywne Szczęście}\nSzczęście jednostki nie może spaść poniżej +1.",
+	"creatures.abyss-town.goldenHyppocamph.bonus.seaMovement": "{Nawigator}\nZwiększa punkty ruchu bohatera na morzu o 300.",
+	"creatures.abyss-town.seaweedsup.bonus.acidBreath": "{Kwaśny oddech}\nJednostka ma 50% szans na zadanie o 20% większych obrażeń od kwasu."
+}

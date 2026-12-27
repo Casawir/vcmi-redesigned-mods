@@ -1,0 +1,105 @@
+{
+	"highlands-town/Mods/00bastille/mod.json": {
+		"name": "Bastille Original",
+		"description": "Pierwotna Bastille z lodowym terenem Iceland i Einherjarami. Odtworzona dla VCMI 1.8. Włącz tylko jedną generację."
+	},
+	"highlands-town/Mods/01classic/mod.json": {
+		"name": "Warownia Classic",
+		"description": "Śnieżna Warownia z Fafnirami i Einherjarami. Odtworzona dla VCMI 1.8. Włącz tylko jedną generację."
+	},
+	"highlands-town/Mods/02renaissance/mod.json": {
+		"name": "Warownia Renaissance",
+		"description": "Nowe miasto krasnoludów w stylu skadynawskim, Warownia, położone w ośnieżonych górach. Historyczny wybór jednej z dwóch linii jednostek poziomu 7: Fafnirów lub Amazonek. Odtworzona dla VCMI 1.8. Włącz tylko jedną generację."
+	},
+	"highlands-town/Mods/03heritage/mod.json": {
+		"name": "Warownia Heritage",
+		"description": "Nowe miasto krasnoludów w stylu skadynawskim, Warownia, położone w ośnieżonych górach. Fire i Magma Dragons oraz niezależne siedlisko Amazonek i Walkirii. Odtworzona dla VCMI 1.8. Włącz tylko jedną generację."
+	},
+	"highlands-town/Mods/04modern/Mods/bulwarkCompat/mod.json": {
+		"name": "Zgodność run z Bulwark",
+		"description": "Gdy włączone są oba miasta, zaklęcia runiczne Grodu Run korzystają z run Bulwarku."
+	},
+	"highlands-town/Mods/04modern/Mods/hotaGameBalance/mod.json": {
+		"name": "Balans gry (HotA)",
+		"description": "Zmiany z uwzględnieniem balansu HotA."
+	},
+	"highlands-town/Mods/04modern/mod.json": {
+		"name": "Gród Run Modern",
+		"description": "Nowe miasto krasnoludów w stylu skandynawskim, Gród Run, położone w ośnieżonych górach. Wersja dla VCMI 1.8. Działa bez Bulwark; przy aktywnym Bulwark automatycznie włącza zgodność run. Wariant domyślny. Wybór innej generacji wyłącza Modern."
+	},
+	"highlands-town/mod.json": {
+		"name": "Gród Run",
+		"description": "Gród Run i Bastille: pięć generacji w jednym modzie. Modern włączony domyślnie. W launcherze wybierz jeden wzajemnie wykluczający się wariant. Bastille Original wymaga terenu Iceland."
+	},
+	"ruins-town/mod.json": {
+		"name": "Ruin Legacy Collection",
+		"description": "# Ruiny - wybór edycji\n\nCztery grywalne edycje Ruin: Ancestral Ruins (0.92.2), Stone Guardians (1.2.5), Wildlands (1.0.1) i Modern (2.0.37, domyślna). Włącz dokładnie jedną edycję. Legacy View to dodatek do Modern. Rozpocznij nową grę: zapisy sprzed reorganizacji nie są kompatybilne.\n\n---\n\nRuiny to cywilizacja związana z naturą, wyrosła z plemion łowiecko-zbierackich, które osiedliły się wśród dawnych pozostałości. Jej mieszkańcy cenią wytrwałość, opiekę nad przyrodą i praktyczne rzemiosło.\n\nArmia Modern łączy ostrzał, kontrolę pola bitwy i uderzenia latających bestii. Dzikusy i Wodzowie, Kuroliszki, Traperzy i Myśliwi, Kelpie, Peryty, Wendigo oraz kamienne konstrukty tworzą podstawowy zestaw jednostek. Na piątym poziomie dostępna jest alternatywa: Czarownica i Kapłanka. Saperzy, petryfikacja, Chwyt Wodorostów i Burzyciel wspierają różne style walki, a opcjonalne doświadczenie oddziałów poszerza ich możliwości.\n\nPo aktywowaniu modułu **HotA Interference** oraz jego łącznika Woden otrzymuje specjalizację w tej umiejętności.\n"
+	},
+	"ruins-town/mods/01ancestral/mod.json": {
+		"name": "01 - Ruin Ancestral",
+		"description": "Grywalna edycja Ruin: Ancestral Ruins (0.92.2). Włącz dokładnie jedną edycję."
+	},
+	"ruins-town/mods/01ancestral/mods/bonusicons/mod.json": {
+		"name": "Ancestral Ruins – łącznik z dodatkowymi ikonkami",
+		"description": "Nakłada istniejące ikonki na tę edycję, gdy włączone są Dodatkowe ikonki umiejek."
+	},
+	"ruins-town/mods/02guardians/mod.json": {
+		"name": "02 - Ruin Stone Guardians",
+		"description": "Grywalna edycja Ruin: Stone Guardians (1.2.5). Włącz dokładnie jedną edycję."
+	},
+	"ruins-town/mods/02guardians/mods/bonusicons/mod.json": {
+		"name": "Stone Guardians – łącznik z dodatkowymi ikonkami",
+		"description": "Nakłada istniejące ikonki na tę edycję, gdy włączone są Dodatkowe ikonki umiejek."
+	},
+	"ruins-town/mods/02guardians/mods/hotafirstaid/mod.json": {
+		"name": "Łącznik z Pierwszą pomocą HotA"
+	},
+	"ruins-town/mods/03wildlands/mod.json": {
+		"name": "03 - Ruin Wildlands",
+		"description": "Opcjonalna historyczna edycja z dawnym ekranem miasta i rosterem Wildlands. Zastępuje Modern; wyklucza Ancestral Ruins i Stone Guardians."
+	},
+	"ruins-town/mods/03wildlands/mods/bonusicons/mod.json": {
+		"name": "Wildlands – łącznik z dodatkowymi ikonkami",
+		"description": "Nakłada istniejące ikonki na tę edycję, gdy włączone są Dodatkowe ikonki umiejek."
+	},
+	"ruins-town/mods/03wildlands/mods/hotabalance/mod.json": {
+		"name": "Wildlands – łącznik z balansem HotA"
+	},
+	"ruins-town/mods/03wildlands/mods/hotafirstaid/mod.json": {
+		"name": "Łącznik z Pierwszą pomocą HotA"
+	},
+	"ruins-town/mods/03wildlands/mods/interference/mod.json": {
+		"name": "Wildlands – łącznik z Zakłócaniem HotA"
+	},
+	"ruins-town/mods/04modern/mod.json": {
+		"name": "04 - Ruin Modern",
+		"description": "Najnowsza sprawdzona edycja Ruin (na bazie 2.0.37). Domyślnie włączona; włącz dokładnie jedną edycję."
+	},
+	"ruins-town/mods/04modern/mods/bonusicons/mod.json": {
+		"name": "Modern – łącznik z dodatkowymi ikonkami",
+		"description": "Nakłada istniejące ikonki na tę edycję, gdy włączone są Dodatkowe ikonki umiejek."
+	},
+	"ruins-town/mods/04modern/mods/hota/mod.json": {
+		"name": "Łącznik z HotA",
+		"description": "Mod wiąże miasto Ruiny z hotowskim Zakłócaniem"
+	},
+	"ruins-town/mods/04modern/mods/hotafirstaid/mod.json": {
+		"name": "Łącznik z Pierwszą pomocą HotA"
+	},
+	"ruins-town/mods/04modern/mods/hotagamebalance/mod.json": {
+		"name": "Łącznik z HotA balansem",
+		"description": "Mod ten powiązuje miasto Ruin z hotowskimi zmianami w balansie"
+	},
+	"ruins-town/mods/04modern/mods/hotahighlandsterrain/mod.json": {
+		"name": "Łącznik z terenem wyżyn HotA",
+		"description": "Łączy Ruiny z modułem terenu wyżyn z HotA."
+	},
+	"ruins-town/mods/04modern/mods/legacy/mod.json": {
+		"name": "Poprzedni ekran miasta",
+		"description": "Ten submod zmienia istniejący ekran miasta na ten z poprzednich iteracji."
+	},
+	"ruins-town/mods/05bonusicons/mod.json": {
+		"name": "Dodatkowe ikonki umiejek",
+		"description": "Dodatkowe ikonki obrazujące umiejętności stworzeń."
+	}
+}

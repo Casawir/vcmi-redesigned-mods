@@ -1,0 +1,7 @@
+flask_239615.jpg: Glass flask, 3rd-4th century, The Metropolitan Museum of Art, 74.51.30.
+
+Object:  https://www.metmuseum.org/art/collection/search/239615
+Image:   https://images.metmuseum.org/CRDImages/gr/web-large/DP108469.jpg
+Licence: CC0 1.0 (Open Access; the museum's catalogue marks the object as public domain),
+         https://creativecommons.org/publicdomain/zero/1.0/
+Used in: manaReserves

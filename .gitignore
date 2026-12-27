@@ -2,3 +2,6 @@ __pycache__/
 # commander pictures and sounds gen.py makes from other mods
 balans-nowych-miast/content/sprites/balans/
 balans-nowych-miast/content/sounds/balans/
+# icons built from game files by ikony/build.py
+nowe-umiejetnosci/content/Sprites/
+rpg-rozwoj/content/Sprites/

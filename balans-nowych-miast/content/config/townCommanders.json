@@ -28,7 +28,7 @@
 	},
 	// the Ruins commanders come without what casting needs
 	"ruins-town.04modern:rn_creature_cm3": {
-		"description": "{Tracker}\n\n{gold|Abilities}\nModern Hermit commander. 5% spell damage reduction; no obstacle penalty once able to shoot. Casts Slow.",
+		"description": "{Tracker}\n\n{gold|Abilities}\nHermit commander. 5% spell damage reduction; no obstacle penalty once able to shoot. Casts Slow.",
 		"graphics": {
 			"animation": "balans/commanders/tracker.def",
 			"map": "balans/commanders/trackerMap.def",
@@ -52,7 +52,7 @@
 		}
 	},
 	"ruins-town.04modern:rn_creature_cm3_up": {
-		"description": "{Huntsman}\n\n{gold|Abilities}\nModern Hunter commander. 5% spell damage reduction; no obstacle penalty once able to shoot. Casts Haste.",
+		"description": "{Huntsman}\n\n{gold|Abilities}\nHunter commander. 5% spell damage reduction; no obstacle penalty once able to shoot. Casts Haste.",
 		"graphics": {
 			"animation": "balans/commanders/tracker.def",
 			"map": "balans/commanders/trackerMap.def",

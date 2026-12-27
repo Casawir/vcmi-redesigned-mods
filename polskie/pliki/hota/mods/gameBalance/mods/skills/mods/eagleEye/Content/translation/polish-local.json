@@ -1,0 +1,5 @@
+{
+	"skill.core.eagleEye.description.basic": "{Sokoli wzrok - poziom podstawowy}\n\nDaje bohaterowi 30% szans na poznanie na początku walki dowolnego zaklęcia od 1. do 3. poziomu od wrogiego bohatera oraz 100% szans na nauczenie się go później, jeśli wróg użyje go w walce.",
+	"skill.core.eagleEye.description.advanced": "{Sokoli wzrok - poziom zaawansowany}\n\nDaje bohaterowi 40% szans na poznanie na początku walki dowolnego zaklęcia od 1. do 4. poziomu od wrogiego bohatera oraz 100% szans na nauczenie się go później, jeśli wróg użyje go w walce.",
+	"skill.core.eagleEye.description.expert": "{Sokoli wzrok - poziom mistrzowski}\n\nDaje bohaterowi 50% szans na poznanie na początku walki dowolnego zaklęcia od 1. do 5. poziomu od wrogiego bohatera oraz 100% szans na nauczenie się go później, jeśli wróg użyje go w walce."
+}

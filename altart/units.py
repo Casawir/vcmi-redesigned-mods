@@ -253,8 +253,8 @@ def burn(layer, source, height, phase, colours, wind=0.0, sway=2.6, keep=None, b
     return seen
 
 
-def penitent_knight(key, layer, plain):
-    where = SWORD.get(key) or SWORD.get(key.split(".")[0]) or (None if key in SWORD else SWORD["1"])
+def penitent_knight(key, layer, plain, blade=None):
+    where = blade or SWORD.get(key) or SWORD.get(key.split(".")[0]) or (None if key in SWORD else SWORD["1"])
     if not where:
         return
     bx, by, tx, ty, *power = where

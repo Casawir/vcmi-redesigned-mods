@@ -1,0 +1,23 @@
+Three commander portraits, recoloured, cut out and shrunk to the size of the game's icons. The scenery behind them comes
+from the player's game when the generator runs.
+
+alconostLarge.png, alconostSmall.png
+  Ivan Bilibin (1876-1942), "Bird of Paradise Alkonost", 1905
+  Source:  https://commons.wikimedia.org/wiki/File:Ivan_Bilibin_-_bird-alkonost-19051.jpg
+  Licence: public domain
+
+ladyLarge.png, ladySmall.png
+  Raffaele Monti, "Veiled Lady", photograph by Tim Green, 13 April 2024; changed: cut out and recoloured
+  Source:  https://commons.wikimedia.org/wiki/File:Veiled_Lady_Flickr_13_April_2024.jpg
+  Licence: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+
+wolverineLarge.png, wolverineSmall.png; every picture was cut out, recoloured and put together with the other two
+  The fur hood: Edward S. Curtis (1868-1952), "Bear's Belly", 1908
+  Source:  https://commons.wikimedia.org/wiki/File:Bear%27s_Belly_by_Edward_Curtis,_1908.jpg
+  Licence: public domain
+  The face: "Statue of Herakles (Torlonia MT 242)", photograph by Mark Landon
+  Source:  https://commons.wikimedia.org/wiki/File:Statue_of_Herakles_(Torlonia_MT_242)_01.jpg
+  Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  The head on the hood: "Wolverine (Gulo gulo), Korkeasaari", photograph by Uusijani
+  Source:  https://commons.wikimedia.org/wiki/File:Wolverine_(Gulo_gulo),_Korkeasaari.JPG
+  Licence: CC0

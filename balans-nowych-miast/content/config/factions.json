@@ -133,7 +133,7 @@
 					}
 				},
 				"special5": {
-					"description": "Your units start a battle with 1 more Rune Level, within the limit of the hero's Runes skill.",
+					"description": "Your units start a battle with 1 more Rune Level, within the limit of the hero's Runes skill. Each visiting hero also gains +1 Defense once per shrine.",
 					"bonuses#override": [
 						{
 							"type": "STARTING_RUNE_LEVEL",

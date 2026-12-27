@@ -1,0 +1,6 @@
+breastplate_95845.jpg: Breastplate from Hussar's Cuirass, c. 1580, The Cleveland Museum of Art, 1916.1521.
+
+Object:  https://clevelandart.org/art/1916.1521
+Image:   https://openaccess-cdn.clevelandart.org/1916.1521/1916.1521_web.jpg
+Licence: CC0 1.0 (Open Access), https://creativecommons.org/publicdomain/zero/1.0/
+Used in: armorsmith

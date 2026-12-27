@@ -7,7 +7,7 @@ from PIL import Image
 
 from . import defio
 from . import lod
-from .engine import luma
+from .engine import luma, parts_of
 
 
 @functools.lru_cache(maxsize=None)
@@ -32,6 +32,15 @@ def cut(im, box, keep=lambda x, y, c: True):
             c = im.getpixel((x, y))
             if c[3] and keep(x, y, c):
                 out.putpixel((x - box[0], y - box[1]), c)
+    return out
+
+
+def whole(im):
+    """The picture without the crumbs that a cut by colour leaves: only its largest connected part."""
+    kept = parts_of((x, y) for y in range(im.height) for x in range(im.width) if im.getpixel((x, y))[3])[0]
+    out = Image.new("RGBA", im.size)
+    for p in kept:
+        out.putpixel(p, im.getpixel(p))
     return out
 
 
@@ -63,14 +72,14 @@ def bull_horns():
 @functools.lru_cache(maxsize=None)
 def ram_horn():
     """The curled horn of the Devil."""
-    return cut(pose("cdevil.def", 2, 0), (178, 157, 202, 182), lambda x, y, c: bone(x, y, c) or luma(c) < 30 and x < 188 and y < 166), (15, 6)
+    return whole(cut(pose("cdevil.def", 2, 0), (178, 157, 202, 182), lambda x, y, c: bone(x, y, c) or luma(c) < 30 and x < 188 and y < 166)), (15, 6)
 
 
 @functools.lru_cache(maxsize=None)
 def wing():
     """The folded wing of the Archangel, its joint at the top."""
-    return cut(pose("crangl.def", 2, 0), (184, 177, 217, 254),
-               lambda x, y, c: c[0] < c[2] * 1.12 and not (x > 205 and y > 226)), (27, 14)
+    return whole(cut(pose("crangl.def", 2, 0), (184, 177, 217, 254),
+                     lambda x, y, c: c[0] < c[2] * 1.12 and not (x > 205 and y > 226))), (27, 14)
 
 
 @functools.lru_cache(maxsize=None)

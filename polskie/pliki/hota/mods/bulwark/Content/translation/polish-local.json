@@ -1,0 +1,6 @@
+{
+	"core.bonus.RUNE_LEVEL_CAP.description": "Ołtarz run daje jednostkom 1 początkowy poziom run.",
+	"core.bonus.RUNE_LEVEL_COUNTER.description": "%s osiąga %d. poziom run.",
+	"core.bonus.STARTING_RUNE_LEVEL.description": "Początkowy poziom run, jaki jednostkom dają Ołtarze run: %d.",
+	"core.bonus.YETI_RUNE_LEVEL_COUNTER.description": "%s osiągają %d. poziom run."
+}

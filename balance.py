@@ -155,6 +155,7 @@ def patched(unit, patches, *keys):
 
 def load_units():
     """Return {id: unit} and the list of opponents: upgraded creatures of the other towns."""
+    gen.check_mods(output["id"] for output in gen.OUTPUTS)
     toa = gen.Archive(gen.MODS / "tears-of-ashan/content.zip")
     rows, units, opponents = core_stats(), {}, []
     balance_mod = gen.Archive(gen.MODS / "hota/mods/gameBalance/mods/creatures/content.zip")
@@ -206,6 +207,10 @@ def load_units():
                 if cid in units:
                     sys.exit(f"{faction}: creature id {cid} is already taken")
                 units[cid] = dict(source["creatures"][cid], faction=faction)
+    # games are played with balans-nowych-miast, whose creature changes come after the towns' own
+    ours = gen.loads((HERE / "balans-nowych-miast/content/config/creatures.json").read_bytes())
+    for key, patch in ours.items():
+        gen.merge(units[key.split(":")[-1]], patch)
     for faction in gen.ALTS:
         out = gen.MODS / gen.output_of(faction)["id"]
         alts = gen.loads((out / f"content/config/{faction}-creatures.json").read_bytes())

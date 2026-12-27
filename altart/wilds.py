@@ -3,16 +3,27 @@ import functools
 import math
 
 from . import pieces
-from .engine import luma, noise
+from .engine import luma, noise, parts_of
 from .hota import crystals, place, quill, spike
 from .more import pixels, turned
 from .units import RAMPS, burn, grain, ramp, smooth
 
 
 # ------------------------------------------------------------------------------------- Asylum
+# the short horns of his old helmet, where the new ones do not cover them
+STUBS = {"3.1": [(179, 187, 186, 193), (187, 185, 190, 187)], "3.2": [(168, 188, 179, 195)], "3.3": [(185, 185, 189, 190), (193, 185, 197, 187)],
+         "3.4": [(202, 188, 206, 191), (210, 188, 213, 192)], "7.0": [(186, 187, 191, 194), (199, 186, 202, 191)],
+         "7.1": [(184, 187, 190, 193), (199, 186, 202, 193)], "11.1": [(181, 186, 186, 190), (187, 184, 191, 187)],
+         "11.2": [(176, 186, 183, 190), (181, 184, 185, 187)], "11.3": [(187, 186, 191, 190)], "11.4": [(189, 187, 196, 190)],
+         "11.5": [(194, 186, 198, 189)], "12.4": [(210, 189, 213, 194)], "13.5": [(195, 195, 201, 203), (210, 194, 213, 201)]}
+
+
 def warden(key, layer, plain, ctx):
     """Curled horns on the helmet."""
     x, y, angle, view = ctx.at
+    for left, top, right, bottom in STUBS.get(key, ()):
+        for i, j in pixels(plain, lambda r, g, b: luma((r, g, b)) > 55, (left, top, right + 1, bottom + 1)):
+            layer.erase(i, j)
     im, pivot = pieces.ram_horn()
     if view and view in "fb":
         other = pieces.flip((im, pivot))
@@ -44,8 +55,15 @@ def dancer(key, layer, plain, ctx):
     if not ctx.at or ctx.at[3] == "h":
         return
     x, y, angle, view = ctx.at
-    im, pivot = snakes()
-    layer.stamp(im, 1.0, angle, pivot, (x, y), cover=0.45)
+    im, pivot = pieces.flip(snakes()) if view == "m" else snakes()
+    face = {(i, j): layer.rgb(i, j) for i, j in pixels(plain, lambda r, g, b: luma((r, g, b)) > 85, (x - 5, y - 6, x + 8, y + 8))}
+    smoke = pixels(plain, lambda r, g, b: luma((r, g, b)) > 48 and max(r, g, b) - min(r, g, b) < 40) if key in SMOKE else set()
+    layer.stamp(im, 1.0, angle, pivot, (x, y), cover=0.45, keep=lambda i, j: (i, j) in face or (i, j) in smoke)
+    for p, colour in face.items():              # the hair does not darken her face
+        layer.put(*p, colour)
+
+
+SMOKE = "1.3", "1.8", "1.9"        # she blows a cloud that hides her for a moment
 
 
 @functools.lru_cache(maxsize=None)
@@ -61,22 +79,6 @@ def hunter(key, layer, plain, ctx):
 
 
 RAMPS["ghost"] = ramp((0, 24, 12), (18, 70, 42), (48, 134, 88), (128, 214, 166), (234, 255, 244))
-
-
-def parts_of(points):
-    """The connected parts of a set of pixels, the largest first."""
-    points, out = set(points), []
-    while points:
-        todo, one = [points.pop()], set()
-        while todo:
-            x, y = todo.pop()
-            one.add((x, y))
-            for p in ((x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)):
-                if p in points:
-                    points.remove(p)
-                    todo.append(p)
-        out.append(one)
-    return sorted(out, key=len, reverse=True)
 
 
 RAMPS["sun"] = ramp((112, 34, 6), (206, 98, 14), (250, 176, 46), (255, 226, 126), (255, 252, 222))
@@ -186,6 +188,13 @@ def wolf(key, layer, plain, ctx):
             if c[3] and not plain.solid(*p):
                 near = plain.solid(p[0] + 1, p[1]) or plain.solid(p[0], p[1] + 1) or plain.solid(p[0] + 2, p[1] + 2)
                 layer.put(*p, [v * (0.42 if near else 0.74) for v in c[:3]])
+    if ctx.small:
+        return
+    for n, dark in enumerate(plain.px):             # his shadow
+        x, y = n % plain.w - 15, n // plain.w - 8
+        if dark in (1, 4, 6, 7) and x >= 0 and y >= 0 and layer.px[y * layer.w + x] in (0, 1, 5, 7) and not layer.solid(x, y):
+            layer.px[y * layer.w + x] = 4 if dark in (4, 6) else 1
+            layer.changed.add((x, y))
 
 
 def waspwort(key, layer, plain, ctx):
@@ -241,11 +250,30 @@ def archer(key, layer, plain, ctx):
 
 
 def dragon(key, layer, plain, ctx):
-    """A crest of emerald crystals, and more of them down his neck."""
+    """Emerald crystals along his back and down his neck, and a low crest."""
     x, y, angle, view = ctx.at
     im, pivot = crystals((70, 224, 150))
-    for dx, dy, lean, size in ((-15, 27, -70, 0.5), (-15, 12, -58, 0.62), (-8, -8, -22, 1.0)):
+    for px, py, lean, size in () if ctx.small or view == "f" else spine(key, layer, x, y):
+        layer.stamp(im, size, lean, pivot, (px, py), behind=True, cover=0.4, tone=(24, 110, 236))
+    if view == "r":
+        return
+    for dx, dy, lean, size in ((-15, 27, -70, 0.5), (-15, 12, -58, 0.62), (-8, -8, -30, 0.8)):
         layer.stamp(im, size, angle + (0 if view == "f" else lean), pivot, turned((x, y), 0 if view == "f" else dx, dy, angle), behind=True, cover=0.4, tone=(24, 110, 236))
+
+
+SITTING = ((210, 231, -40, 0.62), (197, 243, -50, 0.85), (187, 257, -72, 0.62))        # he sits on one spot in these frames
+
+
+def spine(key, layer, x, y):
+    """Where the crystals of his back stand: on the hind part, clear of the wings."""
+    if not (key.startswith("0.") or key == "20.1"):
+        return SITTING
+    out = []
+    for dx, lean, size in ((-70, -2, 0.6), (-87, -8, 0.8), (-104, -14, 0.6)):
+        top = next((py for py in range(y + 12, y + 75) if layer.solid(x + dx, py) and layer.solid(x + dx, py + 3)), None)
+        if top:
+            out.append((x + dx, top + 3, lean, size))
+    return out
 
 
 UNITS = {"nightWarden": warden, "venomDancer": dancer, "rendingHunter": hunter, "oathCrusader": crusader,

@@ -15,6 +15,11 @@ from . import defio
 EMPTY, OUTLINE = (0, 1, 4, 5, 6, 7), 5   # transparent, shadows, selection outline
 
 
+def visible(palette):
+    """The colours of a palette as RGBA. Some mods paint with entries 2 and 3, which the game keeps for a pink that is never seen."""
+    return [(*c, 255) if i > 7 or i in (2, 3) and not (c[0] > 200 and c[2] > 200 and c[1] < 180) else (0, 0, 0, 0) for i, c in enumerate(palette)]
+
+
 def luma(c):
     return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
 
@@ -22,6 +27,22 @@ def luma(c):
 def noise(*key):
     """Repeatable value in [0, 1): the same frame gets the same picture on every run."""
     return zlib.crc32(repr(key).encode()) / 2 ** 32
+
+
+def parts_of(points):
+    """The connected parts of a set of pixels, the largest first."""
+    points, out = set(points), []
+    while points:
+        todo, one = [points.pop()], set()
+        while todo:
+            x, y = todo.pop()
+            one.add((x, y))
+            for p in ((x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)):
+                if p in points:
+                    points.remove(p)
+                    todo.append(p)
+        out.append(one)
+    return sorted(out, key=len, reverse=True)
 
 
 class Layer:
@@ -188,6 +209,45 @@ def settle(palette, layers, slots=48):
     for layer in layers.values():
         mend_outline(layer)
     return pal
+
+
+SLOPE = 0.33      # height of a shadow for each pixel of the unit's height: measured on units of five towns
+
+
+def silhouette(layer):
+    return {(x, y) for y in range(layer.h) for x in range(layer.w) if layer.solid(x, y)}
+
+
+def fallen(shape, ground):
+    """Where the shadow of `shape` lies: straight behind it, a third as high."""
+    return {(x, round(ground - SLOPE * (ground - y + part))) for x, y in shape if y <= ground for part in (0, 0.5)}
+
+
+def recast(layer, before):
+    """Make the shadow on the ground follow a silhouette that has changed. before: silhouette() of the unmodified frame."""
+    dark = {(i % layer.w, i // layer.w) for i, v in enumerate(layer.px) if v in (1, 4, 6, 7)}
+    now = silhouette(layer)
+    if not dark or not before or now == before:
+        return
+    feet = max(y for _, y in before)
+
+    def likeness(ground):
+        shade = fallen(before, ground) - before
+        return len(shade & dark) / max(len(shade | dark), 1)
+    ground = max(range(feet - 20, feet + 1), key=likeness)
+    if likeness(ground) < 0.45:
+        return
+    shade = fallen(now, ground)
+    wide = {(x + i, y) for x, y in shade for i in (-1, 0, 1)}
+    for x, y in (fallen(before, ground) & dark) - wide - now:
+        layer.px[y * layer.w + x] = 0
+        layer.changed.add((x, y))
+    fresh = {(x, y) for x, y in shade - fallen(before, ground) - now
+             if 0 <= x < layer.w and 0 <= y < layer.h and layer.px[y * layer.w + x] in (0, 5)}
+    for x, y in fresh:
+        inside = all((x + i, y + j) in shade | dark | now for i, j in ((-1, 0), (1, 0), (0, -1), (0, 1)))
+        layer.px[y * layer.w + x] = 4 if inside else 1
+        layer.changed.add((x, y))
 
 
 def mend_outline(layer):

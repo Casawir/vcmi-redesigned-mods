@@ -19,8 +19,10 @@ IVORY = (60, 142, 224)
 def whaler(key, layer, plain, ctx):
     x, y, angle, view = ctx.at
     im, pivot = pieces.bull_horns()
-    at = turned((x, y), -3 if view != "f" else 0, -3, angle)
-    layer.stamp(im, 0.85, angle, pivot, at, behind=True, cover=0.35, tone=IVORY)
+    if view == "f":            # nearer to each other, or a gap shows between a horn and the helmet
+        layer.stamp(im, 0.66, angle, pivot, (x, y - 2), behind=True, cover=0.35, tone=IVORY)
+        return
+    layer.stamp(im, 0.85, angle, pivot, turned((x, y), -3, -1 if angle < -30 else -3, angle), behind=True, cover=0.35, tone=IVORY)
 
 
 def venom_cockatrice(key, layer, plain, ctx):
@@ -28,8 +30,8 @@ def venom_cockatrice(key, layer, plain, ctx):
     im, pivot = pieces.ram_horn()
     if view in "fb" and view:
         left = pieces.flip((im, pivot))
-        layer.stamp(im, 0.55, 0, pivot, (x - 5, y - 9), cover=0.4, tone=IVORY)
-        layer.stamp(left[0], 0.55, 0, left[1], (x + 5, y - 9), cover=0.4, tone=IVORY)
+        for one, side in ((im, pivot), -1), (left, 1):          # beside the eyes, not over them
+            layer.stamp(one[0], 0.55, 0, one[1], (x + 8 * side, y - 9), cover=0.4, tone=IVORY)
         return
     layer.stamp(im, 0.72, angle - 10, pivot, turned((x, y), -2, -9, angle), cover=0.4, tone=IVORY)
 
@@ -68,8 +70,15 @@ def arbiter(key, layer, plain, ctx):
     x, y, angle, view = ctx.at
     im, pivot = pieces.tinted(pieces.spread_wing(), (230, 196, 128))
     left = pieces.flip((im, pivot))
-    layer.stamp(im, 1.25, 0, pivot, (x + 2, y + 16), behind=True, cover=0.4, tone=GOLD)
-    layer.stamp(left[0], 1.45, 0, left[1], (x - 8, y + 16), behind=True, cover=0.4, tone=GOLD)
+    out = layer.stamp(im, 1.25, 0, pivot, (x + 2, y + 16), behind=True, cover=0.4, tone=GOLD)
+    out.update(layer.stamp(left[0], 1.45, 0, left[1], (x - 8, y + 16), behind=True, cover=0.4, tone=GOLD))
+    for p in out:                       # the wings dissolve with the body
+        if noise("dissolve", *p) > SOLID.get(key, 1) and not plain.solid(*p):
+            layer.new.pop(p, None)
+
+
+# how much of him is left while he vanishes when hit, and in the fire that hides him while he defends
+SOLID = {"3.2": 0.75, "3.3": 0.5, "3.4": 0.2, "3.5": 0.45, "3.6": 0.7, "4.2": 0.45}
 
 
 GOLD = (44, 120, 214)
@@ -130,10 +139,11 @@ def tormentor(key, layer, plain, ctx):
     """The blade of his axe is red-hot; its haft stays wood."""
     for p in pixels(plain, lambda r, g, b: 40 < r < 150 and g * 1.35 < r < g * 2.7):
         layer.put(*p, plain.rgb(*p))
-    if key not in BLADE and key not in ("0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "7.0", "11.0", "11.6"):
+    at = (*ctx.at[:2], 11) if ctx.small else BLADE.get(key)
+    if not at and key not in ("0.4", "0.5", "0.6", "0.7", "1.1", "1.2", "7.0", "11.0", "11.6"):
         return
-    x, y, r = BLADE.get(key, (194, 211, 10))
-    hidden = key not in BLADE
+    x, y, r = at or (194, 211, 10)
+    hidden = not at
     blade = {p for p in pixels(plain, lambda r, g, b: r - b > (9 if hidden else 3) and r < g * 1.4 and 42 < luma((r, g, b)),
                                (x - r, y - r, x + r + 1, y + r + 1)) if math.hypot(p[0] - x, p[1] - y) <= r}
     if key == "11.5":      # seen from behind, the steel is neutral grey here
@@ -159,7 +169,9 @@ def night_falcon(key, layer, plain, ctx):
     group, number = map(int, key.split("."))
     violet = pixels(plain, lambda r, g, b: r > g * 1.35 and r > b * 2 and r > 60)
     violet = {p for p in violet if sum((p[0] + i, p[1] + j) in violet for i in (-1, 0, 1) for j in (-1, 0, 1)) > 4}
-    burn(layer, violet, 8, group * 7 + number, "dusk", wind=-0.4, sway=3.0, gap=0.3, glow=0.74, fine=4.2,
+    if ctx.small:                      # the tail reaches the edge of the picture there
+        violet = {(x, y) for x, y in violet if y < plain.h * 0.6}
+    burn(layer, violet, 5 if ctx.small else 8, group * 7 + number, "dusk", wind=-0.4, sway=3.0, gap=0.3, glow=0.74, fine=4.2,
          behind=plain.solid)
 
 
@@ -206,7 +218,7 @@ def exorcist(key, layer, plain, ctx):
     if cy > min(y for y in range(plain.h) for x in range(plain.w) if plain.solid(x, y)) + 60:
         return
     torch = {p for p in fire if abs(p[0] - cx) < 6 and abs(p[1] - cy) < 7}
-    for p in pixels(plain, lambda r, g, b: r > 130 and r > g * 1.6) - torch:     # the red firelight on his hood turns blue
+    for p in pixels(plain, lambda r, g, b: r > 130 and r > g * 2.4) - torch:     # the red firelight on his hood turns blue, his face does not
         layer.put(*p, [luma(plain.rgb(*p)) * k for k in (0.75, 1.0, 1.9)])
     for p in {p for p in fire if abs(p[0] - cx) < 14 and -34 < p[1] - cy < 9}:
         layer.put(*p, RAMPS["holy"](min(1.0, luma(plain.rgb(*p)) / 230)))
@@ -253,8 +265,9 @@ UNITS.update(tormentor=tormentor, nightFalcon=night_falcon, obsidianDragon=obsid
 def greenwood_archer(key, layer, plain, ctx):
     """A wreath of autumn leaves round his hood, behind the antlers."""
     x, y, angle, view = ctx.at
-    for p in pixels(plain, lambda r, g, b: r > g * 1.05 and r > 90):      # skin, antlers and bow keep their colours
-        layer.put(*p, plain.rgb(*p))
+    if not ctx.small:
+        for p in pixels(plain, lambda r, g, b: r > g * 1.05 and r > 90):      # skin, antlers and bow keep their colours
+            layer.put(*p, plain.rgb(*p))
     reach = 7 if view == "f" else 6
     for (x0, x1), a, colour in (((34, 58), -78, (206, 86, 26)), ((56, 84), 78, (206, 86, 26)), ((8, 34), -40, (232, 150, 40)),
                                 ((8, 34), 40, (232, 150, 40)), ((56, 84), 0, (222, 112, 30))):
@@ -288,11 +301,14 @@ def moss_colossus(key, layer, plain, ctx):
     if not middle:
         peak = [x for x, y in roof.items() if y <= top + 9]
         middle = round(sum(peak) / len(peak))
-    for (x0, x1), dx, a, size in (((8, 34), -17, -24, 0.55), ((56, 84), 15, 22, 0.5), ((34, 58), -2, 0, 0.66)):
+    heap = key in ("5.5", "5.6", "5.7", "5.8")          # a pile of stones: what is left of them lies on it
+    for (x0, x1), dx, a, size in (((8, 34), -17, -24, 0.46), ((56, 84), 15, 22, 0.42), ((34, 58), -2, 0, 0.5)):
+        if heap:
+            a, size = a * 3.2 or -70, size * 0.8
         x = middle + dx
         if x in roof and roof[x] < top + 40:
             im, pivot = pieces.fronds(x0, x1)
-            layer.stamp(im, size, a, pivot, (x, roof[x] + 3), behind=True, cover=0.4, tone=FERN)
+            layer.stamp(im, size, a, pivot, (x, roof[x] + 4), behind=not heap, cover=0.4, tone=FERN)
 
 
 FERN = (30, 78, 170)

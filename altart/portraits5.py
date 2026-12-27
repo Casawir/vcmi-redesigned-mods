@@ -169,9 +169,14 @@ def archer(rec, figure, scenery, archive):
 
 def dragon(rec, figure, scenery, archive):
     pic, figure = start(rec)
+    # in battle his body is dark; on the small picture of the head the same colours would hide the eye and the jaws
+    lit = pic.convert("RGB").point([min(255, round(255 * (n / 255) ** 0.72 * 1.06)) for n in range(256)] * 3)
+    green = Image.new("L", pic.size)
+    green.putdata([255 if g > 1.12 * r and g > b else 0 for r, g, b in pic.convert("RGB").getdata()])
+    pic.paste(lit, (0, 0), ImageChops.multiply(green, figure.convert("L")))
     im, pivot = big(hota.crystals((70, 224, 150)))
     crystals = [relight(place(im, TWO, pivot, at, size, angle), (12, 84, 226)) for at, size, angle in
-                (((42, 35), 0.62, 14), ((23, 18), 1.05, -4))]
+                (((42, 35), 0.62, 14), ((26, 17), 0.8, 8))]
     crystals = layered(*crystals)
     head = area([(4, 24), (10, 18), (18, 17), (28, 14), (40, 2), (40, 8), (32, 18), (38, 19), (30, 26), (30, 36), (34, 44), (58, 40), (58, 65), (10, 65), (12, 38), (4, 33)])
     MASK[0] = lighter(figure, crystals)

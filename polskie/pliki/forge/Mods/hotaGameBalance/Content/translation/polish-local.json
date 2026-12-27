@@ -1,0 +1,14 @@
+{
+	"hero.forge.02kaleh.specialty.description": "Awanturnicy i ich ulepszone wersje zyskują +1 do Szybkości oraz +20% bazowego Ataku i Obrony za każdą pełną grupę 2 poziomów bohatera.",
+	"hero.forge.03polestar.specialty.description": "Pijawki i ich ulepszone wersje zyskują +1 do Szybkości oraz +20% bazowego Ataku i Obrony za każdą pełną grupę 4 poziomów bohatera.",
+	"hero.forge.04codgur.specialty.description": "Podniebni Mocarze i ich ulepszone wersje zyskują +1 do Szybkości oraz +20% bazowego Ataku i Obrony za każdą pełną grupę 6 poziomów bohatera.",
+	"hero.forge.13mdtAgar.specialty.description": "Podniebni Mocarze i ich ulepszone wersje zyskują +1 do Szybkości oraz +20% bazowego Ataku i Obrony za każdą pełną grupę 6 poziomów bohatera.",
+	"hero.forge.06tyrrel.specialty.description": "Kanonierzy i ich ulepszone wersje zyskują +1 do Szybkości oraz +20% bazowego Ataku i Obrony za każdą pełną grupę 5 poziomów bohatera.",
+	"hero.forge.07jonathan.specialty.description": "Tarczownicy i ich ulepszone wersje zyskują +1 do Szybkości oraz +20% bazowego Ataku i Obrony za każdy poziom bohatera.",
+	"hero.forge.10vee.specialty.description": "Atak i Obrona balisty rosną o 30% wartości bazowych za każde pełne 5 poziomów bohatera.",
+	"hero.forge.11albino.specialty.description": "Ściana ognia zadaje o 2% większe obrażenia za każdą pełną grupę N poziomów bohatera, gdzie N to poziom jednostki będącej celem.",
+	"hero.forge.14flamius.specialty.description": "Podpalacze i ich ulepszone wersje zyskują +1 do Szybkości oraz +20% bazowego Ataku i Obrony za każdą pełną grupę 3 poziomów bohatera.",
+	"hero.forge.16sheikleen.specialty.description": "Precyzja zapewnia dodatkowy Atak dystansowy stworzeniom poziomów 1–2 / 3–4 / 5–6 / 7+: odpowiednio +10 / +8 / +6 / +4.",
+	"hero.forge.hergon.specialty.description": "Biomutanci i ich ulepszone wersje zyskują +1 do Szybkości oraz +20% bazowego Ataku i Obrony za każdą pełną grupę 3 poziomów bohatera.",
+	"hero.forge.rialdo.specialty.description": "Armagedon zadaje o 5% większe obrażenia za każdą pełną grupę N poziomów bohatera, gdzie N to poziom jednostki będącej celem."
+}

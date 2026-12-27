@@ -2,17 +2,21 @@
 Bulwark, Asylum and Preserve.
 
 gen.py calls setup() and then sprite(), frame(), map_sprite(), fight() and icons(). The elements are cut out of the
-player's own game files when the generator runs; the only picture kept here is axe.png, a CC0 photograph (see axe.txt).
+player's own game files when the generator runs; the only pictures kept here are free: axe.png, a CC0 photograph (see
+axe.txt), and the faces of three commanders in painted/ (see painted/sources.txt).
 
 - pieces.py, lod.py, defio.py: horns, wings, feathers and flames cut out of game pictures; reading and writing DEFs
 - engine.py: how an element is put on a battle frame: one light, one outline, a shadow where it touches the unit
 - units.py: Rune axeman, Raging kelpie and Penitent knight in battle; highlands.py: Huskarl, Jarl, Arena champion and
   the town's own Flame gladiator; more.py: the other units of these three towns; hota.py: Factory and Bulwark;
   wilds.py: Asylum and Preserve; repaint.py: the two units of Preserve made only of their own pixels
-- figures.py: the elements of hota.py and wilds.py on the adventure map
+- figures.py: the elements of these files on the adventure map
 - souleater.py: the Soul Eater of the Asylum and its two related units, drawn from nothing; gen.py calls it directly
 - anchors.json: where the head (or neck) is on each battle frame, as [x, y, angle, view]; view: "" side, "f" front,
-  "b" back, "t" top, "q" half front, "d" lying, "c" only the cloak shows, "h" hidden (nothing is added);
+  "b" back, "t" top, "q" half front, "d" lying, "c" only the cloak shows, "h" hidden (nothing is added),
+  "e" the war shaman without his old antlers and with no horns yet, "m" the venom dancer turned to the left,
+  "w" the azure couatl's head before its wings, "n" only the near chimney of the dreadnought,
+  "r" the emerald dragon thrown back by a hit, with the crystals on his back only;
   the two flail fighters have the ball of the flail as the fifth and sixth number;
   the sabretooth has the root of the near fang, measured from the head, and the degrees by which the fang points back
 - portraits.py and portraits2.py to portraits5.py: the same for the large portraits; the small ones are cut out of the
@@ -34,6 +38,7 @@ UNITS = frozenset(SPRITES)
 ANCHORS = json.loads((Path(__file__).parent / "anchors.json").read_text())
 ANCHORS["arenaChampion"] = ANCHORS["flameGladiator"]    # the same body
 ALWAYS = "oathCrusader", "dreadMare", "venomDancer"       # these also change colours, wherever the head is
+OWN_SHADOW = "warShaman",       # the change is large enough for the shadow on the ground to show it
 # for these icons() takes a portrait that is repainted all over
 OWN_SCENERY = frozenset(portraits4.LARGE) | frozenset(portraits5.LARGE) | frozenset(repaint.UNITS)
 ON_MAP = frozenset(highlands.ON_MAP) | frozenset(figures.FIGURES)
@@ -91,7 +96,8 @@ def picture_of(d, group, number):
     """A frame of a read DEF without its shadow and outline."""
     w, h, px = d["frames"][dict(d["groups"])[group][number][1]]
     im = Image.new("RGBA", (w, h))
-    im.putdata([(*d["palette"][i], 255) if i > 7 else (0, 0, 0, 0) for i in px])
+    colours = engine.visible(d["palette"])
+    im.putdata([colours[i] for i in px])
     return im
 
 
@@ -127,23 +133,32 @@ def cleaned(alt_id, original, town):
 
 def map_sprite(alt_id, original, recoloured, town):
     """The same as sprite() for the figure on the adventure map."""
+    portraits.SCENERY[0] = town.scenery         # the kelpie's antlers are cut out of a portrait
     before, after = defio.read_def(original), defio.read_def(recoloured)
     layers, first = {}, None
     for number, (off, (w, h, px)) in enumerate(after["frames"].items()):
+        px, old = (figures.shifted(v, w, h, figures.SHIFT.get(alt_id, 0)) for v in (px, before["frames"][off][2]))
         layers[off] = engine.Layer(w, h, bytearray(px), after["palette"])
-        plain = engine.Layer(w, h, before["frames"][off][2], before["palette"])
+        plain = engine.Layer(w, h, old, before["palette"])
         first = first or plain
         if alt_id in figures.FIGURES:
-            figures.figure(alt_id, layers[off], plain, town.poses(alt_id), number, first)
+            figures.figure(alt_id, layers[off], plain, town, number, first)
         else:
             highlands.ON_MAP[alt_id](layers[off], plain)
-    return engine.finish(after, layers, repaint.SLOTS.get(alt_id, 24))
+    return engine.finish(after, layers, {**repaint.SLOTS, **figures.SLOTS}.get(alt_id, 24))
+
+
+def map_frame(alt_id, number, original, recoloured, first, town):
+    """The same for one frame of a figure made of PNG files. first: the original of the first frame."""
+    layer, plain, start = (engine.Frame(opened(data)) for data in (recoloured, original, first))
+    figures.figure(alt_id, layer, plain, town, number, start)
+    return png(layer.result())
 
 
 def fight(alt_id, original, recoloured, town, mirrored):
     """The same for the picture of a fight on the adventure map. mirrored: the unit looks to the left."""
     layer = indexed(recoloured)
-    figures.figure(alt_id, layer, indexed(original), town.poses(alt_id), fight=True, mirrored=mirrored)
+    figures.figure(alt_id, layer, indexed(original), town, fight=True, mirrored=mirrored)
     return written(layer, 24) if layer.changed else recoloured
 
 
@@ -158,6 +173,8 @@ def sprite(alt_id, original, recoloured, town):
                 layers[off] = engine.Layer(w, h, bytearray(px), after["palette"])
                 plain = engine.Layer(w, h, before["frames"][off][2], before["palette"])
                 draw(alt_id, f"{group}.{number}", layers[off], plain, town)
+                if alt_id in OWN_SHADOW:
+                    engine.recast(layers[off], engine.silhouette(plain))
     return engine.finish(after, layers, repaint.SLOTS.get(alt_id, 48))
 
 

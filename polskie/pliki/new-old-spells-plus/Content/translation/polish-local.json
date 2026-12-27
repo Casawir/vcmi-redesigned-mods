@@ -1,0 +1,22 @@
+{
+	"spell.new-old-spells-plus.confusion.description.basic": "{Dezorientacja - Poziom podstawowy}\n\nWroga jednostka nie może raz kontratakować.\n",
+	"spell.new-old-spells-plus.confusion.description.none": "{Dezorientacja}\n\nWroga jednostka nie może raz kontratakować.\n",
+	"spell.new-old-spells-plus.deepFreeze.description.advanced": "{Zamrożenie - Poziom Zaawansowany}\n\nZamraża cel, który do czasu swojej tury otrzymuje o 67% więcej obrażeń fizycznych.\n",
+	"spell.new-old-spells-plus.deepFreeze.description.basic": "{Zamrożenie - Poziom podstawowy}\n\nZamraża cel, który do czasu swojej tury otrzymuje o 33% więcej obrażeń fizycznych.\n",
+	"spell.new-old-spells-plus.deepFreeze.description.expert": "{Zamrożenie - Poziom Mistrzowski}\n\nZamraża cel, który do czasu swojej tury otrzymuje o 100% więcej obrażeń fizycznych.\n",
+	"spell.new-old-spells-plus.deepFreeze.description.none": "{Zamrożenie}\n\nZamraża cel, który do czasu swojej tury otrzymuje o 33% więcej obrażeń fizycznych.\n",
+	"spell.new-old-spells-plus.oh3Fear.description.advanced": "{Strach - Poziom Zaawansowany}\n\nNapełnia wrogą jednostkę takim strachem, że nie może atakować i ledwo się porusza.\n\nKara do ruchu jest dwukrotnie większa niż przy podstawowym Strachu (-50% szybkości).\n",
+	"spell.new-old-spells-plus.oh3Fear.description.basic": "{Strach - Poziom podstawowy}\n\nNapełnia wrogą jednostkę takim strachem, że nie może atakować i ledwo się porusza (-25% szybkości).\n",
+	"spell.new-old-spells-plus.oh3Fear.description.expert": "{Strach - Poziom Mistrzowski}\n\nNapełnia wrogą jednostkę takim strachem, że nie może atakować i ledwo się porusza.\n\nKara do ruchu jest trzykrotnie większa niż przy podstawowym Strachu (-75% szybkości).\n",
+	"spell.new-old-spells-plus.oh3Fear.description.none": "{Strach}\n\nNapełnia wrogą jednostkę takim strachem, że nie może atakować i ledwo się porusza (-25% szybkości).\n",
+	"spell.new-old-spells-plus.puppetMaster.description.advanced": "{Władca Marionetek - Poziom Zaawansowany}\n\nTymczasowo oddaje wrogą jednostkę pod twoją kontrolę, dopóki nie otrzyma ona obrażeń. Jednostka pod wpływem zaklęcia jest nieco spowolniona.\n",
+	"spell.new-old-spells-plus.puppetMaster.description.basic": "{Władca Marionetek - Poziom podstawowy}\n\nTymczasowo oddaje wrogą jednostkę pod twoją kontrolę, dopóki nie otrzyma ona obrażeń. Jednostka pod wpływem zaklęcia jest spowolniona.\n",
+	"spell.new-old-spells-plus.puppetMaster.description.expert": "{Władca Marionetek - Poziom Mistrzowski}\n\nTymczasowo oddaje wrogą jednostkę pod twoją kontrolę, dopóki nie otrzyma ona obrażeń.\n",
+	"spell.new-old-spells-plus.puppetMaster.description.none": "{Władca Marionetek}\n\nTymczasowo oddaje wrogą jednostkę pod twoją kontrolę, dopóki nie otrzyma ona obrażeń. Jednostka pod wpływem zaklęcia jest spowolniona.\n",
+	"spell.new-old-spells-plus.vigour.description.advanced": "{Zaawansowany Refleks Kota}\n\nDaje wybranej jednostce możliwość podwójnego uderzenia w walce wręcz.",
+	"spell.new-old-spells-plus.vigour.description.expert": "{Mistrzowski Refleks Kota}\n\nDaje wszystkim sojuszniczym jednostkom możliwość podwójnego uderzenia w walce wręcz.",
+	"spell.new-old-spells-plus.waspSwarm.description.advanced": "{Zaawansowany Rój Os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
+	"spell.new-old-spells-plus.waspSwarm.description.basic": "{Podstawowy Rój Os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
+	"spell.new-old-spells-plus.waspSwarm.description.expert": "{Mistrzowski Rój Os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
+	"spell.new-old-spells-plus.waspSwarm.description.none": "{Rój Os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n"
+}

@@ -21,7 +21,8 @@ Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
 Grafik z gry i modów w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim
 komputerze. Jednostkom Fabryki, Warowni, Azylu, Rezerwatu, Grodu Run, Ruin i Katedry dodaje też nowy
 element (rogi, skrzydła, płomienie): kod jest w `altart`, a części pochodzą z pliku `H3sprite.lod` Twojej
-gry, z modów i z jednego zdjęcia na licencji CC0 (`altart/axe.txt`).
+gry, z modów i z jednego zdjęcia na licencji CC0 (`altart/axe.txt`). Portrety części dowódców powstają
+z wolnych obrazów i zdjęć: źródła i licencje są w `altart/painted/sources.txt`.
 
 `alt-highlands` zmienia też wygląd zwykłego Ognistego gladiatora z modu Highlands Town, żeby było widać
 krasnoluda: w walce i na portretach ogień zostaje tylko na cepie, a na mapie ognia nie ma. Statystyki i pliki
@@ -34,24 +35,50 @@ tego modu się nie zmieniają.
   Preserve i Forge w wydaniach dla 1.8 (w Preserve podmod Forest Reborn)
 - mody Highlands Town (od 3.06) i Ruins (od 2.0.39), oba w odsłonie Modern, oraz włączony w Tears of Ashan
   podmod Cathedral
+- włączone podmody „Dodatkowe ikonki umiejek” w Ruins i „Dźwięki Ashan” w Tears of Ashan
 - Tears of Ashan w 1.8 wymaga w HotA wyłączonego menu głównego i włączonych ikon premii Cove
 - Python 3 z biblioteką Pillow
 
 ## Instalacja
 
-    python3 -I gen.py
+Wykonaj kroki po kolei. `KATALOG_MODS` to katalog `Mods` gry; obok niego musi być katalog `Data`
+z plikiem `H3sprite.lod`.
 
-Trwa to kilka minut.
+1. Pobierz cztery archiwa, z których `gen.py` bierze obrazki i dźwięki dowódców, i zapisz je w
+   `~/.cache/vcmi-mods-sources` (inny katalog: `VCMI_ART_SOURCES`). Bez nich skrypt nic nie zbuduje.
 
-Inny katalog `Mods` wskazuje zmienna `VCMI_MODS`. Obok niego musi być katalog `Data` z plikiem
-`H3sprite.lod`.
+   | Plik | Autor moda |
+   |---|---|
+   | [`ark-town.zip`](https://github.com/vcmi-mods/ark-town/archive/0709148a11bd578c45658e862890fbba1d73cc58.zip) | Vovan1698 |
+   | [`cradle-town.zip`](https://github.com/vcmi-mods/cradle-town/archive/31038efcd430ea71060f5000fbb0ddb2ea012f61.zip) | Vovan1698 |
+   | [`kremlin-town.zip`](https://github.com/vcmi-mods/kremlin-town/archive/4b9419ee7621b99a02cb883df47ef4c90cba2d82.zip) | Olegmods.INC i inni |
+   | [`nevermore-town.zip`](https://github.com/vcmi-mods/nevermore-town/archive/138c508e60a2a0024f80da4dc92bec15c7aaa3cf.zip) | Vovan1698 |
 
-Skrypt zapisuje też obrazki i dźwięki dowódców w `Mods/balans-nowych-miast`, w katalogach
-`content/sprites/balans` i `content/sounds/balans`. Jeśli kopiujesz mody `alt-*` do innego katalogu
-`Mods`, skopiuj też te dwa.
+2. Skopiuj katalogi `polish-extra` i `balans-nowych-miast` do `KATALOG_MODS`. `polish-extra` to osobny
+   mod z brakującymi polskimi napisami.
 
-Potem włącz te mody w launcherze. Ponowne uruchomienie tworzy je od nowa i podmienia na końcu, więc
-nieudane nie zmienia zainstalowanych.
+3. Dołóż polskie teksty i poprawki w cudzych modach:
+
+       python3 -I local_changes.py KATALOG_MODS
+
+   Skrypt kopiuje teksty z `polskie/`, naprawia szanse strażników świątyni Uriela, dodaje w HotA
+   zależność od Przystani i usuwa z Tears of Ashan dźwięki mapy przygody. Można go uruchomić ponownie.
+
+4. Zbuduj mody `alt-*`. Trwa to od 10 do 25 minut. Krok 2 i 3 muszą być wcześniej, bo skrypt przepisuje
+   z nich polskie opisy zdolności.
+
+       python3 -I gen.py
+
+   Katalog `Mods` inny niż flatpakowy wskaż zmienną `VCMI_MODS`.
+
+   Skrypt zapisuje też obrazki i dźwięki dowódców w `Mods/balans-nowych-miast`, w katalogach
+   `content/sprites/balans` i `content/sounds/balans`. Jeśli kopiujesz mody `alt-*` do innego katalogu
+   `Mods`, skopiuj też te dwa.
+
+5. Włącz w launcherze mody `alt-*` i `polish-extra`.
+
+Ponowne uruchomienie `gen.py` tworzy mody od nowa i podmienia na końcu, więc nieudane nie zmienia
+zainstalowanych.
 
 ## Nowe wersje cudzych modów
 
@@ -68,8 +95,8 @@ kasuje. Potem skopiuj `balans-nowych-miast`, uruchom `gen.py` i zacznij nową gr
 `weaker-attack` to osobny mod, który nie wymaga generatora ani innych modów. Atak ponad obronę celu
 dodaje 2,5% obrażeń za punkt zamiast 5%, najwyżej +150% zamiast +300%, więc bitwy trwają dłużej, także
 z neutralnymi potworami. Skopiuj katalog `weaker-attack` do katalogu `Mods` gry i włącz mod
-w launcherze przed rozpoczęciem nowej gry. Zapis gry rozpoczętej bez niego nie wczyta się, gdy mod
-jest włączony.
+w launcherze przed rozpoczęciem nowej gry. Przy wczytywaniu zapisu gry rozpoczętej bez niego gra
+zapyta, czy użyć modów z zapisu.
 
 ## Rozwój RPG
 
@@ -83,17 +110,32 @@ nowej gry.
 
 ## Nowe umiejętności
 
-`nowe-umiejetnosci` dodaje 16 umiejętności pobocznych: Zastraszanie, Klątwa, Anatomia, Uderzenie,
+`nowe-umiejetnosci` dodaje 16 umiejętności pobocznych: Zastraszanie, Zły urok, Anatomia, Uderzenie,
 Zwinność, Natarcie, Zemsta, Unik, Sztuka wojenna, Szkolenie czempiona, Szkolenie elitarne, Tłumienie,
 Siła magii, Elektromancja, Więź Mocy i Rezerwy many. Ustawia też szansę pecha na 1/24, 2/24 i 3/24 przy
 szczęściu -1, -2 i -3, także z włączonym Tears of Ashan. Skopiuj katalog do `Mods` gry i włącz mod przed
 rozpoczęciem nowej gry.
 
+## Ikony umiejętności i specjalizacji
+
+Ikon modów `nowe-umiejetnosci` i `rpg-rozwoj` nie ma w repo. Najpierw skopiuj oba katalogi do `Mods` gry,
+potem zbuduj ikony:
+
+    python3 -I ikony/build.py KATALOG_MODS
+
+Bez argumentu skrypt bierze `VCMI_MODS`, a potem katalog z flatpaka, tak jak `gen.py`. Obok `Mods` musi być
+katalog `Data` z plikiem `H3sprite.lod`. Potrzebne są Python 3 z biblioteką Pillow, a za pierwszym razem
+internet: 85 obrazków z czterech modów z [vcmi-mods](https://github.com/vcmi-mods) skrypt pobiera do
+`~/.cache/vcmi-mods-sources/ikony` (inny katalog: `VCMI_ART_SOURCES`). Tych modów nie trzeba instalować.
+Skrypt zapisuje 161 ikon i niczego nie kasuje. Bez nich oba mody nie mają obrazków, więc zbuduj je przed grą.
+
+Zdjęcia w `ikony/zdjecia` są na licencji CC0. Źródło każdego jest w pliku `.txt` obok niego.
+
 ## Balans nowych miast
 
 `balans-nowych-miast` zmienia mody Highlands Town (Gród Run), Ruins, Cathedral i Warownię z HotA, nie
 ruszając ich plików. Wymaga tych modów, `tears-of-ashan` i `nowe-umiejetnosci`, a silnik musi być
-z forka (zaklęcia płatne surowcami). Skopiuj katalog do `Mods` gry i włącz go razem z nimi przed
+z forka (zaklęcia płatne surowcami). Katalog kopiuje krok 2 instalacji. Włącz mod razem z nimi przed
 rozpoczęciem nowej gry.
 
 - Gród Run i Warownia mają te same runy: Runoznawstwo (poziomy run w walce) i Znajomość run
@@ -103,7 +145,7 @@ rozpoczęciem nowej gry.
   poziomie run, w granicach Runoznawstwa.
 - Runy wskrzeszenia przywracają mniej zdrowia (Moc x 50 zamiast x 100), a Runy smoka
   dodają obronę tak, jak mówi ich opis.
-- Amazonki i Walkirie błogosławią tylko siebie.
+- Amazonki i Walkirie rzucają Boską siłę tylko na siebie.
 - Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
 - Ruiny: droższe siedliska, Zaostrzone pale dają +1 Wendigo tygodniowo (zamiast +2), a Unik pochodzi
   z `nowe-umiejetnosci`.
@@ -111,7 +153,7 @@ rozpoczęciem nowej gry.
   podstawowym, czyli na jeden oddział, a przyrost Adepta i Egzorcysty to 3 tygodniowo.
 - Dowódcy: Kamienna skóra w Grodzie Run, Spowolnienie i Przyspieszenie w Ruinach, a w Katedrze nowy
   dowódca (Spowiednik) zamiast zwykłego oddziału.
-- Melisa i Cordelia dają 10% Tarczy ognia, Zemsta Elisabeth dotyczy tylko Oprawców i Katów.
+- Melisa i Cordelia dają 10% Tarczy ognia, Zemsta Elisabeth dotyczy tylko Oprawców i ich ulepszeń.
 - Opancerzone działo kosztuje 3000 zamiast 6000.
 
 ### Dowódcy z własnym wyglądem
@@ -137,15 +179,8 @@ opisanymi wyżej.
 | Katedra | Spowiednik | kremlin-town |
 | Warownia | Wielki Szaman | ark-town |
 
-Podmody nie muszą być włączone, wystarczy, że są zainstalowane. Pobierz cztery archiwa i zapisz je w
-`~/.cache/vcmi-mods-sources` (inny katalog: `VCMI_ART_SOURCES`):
-
-| Plik | Autor moda |
-|---|---|
-| [`ark-town.zip`](https://github.com/vcmi-mods/ark-town/archive/0709148a11bd578c45658e862890fbba1d73cc58.zip) | Vovan1698 |
-| [`cradle-town.zip`](https://github.com/vcmi-mods/cradle-town/archive/31038efcd430ea71060f5000fbb0ddb2ea012f61.zip) | Vovan1698 |
-| [`kremlin-town.zip`](https://github.com/vcmi-mods/kremlin-town/archive/4b9419ee7621b99a02cb883df47ef4c90cba2d82.zip) | Olegmods.INC i inni |
-| [`nevermore-town.zip`](https://github.com/vcmi-mods/nevermore-town/archive/138c508e60a2a0024f80da4dc92bec15c7aaa3cf.zip) | Vovan1698 |
+Podmody z tabeli nie muszą być włączone, wystarczy, że są zainstalowane. Postacie z `ark-town`,
+`cradle-town`, `kremlin-town` i `nevermore-town` skrypt bierze z archiwów z kroku 1 instalacji.
 
 ## Flankowanie i atak w plecy
 
@@ -167,8 +202,9 @@ alternatywnych jednostek:
 - `balance.py` porównuje w symulacji walk każde nowe ulepszenie ze standardowym.
 - `towns.py` porównuje armie dwudziestu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
 
-Oba liczą obrażenia tak jak przy włączonym `weaker-attack`, a `towns.py` bierze też koszty siedlisk
-z `balans-nowych-miast`. To uproszczony model, więc wyniki nie zastępują rozegrania partii.
+Oba liczą obrażenia tak jak przy włączonym `weaker-attack`, a zmiany jednostek biorą też
+z `balans-nowych-miast` (`towns.py` także koszty siedlisk). To uproszczony model, więc wyniki nie
+zastępują rozegrania partii.
 
 `core-creatures/`, `core-factions/` i `core-heroclasses.json` to kopie konfiguracji z
 [VCMI](https://github.com/vcmi/vcmi) na licencji GPL 2.0 lub nowszej.

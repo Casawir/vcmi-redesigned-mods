@@ -8,7 +8,8 @@
 		"min": "1.8.0"
 	},
 	"softDepends": [
-		"tears-of-ashan"
+		"tears-of-ashan",
+		"hota.gamebalance"
 	],
 	"skills": [
 		"config/skills.json"

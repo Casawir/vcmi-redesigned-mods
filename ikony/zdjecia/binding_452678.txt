@@ -1,0 +1,7 @@
+binding_452678.jpg: Bookbinding (Jild-i kitab), 17th-18th century, The Metropolitan Museum of Art, 1974.370.7.
+
+Object:  https://www.metmuseum.org/art/collection/search/452678
+Image:   https://images.metmuseum.org/CRDImages/is/web-large/sf1974-370-7a.jpg
+Licence: CC0 1.0 (Open Access; the museum's catalogue marks the object as public domain),
+         https://creativecommons.org/publicdomain/zero/1.0/
+Used in: maneuver

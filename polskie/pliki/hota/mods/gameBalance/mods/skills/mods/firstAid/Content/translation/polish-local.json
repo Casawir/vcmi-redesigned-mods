@@ -1,0 +1,6 @@
+{
+	"core.bonus.FIRST_AID_AVAILABLE.description": "{Namiot medyka}\nBohater posiada namiot medyka.",
+	"skill.core.firstAid.description.advanced": "{Pierwsza pomoc - poziom zaawansowany}\n\nDaje bohaterowi kontrolę nad Namiotem medyka. Namiot medyka leczy pierwszą jednostkę w oddziale o 60–75 punktów obrażeń i zapewnia wszystkim sojuszniczym stworzeniom +10% zdrowia. Pojedynczy atak nie może zadać Namiotowi medyka obrażeń większych niż 40% jego zdrowia.",
+	"skill.core.firstAid.description.basic": "{Pierwsza pomoc - poziom podstawowy}\n\nDaje bohaterowi kontrolę nad Namiotem medyka. Namiot medyka leczy pierwszą jednostkę w oddziale o 40–50 punktów obrażeń i zapewnia wszystkim sojuszniczym stworzeniom +5% zdrowia. Pojedynczy atak nie może zadać Namiotowi medyka obrażeń większych niż 40% jego zdrowia.",
+	"skill.core.firstAid.description.expert": "{Pierwsza pomoc - poziom mistrzowski}\n\nDaje bohaterowi kontrolę nad Namiotem medyka. Namiot medyka leczy pierwszą jednostkę w oddziale o 80–100 punktów obrażeń i zapewnia wszystkim sojuszniczym stworzeniom +15% zdrowia. Pojedynczy atak nie może zadać Namiotowi medyka obrażeń większych niż 40% jego zdrowia."
+}

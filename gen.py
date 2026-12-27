@@ -66,6 +66,93 @@ SLIPPERY = ("venomDancer", "hunterMantis", "packWolf", "razorOrnia", "bloodSucke
 GUARDED = ("towerShield", "bulwarkCrab", "bloodOctopus", "ironHomunculus", "bastionArmadillo",
            "guardianAutomaton", "huskarl", "mossColossus", "penitentKnight")
 
+# The abilities an alternate gains and loses against the usual upgrade, for its Polish description.
+# Keep in step with "drop" and "add" in ALTS, SLIPPERY and GUARDED.
+DIFFERENCE_PL = {
+    "halflingSharpshooter": "zyskuje: Pełny zasięg, Ostrzał oblężniczy; traci: rzut granatem",
+    "saboteur": "zyskuje: Ignorowanie Obrony (30%), Nieuchwytność; traci: Naprawa",
+    "bastionArmadillo": "zyskuje: Dodatkowy Odwet, Czujność",
+    "guardianAutomaton": "zyskuje: Wieczne kontrataki, Czujność; traci: Pierwsze Uderzenie",
+    "duneDevourer": "zyskuje: zatrucie po ataku (30%); traci: Pożeranie zwłok",
+    "duelist": "zyskuje: podwójny strzał; traci: kontratak strzałem, Wieczne kontrataki",
+    "azureCouatl": "zyskuje: odporność na zaklęcia 1.–3. poziomu; traci: Medytacja",
+    "bulwarkDreadnought": "zyskuje: odbicie 20% obrażeń otrzymanych wręcz, Wieczne kontrataki; traci: Udar",
+    "koboldGuard": "traci: wytwarzanie złota",
+    "warRam": "zyskuje: Szarża (+5% obrażeń za heks); traci: Aura obrażeń od zaklęć",
+    "frostElf": "zyskuje: Mrożący strzał (15%); traci: Strzał w zwarciu",
+    "yetiBerserker": "zyskuje: Ignorowanie Obrony (40%); traci: rzucanie Run szarży i Run egzorcyzmów",
+    "warShaman": "zyskuje: rzucanie Żądzy krwi, Pełny zasięg; traci: Mrożący strzał, "
+                 "rzucanie Run magicznej kontroli i Run piorunowładnych",
+    "ragingMammoth": "traci: premia do obrony po akcji obrony",
+    "glacierJotunn": "zyskuje: Dodatkowy Odwet, odporność na Lodowy pocisk i Pierścień mrozu; "
+                     "traci: rzucanie Teleportacji, Redukcja szybkości lotu",
+    "nightWarden": "zyskuje: Pierwszeństwo Kontrataku",
+    "venomDancer": "zyskuje: zatrucie po ataku (30%), Brak możliwości kontrataku, Nieuchwytność; "
+                   "traci: Atak w trzech kierunkach",
+    "rendingHunter": "zyskuje: Ignorowanie Obrony (40%), Ostrzał oblężniczy; traci: Pełny zasięg",
+    "soulEater": "zyskuje: wysysanie życia (50%); traci: Przygnębienie po ataku",
+    "oathCrusader": "zyskuje: Wieczne kontrataki; traci: szansa na podwójne obrażenia",
+    "dreadMare": "zyskuje: Szarża (+5% obrażeń za heks), Wieczne kontrataki; "
+                 "traci: Oko grozy po ataku, Przywołanie upiorów",
+    "starWalker": "zyskuje: odporność na zaklęcia 1.–3. poziomu, Ignorowanie Obrony (40%); "
+                  "traci: wysysanie życia",
+    "razorOrnia": "zyskuje: Ignorowanie Obrony (40%), Nieuchwytność; traci: piorun po ataku",
+    "bulwarkCrab": "zyskuje: Wieczne kontrataki, Czujność; traci: drugi atak",
+    "lanceSeahorse": "zyskuje: Szarża (+5% obrażeń za heks); traci: Pech po ataku",
+    "venomAurelia": "zyskuje: zatrucie po ataku (30%); traci: piorun po ataku",
+    "bloodOctopus": "zyskuje: wysysanie życia (60%), Czujność; traci: regeneracja, Brak możliwości kontrataku",
+    "yuanTiGuardian": "zyskuje: Pierwszeństwo Kontrataku, Dodatkowy Odwet; traci: Ignorowanie Obrony",
+    "trenchWorm": "zyskuje: odporność na zaklęcia 1.–3. poziomu; traci: unieruchomienie po ataku",
+    "heartPiercer": "zyskuje: Ignorowanie Obrony (40%); traci: ogłuszenie po ataku",
+    "ironHomunculus": "zyskuje: Dodatkowy Odwet, Czujność; traci: Wzmacniacz zaklęć",
+    "flameSalamander": "zyskuje: odbicie 20% obrażeń otrzymanych wręcz",
+    "royalSharpshooter": "zyskuje: Pełny zasięg, Ostrzał oblężniczy; traci: Ignorowanie Obrony",
+    "thornMandrake": "zyskuje: odbicie 20% obrażeń otrzymanych wręcz; traci: Wskrzeszenie Pnączy",
+    "duskJabberwock": "zyskuje: Brak możliwości kontrataku, odporność na zaklęcia 1.–3. poziomu; "
+                      "traci: Zniszczenie, Strach",
+    "gnomeSlinger": "zyskuje: Pełny zasięg",
+    "packWolf": "zyskuje: drugi atak, Nieuchwytność",
+    "sabretooth": "zyskuje: Szarża (+5% obrażeń za heks); traci: Pierwszeństwo Kontrataku",
+    "thornWaspwort": "zyskuje: podwójny strzał; traci: Osłabienie, Spowolnienie i zatrucie po ataku",
+    "hunterMantis": "zyskuje: Brak możliwości kontrataku, Nieuchwytność; traci: Przebicie pancerza po ataku",
+    "groveArcher": "zyskuje: podwójny strzał; traci: atak obszarowy, premie dla wilków i tygrysów",
+    "emeraldDragon": "zyskuje: Zionięcie, Dodatkowy Odwet; traci: zionięcie pryzmatyczne",
+    "towerShield": "zyskuje: Wieczne kontrataki, 15% mniej obrażeń od strzałów, Czujność",
+    "forgeSniper": "zyskuje: Pełny zasięg; traci: Brak kary wręcz",
+    "bloodSucker": "zyskuje: wysysanie życia (50%), Nieuchwytność; traci: Atak w trzech kierunkach",
+    "siegeBombardier": "zyskuje: Ostrzał oblężniczy, Ignorowanie Obrony (30%); traci: stały czar Zabójca",
+    "assaultKnight": "zyskuje: Szarża (+5% obrażeń za heks)",
+    "bulwarkMachine": "zyskuje: odbicie 20% obrażeń otrzymanych wręcz, Wieczne kontrataki; "
+                      "traci: zranienie celu po ataku",
+    "runeAxeman": "zyskuje: Ignorowanie Obrony (40%); traci: Redukcja obrażeń, Postawa obronna",
+    "whaler": "zyskuje: zaawansowane Spowolnienie po strzale (50%)",
+    "huskarl": "zyskuje: Wieczne kontrataki, Czujność; traci: drugi atak, rzucanie Szału",
+    "nightFalcon": "zyskuje: Brak możliwości kontrataku, Nieuchwytność; "
+                   "traci: Lodowy pocisk po ataku, odporność na magię wody",
+    "arenaChampion": "zyskuje: Pierwszeństwo Kontrataku, Dodatkowy Odwet; "
+                     "traci: Atak w trzech kierunkach, Brak możliwości kontrataku",
+    "jarl": "zyskuje: Ignorowanie Obrony (30%); traci: rzucanie Znaku ognia",
+    "obsidianDragon": "zyskuje: odporność na zaklęcia 1.–3. poziomu, brak wrażliwości na wodę; "
+                      "traci: płynny ogień po ataku, Tarcza ognia",
+    "fallenValkyrie": "zyskuje: wysysanie życia (50%); traci: ogniste pociski, rzucanie Boskiej siły",
+    "tribalWarrior": "zyskuje: drugi atak; traci: strzelanie, Ostrzał oblężniczy",
+    "venomCockatrice": "zyskuje: zatrucie po ataku (30%), Nieuchwytność; traci: skamienienie celu po ataku",
+    "greenwoodArcher": "zyskuje: Pełny zasięg; traci: Saper",
+    "ragingKelpie": "zyskuje: Szarża (+5% obrażeń za heks); "
+                    "traci: Chwyt wodorostów po ataku, odporność na wrogą magię wody",
+    "ravenousWendigo": "zyskuje: wysysanie życia (50%); traci: Szał przed atakiem",
+    "mossColossus": "zyskuje: Wieczne kontrataki, Czujność; traci: kruszenie murów",
+    "flagellant": "zyskuje: drugi atak; traci: wytwarzanie złota",
+    "tormentor": "zyskuje: zaawansowane Osłabienie po ataku (40%); traci: stała Żądza krwi",
+    "hereticHunter": "zyskuje: Ignorowanie Obrony (40%); traci: Nienawidzi demonów, Nienawidzi nieumarłych",
+    "threeHeadedChimera": "zyskuje: Atak w trzech kierunkach; "
+                          "traci: osłabianie ataku wroga, mniejsze obrażenia od magii ziemi",
+    "exorcist": "zyskuje: podwójny strzał; traci: atak obszarowy, rzucanie Modlitwy",
+    "penitentKnight": "zyskuje: Wieczne kontrataki, Czujność; "
+                      "traci: Nienawidzi nieumarłych, rzucanie Boskiej siły i Świętego słowa",
+    "arbiter": "zyskuje: Brak możliwości kontrataku; traci: czary rzucane po ataku",
+}
+
 # base/up: creature ids in the mod that defines the town. set: stats that differ from `up`.
 # drop: ability names removed from `up`. add: abilities added. en/pl: (singular, plural).
 # dropExp: bonus types removed from the stack experience of `up`.
@@ -256,7 +343,7 @@ ALTS = {
     ],
     "preserve": [
         dict(id="gnomeSlinger", base="halflings", up="hobbit",
-             en=("Gnome Slinger", "Gnome Slingers"), pl=("Gnom procarz", "Gnomy procarze"),
+             en=("Gnome Lanternman", "Gnome Lanternmen"), pl=("Gnom latarnik", "Gnomy latarnicy"),
              set=dict(shots=12, attack=6), drop=[],
              add={"noDistancePenalty": {"type": "NO_DISTANCE_PENALTY"}}),
         dict(id="packWolf", base="treelurker", up="caveleaper",
@@ -463,6 +550,17 @@ MOD_TOWNS = {"abyss": "abyss-town", "courtyard": "courtyard", "preserve": "prese
 # Editions whose pictures are in the parent mod, for all of its editions together.
 PICTURES_IN_PARENT = {"ruins-town.04modern"}
 
+# Mods that change the upgrades the alternates are copied from: each alternate takes the same changes,
+# before the Tears of Ashan rebalance, as the game applies them.
+PATCHES = {
+    "factory": ["hota.gameBalance.creatures", "hota.factory.Bonuses icons"],
+    "ruins": ["ruins-town.04modern.bonusicons"],
+    "cathedralTOA": ["tears-of-ashan.toa-ashan-sounds.toa-cathedral-compatibility-sounds"],
+}
+# the mods with the pictures and sounds those changes name: a mod sees only its hard dependencies
+# (alt-factory-bulwark lists its own below)
+PATCH_FILES = {"ruins": ["ruins-town.05bonusicons"], "cathedralTOA": ["tears-of-ashan.toa-ashan-sounds"]}
+
 # HotA keeps the stack experience of a town's creatures apart, in one file beside them
 STACK_EXPERIENCE_FILES = {"factory": "stackExperience.json", "bulwark": "stackexp.json"}
 
@@ -479,9 +577,11 @@ OUTPUTS = [
                         "(przekolorowane, z nowym elementem).",
          # hota: pirate projectile; vcmi-extras icons and wasteland: the Tears of Ashan
          # wasteland movement ability copied from the Factory creatures; new-old-spells-plus:
-         # the deepFreeze immunity copied from the Tears of Ashan rebalance.
+         # the deepFreeze immunity copied from the Tears of Ashan rebalance; hota.factory.bonuses
+         # icons: the ability icons of the Factory creatures.
          depends=["tears-of-ashan", "hota", "hota.factory", "hota.bulwark", "new-old-spells-plus",
-                  "hota.wastelandterrain", "vcmi-extras.bonusicons.bonus icons"]),
+                  "hota.wastelandterrain", "vcmi-extras.bonusicons.bonus icons",
+                  "hota.factory.bonuses icons"]),
     dict(id="alt-asylum", prefix="altas", factions=["asylum"],
          name="Asylum alternate upgrades",
          description="A second upgrade for every Asylum creature (recoloured, with a new element).",
@@ -497,7 +597,8 @@ OUTPUTS = [
          pl_description=f"Drugie ulepszenie jednostek zamku {pl} ({pl_look}).",
          # a submod sees the files of its parent mod, a mod that depends on it does not
         depends=["tears-of-ashan", MOD_TOWNS[faction]]
-        + ([MOD_TOWNS[faction].split(".")[0]] if faction in ("preserve", "highlands", "ruins") else []))
+        + ([MOD_TOWNS[faction].split(".")[0]] if faction in ("preserve", "highlands", "ruins") else [])
+        + PATCH_FILES.get(faction, []))
     for faction, prefix, en, pl in (("abyss", "altab", "Abyss", "Głębia"),
                                     ("courtyard", "altco", "Courtyard", "Dwór"),
                                     ("preserve", "altpr", "Preserve", "Rezerwat"),
@@ -537,6 +638,16 @@ def upgraded_creature(faction, archive, creature):
         experience = loads(archive.read(f"{folder}/{STACK_EXPERIENCE_FILES[faction]}"))
         merge(unit, experience.get(creature, {}))
     return unit
+
+
+def creature_patches(faction):
+    """The creature files of the mods in PATCHES, one dict for each file."""
+    files = []
+    for mod_id in PATCHES.get(faction, []):
+        archive = content_of(mod_id)
+        for ref in loads((mod_dir(mod_id) / "mod.json").read_bytes())["creatures"]:
+            files.append(loads(archive.read(ref if archive.has(ref) else f"{ref}.json")))
+    return files
 
 
 def mod_dir(mod_id):
@@ -757,7 +868,7 @@ PAINT = {
     # bronze -> embers
     "flameSalamander": [paint(hue=34, width=18, sat=(0.3, 1), to=8, s=1.1, v=1.1)],
     # dark coat -> forest green
-    "royalSharpshooter": [paint(hue=350, width=35, sat=(0.2, 1), val=(0.05, 0.45), to=130,
+    "royalSharpshooter": [paint(hue=350, width=22, sat=(0.2, 1), val=(0.05, 0.45), to=130,
                                 s=0.85, v=1.15)],
     # green leaves -> autumn red
     "thornMandrake": [paint(hue=72, width=28, sat=(0.3, 1), to=18, s=0.95)],
@@ -777,7 +888,8 @@ PAINT = {
     "groveArcher": [paint(hue=62, width=36, sat=(0.2, 1), val=(0.05, 0.62), to=222, set_s=0.5, shift=0.15,
                           v=0.95)],
     # gold scales -> emerald
-    "emeraldDragon": [paint(hue=44, width=20, sat=(0.3, 1), to=146, s=0.72, v=0.88)],
+    "emeraldDragon": [paint(hue=44, width=20, sat=(0.3, 1), to=154, s=1.08, v=0.46),
+                      paint(hue=70, width=40, sat=(0.1, 1), val=(0.3, 1), to=158, s=1.3, v=0.8)],
 
     # red marks -> blue, black plate -> dark bronze
     "towerShield": [paint(hue=6, width=16, sat=(0.45, 1), to=210, s=0.95, v=1.2),
@@ -826,7 +938,8 @@ PAINT = {
     "tribalWarrior": [paint(hue=95, width=40, sat=(0.35, 1), to=2, s=1.1),
                       paint(hue=32, width=11, sat=(0.76, 1), s=0.25, v=0.45)],
     # teal scales -> poison violet, red crest -> acid green
-    "venomCockatrice": [paint(hue=172, width=38, sat=(0.18, 1), to=285, s=1.1),
+    "venomCockatrice": [paint(hue=172, width=38, sat=(0.5, 1), to=285, s=0.6),       # full violet shines like neon
+                        paint(hue=172, width=38, sat=(0.18, 0.5), to=285, s=1.1),
                         paint(hue=12, width=14, sat=(0.45, 1), to=95, s=0.95)],
     # olive robe -> russet
     "greenwoodArcher": [paint(hue=82, width=36, sat=(0.08, 1), val=(0.08, 0.85), to=12, s=2.0,
@@ -835,7 +948,7 @@ PAINT = {
     "ragingKelpie": [paint(hue=192, width=30, sat=(0.18, 1), to=228, s=1.2, v=0.6),
                      paint(hue=70, width=30, sat=(0.08, 1), to=190, s=0.18, v=1.55)],
     # grey-tan hide -> dried blood, antlers stay
-    "ravenousWendigo": [paint(sat=(0, 0.42), val=(0.1, 0.66), to=356, set_s=0.62, v=0.85,
+    "ravenousWendigo": [paint(sat=(0, 0.3), val=(0.1, 0.66), to=356, set_s=0.62, v=0.85,
                               alpha=0.9)],
     # bare grey rock -> moss, blue crystals -> amber
     "mossColossus": [paint(hue=192, width=30, sat=(0.3, 1), to=36, s=1.2, v=1.05),
@@ -852,10 +965,10 @@ PAINT = {
                       paint(sat=(0, 0.3), val=(0.07, 0.34), to=28, set_s=0.6, v=1.25,
                             alpha=0.85)],
     # red spines and veins -> gold, blue hide -> dark green
-    "threeHeadedChimera": [paint(hue=358, width=16, sat=(0.45, 1), to=42, s=1.0, v=1.35),
-                           paint(hue=225, width=40, sat=(0.15, 1), to=140, s=0.85)],
+    "threeHeadedChimera": [paint(hue=358, width=16, sat=(0.45, 1), to=42, s=1.0, v=1.6),
+                           paint(hue=225, width=40, sat=(0.15, 1), to=150, s=0.8, v=1.45)],
     # dark red robe -> deep blue
-    "exorcist": [paint(hue=2, width=14, sat=(0.45, 1), val=(0.05, 0.62), to=222, s=0.85,
+    "exorcist": [paint(hue=2, width=10, sat=(0.45, 1), val=(0.05, 0.62), to=222, s=0.85,
                        v=1.25)],
     # red cloak and shield -> sackcloth, black plate -> tarnished bronze
     "penitentKnight": [paint(hue=356, width=14, sat=(0.45, 1), to=34, s=0.35, v=1.6),
@@ -868,9 +981,15 @@ PAINT = {
 # Portraits whose scenery differs from their town's have the creature outlined by hand (58x64
 # pixels). The small icons sit on a transparent background and need no outline.
 OUTLINE = {
-    "duskJabberwock": [(0, 64), (0, 46), (3, 40), (8, 22), (12, 13), (17, 8), (17, 1), (20, 0),
-                       (22, 9), (27, 10), (32, 8), (33, 1), (37, 1), (38, 14), (44, 13), (52, 10),
-                       (52, 14), (48, 22), (50, 34), (53, 50), (55, 64)],
+    "duskJabberwock": [[(0, 21), (3, 16), (9, 12), (13, 11), (12, 15), (9, 21), (6, 30), (3, 38), (3, 46), (0, 46)],
+                       [(0, 64), (0, 46), (17, 46), (20, 40), (20, 22), (17, 12), (17, 0), (19, 0), (20, 6),
+                        (24, 13), (28, 13), (32, 11), (32, 5), (34, 0), (36, 3), (39, 8), (39, 14), (46, 12),
+                        (49, 12), (48, 16), (50, 27), (53, 33), (55, 46), (56, 64)]],
+    "razorOrnia": [(0, 29), (14, 26), (17, 22), (22, 16), (17, 13), (19, 5), (23, 3), (36, 3), (42, 9), (42, 18), (33, 18),
+                   (33, 25), (58, 25), (58, 55), (50, 52), (44, 46), (38, 43), (37, 54), (42, 62), (34, 64), (11, 64),
+                   (17, 52), (10, 44), (0, 51)],
+    "royalSharpshooter": [(20, 4), (35, 4), (38, 14), (40, 20), (44, 21), (45, 26), (52, 32), (53, 64), (21, 64), (23, 55),
+                          (23, 41), (17, 41), (16, 27), (23, 27), (23, 18), (21, 12)],
     "runeAxeman": [(19, 2), (25, 6), (31, 1), (39, 3), (40, 14), (40, 22), (50, 24), (57, 34),
                    (56, 50), (52, 64), (6, 64), (1, 48), (3, 32), (10, 25), (19, 22), (19, 10)],
     "nightFalcon": [(0, 0), (38, 0), (53, 4), (58, 15), (49, 20), (43, 25), (46, 40), (41, 64),
@@ -988,7 +1107,8 @@ def recolor_icon(data, materials, background, outline=None):
     figure = Image.new("L", image.size, 255)
     if outline and image.size == (58, 64):
         figure = Image.new("L", image.size, 0)
-        ImageDraw.Draw(figure).polygon(outline, fill=255)
+        for area in outline if isinstance(outline[0], list) else [outline]:
+            ImageDraw.Draw(figure).polygon(area, fill=255)
         figure = figure.filter(ImageFilter.GaussianBlur(0.8))
     elif not any(clear) and background and background.size == image.size:
         diff = ImageChops.difference(image.convert("RGB"), background)
@@ -1126,6 +1246,9 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
                     if key == "animation" and alt_id in altart.UNITS:
                         place = first.setdefault(frame["file"], f"{frame['group']}.{frame['frame']}")
                         png = altart.frame(alt_id, place, plain, png, altart_town(faction))
+                    elif key == "map" and alt_id in altart.ON_MAP:
+                        first.setdefault("original", plain)
+                        png = altart.map_frame(alt_id, frame["frame"], plain, png, first["original"], altart_town(faction))
                 write(out / f"content/{root}/{new_stem}/{frame['file']}", png)
                 # the game reads a frame's shadow and selection outline from files next to it
                 for layer in ("-shadow", "-overlay"):
@@ -1187,6 +1310,7 @@ def generate(output, out):
         archive = town_archive(faction)
         patch = f"config/creatures/{faction}/rebalance.json"
         rebalance = loads(toa.read(patch)) if toa.has(patch) else {}
+        patches = [*creature_patches(faction), rebalance]
         creatures, links, town_creatures, structures, buildings = {}, {}, [], {}, {}
         # The game replaces the whole line-up, so levels without an alternate must stay in it.
         if faction in MOD_TOWNS:
@@ -1197,7 +1321,11 @@ def generate(output, out):
             level = alt.get("level", position)
             by_level[level] = alt
             unit = copy.deepcopy(upgraded_creature(faction, archive, alt["up"]))
-            merge(unit, rebalance.get(f"{owner}:{alt['up']}", {}))
+            for changes in patches:
+                merge(unit, changes.get(f"{owner}:{alt['up']}", {}))
+            usual = (polish_in.get(f"creatures.{owner}.{alt['up']}.name.singular")
+                     or polish_in.get(f"creatures.tears-of-ashan.{alt['up']}.name.singular")
+                     or unit["name"]["singular"])
             # Upgrades the town mod already gives the standard creature: the game replaces the
             # list, so they have to be in the new one.
             further = [name if ":" in name else f"{owner}:{name}"
@@ -1209,7 +1337,7 @@ def generate(output, out):
             unit["description"] = ("An alternate upgrade. Its statistics and abilities show how it "
                                    "differs from the usual one.")
             polish[f"creatures.{mod_id}.{alt['id']}.description"] = (
-                "Drugie ulepszenie. Od zwykłego różni się statystykami i zdolnościami.")
+                f"W porównaniu z jednostką „{usual}” {DIFFERENCE_PL[alt['id']]}.")
             for stat, value in alt["set"].items():
                 unit[stat] = {"min": value[0], "max": value[1]} if stat == "damage" else value
 
@@ -1238,6 +1366,13 @@ def generate(output, out):
                     sys.exit(f"{alt['id']}: {alt['up']} has another number of experience bonuses")
                 for index, text in enumerate(texts):
                     polish[f"creatures.{mod_id}.{alt['id']}.bonus.stackExperience{index}"] = text
+            # the Factory's experience rows that take fear away have "PLACEHOLDER" for a text
+            for index, row in enumerate(unit.get("stackExperience", [])):
+                bonus = row["bonus"]
+                if bonus.get("description") == "PLACEHOLDER" and bonus["type"] == "FEARFUL":
+                    bonus["description"] = "{Fearless}\nImmune to Fear ability."
+                    polish[f"creatures.{mod_id}.{alt['id']}.bonus.stackExperience{index}"] = (
+                        "{Nieustraszony}\nOdporny na strach.")
             if alt["id"] in SLIPPERY:
                 abilities["slippery"] = {"type": "OPPORTUNITY_ATTACK_IMMUNITY"}
             if alt["id"] in GUARDED:
@@ -1275,8 +1410,9 @@ def generate(output, out):
                 "requires": ["allOf", [f"dwellingUpLvl{level}"]],
             }
             key = f"building.{mod_id}.{faction}.dwellingUp2Lvl{level}"
-            polish[f"{key}.name"] = f"Siedlisko: {alt['pl'][1]}"
-            polish[f"{key}.description"] = f"Pozwala rekrutować: {alt['pl'][1]}."
+            # the unit's name alone: with "Siedlisko: " before it the town hall cuts long ones off
+            polish[f"{key}.name"] = alt["pl"][1]
+            polish[f"{key}.description"] = f"Rekrutowane jednostki: {alt['pl'][1]}."
             polish[f"creatures.{mod_id}.{alt['id']}.name.singular"] = alt["pl"][0]
             polish[f"creatures.{mod_id}.{alt['id']}.name.plural"] = alt["pl"][1]
 
@@ -1337,6 +1473,17 @@ def generate(output, out):
           f"{len(polish)} Polish strings")
 
 
+def check_mods(extra=()):
+    """Exit naming every mod that is read and not installed."""
+    needed = [*MOD_TOWNS.values(), "asylum-town", "hota.factory", "hota.bulwark", "tears-of-ashan",
+              *commanders.MODS, *extra]
+    needed += [mod for table in (PATCHES, PATCH_FILES) for mods in table.values() for mod in mods]
+    missing = [mod for mod in dict.fromkeys(needed) if not (mod_dir(mod) / "mod.json").is_file()]
+    if missing:
+        sys.exit(f"mods not installed in {MODS}: {', '.join(missing)}\n"
+                 "VCMI_MODS names another Mods directory; gen.py builds the alt-* mods")
+
+
 def check_commander_archives():
     missing = [name for name in commanders.ARCHIVES if not (SOURCES / f"{name}.zip").is_file()]
     if missing:
@@ -1354,17 +1501,30 @@ def commander_art(staging):
 
 
 def install(staging, paths):
-    """Move the built folders into MODS. The installed ones move into the staging folder and go with it."""
-    for path in paths:
-        target, aside = MODS / path, staging / "old" / path
-        if target.exists():
-            aside.parent.mkdir(parents=True, exist_ok=True)
-            target.rename(aside)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        (staging / path).rename(target)
+    """Move the built folders into MODS. The installed ones move into the staging folder and go with it.
+    If a move fails, all of them move back first."""
+    started = []
+    try:
+        for path in paths:
+            target, aside = MODS / path, staging / "old" / path
+            started.append(path)
+            if target.exists():
+                aside.parent.mkdir(parents=True, exist_ok=True)
+                target.rename(aside)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (staging / path).rename(target)
+    except BaseException:
+        for path in reversed(started):
+            target, aside = MODS / path, staging / "old" / path
+            if not (staging / path).exists():  # the built one is in place
+                target.rename(staging / path)
+            if aside.exists():
+                aside.rename(target)
+        raise
 
 
 def main():
+    check_mods()
     check_commander_archives()
     # Build beside Mods, on the same filesystem, and swap at the end: a run that fails changes nothing.
     with tempfile.TemporaryDirectory(prefix="gen-staging-", dir=MODS.resolve().parent) as folder:

@@ -1,6 +1,8 @@
 // one Evasion skill; both rune towns learn the passive Runes and the rune spells of Runelore
 {
 	"ruins-town.04modern:evasion": {
+		// a Witch Hut or a scholar ignores gainChance
+		"tags": { "special": true },
 		"gainChance": {
 			"might": 0,
 			"magic": 0

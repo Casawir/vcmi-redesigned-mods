@@ -75,12 +75,12 @@
 			"advanced": {
 				"power": 40,
 				"range": "0,1",
-				"description": "{Advanced Rune of Healing}\n\nHeals the wounded creature of an allied unit and the allied units adjacent to it by 40 + (Power x 10) health and removes negative effects."
+				"description": "{Advanced Rune of Healing}\n\nHeals the wounded creature in an allied unit and in each allied unit adjacent to it by 40 + (Power x 10) health and removes negative effects."
 			},
 			"expert": {
 				"power": 80,
 				"range": "0,1,2",
-				"description": "{Expert Rune of Healing}\n\nHeals the wounded creature of an allied unit and the allied units within 2 hexes of it by 80 + (Power x 10) health and removes negative effects."
+				"description": "{Expert Rune of Healing}\n\nHeals the wounded creature in an allied unit and in each allied unit within 2 hexes of it by 80 + (Power x 10) health and removes negative effects."
 			}
 		}
 	},

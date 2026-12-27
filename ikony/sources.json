@@ -1,0 +1,362 @@
+{
+	"the-great-expansion": {
+		"commit": "663ba43ecf70292b233f62ad0ff8fe69732919bd",
+		"files": {
+			"championTraining-small-1": [
+				"content/sprites/skills/championTraining/icons/small/basic.png",
+				"da417443c2c7c1b067ab5d55eb5633768601d405f47f484786a2c13612d24a3d"
+			],
+			"eliteTraining-small-1": [
+				"content/sprites/skills/eliteTraining/icons/small/basic.png",
+				"3d61778897e8cd41e82d98bd3d4e5fc7a66719ab6ec2e9724392c6cfe9834517"
+			],
+			"evasion-small-1": [
+				"content/sprites/skills/evasion/icons/small/basic.png",
+				"e775f309f5d56deaf78a2cc24807f0716d4668841ae07efc54b98757f0065b15"
+			],
+			"irresistibleMagic-small-1": [
+				"content/sprites/skills/irresistibleMagic/icons/small/basic.png",
+				"2805f00ccae3ea81bcbc69489cfffffd4d0be4ee722df0e7be9a61e07bdadf69"
+			],
+			"championTraining-small-2": [
+				"content/sprites/skills/championTraining/icons/small/advanced.png",
+				"d1a7db2b58c0a955338599d805cdcb87d9e18d2143654b29631ffd29e47ce9f0"
+			],
+			"eliteTraining-small-2": [
+				"content/sprites/skills/eliteTraining/icons/small/advanced.png",
+				"3ef7eddc0c50eeec153a30a27bdb418fbcde3ebbfdaf1c5abc7d05b5b7f56049"
+			],
+			"evasion-small-2": [
+				"content/sprites/skills/evasion/icons/small/advanced.png",
+				"e6b1c0105cdfb0c164851d50d3eaa33f470b7aa839008a851d8ec436445880cc"
+			],
+			"irresistibleMagic-small-2": [
+				"content/sprites/skills/irresistibleMagic/icons/small/advanced.png",
+				"389a0a6fdec3d98962eb66bd3155d69217b7de952a54fd931e0e375d08b90e69"
+			],
+			"championTraining-small-3": [
+				"content/sprites/skills/championTraining/icons/small/expert.png",
+				"de5db6eb929d504aa3a9fbed8928b8ff4c192c4baa3ba08200b4faa3e643afee"
+			],
+			"eliteTraining-small-3": [
+				"content/sprites/skills/eliteTraining/icons/small/expert.png",
+				"32834056f68063afdb07d4acf25cbd2a3173346defc6a46e379e89227fe12f02"
+			],
+			"evasion-small-3": [
+				"content/sprites/skills/evasion/icons/small/expert.png",
+				"6db3571ba2303cf453782a32043b977fed248c5fec0584a657bbaffcb902456b"
+			],
+			"irresistibleMagic-small-3": [
+				"content/sprites/skills/irresistibleMagic/icons/small/expert.png",
+				"3a30c05972f04018021d0c947d9a52ea477797281d621700c0cd15a53f9964ee"
+			],
+			"championTraining-medium-1": [
+				"content/sprites/skills/championTraining/icons/medium/basic.png",
+				"68d01a62f087e5e325fe73db24cff697f6c3cc9c12c632ccee761da9cfdabfd8"
+			],
+			"eliteTraining-medium-1": [
+				"content/sprites/skills/eliteTraining/icons/medium/basic.png",
+				"1081420af8ce740d87480d0f35b9b273849bca89ffa127e6a1327af4a31e50a9"
+			],
+			"evasion-medium-1": [
+				"content/sprites/skills/evasion/icons/medium/basic.png",
+				"0e8f40cf7661f624c362c7a1f001b1ce29da33c98085a968a6b3a341b0703429"
+			],
+			"irresistibleMagic-medium-1": [
+				"content/sprites/skills/irresistibleMagic/icons/medium/basic.png",
+				"4f1e5d584b350c735f6e6157e0669a7a7c0a23065bcc849058624b21588be508"
+			],
+			"championTraining-medium-2": [
+				"content/sprites/skills/championTraining/icons/medium/advanced.png",
+				"26a4532e51f3d82e2133e36f757037632bfaa968a079b33346bf55cfd1d5c5b8"
+			],
+			"eliteTraining-medium-2": [
+				"content/sprites/skills/eliteTraining/icons/medium/advanced.png",
+				"91d012526b7c19928e72a09bb1ba879b0af085abc8876d8a882c32f8324f7418"
+			],
+			"evasion-medium-2": [
+				"content/sprites/skills/evasion/icons/medium/advanced.png",
+				"a749cf0672288b80207906029e5f446563f6ac4e0f264d198d0b41b3f410a1ea"
+			],
+			"irresistibleMagic-medium-2": [
+				"content/sprites/skills/irresistibleMagic/icons/medium/advanced.png",
+				"a367870a134448b0e778c88965510b4e2bd75f6454085df9f1b6d8ad4aad43e8"
+			],
+			"championTraining-medium-3": [
+				"content/sprites/skills/championTraining/icons/medium/expert.png",
+				"f2fa2bbd3c27e9bc0d6dadbd5ea893b215155c869046897fdb3839a940d97dd3"
+			],
+			"eliteTraining-medium-3": [
+				"content/sprites/skills/eliteTraining/icons/medium/expert.png",
+				"fb88a834d5447b2965ac029dfa3914b3d5eceb0b5d86a898d0ea5256c1c36d0a"
+			],
+			"evasion-medium-3": [
+				"content/sprites/skills/evasion/icons/medium/expert.png",
+				"898d0851e77209d88d2cf3f836c82a6464ba31bb89cfeafe255c71243b4c77eb"
+			],
+			"irresistibleMagic-medium-3": [
+				"content/sprites/skills/irresistibleMagic/icons/medium/expert.png",
+				"c99a47e5cf26189b22215fef1f1f17d4d7b3bd2fc23690597f92384e6a710a24"
+			],
+			"championTraining-large-1": [
+				"content/sprites/skills/championTraining/icons/large/basic.png",
+				"dd60e60422f63743668f573a47dcf55ca2a16aea78bb06c6a7e2236793084ff6"
+			],
+			"eliteTraining-large-1": [
+				"content/sprites/skills/eliteTraining/icons/large/basic.png",
+				"101bb9c40fca89b5b8d5608f4f118affb2f3a3064cc2ee6eec13e432df46f467"
+			],
+			"evasion-large-1": [
+				"content/sprites/skills/evasion/icons/large/basic.png",
+				"29c1dc62b328b25e83ffd3f70be1f5ac169948d323645b77fa03905458cdb307"
+			],
+			"irresistibleMagic-large-1": [
+				"content/sprites/skills/irresistibleMagic/icons/large/basic.png",
+				"078bbdf16f321d74a77b798c975208657f8c7b4f0b27fb4e862e84afbdb52200"
+			],
+			"championTraining-large-2": [
+				"content/sprites/skills/championTraining/icons/large/advanced.png",
+				"6a94d05ea56534665910e28ce2b65db287f07c81bc581f422f7d3833d31f8e71"
+			],
+			"eliteTraining-large-2": [
+				"content/sprites/skills/eliteTraining/icons/large/advanced.png",
+				"b157cb1b21ae82f24fa519ec64d8838a3bb27c93610601c7cbfabc4267d1d484"
+			],
+			"evasion-large-2": [
+				"content/sprites/skills/evasion/icons/large/advanced.png",
+				"ffb1f5be23812d74f0e74b73b832df9f31cc5ca4166a03aaee7d2d8f577fe7d6"
+			],
+			"irresistibleMagic-large-2": [
+				"content/sprites/skills/irresistibleMagic/icons/large/advanced.png",
+				"03b0800b82e00e6181f7bba546f705a180e6588fc773641be1ae9ff2284aa2fd"
+			],
+			"championTraining-large-3": [
+				"content/sprites/skills/championTraining/icons/large/expert.png",
+				"00543a3c60853923d73302b98e22b91a13bcfebbfb9b6cc65d38a34a65e21836"
+			],
+			"eliteTraining-large-3": [
+				"content/sprites/skills/eliteTraining/icons/large/expert.png",
+				"c8ad1d1b92f7b2ec4b698ee7e520e47b4768b1754f237bd8cac96ab58c1ae3a0"
+			],
+			"evasion-large-3": [
+				"content/sprites/skills/evasion/icons/large/expert.png",
+				"a31a62f7657fdb21667dec151b2f4381f44ceea0d81b7c0bcd59fc94c4ad8ffa"
+			],
+			"irresistibleMagic-large-3": [
+				"content/sprites/skills/irresistibleMagic/icons/large/expert.png",
+				"97c88ce92d06f425fecd9a97e0d521c889883660c1a796aeabcb9f491574416c"
+			]
+		}
+	},
+	"tides-of-war": {
+		"commit": "494308fe95ae6cd2a96baf1cf02f7f0ba9c38405",
+		"files": {
+			"intimidation-small-1": [
+				"Mods/skills/content/sprites/skills/intimidation/intimidationSmallBasic.png",
+				"36cc354cf01dd12ba279019f8826eff5cd00d0e85408c76418f9ad7881463dda"
+			],
+			"intimidation-small-2": [
+				"Mods/skills/content/sprites/skills/intimidation/intimidationSmallAdvanced.png",
+				"6ada884dd679065e8c88d0f420e4830c92722897a1271472c1f1d3458827827c"
+			],
+			"intimidation-small-3": [
+				"Mods/skills/content/sprites/skills/intimidation/intimidationSmallExpert.png",
+				"63504df1007cf3ecbb5293b889b19c89722be5e97b05f180364664b317997849"
+			],
+			"intimidation-medium-1": [
+				"Mods/skills/content/sprites/skills/intimidation/intimidationMediumBasic.png",
+				"f2ba1ea98e40659a38e0f434b8f0352511d5a364525cb65c6c7f23633cd788c5"
+			],
+			"intimidation-medium-2": [
+				"Mods/skills/content/sprites/skills/intimidation/intimidationMediumAdvanced.png",
+				"cb8c6a5a8f2641a571e0a5e29deb2dc5ef37c3fce98281d2b4d0b2caadffeecc"
+			],
+			"intimidation-medium-3": [
+				"Mods/skills/content/sprites/skills/intimidation/intimidationMediumExpert.png",
+				"7c5043d535776e15f4a08c5f1e4bf1b6ef29fc67d6e590ce929b09ccca38015b"
+			],
+			"intimidation-large-1": [
+				"Mods/skills/content/sprites/skills/intimidation/intimidationLargeBasic.png",
+				"e4f100867385691721865745c90e605fe35b8fa1ab32531619765efd9d7bede2"
+			],
+			"curse-large-1": [
+				"Mods/skills/content/sprites/skills/hexes/hexesLargeBasic.png",
+				"f5065af9792b62f6b43e739ab7ea2799048b94338517397597fc0fce9f973a33"
+			],
+			"intimidation-large-2": [
+				"Mods/skills/content/sprites/skills/intimidation/intimidationLargeAdvanced.png",
+				"28f540eb81e20ae0b31b7c9759d8614cbe0d32c76067e838d6964c659f042891"
+			],
+			"curse-large-2": [
+				"Mods/skills/content/sprites/skills/hexes/hexesLargeAdvanced.png",
+				"1f2e0b937d280d4927641be8f7ba117b53a9fe79468db35f4e09e729d9934ec9"
+			],
+			"intimidation-large-3": [
+				"Mods/skills/content/sprites/skills/intimidation/intimidationLargeExpert.png",
+				"2336f8f5e1db6335625daba136fb33ec1d4338dc045e24caf0feb63de65f1503"
+			],
+			"curse-large-3": [
+				"Mods/skills/content/sprites/skills/hexes/hexesLargeExpert.png",
+				"89b85fbe35cdfb02bee1a5692f8bbbe95e0be23f8f071dfdd1741f7471224d50"
+			]
+		}
+	},
+	"andruids-expansion": {
+		"commit": "891cfccdacba4f86a5be398beeee2af0eebc344c",
+		"files": {
+			"powerBond-small-1": [
+				"mods/powerbond/Content/Sprites/newpb/powerbondSmallBasic.png",
+				"e2889009c658c5428bd75e11c797e00756f25df199fe94eca5ea143cb2d73705"
+			],
+			"powerBond-small-2": [
+				"mods/powerbond/Content/Sprites/newpb/powerbondSmallAdvanced.png",
+				"62a7af0bc869f86c4e90a82ca5e9d644911aa23444298eec066ea54cdc3eda70"
+			],
+			"powerBond-small-3": [
+				"mods/powerbond/Content/Sprites/newpb/powerbondSmallExpert.png",
+				"38f4873262aaf94e12aea39433332c93e19b2d71a9a3a645763f780601083cd8"
+			],
+			"powerBond-medium-1": [
+				"mods/powerbond/Content/Sprites/newpb/powerbondMediumBasic.png",
+				"27047b2eb51a473e20bc3ea77e98dd5bce023cc7b6963ad94832cee6a11dd2d0"
+			],
+			"powerBond-medium-2": [
+				"mods/powerbond/Content/Sprites/newpb/powerbondMediumAdvanced.png",
+				"99b98e024e9a98017851ec9fe5710423673358c8aa5b809dd3d76ca4953d7b68"
+			],
+			"powerBond-medium-3": [
+				"mods/powerbond/Content/Sprites/newpb/powerbondMediumExpert.png",
+				"30d77755590d5282c14612077fa782ab6074607661508f0a6fd40cebff5f903f"
+			],
+			"powerBond-large-1": [
+				"mods/powerbond/Content/Sprites/newpb/powerbondLargeBasic.png",
+				"4461aab9fec39cb23df0b4e40390533e4643d21b4da449cbe093c45aedf23f90"
+			],
+			"powerBond-large-2": [
+				"mods/powerbond/Content/Sprites/newpb/powerbondLargeAdvanced.png",
+				"22dbb091e1333a20afbd17d25c9b4a16a889aae6ea41a1edf7edd12140b77ba7"
+			],
+			"powerBond-large-3": [
+				"mods/powerbond/Content/Sprites/newpb/powerbondLargeExpert.png",
+				"e7fdbe1b07a3e58da969a8bad13892c2ad2a038b6a26b0a2bf05754be0263e12"
+			]
+		}
+	},
+	"new-skills-pack": {
+		"commit": "51c9f2af47580b2c78d873d3f3a51d23335dcd23",
+		"files": {
+			"anatomy-small-1": [
+				"Mods/anatomy/content/Sprites/skills/anatomy/bsmall.png",
+				"f6e51cfcc35c53978509a7b96ec88aca6bf4752052cde4139a15a9409d34599e"
+			],
+			"impact-small-1": [
+				"Mods/impact/content/sprites/skills/impact/bsmall.png",
+				"711c66b0277145c826a5ca75fc4e474ec50520e9146192df44bfc23d62ae07a6"
+			],
+			"nimbleness-small-1": [
+				"Mods/nimbleness/content/sprites/skills/nimbleness/bnimblenesssmall.png",
+				"a89fd2a328b1ea430287584f94851015bdae6a7ae1a8b7c73e505c1dc518b991"
+			],
+			"anatomy-small-2": [
+				"Mods/anatomy/content/Sprites/skills/anatomy/asmall.png",
+				"c06c60b5ff7e9b1ce4dc4bb771bfe89976bd4d54c6d0dfec9ca08eba67c2d0be"
+			],
+			"impact-small-2": [
+				"Mods/impact/content/sprites/skills/impact/asmall.png",
+				"02f5e83cf8352e1aa1ed906295c5dbac197ad20ff2b1374e3f9776af79270a02"
+			],
+			"nimbleness-small-2": [
+				"Mods/nimbleness/content/sprites/skills/nimbleness/animblenesssmall.png",
+				"5640ef5c88fc25829faeb553d2a9288ff3fdc07e1f3186ecab20488c8ac8d4cb"
+			],
+			"anatomy-small-3": [
+				"Mods/anatomy/content/Sprites/skills/anatomy/esmall.png",
+				"7546130331e05896ee8f43e8a74427cb2faa3097e6602ce166a9b39846865252"
+			],
+			"impact-small-3": [
+				"Mods/impact/content/sprites/skills/impact/esmall.png",
+				"521e972752e89608a29711c3b091a542f1998449fe73ed169bb43c0b2a104be1"
+			],
+			"nimbleness-small-3": [
+				"Mods/nimbleness/content/sprites/skills/nimbleness/enimblenesssmall.png",
+				"df1121df319db90380a6a6a6b336a5453d91b03c27b4837b71a113f58c827b74"
+			],
+			"anatomy-medium-1": [
+				"Mods/anatomy/content/Sprites/skills/anatomy/bmedium.png",
+				"44d7ff6ceeb273746403aae63aa54b5f05816481c5d4604b339784b211edf569"
+			],
+			"impact-medium-1": [
+				"Mods/impact/content/sprites/skills/impact/bmedium.png",
+				"e1fe45ca49474536efcc0745d541d81cc4b155ed73fd0c866e9c4916c2c10606"
+			],
+			"nimbleness-medium-1": [
+				"Mods/nimbleness/content/sprites/skills/nimbleness/bnimblenessmedium.png",
+				"b565d7e8b6af981d88a62765b0cae03bb550f703caa42be63425bd0c112bfb21"
+			],
+			"anatomy-medium-2": [
+				"Mods/anatomy/content/Sprites/skills/anatomy/amedium.png",
+				"5509f88c2c0642a357b66edf292a6758917df938acf1c34191ac41378bba0af3"
+			],
+			"impact-medium-2": [
+				"Mods/impact/content/sprites/skills/impact/amedium.png",
+				"a5cd4bf4dc942d47196bea8908ab6ca0351fd06a784d8f86a4e40287808334b2"
+			],
+			"nimbleness-medium-2": [
+				"Mods/nimbleness/content/sprites/skills/nimbleness/animblenessmedium.png",
+				"d30cce3cc227b92d8271c2aa70b6b1bfa9a0306aaa2fbf00eafd7ab7b96c7a75"
+			],
+			"anatomy-medium-3": [
+				"Mods/anatomy/content/Sprites/skills/anatomy/emedium.png",
+				"56410260446fb3f3c226db78051e80fce7366ffe1d297ed413fbdc3c5b0fadf2"
+			],
+			"impact-medium-3": [
+				"Mods/impact/content/sprites/skills/impact/emedium.png",
+				"23eed06544951ae9c3fd95a08327cbaae8bd6cb3bab973a0a3b2f4928d538dfd"
+			],
+			"nimbleness-medium-3": [
+				"Mods/nimbleness/content/sprites/skills/nimbleness/enimblenessmedium.png",
+				"c697b7b4bf59c376a527a9cf0453c5a9621e0ced025800490b3240a8e5cf8a43"
+			],
+			"anatomy-large-1": [
+				"Mods/anatomy/content/Sprites/skills/anatomy/blarge.png",
+				"751802539fa726ccd2bcbcfd537e1fe0cab906b40fd02c954c1df6a594ecfe72"
+			],
+			"impact-large-1": [
+				"Mods/impact/content/sprites/skills/impact/blarge.png",
+				"c865e1e452a1cbd4c17525193e5e4636e89ca3d9371f0aacb0fd976ec91f0278"
+			],
+			"nimbleness-large-1": [
+				"Mods/nimbleness/content/sprites/skills/nimbleness/bnimblenesslarge.png",
+				"6cbd486ebd159bad9006315bc544d492cf5594fd8cce87651650ec1387b8a9a5"
+			],
+			"anatomy-large-2": [
+				"Mods/anatomy/content/Sprites/skills/anatomy/alarge.png",
+				"4112d2d0fd58ea05be2d9ff5e001d34baa06f23e1a93b81a3d6fb1864b85d780"
+			],
+			"impact-large-2": [
+				"Mods/impact/content/sprites/skills/impact/alarge.png",
+				"1caa27b65cf7aa1f30984518ffdd078624ec5fd61f6b8907bcef0819d73c283f"
+			],
+			"nimbleness-large-2": [
+				"Mods/nimbleness/content/sprites/skills/nimbleness/animblenesslarge.png",
+				"2aac7f529122d21f904fd5a5106840390f103e036138ab5527ab60e33b034a8e"
+			],
+			"anatomy-large-3": [
+				"Mods/anatomy/content/Sprites/skills/anatomy/elarge.png",
+				"7291f288d4db9439a0f366e8ae1888903a13c2833779bc02470b7bd9b4c6bb46"
+			],
+			"impact-large-3": [
+				"Mods/impact/content/sprites/skills/impact/elarge.png",
+				"bd13ea0f92cb083acbb9688a297a113c0bd1ebe4c5c6df2567c2c51a3b4c900c"
+			],
+			"nimbleness-large-3": [
+				"Mods/nimbleness/content/sprites/skills/nimbleness/enimblenesslarge.png",
+				"ebeee66065bc0f858e861803fb7524fbc8c1ccb97ebfc2439d0eac2751d730a3"
+			],
+			"elementalist": [
+				"Mods/omnimancy/content/sprites/omnimancy/skills/omnimancyExpMedium.png",
+				"b4aa41448760240c2a9ddd172a94caf7c25f5a6f4b4f92344c1d4d0e3384e66b"
+			]
+		}
+	}
+}

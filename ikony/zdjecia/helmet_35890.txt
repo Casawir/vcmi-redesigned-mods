@@ -1,0 +1,7 @@
+helmet_35890.jpg: Close Helmet, ca. 1560, The Metropolitan Museum of Art, 04.3.267a.
+
+Object:  https://www.metmuseum.org/art/collection/search/35890
+Image:   https://images.metmuseum.org/CRDImages/aa/web-large/DP-12880-012.jpg
+Licence: CC0 1.0 (Open Access; the museum's catalogue marks the object as public domain),
+         https://creativecommons.org/publicdomain/zero/1.0/
+Used in: electromancy

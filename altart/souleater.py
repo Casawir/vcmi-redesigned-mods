@@ -1031,6 +1031,16 @@ PORTRAIT = over(IDLE, yaw=50, pitch=-3, look=-22, jaw=34, flare=1.05,
     R=arm((13,-15,13), (.75,.45,.3), (.6,-.5,-.6), 24, 26, (-.5,-.8,.6)), L=arm((13,3,9), (.35,.9,.15), (.8,-.4,-.3), 24, 28, (-.4,-.9,.5), 1))
 
 
+def held_out(pose, group):
+    """The pose of a unit with a flame in the left hand: in these groups the hand came up before the face and the flame hid it."""
+    if group == 4:
+        return over(pose, L=dict(IDLE["L"], at=(21, 3, 9)))
+    if group == 11:
+        x, y, z = pose["L"]["at"]
+        return over(pose, L=dict(at=(max(x, 23), min(y, 3), z), dir=(.9, .4, .1), palm=(.5, -.8, -.3)))
+    return pose
+
+
 def spec_of(name, style):
     return globals()[f"{style}_{UNITS[name]}"]()
 
@@ -1055,7 +1065,8 @@ def whole(px, dx=0, dy=0):
 
 def battle_frame(job):
     name, style, group, number = job
-    f = Fig(spec_of(name, style), groups()[group][number])
+    s, pose = spec_of(name, style), groups()[group][number]
+    f = Fig(s, held_out(pose, group) if s.get("flame") else pose)
     w, h, ox, oy = 230, 170, 104, 132
     dx, dy = GROUND[0] - ox, GROUND[1] - oy
     return whole(render(f.scene, w, h, ox, oy, SIZE), dx, dy), {(x + dx, y + dy) for x, y in shadow(f, w, h, ox, oy, SIZE, on_field)}

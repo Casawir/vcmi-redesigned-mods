@@ -1,0 +1,5 @@
+{
+	"skill.core.mysticism.description.advanced": "{Zaawansowany Mistycyzm}\n\nZaawansowany Mistycyzm pozwala bohaterowi regenerować dziennie 20% maksymalnej liczby punktów magii, nie mniej niż 10 punktów.",
+	"skill.core.mysticism.description.basic": "{Podstawowy Mistycyzm}\n\nPodstawowy Mistycyzm pozwala bohaterowi regenerować dziennie 10% maksymalnej liczby punktów magii, nie mniej niż 5 punktów.",
+	"skill.core.mysticism.description.expert": "{Mistrzowski Mistycyzm}\n\nMistrzowski Mistycyzm pozwala bohaterowi regenerować dziennie 30% maksymalnej liczby punktów magii, nie mniej niż 15 punktów."
+}

@@ -41,6 +41,11 @@ COMMITS = {"ark-town": "0709148a11bd578c45658e862890fbba1d73cc58",
            "nevermore-town": "138c508e60a2a0024f80da4dc92bec15c7aaa3cf"}
 ARCHIVES = {name: f"https://github.com/vcmi-mods/{name}/archive/{commit}.zip" for name, commit in COMMITS.items()}
 FOLDER = "balans/commanders/"
+# the installed mods the commanders are made from
+MODS = ("tears-of-ashan.toa-cathedral-town", "tears-of-ashan.toa-sanctuary-town", "tears-of-ashan.toa-ashan-sounds",
+        "hota.bulwark", "ruins-town", "ruins-town.04modern.legacy", "highlands-town.04modern",
+        "preserve-town", "preserve-town.classic", "asylum-town")
+PAINTED = Path(__file__).parent / "painted"
 KEYS = ((0, 255, 255), (255, 150, 255), (255, 100, 255), (255, 50, 255), (255, 0, 255), (255, 255, 0), (180, 0, 255), (0, 255, 0))
 EDGE, SHADE, RING = 1, 4, {0: 5, 4: 6, 1: 7}     # border and inside of a shadow; the selection outline over each ground
 
@@ -322,12 +327,12 @@ def cut(portrait, blank, colour=None, limit=12):
     return figure
 
 
-def framed(figure, scenery=None, box=None, size=None):
+def framed(figure, scenery=None, box=None, size=None, sharp=60):
     """The part `box` of a figure in front of the scenery of its new town."""
     if box:
         figure = figure.convert("RGBa").resize(size or figure.size, Image.Resampling.LANCZOS, box).convert("RGBA")
         alpha = figure.getchannel("A")
-        figure = figure.convert("RGB").filter(ImageFilter.UnsharpMask(0.8, 60, 0)).convert("RGBA")
+        figure = figure.convert("RGB").filter(ImageFilter.UnsharpMask(0.8, sharp, 0)).convert("RGBA")
         figure.putalpha(alpha if scenery else alpha.point(lambda v: 255 if v > 118 else 0))
     if not scenery:
         return figure
@@ -528,12 +533,41 @@ def kremlin(sources, name, scenery):
     return saved(framed(figure, scenery))
 
 
-def bust(sprite, frame, scenery, box):
-    """A large portrait made from the part `box` of a battle frame, for a figure without a good portrait of its own."""
-    pose = poses(sprite)[dict(sprite["groups"])[frame[0]][frame[1]][1]]
+def standing(sprite, group, number):
+    """A battle frame as one picture of the size of the canvas."""
     canvas = Image.new("RGBA", (sprite["w"], sprite["h"]))
+    pose = poses(sprite)[dict(sprite["groups"])[group][number][1]]
     canvas.paste(pose.figure, pose.at)
-    return saved(framed(canvas, scenery, box, scenery.size))
+    return canvas
+
+
+def busts(name, figure, scenery, large, small, light=1.0):
+    """Both portraits of a commander, his head and shoulders cut out of `figure` as on the portraits of the game's own
+    units. large, small: left, top and width of the part shown. light: below 1 the middle tones get brighter."""
+    if light != 1:
+        figure = coloured(figure, lambda c: [255 * (v / 255) ** light * 1.05 for v in c])
+    x, y, w = large
+    u, v, side = small
+    little = clean(Pose(framed(figure, None, (u, v, u + side, v + side), (32, 32)), None, None, False), least=60).figure
+    solid = {(n % 32, n // 32) for n, p in enumerate(little.getdata()) if p[3]}
+    for a, b in solid:                      # the black line of the game's icons, where the light does not reach
+        for q in ((a - 1, b), (a, b + 1), (a - 1, b + 1)):
+            if q not in solid and q[0] >= 0 and q[1] < 32:
+                little.putpixel(q, (12, 8, 8, 255))
+    return {f"{name}Large.png": saved(framed(figure, scenery, (x, y, x + w, y + w * 64 / 58), (58, 64), 110)),
+            f"{name}Small.png": saved(little)}
+
+
+def painted(name, scenery):
+    """Both portraits of a commander whose battle figure has no face that could be seen on an icon: made from a painting
+    or a sculpture, see painted/sources.txt."""
+    figure = Image.open(PAINTED / f"{name}Large.png").convert("RGBA")
+    scenery = scenery.convert("RGBA")
+    edge = figure.getchannel("A").filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.6)).point(lambda v: v // 2)
+    scenery = Image.composite(Image.new("RGBA", scenery.size, (12, 10, 10, 255)), scenery, edge)     # the thin shade of the game's portraits
+    scenery.alpha_composite(figure)
+    large = scenery.convert("RGB").quantize(160, dither=Image.Dither.NONE).convert("RGB")
+    return {f"{name}Large.png": saved(large), f"{name}Small.png": (PAINTED / f"{name}Small.png").read_bytes()}
 
 
 def paladin(mods, sources):
@@ -549,18 +583,13 @@ def paladin(mods, sources):
 
 
 def leshy(mods, sources):
-    archive = sources / "kremlin-town.zip"
-    return {"leshy.def": read(archive, "/rusichi/leshiy.def"),
-            "leshyLarge.png": kremlin(sources, "leshiy", core_scenery("rampart")),
-            "leshySmall.png": saved(picture(read(archive, "/rusichi/leshiys.bmp")))}
+    data = read(sources / "kremlin-town.zip", "/rusichi/leshiy.def")
+    return {"leshy.def": data, **busts("leshy", standing(defio.read_def(data), 14, 0), core_scenery("rampart"), (168, 162, 46), (169, 165, 39), 0.9)}
 
 
 def wolverine(mods, sources):
-    archive = sources / "kremlin-town.zip"
-    figure = cut(picture(read(archive, "/iconsBig/creatures/rosomaha.png")), picture(read(archive, "/iconsBig/creatures/backcr.png")), limit=30)
-    return {"wolverine.def": read(archive, "/battle/creatures/Rosomaha.def"),
-            "wolverineLarge.png": saved(framed(figure, core_scenery("stronghold"), (14, 8, 58, 56.5))),
-            "wolverineSmall.png": saved(framed(figure, None, (18, 11, 58, 51), (32, 32)))}
+    data = read(sources / "kremlin-town.zip", "/battle/creatures/Rosomaha.def")
+    return {"wolverine.def": data, **painted("wolverine", core_scenery("stronghold"))}
 
 
 def alconost(mods, sources):
@@ -579,8 +608,7 @@ def alconost(mods, sources):
     sprite = dict(sprite, palette=palette, groups=sorted(table.items()),
                   frames={off: (sprite["w"], sprite["h"], px) for off, px in canvases.items()})
     return {"alconost.def": defio.write_def(sprite),
-            "alconostLarge.png": bust(sprite, (7, 1), core_scenery("conflux"), (172, 168, 220, 221)),
-            "alconostSmall.png": saved(picture(read(archive, "/iconsSmall/creatures/alconostis.bmp"))),
+            **painted("alconost", core_scenery("conflux")),
             **{f"alconost{to}.wav": read(archive, f"/kremlin/SIR{name}.wav")
                for to, name in (("Attack", "ATTK"), ("Defend", "DFND"), ("Killed", "KILL"), ("Wince", "WNCE"))}}
 
@@ -594,8 +622,7 @@ def smith(mods, sources):
     scenery = portraits4.scenery_of([picture(read(town, low)) for low in sorted(names(town)) if "/iconsbig/creatures/" in low and low.endswith(".png")])
     return {"smith.def": defio.write_def(sprite),
             "smithMap.def": map_figure(sprite, (2, 1), 46, (64, 64), (43, 62)),
-            "smithLarge.png": kremlin(sources, "kuznets", scenery),
-            "smithSmall.png": saved(picture(read(archive, "/iconsSmall/creatures/kuznetss.png"))),
+            **busts("smith", standing(sprite, 2, 0), scenery, (173, 163, 51), (175, 166, 38)),
             "smithShot.def": read(archive, "/projectile/blacksmpr.def")}
 
 
@@ -616,10 +643,8 @@ def sorceress(mods, sources):
     table[5] = table[6] = table[5][:2] + [(f"fall{n}.pcx", top + n) for n in range(3)] + table[5][2:]
     palette, canvases = indexed(drawn, (sprite["w"], sprite["h"]))
     sprite = dict(sprite, palette=palette, groups=sorted(table.items()), frames={off: (sprite["w"], sprite["h"], px) for off, px in canvases.items()})
-    figure = cut(picture(read(archive, "/portrait/6lvl_empat.bmp")), picture(read(archive, "/sprites/nevermore/creatures/background.bmp")))
-    large = framed(without_dots(Pose(figure, None, None, False)).figure, core_scenery("dungeon"))
-    return {"sorceress.def": defio.write_def(sprite), "sorceressLarge.png": saved(large),
-            "sorceressSmall.png": saved(picture(read(archive, "/icon/6lvl_empat_s.bmp"))),
+    return {"sorceress.def": defio.write_def(sprite),
+            **busts("sorceress", standing(sprite, 2, 0), core_scenery("dungeon"), (175, 170, 40), (177, 172, 38), 0.75),
             "sorceressShot.def": read(sources / "kremlin-town.zip", "/projectile/tw_short.def"),
             **{f"sorceress{to}.wav": read(archive, f"/nevermore/LVL6{name}.wav")
                for to, name in (("Attack", "ATTK"), ("Defend", "DFND"), ("Move", "MOVE"), ("Shoot", "SHOT"), ("Wince", "WNCE"))}}
@@ -644,10 +669,7 @@ def lady(mods, sources):
     sprite = dict(defio.read_def(read(archive, "/battle/lvl2up.def")), h=400)
     sprite = many(sprite, copies(sprite, {14: 11, 15: 12, 16: 13}))
     sprite = battle(sprite, lambda pose: scaled(pose, 1.1, (196, 264)))
-    large = framed(cut(picture(read(archive, "/portrait/lvl2up.bmp")), picture(read(archive, "/sprites/cradle/creatures/background.bmp"))),
-                   core_scenery("necropolis"))
-    return {"lady.def": defio.write_def(sprite), "ladyLarge.png": saved(large),
-            "ladySmall.png": saved(picture(read(archive, "/icon/lvl2up.bmp"))),
+    return {"lady.def": defio.write_def(sprite), **painted("lady", core_scenery("necropolis")),
             "ladyShot.def": read(archive, "/projectiles/missile5lvla.def"),
             **{f"lady{to}.wav": read(archive, f"/cradle/LVL2{name}.wav") for to, name in (("Attack", "ATTK"), ("Killed", "DIE"), ("Wince", "DMG"))}}
 
@@ -658,28 +680,34 @@ def asmodeus(mods, sources):
     sprite = battle(sprite, lambda pose: scaled(pose, 0.87, (207, 264), (197, 264)))
     return {"asmodeus.def": defio.write_def(sprite),
             "asmodeusLarge.png": read(archive, "/inferno/iconsbig/asmodeus.png"),
-            "asmodeusSmall.png": read(archive, "/inferno/iconssmall/asmodeus.png"),
+            "asmodeusSmall.png": busts("asmodeus", standing(sprite, 2, 0), None, (176, 163, 44), (182, 164, 36), 0.65)["asmodeusSmall.png"],
             **{f"asmodeus{to}.mp3": read(voices, f"/{name}.mp3") for to, name in (
                 ("Attack", "pitLord/Balor_attack"), ("Killed", "pitLord/Balor_death"), ("Move", "pitFiend/PitFiend_move"), ("Wince", "pitLord/Balor_Hit"))}}
 
 
-QUEEN_BUST = [(9, 8), (11, 5), (13, 3), (16, 3), (18, 5), (20, 8), (21, 13), (25, 16), (29, 19), (31, 23), (31, 31), (0, 31), (0, 19),
-              (5, 16), (8, 14)]
+QUEEN_BUST = [(17, 8), (22, 5), (29, 5), (34, 9), (36, 16), (38, 24), (42, 28), (58, 20), (58, 64), (0, 64), (0, 40), (11, 35), (12, 24), (13, 14)]
 
 
 def queen(mods, sources):
     archive = mods / "tears-of-ashan/mods/toa-sanctuary-town/content.zip"
     pictures = [picture(read(archive, low)) for low in sorted(names(archive)) if "/sanctuary/iconsbig/" in low and low.endswith(".png")]
     figure = cut(picture(read(archive, "/sanctuary/iconsbig/lvl5Up.png")), portraits4.scenery_of(pictures), lambda image: coloured(image, icy), 40)
-    small = picture(read(archive, "/sanctuary/iconssmall/lvl5Up.png"))
-    outline = Image.new("L", small.size)            # without the white light behind her head
+    outline = Image.new("L", figure.size)           # without the white light behind her head
     ImageDraw.Draw(outline).polygon(QUEEN_BUST, fill=255)
-    small.putalpha(ImageChops.multiply(small.getchannel("A"), outline))
+    figure.putalpha(ImageChops.multiply(filled(figure.getchannel("A")), outline))
     return {"queen.def": read(archive, "/sanctuary/battle/lvl5Up.def"),
-            "queenLarge.png": saved(framed(figure, core_scenery("tower"))),
-            "queenSmall.png": saved(coloured(small, icy)),
+            **busts("queen", figure, core_scenery("tower"), (6, 2, 44), (10, 2, 35)),
             **{f"queen{to}.mp3": read(archive, f"/snowMaiden/{name}.mp3") for to, name in (
                 ("Attack", "attack"), ("Defend", "defend"), ("Killed", "death"), ("Move", "move"), ("Shoot", "shoot"), ("Wince", "hit"))}}
+
+
+def filled(alpha):
+    """A mask without its holes."""
+    w, h = alpha.size
+    around = Image.new("L", (w + 2, h + 2))
+    around.paste(alpha.point(lambda v: 255 if v > 127 else 0), (1, 1))
+    ImageDraw.floodfill(around, (0, 0), 128)
+    return ImageChops.lighter(alpha, around.crop((1, 1, w + 1, h + 1)).point(lambda v: 255 if v == 0 else 0))
 
 
 def icy(c):
@@ -707,18 +735,19 @@ def demon(mods, sources):
     def nightly(pose):
         pose.figure = coloured(pose.figure, dusk)
         return pose
-    large = picture(read(archive, "/asylum/iconsBig/creatures/acommander.png"))
-    return {"demon.def": defio.write_def(battle(defio.read_def(read(archive, "/asylum/battle/creatures/acommander.def")), nightly)),
-            "demonLarge.png": saved(coloured(large, dusk)),
-            "demonSmall.png": saved(coloured(picture(read(archive, "/asylum/iconsSmall/creatures/acommander.png")), dusk))}
+    sprite = defio.read_def(read(archive, "/asylum/battle/creatures/acommander.def"))
+    scenery = portraits4.scenery_of([picture(read(archive, low)) for low in sorted(names(archive))
+                                     if low.startswith("sprites/asylum/iconsbig/creatures/cprl") and low.endswith(".png")])
+    figure = coloured(standing(sprite, 13, 1), lambda c: dusk([128 + (v - 128) * 1.5 + 34 for v in c]))
+    return {"demon.def": defio.write_def(battle(sprite, nightly)), **busts("demon", figure, scenery, (166, 161, 44), (167, 162, 39))}
 
 
 def dusk(c):
-    """Brown skin becomes dark violet, its lights stay pale. Eyes, teeth and the blue scenery keep their colour."""
+    """Brown skin becomes dark violet, its lights stay pale. Eyes and teeth keep their colour."""
     h, s, _ = colorsys.rgb_to_hsv(*(x / 255 for x in c))
     if h > 0.17 or s < 0.12:
         return c
-    return tuple(0.8 * a + 0.2 * b * 0.85 for a, b in zip(VIOLET(min(1, luma(c) / 190)), c))
+    return tuple(0.8 * a + 0.2 * b * 0.85 for a, b in zip(VIOLET(min(1, max(0, luma(c) / 190))), c))
 
 
 COMMANDERS = (tracker, confessor, drummer, paladin, leshy, queen, asmodeus, lady, sorceress, wolverine, alconost, smith, mole, demon)

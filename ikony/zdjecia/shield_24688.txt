@@ -1,0 +1,7 @@
+shield_24688.jpg: Round Shield with the Surrender of the Elector of Saxony at Mühlberg, ca. 1560-70, The Metropolitan Museum of Art, 42.50.5.
+
+Object:  https://www.metmuseum.org/art/collection/search/24688
+Image:   https://images.metmuseum.org/CRDImages/aa/web-large/DT271736.jpg
+Licence: CC0 1.0 (Open Access; the museum's catalogue marks the object as public domain),
+         https://creativecommons.org/publicdomain/zero/1.0/
+Used in: counterspell (the engraving of the moon)

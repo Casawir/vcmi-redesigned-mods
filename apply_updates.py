@@ -3,7 +3,8 @@
     python3 -I apply_updates.py MODS MOD_SETTINGS_JSON NAME=UNPACKED_DIR...
 
 NAME is the mod's directory name. The old directory is replaced as a whole, so files that are hard links to another copy
-of the game stay as they are there. Local changes carried over:
+of the game stay as they are there. All mods are prepared first and then replaced together; a run that fails leaves
+them, polish-extra and the settings as they were. Local changes carried over:
 - translation/polish-local.json files and their entry in mod.json,
 - hota: the Community Expansion depends on Cove, or random maps with its Anchor Bay fail,
 - tears-of-ashan: our temple of Uriel guards, taken from the old archive, and the adventure map sounds listed in
@@ -73,9 +74,13 @@ def write_json(path, data):
 
 
 def rescope(key):
-    """hero.highlands-town.a_daive.name -> hero.highlands-town.04modern.a_daive.name"""
+    """hero.highlands-town.a_daive.name -> hero.highlands-town.04modern.a_daive.name
+
+    The texts of a mod's scripts keep the mod's own name as their scope."""
     for mod in RESCOPED:
-        key = re.sub(rf"\b{mod}([.:])(?!\d\d[a-z])", rf"{mod}.{EDITION}\1", key)
+        # by name: a hero id can start with two digits too
+        editions = "|".join(name for name in SWITCHES[mod] if "." not in name)
+        key = re.sub(rf"\b{mod}([.:])(?!(?:{editions})\b|script\.)", rf"{mod}.{EDITION}\1", key)
     return key
 
 
@@ -162,17 +167,12 @@ def carry_archives(old, new, name):
             rewrite_zip(new.parent / ref, drop=sounds)
 
 
-def update(mods, name, unpacked):
-    old, new, aside = mods / name, mods / f"{name}.new", mods / f"{name}.old"
+def prepare(mods, name, unpacked, staging):
+    """The new version of a mod with our changes in it, built in `staging`."""
+    old = mods / name
     versions = [read_json(p / "mod.json")["version"] for p in (old, unpacked)]
     print(f"{name}: {versions[0]} -> {versions[1]}")
-    for left in (new, aside):
-        if left.exists():
-            sys.exit(f"{left} is left from an earlier run")
-    # carry_archives and MOVED_SUBMODS name files from the Mods directory, so the old one moves aside only now
-    staging = mods.parent / "update-staging"
-    if staging.exists():
-        shutil.rmtree(staging)
+    # carry_archives and MOVED_SUBMODS name files from the Mods directory, so the old one stays in place for now
     shutil.copytree(unpacked, staging / name)
     carry_polish(old, staging / name, name)
     carry_names(old, staging / name, name)
@@ -184,10 +184,30 @@ def update(mods, name, unpacked):
             info["depends"].append("hota.cove")
             write_json(path, info)
             print("  hota.cove added to the depends of the Community Expansion")
-    old.rename(aside)
-    (staging / name).rename(old)
-    shutil.rmtree(aside)
-    shutil.rmtree(staging)
+
+
+def swap(mods, settings, names, staging):
+    """Put the prepared mods in place, each old one aside as NAME.old, and update the files that follow them.
+    On a failure everything is put back."""
+    texts = [settings, mods / "polish-extra/Content/translation/polish.json", mods / "polish-extra/mod.json"]
+    saved = {path: path.read_bytes() for path in texts if path.exists()}
+    try:
+        for name in names:
+            (mods / name).rename(mods / f"{name}.old")
+            (staging / name).rename(mods / name)
+        update_polish_extra(mods, names)
+        update_settings(settings, names)
+    except BaseException:
+        for name in names:
+            old, aside = mods / name, mods / f"{name}.old"
+            if aside.exists():
+                if old.exists():
+                    old.rename(staging / name)
+                aside.rename(old)
+        for path, data in saved.items():
+            if path.read_bytes() != data:
+                path.write_bytes(data)
+        raise
 
 
 def update_polish_extra(mods, names):
@@ -221,11 +241,21 @@ def main():
         sys.exit(__doc__)
     mods, settings = Path(sys.argv[1]), Path(sys.argv[2])
     pairs = [a.split("=", 1) for a in sys.argv[3:]]
-    for name, unpacked in pairs:
-        update(mods, name, Path(unpacked))
     names = [n for n, _ in pairs]
-    update_polish_extra(mods, names)
-    update_settings(settings, names)
+    left = [p for n in names for p in (mods / f"{n}.new", mods / f"{n}.old") if p.exists()]
+    if left:
+        sys.exit(f"left from an interrupted run: {', '.join(map(str, left))}\n"
+                 "Move each NAME.old back to NAME, in place of what is there, and run again.")
+    staging = mods.parent / "update-staging"
+    if staging.exists():
+        shutil.rmtree(staging)
+    for name, unpacked in pairs:
+        prepare(mods, name, Path(unpacked), staging)
+    swap(mods, settings, names, staging)
+    # Only now, with everything done, do the old versions go; each leaves Mods whole, in one rename.
+    for name in names:
+        (mods / f"{name}.old").rename(staging / f"{name}.old")
+    shutil.rmtree(staging)
 
 
 if __name__ == "__main__":

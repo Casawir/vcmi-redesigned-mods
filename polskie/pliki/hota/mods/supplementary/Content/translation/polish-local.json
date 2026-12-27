@@ -1,0 +1,11 @@
+{
+	"core.bonus.GATLING_COUNTER.description": "Jeśli to widzisz, oznacza to błąd z GATLING_COUNTER.",
+	"core.bonus.GATLING_COUNTER.description.0": "{Szybkostrzelność}\nObecna liczba ataków: {1}",
+	"core.bonus.GATLING_COUNTER.description.1": "{Szybkostrzelność}\nObecna liczba ataków: {2}",
+	"core.bonus.GATLING_COUNTER.description.2": "{Szybkostrzelność}\nObecna liczba ataków: {3}",
+	"core.bonus.GATLING_COUNTER.description.3": "{Szybkostrzelność}\nObecna liczba ataków: {4}",
+	"core.bonus.GATLING_COUNTER.description.4": "{Szybkostrzelność}\nObecna liczba ataków: {5}",
+	"hero.hota.factory.08morton.specialty.description": "Zwiększa atak i obronę każdej Balisty o 5% za każde 5 poziomów, a każdego Działka Gatlinga o 5% za każde 6 poziomów (zaokrąglając w górę).",
+	"hero.hota.factory.08morton.specialty.name": "Machiny wojenne",
+	"hero.hota.factory.08morton.specialty.tooltip": "Premia od artylerii: Machiny wojenne"
+}

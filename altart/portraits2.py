@@ -187,19 +187,20 @@ def venom_cockatrice(rec, figure, scenery, archive):
 
 
 def greenwood_archer(rec, figure, scenery, archive):
-    items = []
-    for (x0, x1), a, colour in (((34, 58), -82, (196, 80, 24)), ((56, 84), 82, (196, 80, 24)), ((8, 34), -42, (228, 146, 40)),
-                                ((8, 34), 42, (228, 146, 40)), ((56, 84), 0, (214, 104, 28))):
-        im, pivot = big(pieces.tinted(pieces.fronds(x0, x1), colour, 0.9))
-        s, c = math.sin(math.radians(a)), math.cos(math.radians(a))
-        items.append(((im, (pivot[0], 28)), (31.5 + 9 * s, 20 - 8 * c), 0.62, a))
-    leaves = fan(items, TWO, (36, 92, 190))
-    pic = rec.convert("RGB")
+    """A wreath of autumn leaves behind his hood; the antlers rise before it."""
+    leaves = [big(pieces.tinted(pieces.fronds(x0, x1), colour, 0.9)) for (x0, x1), colour in
+              (((34, 58), (164, 66, 26)), ((56, 84), (190, 92, 32)), ((8, 34), (212, 136, 44)))]
+    wreath = fan([((leaves[n][0], (leaves[n][1][0], 28)), (x, y), size, a) for n, x, y, a, size in
+                  ((0, 21, 23, -100, 0.4), (0, 39, 19, 100, 0.4), (1, 22, 19, -66, 0.42), (1, 38, 16, 64, 0.42),
+                   (2, 25, 16, -34, 0.42), (2, 35, 14, 32, 0.42), (1, 30, 15, -2, 0.4))], TWO, (30, 78, 160))
+    before = ORIGINAL[0].convert("RGB")
+    cloth = area([(17, 34), (19, 24), (25, 22), (28, 13), (33, 13), (35, 18), (39, 20), (42, 28), (59, 34), (59, 65), (-1, 65), (-1, 33)])
+    pic = Image.composite(rec.convert("RGB"), before, cloth)
     skin = Image.new("L", TWO)      # antlers, arms and the bow belt keep their own colours
-    skin.putdata([255 if r > g * 1.05 and r > 90 and f > 127 else 0 for (r, g, b), f in zip(ORIGINAL[0].convert("RGB").getdata(), figure.getdata())])
-    pic = Image.composite(ORIGINAL[0].convert("RGB"), pic, skin)
-    MASK[0] = lighter(figure, leaves)
-    return behind(pic, leaves, figure, rim=0.2)
+    skin.putdata([255 if r > g * 1.05 and r > 90 and f > 127 else 0 for (r, g, b), f in zip(before.getdata(), figure.getdata())])
+    pic = Image.composite(before, pic, skin)
+    MASK[0] = lighter(figure, wreath)
+    return behind(pic, wreath, figure, rim=0.2)
 
 
 def ravenous_wendigo(rec, figure, scenery, archive):
