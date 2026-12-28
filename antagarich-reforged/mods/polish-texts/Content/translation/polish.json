@@ -1862,5 +1862,8 @@
 	"vcmi.lobby.randomSize.C.help": "Stwórz mapę o własnym rozmiarze",
 	"vcmi.lobby.randomSize.G.help": "Stwórz gigantyczną mapę",
 	"vcmi.lobby.randomSize.HG.help": "Stwórz ogromną mapę",
-	"vcmi.lobby.randomSize.XH.help": "Stwórz olbrzymią mapę"
+	"vcmi.lobby.randomSize.XH.help": "Stwórz olbrzymią mapę",
+	"core.genrltxt.565": "%s – czar: %s.",
+	"spell.hota.bulwark.freezingShot.frozen.battleLogPlural": "Zamrożenie: %s.",
+	"spell.hota.bulwark.freezingShot.frozen.battleLogSingular": "Zamrożenie: %s."
 }
