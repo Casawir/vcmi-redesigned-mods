@@ -292,11 +292,25 @@
 			}
 		}
 	},
-	// The tent heals up to the numbers of the Tears of Ashan text. The engine casts the heal at the level of
-	// First Aid, so from the advanced level on the tent also brings back the fallen creatures of a stack
+	// SPECIFIC_SPELL_POWER is the most the tent heals: 100 at basic, 5 per hero level at advanced and
+	// 8 per hero level at expert. From the advanced level on the tent also brings back the fallen
+	// creatures of a stack. Where the number is above 100 (advanced) or 150 (expert), the heal is random
+	// between the two
 	"core:firstAid": {
 		"basic": { "effects": { "main": { "val": 100 } } },
-		"advanced": { "effects": { "main": { "val": 150 } } },
-		"expert": { "effects": { "main": { "val": 250 } } }
+		"advanced": {
+			"description": "{Advanced First Aid}\n\nAdvanced First Aid gives the hero control of the First Aid Tent. The First Aid Tent resurrects fallen units: it heals a stack for 5 points of Damage per hero level (from hero level 21 on: a random amount from 100 up to that number), and grants all allied creatures +10% Health. The First Aid Tent cannot be dealt more than 40% of its Health as Damage from any single attack.",
+			"effects": {
+				"main": { "val": 0 },
+				"perLevel": { "type": "SPECIFIC_SPELL_POWER", "subtype": "spell.firstAid", "val": 5, "valueType": "BASE_NUMBER", "updater": "TIMES_HERO_LEVEL" }
+			}
+		},
+		"expert": {
+			"description": "{Expert First Aid}\n\nExpert First Aid gives the hero control of the First Aid Tent. The First Aid Tent resurrects fallen units: it heals a stack for 8 points of Damage per hero level (from hero level 19 on: a random amount from 150 up to that number), and grants all allied creatures +15% Health. The First Aid Tent cannot be dealt more than 40% of its Health as Damage from any single attack.",
+			"effects": {
+				"main": { "val": 0 },
+				"perLevel": { "type": "SPECIFIC_SPELL_POWER", "subtype": "spell.firstAid", "val": 8, "valueType": "BASE_NUMBER", "updater": "TIMES_HERO_LEVEL" }
+			}
+		}
 	}
 }
