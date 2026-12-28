@@ -11,5 +11,7 @@
 	"spell.asylum-town.seduce.description.none": "{Złowroga klątwa}\n\nUsypia podatne oddziały wroga na 1 heksie. Objęte oddziały nie mogą działać ani kontratakować, dopóki nie zostaną zaatakowane, najwyżej przez 3 rundy.",
 	"spell.asylum-town.seduce.description.basic": "{Złowroga klątwa}\n\nUsypia podatne oddziały wroga na obszarze do 7 heksów. Objęte oddziały nie mogą działać ani kontratakować, dopóki nie zostaną zaatakowane, najwyżej przez 3 rundy.",
 	"spell.asylum-town.seduce.description.advanced": "{Złowroga klątwa}\n\nUsypia podatne oddziały wroga na obszarze do 7 heksów. Objęte oddziały nie mogą działać ani kontratakować, dopóki nie zostaną zaatakowane, najwyżej przez 3 rundy.",
-	"spell.asylum-town.seduce.description.expert": "{Złowroga klątwa}\n\nUsypia podatne oddziały wroga na obszarze do 7 heksów. Objęte oddziały nie mogą działać ani kontratakować, dopóki nie zostaną zaatakowane, najwyżej przez 3 rundy."
+	"spell.asylum-town.seduce.description.expert": "{Złowroga klątwa}\n\nUsypia podatne oddziały wroga na obszarze do 7 heksów. Objęte oddziały nie mogą działać ani kontratakować, dopóki nie zostaną zaatakowane, najwyżej przez 3 rundy.",
+	"spell.core.slow.description.advanced": "{Spowolnienie — poziom zaawansowany}\n\nZmniejsza szybkość wybranej jednostki wroga do 50% + 1.",
+	"spell.core.slow.description.expert": "{Spowolnienie — poziom mistrzowski}\n\nZmniejsza szybkość wszystkich jednostek wroga do 50% + 1."
 }

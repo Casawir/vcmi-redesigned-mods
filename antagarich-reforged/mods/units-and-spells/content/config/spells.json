@@ -7,9 +7,14 @@
 			}
 		}
 	},
+	// with the HotA spell balance the Slow of these levels leaves 50% of the speed and 1 more
 	"core:slow": {
 		"levels": {
+			"advanced": {
+				"description": "{Advanced Slow}\n\nReduces the Speed of the selected enemy troop to 50% + 1."
+			},
 			"expert": {
+				"description": "{Expert Slow}\n\nReduces the Speed of all enemy troops to 50% + 1.",
 				"cost": 12
 			}
 		}
