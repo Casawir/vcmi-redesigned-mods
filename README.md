@@ -212,14 +212,15 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
 - Mroczny Templariusz i Kapłan rzucają własne, słabsze Święte słowo: na poziomie mistrzowskim Moc x 30 + 20
   zamiast + 100, a każda jednostka ma 30% mocy. Czar bohatera się nie zmienia. Doppelsoldner ma 250 życia
   zamiast 275.
-- Pierwsza pomoc działa jak w opisie z Tears of Ashan: namiot leczy 75–100 (podstawowa), 100–150
-  (zaawansowana) albo 150–250 (mistrzowska) zdrowia, a od zaawansowanej przywraca też poległych w oddziale.
+- Pierwsza pomoc działa jak w opisie w grze. Namiot leczy 75–100 zdrowia (podstawowa), 5 za poziom bohatera
+  (zaawansowana, od 21. poziomu losowo od 100) albo 8 za poziom bohatera (mistrzowska, od 19. poziomu losowo
+  od 150), a od zaawansowanej przywraca też poległych w oddziale.
 
 ### Dowódcy z własnym wyglądem
 
 `gen.py` składa obrazki i dźwięki dowódców, którzy wyglądali jak zwykła jednostka albo nie pasowali do swojego
 zamku. Statystyki, umiejętności i czary dowódców z tej tabeli się nie zmieniają, poza Ruinami, Katedrą, Grodem Run
-i Azylem opisanymi wyżej.
+i Azylem opisanymi wyżej oraz Białą Damą, której Ożywienie jest pięć razy mocniejsze.
 
 | Zamek | Dowódca | Skąd postać |
 |---|---|---|

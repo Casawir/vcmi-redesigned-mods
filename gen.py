@@ -126,7 +126,7 @@ DIFFERENCE_PL = {
     "sabretooth": "zyskuje: Szarża (+5% obrażeń za heks); traci: Pierwszeństwo Kontrataku",
     "thornWaspwort": "zyskuje: podwójny strzał; traci: Osłabienie, Spowolnienie i zatrucie po ataku",
     "hunterMantis": "zyskuje: Brak możliwości kontrataku, Nieuchwytność; traci: Przebicie pancerza po ataku",
-    "groveArcher": "zyskuje: podwójny strzał; traci: atak obszarowy, premie dla wilków i tygrysów",
+    "groveArcher": "zyskuje: podwójny strzał; traci: atak czarem, premie dla wilków i tygrysów",
     "emeraldDragon": "zyskuje: Zionięcie, Dodatkowy Odwet; traci: zionięcie pryzmatyczne",
     "towerShield": "zyskuje: Wieczne kontrataki, 15% mniej obrażeń od strzałów, Czujność",
     "forgeSniper": "zyskuje: Pełny zasięg; traci: Brak kary wręcz",
@@ -158,7 +158,7 @@ DIFFERENCE_PL = {
     "hereticHunter": "zyskuje: Ignorowanie Obrony (40%); traci: Nienawidzi demonów, Nienawidzi nieumarłych",
     "threeHeadedChimera": "zyskuje: Atak w trzech kierunkach; "
                           "traci: osłabianie ataku wroga, mniejsze obrażenia od magii ziemi",
-    "exorcist": "zyskuje: podwójny strzał; traci: atak obszarowy, rzucanie Modlitwy",
+    "exorcist": "zyskuje: podwójny strzał; traci: strzał piorunem, rzucanie Modlitwy",
     "penitentKnight": "zyskuje: Wieczne kontrataki, Czujność; "
                       "traci: Nienawidzi nieumarłych, rzucanie Boskiej siły i Świętego słowa",
     "arbiter": "zyskuje: Brak możliwości kontrataku; traci: czary rzucane po ataku",
