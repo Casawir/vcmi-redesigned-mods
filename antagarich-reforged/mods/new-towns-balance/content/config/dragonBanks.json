@@ -1,0 +1,13 @@
+// Tears of Ashan names undead dragons in these messages, but none guard the banks
+{
+	"core:creatureBank": {
+		"types": {
+			"faerieDragonBank": {
+				"onGuardedMessage": "You stand before the entrance of a Dragon Dreamland, a place off-limits to mere humans. Do you wish to violate this rule and challenge the Dragons to a fight?"
+			},
+			"rustDragonBank": {
+				"onGuardedMessage": "You stand before the entrance of a Dragon Mire, a place off-limits to mere humans. Do you wish to violate this rule and challenge the Hydras and Rust Dragons to a fight?"
+			}
+		}
+	}
+}

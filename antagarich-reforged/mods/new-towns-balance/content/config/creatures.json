@@ -1,20 +1,21 @@
 {
-	// Enchanter level 1: Bless is not massive below expert, so the unit blesses only itself
+	// Enchanter level 1: Bless is not massive below expert, so the unit blesses only itself.
+	// The cooldown is counted for the whole side, so of several such stacks one casts every 3 rounds
 	"highlands-town.04modern:amazonHigh": {
-		"description": "Amazons are formidable ranged warriors who fight without a melee penalty. Every 3 rounds they cast Bless on themselves.",
+		"description": "Amazons are formidable ranged warriors who fight without a melee penalty. Every 3 rounds one stack of Amazons or Valkyries in the army casts Divine Strength on itself.",
 		"abilities": {
 			"castsBless": {
 				"val": 1,
-				"description": "{Bless}\nBlesses itself every 3 rounds."
+				"description": "{Divine Strength}\nEvery 3 rounds one such stack in the army casts it on itself."
 			}
 		}
 	},
 	"highlands-town.04modern:valkyrieHigh": {
-		"description": "Valkyries combine powerful ranged attacks with fiery missiles. Every 3 rounds they cast Bless on themselves. Their close-combat training lets them fight without a melee penalty.",
+		"description": "Valkyries combine powerful ranged attacks with fiery missiles. Every 3 rounds one stack of Amazons or Valkyries in the army casts Divine Strength on itself. Their close-combat training lets them fight without a melee penalty.",
 		"abilities": {
 			"castsBless": {
 				"val": 1,
-				"description": "{Bless}\nBlesses itself every 3 rounds."
+				"description": "{Divine Strength}\nEvery 3 rounds one such stack in the army casts it on itself."
 			}
 		}
 	},

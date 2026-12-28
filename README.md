@@ -187,8 +187,8 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
   dodają obronę tak, jak mówi ich opis.
 - Runy szału: wrogowie obok celu dostają połowę obrażeń. Runy szału i berserkera zużywa tylko własny atak oddziału,
   a nie odwet ani atak wroga.
-- Fala śmierci rani żywe jednostki obu stron. Tears of Ashan ogranicza ją do wrogów. Banshee, alternatywna jednostka
-  Nekropolii z Tears of Ashan, rzuca ten czar przed atakiem, więc rani też żywe jednostki po swojej stronie.
+- Fala śmierci rani wszystkie jednostki obu stron oprócz nieumarłych i machin wojennych. Tears of Ashan ogranicza ją do wrogów. Banshee, alternatywna jednostka
+  Nekropolii z Tears of Ashan, rzuca ten czar przed atakiem, więc rani też swoje jednostki.
 - Amazonki i Walkirie rzucają Boską siłę tylko na siebie.
 - Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
 - Ruiny: droższe siedliska, Zaostrzone pale dają +1 Wendigo tygodniowo (zamiast +2), a Unik pochodzi

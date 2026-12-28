@@ -162,7 +162,7 @@
 					"description": "The Sieidi of the Runes allows Chieftains, Elders, and heroes with Basic Scholar to learn Basic Runelore."
 				},
 				"special3": {
-					"description": "Your units start a battle with 1 Rune Level. A hero with a spell book who defends this town can cast all Expert runes, even without Runelore.",
+					"description": "+1 starting Rune Level, within the limit of the hero's Runes skill. A defender with a spell book can cast all Expert runes, even without Runelore.",
 					"bonuses#override": [
 						{
 							"type": "STARTING_RUNE_LEVEL",

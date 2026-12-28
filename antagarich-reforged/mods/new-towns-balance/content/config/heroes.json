@@ -37,6 +37,10 @@
 		"specialty": { "bonuses": { "fireShield": { "val": 10 } } },
 		"texts": { "specialty": { "description": "Allied units return 10% of the melee damage they take as fire damage." } }
 	},
+	// her specialty counts every 3 levels, the text of Tears of Ashan says 2
+	"tears-of-ashan.toa-cathedral-town:57ella": {
+		"texts": { "specialty": { "description": "Increases the Speed of allied Witch Hunters and Undead Slayers by 1 and their Attack and Defense skills by 20% for every 3 levels (rounded up)." } }
+	},
 	"tears-of-ashan.toa-cathedral-town:05elisabeth": {
 		"specialty#override": {
 			"bonuses": {
