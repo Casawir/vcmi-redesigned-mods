@@ -1,6 +1,6 @@
 {
 	"creatures.core.ammoCart.bonus.inactive": "{Nieaktywny}\nWóz z amunicją nie bierze udziału w kolejce ruchu, a jego efekty są pasywne.",
-	"creatures.core.ammoCart.bonus.siegeWeapon": "{Wóz z amunicją}\nZapewnia jednostkom strzelającym nieograniczoną liczbę strzałów, dopóki nie zostanie zniszczony.",
+	"creatures.core.ammoCart.bonus.siegeWeapon": "{Wóz z amunicją}\nJednostki strzelające mają strzały bez limitu, dopóki nie zostanie zniszczony.",
 	"creatures.core.ballista.bonus.siegeWeapon": "{Balista}\nBroń miotająca, która wystrzeliwuje pociski w oddziały wroga.",
 	"creatures.core.catapult.bonus.siegeWeapon": "{Katapulta}\nMachina wojenna służąca do atakowania i niszczenia murów, bram i wież.",
 	"creatures.core.firstAidTent.bonus.heals": "{Namiot medyka}\nPrzywraca część zdrowia pierwszemu stworzeniu w sojuszniczym oddziale.",
