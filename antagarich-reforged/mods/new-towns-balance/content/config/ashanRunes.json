@@ -73,12 +73,15 @@
 				}
 			},
 			// every level targets one unit: the extra strike of a whole group decided a battle in one round
+			// the higher levels are cheaper instead
 			"advanced": {
 				"range": "0",
+				"resourceCost": { "ore": 2 },
 				"description": "{Advanced Rune of Berserking}\n\nPlaces the Rune of Berserking upon an allied unit, granting it 1 additional strike in melee or ranged combat until its next attack."
 			},
 			"expert": {
 				"range": "0",
+				"resourceCost": { "ore": 2 },
 				"description": "{Expert Rune of Berserking}\n\nPlaces the Rune of Berserking upon an allied unit, granting it 1 additional strike in melee or ranged combat without suffering retaliation until its next attack.",
 				"battleEffects": {
 					"retaliationBonus": {
