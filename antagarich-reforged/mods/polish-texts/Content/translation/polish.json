@@ -1865,5 +1865,16 @@
 	"vcmi.lobby.randomSize.XH.help": "Stwórz olbrzymią mapę",
 	"core.genrltxt.565": "%s – czar: %s.",
 	"spell.hota.bulwark.freezingShot.frozen.battleLogPlural": "Zamrożenie: %s.",
-	"spell.hota.bulwark.freezingShot.frozen.battleLogSingular": "Zamrożenie: %s."
+	"spell.hota.bulwark.freezingShot.frozen.battleLogSingular": "Zamrożenie: %s.",
+	"mapObject.core.creatureBank.cyclopsStockpile.name": "Kryjówka cyklopów",
+	"mapObject.core.creatureBank.dwarvenTreasury.name": "Skarbiec krasnoludów",
+	"mapObject.core.creatureBank.griffinConservatory.name": "Taras gryfów",
+	"mapObject.core.creatureBank.impCache.name": "Skrytka chochlików",
+	"mapObject.core.creatureBank.medusaStore.name": "Siedlisko meduz",
+	"mapObject.core.creatureBank.nagaBank.name": "Gniazdo nag",
+	"mapObject.core.creatureBank.dragonFlyHive.name": "Rój ważek",
+	"mapObject.core.creatureBank.shipwreck.name": "Wrak",
+	"mapObject.core.creatureBank.derelictShip.name": "Opuszczony statek",
+	"mapObject.core.creatureBank.crypt.name": "Krypta",
+	"mapObject.core.creatureBank.dragonUtopia.name": "Smocza Utopia"
 }
