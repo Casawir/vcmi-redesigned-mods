@@ -20,7 +20,7 @@
 	"vcmi.specialization.elementalist.name": "Elementalist",
 	"vcmi.specialization.elementalist.description": "+30% damage of your spells.",
 	"vcmi.specialization.spellEcho.name": "Spell Echo",
-	"vcmi.specialization.spellEcho.description": "A spell that deals damage has a 50% chance to hit a second time for half.",
+	"vcmi.specialization.spellEcho.description": "A spell that deals damage has a 50% chance to hit a second time for half. Armageddon is not repeated.",
 	"vcmi.specialization.schoolSwitch.name": "Elemental Reaction",
 	"vcmi.specialization.schoolSwitch.description": "+30% spell damage to a unit that your last damage spell on it reached from another school of magic.",
 	"vcmi.specialization.focus.name": "Focus",
@@ -28,9 +28,13 @@
 	"vcmi.specialization.counterspell.name": "Counterspell",
 	"vcmi.specialization.counterspell.description": "Once per battle you stop the next spell of the enemy hero, without giving up your spell of the turn. The button is on the order bar.",
 	"vcmi.specialization.imbuedArrows.name": "Imbued Arrows",
-	"vcmi.specialization.imbuedArrows.description": "Gives the order Enchanted Arrows: instead of casting a spell you choose Curse, Weakness, Slow, Misfortune or Sorrow from your spell book, and for the rest of the battle your shooters put it on the unit they hit. Costs the mana of that spell.",
+	"vcmi.specialization.imbuedArrows.description": "Gives the order Enchanted Arrows: instead of casting a spell you choose Curse, Weakness, Slow, Misfortune or Sorrow from your spell book, and for the rest of the battle your shooters put it on the unit they hit. They cast it at advanced level at most, also if the hero has the magic school at expert level. Costs the mana of that spell at that level.",
 	"vcmi.specialization.pathfinder.name": "Tracker",
 	"vcmi.specialization.pathfinder.description": "+20% movement on land.",
 	"vcmi.specialization.treasurer.name": "Treasurer",
-	"vcmi.specialization.treasurer.description": "+500 gold every day."
+	"vcmi.specialization.treasurer.description": "+500 gold every day.",
+
+	"skill.antagarich-reforged.new-skills.electromancy.description.basic": "{Basic Electromancy}\n\nAt the start of battle lightning strikes all enemy creatures for 1.5 times your Power. This is half of its damage, as for all spells of heroes in the first round. If you are the attacker and the enemy has a hero, you cannot retreat or surrender in the first round.",
+	"skill.antagarich-reforged.new-skills.electromancy.description.advanced": "{Advanced Electromancy}\n\nAt the start of battle lightning strikes all enemy creatures for 3 times your Power. This is half of its damage, as for all spells of heroes in the first round. If you are the attacker and the enemy has a hero, you cannot retreat or surrender in the first round.",
+	"skill.antagarich-reforged.new-skills.electromancy.description.expert": "{Expert Electromancy}\n\nAt the start of battle lightning strikes all enemy creatures for 4.5 times your Power. This is half of its damage, as for all spells of heroes in the first round. If you are the attacker and the enemy has a hero, you cannot retreat or surrender in the first round."
 }

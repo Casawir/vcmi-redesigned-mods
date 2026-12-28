@@ -1,5 +1,5 @@
-// the expert level affects the whole army, the lower ones a single unit
 {
+	// the expert level of Haste and Slow affects the whole army, the lower ones a single unit
 	"core:haste": {
 		"levels": {
 			"expert": {
@@ -11,6 +11,109 @@
 		"levels": {
 			"expert": {
 				"cost": 12
+			}
+		}
+	},
+	"core:armageddon": {
+		"power": 35,
+		"levels": {
+			"none": {
+				"description": "{Armageddon}\n\nRains fire down upon the battlefield, damaging each and every unit caught in the fire storm.\n\nAll units receive (Spell Power x 35 + 30) damage.\n"
+			},
+			"basic": {
+				"description": "{Basic Armageddon}\n\nRains fire down upon the battlefield, damaging each and every unit caught in the fire storm.\n\nAll units receive (Spell Power x 35 + 30) damage.\n"
+			},
+			"advanced": {
+				"description": "{Advanced Armageddon}\n\nRains fire down upon the battlefield, damaging each and every unit caught in the fire storm.\n\nAll units receive (Spell Power x 35 + 60) damage.\n"
+			},
+			"expert": {
+				"description": "{Expert Armageddon}\n\nRains fire down upon the battlefield, damaging each and every unit caught in the fire storm.\n\nAll units receive (Spell Power x 35 + 120) damage.\n"
+			}
+		}
+	},
+	// the control and the slow of a level end together
+	"new-old-spells-plus:puppetMaster": {
+		"targetCondition": {
+			"noneOf": {
+				"hypnotizeImmunity": {
+					"type": "bonus",
+					"mode": "absolute",
+					"bonusType": "SPELL_IMMUNITY",
+					"bonusSubtype": "hypnotize"
+				}
+			}
+		},
+		"levels": {
+			"none": {
+				"description": "{Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 3 rounds.\n\nThe affected troop has its Speed reduced by 50%. Does not affect undead or non-living units and units immune to Hypnotise.",
+				"battleEffects": {
+					"timed": {
+						"maxTurns": 3,
+						"bonus": {
+							"speed": {
+								"duration": ["UNTIL_BEING_ATTACKED", "N_TURNS"]
+							}
+						}
+					}
+				}
+			},
+			"basic": {
+				"description": "{Basic Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 3 rounds.\n\nThe affected troop has its Speed reduced by 50%. Does not affect undead or non-living units and units immune to Hypnotise.",
+				"battleEffects": {
+					"timed": {
+						"maxTurns": 3,
+						"bonus": {
+							"speed": {
+								"duration": ["UNTIL_BEING_ATTACKED", "N_TURNS"]
+							}
+						}
+					}
+				}
+			},
+			"advanced": {
+				"description": "{Advanced Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 3 rounds.\n\nThe affected troop has its Speed reduced by 25%. Does not affect undead or non-living units and units immune to Hypnotise.",
+				"battleEffects": {
+					"timed": {
+						"maxTurns": 3,
+						"bonus": {
+							"speed": {
+								"duration": ["UNTIL_BEING_ATTACKED", "N_TURNS"]
+							}
+						}
+					}
+				}
+			},
+			"expert": {
+				"description": "{Expert Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 3 rounds.\n\nDoes not affect undead or non-living units and units immune to Hypnotise.",
+				"battleEffects": {
+					"timed": {
+						"maxTurns": 3
+					}
+				}
+			}
+		}
+	},
+	"asylum-town:seduce": {
+		"levels": {
+			"base": {
+				"battleEffects": {
+					"legacyTimed": {
+						"maxTurns": 3
+					}
+				}
+			},
+			"none": {
+				"description": "{Maleficent Curse}\n\nPuts susceptible enemy stacks on 1 hex to sleep. Affected stacks cannot act or retaliate until attacked, for at most 3 rounds."
+			},
+			"basic": {
+				"description": "{Maleficent Curse}\n\nPuts susceptible enemy stacks in an area of up to 7 hexes to sleep. Affected stacks cannot act or retaliate until attacked, for at most 3 rounds."
+			},
+			"advanced": {
+				"description": "{Maleficent Curse}\n\nPuts susceptible enemy stacks in an area of up to 7 hexes to sleep. Affected stacks cannot act or retaliate until attacked, for at most 3 rounds."
+			},
+			"expert": {
+				"description": "{Maleficent Curse}\n\nPuts susceptible enemy stacks in an area of up to 7 hexes to sleep. Affected stacks cannot act or retaliate until attacked, for at most 3 rounds.",
+				"range": "0-1"
 			}
 		}
 	}

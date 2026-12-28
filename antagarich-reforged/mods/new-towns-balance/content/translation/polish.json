@@ -63,10 +63,10 @@
 	"spell.tears-of-ashan.runeOfElementalImmunity.description.advanced": "{Zaawansowane Runy ochrony}\n\nRuna na sprzymierzony oddział i sąsiadujące z nim sojusznicze oddziały: o 75% mniejsze obrażenia od czarów i 35% odporności na magię przez 2 tury.",
 	"spell.tears-of-ashan.runeOfElementalImmunity.description.expert": "{Mistrzowskie Runy ochrony}\n\nRuna na sprzymierzony oddział i sojusznicze oddziały w odległości 2 pól od niego: odporność na czary zadające obrażenia i 50% odporności na magię przez 3 tury.",
 	"spell.tears-of-ashan.runeOfBattleRage.name": "Runy szału",
-	"spell.tears-of-ashan.runeOfBattleRage.description.none": "{Runy szału}\n\nRuna na sprzymierzony oddział: atak wręcz trafia wszystkich sąsiednich wrogów, do następnego ataku.",
-	"spell.tears-of-ashan.runeOfBattleRage.description.basic": "{Podstawowe Runy szału}\n\nRuna na sprzymierzony oddział: atak wręcz trafia wszystkich sąsiednich wrogów, do następnego ataku.",
-	"spell.tears-of-ashan.runeOfBattleRage.description.advanced": "{Zaawansowane Runy szału}\n\nRuna na sprzymierzony oddział i sąsiadujące z nim sojusznicze oddziały: atak wręcz trafia wszystkich sąsiednich wrogów, do następnego ataku.",
-	"spell.tears-of-ashan.runeOfBattleRage.description.expert": "{Mistrzowskie Runy szału}\n\nRuna na sprzymierzony oddział i sojusznicze oddziały w odległości 2 pól od niego: atak wręcz trafia wszystkich sąsiednich wrogów bez ich odwetu, do następnego ataku.",
+	"spell.tears-of-ashan.runeOfBattleRage.description.none": "{Runy szału}\n\nRuna na sprzymierzony oddział: jego następny atak, jeśli jest wręcz, trafia też wszystkich pozostałych sąsiednich wrogów. Dostają oni połowę obrażeń.",
+	"spell.tears-of-ashan.runeOfBattleRage.description.basic": "{Podstawowe Runy szału}\n\nRuna na sprzymierzony oddział: jego następny atak, jeśli jest wręcz, trafia też wszystkich pozostałych sąsiednich wrogów. Dostają oni połowę obrażeń.",
+	"spell.tears-of-ashan.runeOfBattleRage.description.advanced": "{Zaawansowane Runy szału}\n\nRuna na sprzymierzony oddział i sąsiadujące z nim sojusznicze oddziały: ich następny atak, jeśli jest wręcz, trafia też wszystkich pozostałych sąsiednich wrogów. Dostają oni połowę obrażeń.",
+	"spell.tears-of-ashan.runeOfBattleRage.description.expert": "{Mistrzowskie Runy szału}\n\nRuna na sprzymierzony oddział i sojusznicze oddziały w odległości 2 pól od niego: ich następny atak, jeśli jest wręcz, trafia też wszystkich pozostałych sąsiednich wrogów, bez odwetu. Dostają oni połowę obrażeń.",
 	"spell.tears-of-ashan.runeOfEtherealness.name": "Runy zasłony",
 	"spell.tears-of-ashan.runeOfEtherealness.description.none": "{Runy zasłony}\n\nRuna na sprzymierzony oddział: lot i o 15% mniejsze obrażenia od ciosów i strzałów przez 2 tury.",
 	"spell.tears-of-ashan.runeOfEtherealness.description.basic": "{Podstawowe Runy zasłony}\n\nRuna na sprzymierzony oddział: lot i o 15% mniejsze obrażenia od ciosów i strzałów przez 2 tury.",
@@ -118,5 +118,9 @@
 	"creatures.tears-of-ashan.toa-cathedral-town.darkPaladinAU.bonus.castBless": "{Czarodziej}\nMoże rzucać podstawową Boską siłę (moc 6).",
 	"creatures.tears-of-ashan.toa-cathedral-town.darkTemplarAU.bonus.castBless": "{Czarodziej}\nMoże rzucać podstawową Boską siłę (moc 6).",
 	"building.ruins-town.04modern.ruins.hordeLvl6.description": "Zaostrzone pale zwiększają tygodniowy przyrost Wendigo o 1.",
-	"building.ruins-town.04modern.ruins.hordeUpLvl6.description": "Zaostrzone pale zwiększają tygodniowy przyrost Dzikich wendigo o 1."
+	"building.ruins-town.04modern.ruins.hordeUpLvl6.description": "Zaostrzone pale zwiększają tygodniowy przyrost Dzikich wendigo o 1.",
+	"spell.core.deathRipple.description.none": "{Fala śmierci}\n\nWysyła przez pole bitwy falę śmierci, która zadaje obrażenia żywym jednostkom obu stron.\n\nKażda jednostka otrzymuje (Moc x 10 + 10) obrażeń.\n",
+	"spell.core.deathRipple.description.basic": "{Fala śmierci — poziom podstawowy}\n\nWysyła przez pole bitwy falę śmierci, która zadaje obrażenia żywym jednostkom obu stron.\n\nKażda jednostka otrzymuje (Moc x 10 + 10) obrażeń.\n",
+	"spell.core.deathRipple.description.advanced": "{Fala śmierci — poziom zaawansowany}\n\nWysyła przez pole bitwy falę śmierci, która zadaje obrażenia żywym jednostkom obu stron.\n\nKażda jednostka otrzymuje (Moc x 10 + 20) obrażeń.\n",
+	"spell.core.deathRipple.description.expert": "{Fala śmierci — poziom mistrzowski}\n\nWysyła przez pole bitwy falę śmierci, która zadaje obrażenia żywym jednostkom obu stron.\n\nKażda jednostka otrzymuje (Moc x 10 + 30) obrażeń.\n"
 }

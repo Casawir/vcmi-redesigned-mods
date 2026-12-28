@@ -37,10 +37,26 @@
 					"attackBonus": {
 						"bonus": {
 							"attackBonus01": {
-								"stacking": "runeExtraAttack"
+								"stacking": "runeExtraAttack",
+								"duration": "UNTIL_AFTER_OWN_ATTACK_SEQUENCE"
 							},
 							"attackBonus02": {
-								"stacking": "runeExtraAttack"
+								"stacking": "runeExtraAttack",
+								"duration": "UNTIL_AFTER_OWN_ATTACK_SEQUENCE"
+							}
+						}
+					}
+				}
+			},
+			"expert": {
+				"battleEffects": {
+					"retaliationBonus": {
+						"bonus": {
+							"retaliationBonus01": {
+								"duration": "UNTIL_AFTER_OWN_ATTACK_SEQUENCE"
+							},
+							"retaliationBonus02": {
+								"duration": "UNTIL_AFTER_OWN_ATTACK_SEQUENCE"
 							}
 						}
 					}
@@ -58,12 +74,44 @@
 			}
 		}
 	},
+	// val: percent of damage that the enemies next to the target do not take
 	"tears-of-ashan:runeOfBattleRage": {
 		"levels": {
 			"base": {
 				"resourceCost": {
 					"mercury": 1,
 					"ore": 1
+				},
+				"battleEffects": {
+					"attackBonus": {
+						"bonus": {
+							"attackBonus01": {
+								"val": 50,
+								"duration": "UNTIL_AFTER_OWN_ATTACK_SEQUENCE"
+							}
+						}
+					}
+				}
+			},
+			"none": {
+				"description": "{Rune of Battle Rage}\n\nPlaces the Rune of Battle Rage upon an allied unit. Its next attack, if made in melee, also strikes all other adjacent enemies, which take half damage."
+			},
+			"basic": {
+				"description": "{Basic Rune of Battle Rage}\n\nPlaces the Rune of Battle Rage upon an allied unit. Its next attack, if made in melee, also strikes all other adjacent enemies, which take half damage."
+			},
+			"advanced": {
+				"description": "{Advanced Rune of Battle Rage}\n\nPlaces the Rune of Battle Rage upon an allied unit and any allied units adjacent to the target. Their next attack, if made in melee, also strikes all other adjacent enemies, which take half damage."
+			},
+			"expert": {
+				"description": "{Expert Rune of Battle Rage}\n\nPlaces the Rune of Battle Rage upon an allied unit and any allied units within 2 hexes of the target. Their next attack, if made in melee, also strikes all other adjacent enemies, which take half damage, and suffers no retaliation.",
+				"battleEffects": {
+					"retaliationBonus": {
+						"bonus": {
+							"retaliationBonus01": {
+								"duration": "UNTIL_AFTER_OWN_ATTACK_SEQUENCE"
+							}
+						}
+					}
 				}
 			}
 		}

@@ -8,7 +8,7 @@ i wyłączasz osobno w launcherze:
 | `hero-growth` | Rozwój RPG | silnika z forka | innymi limitami umiejętności (`skills-12`, `more-secondary`, `an-expansion.skills.more-skill`) i innymi Finansami (`an-expansion.skills.estates`, `hirki-plus-patch.skills.estates`) |
 | `new-skills` | Nowe umiejętności | - | modami z tymi samymi umiejętnościami: `the-great-expansion`, `tides-of-war.skills`, `an-expansion.skills.warfare`, `andruids-expansion.powerbond` i trzema podmodami `new-skills-pack` |
 | `new-towns-balance` | Balans nowych miast | silnika z forka, `new-skills`, `wog-commanders`, Highlands Town i Ruins (Modern), Tears of Ashan z Cathedral, Warowni z HotA | - |
-| `units-and-spells` | Balans jednostek i czarów | - | `andruids-spell-balance.spellsrange` |
+| `units-and-spells` | Balans jednostek i czarów | - | `andruids-spell-balance.spellsrange`, `asylum-town.legacy108` |
 | `weaker-attack` | Słabszy atak | - | - |
 | `uriel-temple` | Świątynia Uriela | Tears of Ashan z podmodem `toa-boss-encounters` | - |
 | `polish-texts` | Polskie teksty | - | - |
@@ -154,6 +154,8 @@ Przy wczytywaniu zapisu gry rozpoczętej bez niego gra zapyta, czy użyć modów
 - Arcymag jest dostępny od 24. poziomu i rzuca dwa czary w rundzie, ale czary bohatera zadają 35% mniej obrażeń.
 - Finanse dają 125, 250 i 500 złota dziennie, a specjalizacja Skarbnik 500.
 - W bitwie każdy bohater może zamiast czaru uderzyć oddział wroga i wydawać rozkazy.
+- W pierwszej rundzie bitwy czary bohaterów zadają połowę obrażeń.
+- Echo czaru nie powtarza Armagedonu.
 
 ## Nowe umiejętności
 
@@ -161,6 +163,9 @@ Przy wczytywaniu zapisu gry rozpoczętej bez niego gra zapyta, czy użyć modów
 Zwinność, Natarcie, Zemsta, Unik, Sztuka wojenna, Szkolenie czempiona, Szkolenie elitarne, Tłumienie,
 Siła magii, Elektromancja, Więź Mocy i Rezerwy many. Ustawia też szansę pecha na 1/24, 2/24 i 3/24 przy
 szczęściu -1, -2 i -3, także z włączonym Tears of Ashan.
+
+Siła magii zmniejsza odporność wrogich oddziałów na magię o 6%, 12% albo 18% jej wartości: na poziomie mistrzowskim
+z 50% zostaje 41%.
 
 Atakujący nie może uciec ani się poddać w 1. rundzie po swoim czarze, gdy wróg ma bohatera. Po
 Elektromancji działa to tylko na silniku z forka.
@@ -180,6 +185,10 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
   poziomie run, w granicach Runoznawstwa.
 - Runy wskrzeszenia przywracają mniej zdrowia (Moc x 50 zamiast x 100), a Runy smoka
   dodają obronę tak, jak mówi ich opis.
+- Runy szału: wrogowie obok celu dostają połowę obrażeń. Runy szału i berserkera zużywa tylko własny atak oddziału,
+  a nie odwet ani atak wroga.
+- Fala śmierci rani żywe jednostki obu stron. Tears of Ashan ogranicza ją do wrogów. Banshee, alternatywna jednostka
+  Nekropolii z Tears of Ashan, rzuca ten czar przed atakiem, więc rani też żywe jednostki po swojej stronie.
 - Amazonki i Walkirie rzucają Boską siłę tylko na siebie.
 - Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
 - Ruiny: droższe siedliska, Zaostrzone pale dają +1 Wendigo tygodniowo (zamiast +2), a Unik pochodzi
@@ -227,6 +236,10 @@ Gdy brakuje HotA, Preserve albo Tears of Ashan, zmiany pozostałych jednostek i 
   ilu liczy szamanów.
 - Przyśpieszenie i Spowolnienie na poziomie mistrzowskim działają na całą armię i kosztują 12 many zamiast 5.
   Na niższych poziomach koszt się nie zmienia.
+- Armagedon zadaje 35 obrażeń za punkt Mocy. W Tears of Ashan to 50, a w HotA 40.
+- Władca Marionetek działa najwyżej 3 rundy, a spowolnienie kończy się razem z przejęciem oddziału. Nie działa
+  na jednostki odporne na Hipnozę.
+- Złowroga klątwa z Azylu działa najwyżej 3 rundy, a na poziomie mistrzowskim obejmuje 7 heksów zamiast 19.
 
 ## Świątynia Uriela
 
@@ -239,7 +252,8 @@ i 30 000 złota.
 To zmiana silnika, a nie mod. Trzeba zbudować samemu forka
 [vcmi-redesigned](https://github.com/Casawir/vcmi-redesigned). Forka wymagają też `hero-growth`
 i `new-towns-balance`. Alternatywne ulepszenia, Nowe umiejętności, Balans jednostek
-i czarów i Słabszy atak działają bez niego.
+i czarów i Słabszy atak działają bez niego, ale limit 3 rund Władcy Marionetek i Złowrogiej klątwy działa tylko
+na silniku z forka.
 
 Gałąź `main` silnika ma też atak okazyjny i dwie odporności, które `gen.py` daje części
 alternatywnych jednostek:

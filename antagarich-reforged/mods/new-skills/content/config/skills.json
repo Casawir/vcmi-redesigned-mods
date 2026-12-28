@@ -1448,7 +1448,7 @@
 			"tears-of-ashan:plaguespreader": 8
 		},
 		"basic": {
-			"description": "{Basic Irresistible Magic}\n\nEnemy creatures have 6% less magic resistance and 6% less spell damage reduction. Those without any reduction take 6% more spell damage.",
+			"description": "{Basic Irresistible Magic}\n\nEnemy creatures lose 6% of their magic resistance: 50% becomes 47%. Their spell damage reduction is 6 percentage points lower. Those without any reduction take 6% more spell damage.",
 			"images": {
 				"small": "noweSkill/irresistibleMagic-small-1",
 				"medium": "noweSkill/irresistibleMagic-medium-1",
@@ -1459,6 +1459,7 @@
 				"resistance": {
 					"type": "MAGIC_RESISTANCE",
 					"val": -6,
+					"valueType": "PERCENT_TO_ALL",
 					"propagator": "BATTLE_WIDE",
 					"propagationUpdater": "BONUS_OWNER_UPDATER",
 					"limiters": [
@@ -1478,7 +1479,7 @@
 			}
 		},
 		"advanced": {
-			"description": "{Advanced Irresistible Magic}\n\nEnemy creatures have 12% less magic resistance and 12% less spell damage reduction. Those without any reduction take 12% more spell damage.",
+			"description": "{Advanced Irresistible Magic}\n\nEnemy creatures lose 12% of their magic resistance: 50% becomes 44%. Their spell damage reduction is 12 percentage points lower. Those without any reduction take 12% more spell damage.",
 			"images": {
 				"small": "noweSkill/irresistibleMagic-small-2",
 				"medium": "noweSkill/irresistibleMagic-medium-2",
@@ -1489,6 +1490,7 @@
 				"resistance": {
 					"type": "MAGIC_RESISTANCE",
 					"val": -12,
+					"valueType": "PERCENT_TO_ALL",
 					"propagator": "BATTLE_WIDE",
 					"propagationUpdater": "BONUS_OWNER_UPDATER",
 					"limiters": [
@@ -1508,7 +1510,7 @@
 			}
 		},
 		"expert": {
-			"description": "{Expert Irresistible Magic}\n\nEnemy creatures have 18% less magic resistance and 18% less spell damage reduction. Those without any reduction take 18% more spell damage.",
+			"description": "{Expert Irresistible Magic}\n\nEnemy creatures lose 18% of their magic resistance: 50% becomes 41%. Their spell damage reduction is 18 percentage points lower. Those without any reduction take 18% more spell damage.",
 			"images": {
 				"small": "noweSkill/irresistibleMagic-small-3",
 				"medium": "noweSkill/irresistibleMagic-medium-3",
@@ -1519,6 +1521,7 @@
 				"resistance": {
 					"type": "MAGIC_RESISTANCE",
 					"val": -18,
+					"valueType": "PERCENT_TO_ALL",
 					"propagator": "BATTLE_WIDE",
 					"propagationUpdater": "BONUS_OWNER_UPDATER",
 					"limiters": [

@@ -1,0 +1,24 @@
+// Tears of Ashan limits the wave to enemies; here it hits the living units of both sides, as in the original game
+{
+	"core:deathRipple": {
+		"levels": {
+			"base": {
+				"targetModifier": {
+					"smart": false
+				}
+			},
+			"none": {
+				"description": "{Death Ripple}\n\nSends a wave of death across the battlefield that damages the living units of both sides.\n\nEach unit receives (Spell Power x 10 + 10) damage.\n"
+			},
+			"basic": {
+				"description": "{Basic Death Ripple}\n\nSends a wave of death across the battlefield that damages the living units of both sides.\n\nEach unit receives (Spell Power x 10 + 10) damage.\n"
+			},
+			"advanced": {
+				"description": "{Advanced Death Ripple}\n\nSends a wave of death across the battlefield that damages the living units of both sides.\n\nEach unit receives (Spell Power x 10 + 20) damage.\n"
+			},
+			"expert": {
+				"description": "{Expert Death Ripple}\n\nSends a wave of death across the battlefield that damages the living units of both sides.\n\nEach unit receives (Spell Power x 10 + 30) damage.\n"
+			}
+		}
+	}
+}
