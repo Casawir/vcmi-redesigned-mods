@@ -8,6 +8,7 @@ from PIL import Image, ImageChops, ImageFilter
 
 from draw import (LARGE, MEDIUM, SMALL, compose, cutout, empty, largest, lightning, machine,
                   on_leather, over, place, resized, smoke, soldier)
+import redrawn
 import specs
 
 
@@ -226,7 +227,7 @@ def suppression(size, level):
 # skill: (function, how large the art is on the medium and the small icon)
 DRAWN = {"electromancy": (electromancy, 40, 29), "manaReserves": (mana_reserves, 40, 29), "warfare": (warfare, 40, 29),
          "onslaught": (onslaught, 41, 30), "revenge": (revenge, 40, 29), "curse": (curse, 40, 29)}
-COPIED = ("anatomy", "championTraining", "eliteTraining", "evasion", "impact", "intimidation", "nimbleness", "powerBond")
+COPIED = ("anatomy", "championTraining", "eliteTraining", "evasion", "intimidation", "powerBond")
 
 
 def build(source):
@@ -241,6 +242,8 @@ def build(source):
         for size in ("small", "medium", "large"):
             for skill in COPIED:
                 out[f"{skill}-{size}-{level}"] = source(f"{skill}-{size}-{level}")
+            for skill in redrawn.LOOK:
+                out[f"{skill}-{size}-{level}"] = redrawn.icon(skill, size, level, source)
             out[f"irresistibleMagic-{size}-{level}"] = irresistible_magic(size, level, source)
             out[f"suppression-{size}-{level}"] = suppression(size, level)
         # the small pictures of these four have a second frame inside, so they are shrunk from the medium ones

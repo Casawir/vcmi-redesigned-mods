@@ -17,7 +17,7 @@ axe.txt), and the faces of three commanders in painted/ (see painted/sources.txt
 - anchors.json: where the head (or neck) is on each battle frame, as [x, y, angle, view]; view: "" side, "f" front,
   "b" back, "t" top, "q" half front, "d" lying, "c" only the cloak shows, "h" hidden (nothing is added),
   "e" the war shaman without his old antlers and with no horns yet, "m" the venom dancer turned to the left,
-  "w" the azure couatl's head before its wings, "n" only the near chimney of the dreadnought,
+  "w" the azure couatl's head before its wings, "k" the same head bowed before its own neck, "n" only the near chimney of the dreadnought,
   "r" the emerald dragon thrown back by a hit, with the crystals on his back only;
   the two flail fighters have the ball of the flail as the fifth and sixth number;
   the sabretooth has the root of the near fang, measured from the head, and the degrees by which the fang points back

@@ -129,11 +129,11 @@ def waspwort(rec, figure, scenery, archive):
     pic, figure = start(rec, own=[[(-1, -1), (59, -1), (59, 65), (-1, 65)]])
     pink = lambda c: c[0] > c[1] * 1.18 and c[0] > 38
     pic = repainted(pic, lambda x, y, c: [luma(c) * k for k in (0.72, 1.0, 1.42)] if figure.getpixel((x, y)) and pink(c) else None)
-    small = place(cut(pic, figure), TWO, (31, 40), (31, 42), 0.84)      # room for the thorns between its petals
+    small = place(cut(pic, figure), TWO, (31, 40), (31, 42), 0.84)      # room for the thorns under its petals
     pic, figure = scenery.convert("RGB").copy(), small.getchannel("A")
     pic.paste(small.convert("RGB"), (0, 0), figure)
     thorns = []
-    for n, a in enumerate((-112, -72, -34, 4, 40, 74, 108)):
+    for n, a in enumerate((-158, -128, -98, 98, 128, 158)):          # below the flower, where its stalk is
         r = math.radians(a)
         side = a > 0
         thorns.append(horn((31 + 15 * math.sin(r), 32 - 15 * math.cos(r)), (0.95, 0.82)[n % 2], a + (-90 if side else 90), side))

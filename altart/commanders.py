@@ -10,12 +10,15 @@ Each one is a whole figure that its author drew and animated and that no unit of
   He shoots with the movement of his spell.
 - from Kremlin Expansion: paladin (Castle), the Volot, smaller, for he stands on one hex; leshy (Rampart), whose missile
   is the Druids'; wolverine (Stronghold), the shaman in the skin of a wolverine; alconost (Conflux), who folds his wings
-  to defend and falls without the flash of light; smith (Highlands), an eighth larger.
+  to defend and falls over without the flash of light; smith (Highlands), an eighth larger.
 - from Nevermore: sorceress (Dungeon), the Empath, without her balls, rune circle, scattered dots and burst of light.
 - from Cradle: lady (Necropolis), a tenth larger.
 - from submods of the installed game that are switched off: asmodeus (Inferno) and queen (Tower), the Yuki-onna, from the
   Sanctuary of Tears of Ashan; mole (Preserve), the High Druid of its "classic" look, without the ball of his spell.
 - demon (Asylum): the town's own Demon of Dream in the dark violet of its army.
+
+The drummer, alconost, smith, confessor and sorceress fall over and lie on the ground when they die: their own frames,
+turned, stand in for a flattened figure or one that sinks into the ground.
 
 build() returns the files, CONFIG has what goes to townCommanders.json. The town mods are read from the installed game.
 The archives of the other mods have to lie in the folder of the sources, under the names in ARCHIVES.
@@ -418,9 +421,13 @@ def confessor(mods, sources):
         pose.figure = coloured(pose.figure, vestments)
         return pose
     sprite = battle(sprite, robed)
+    raven = lambda x, y: x < 188 and y < 215
+    body, _ = loose(dead(sprite, 5), raven)
+    _, away = loose(dead(sprite, 6), raven)
+    falling = dying(sprite, [0, 1, 2, 3, 4, 5, together(toppled(body, 28, (208, 266), to=(206, 268)), away), toppled(body, 60, (208, 266), 0.8, 0.9, to=(198, 268)), 8])
     large = framed(cut(picture(read(archive, "/iconsBig/creatures/believer.bmp")), picture(read(archive, "/iconsBig/creatures/backcr.png")),
                        lambda image: coloured(image, vestments)), picture(read(town, "/iconsBig/blankBackground.png")))
-    return {"confessor.def": defio.write_def(sprite),
+    return {"confessor.def": defio.write_def(falling),
             "confessorMap.def": map_figure(sprite, (2,), 47, (64, 64), (43, 62)),
             "confessorLarge.png": saved(large),
             "confessorSmall.png": saved(coloured(picture(read(archive, "/iconsSmall/creatures/believers.bmp")), vestments)),
@@ -437,10 +444,13 @@ def drummer(mods, sources):
         pose.figure = attired(pose.figure)
         return scaled(pose, 1.13, (194, 263))
     sprite = battle(sprite, dressed)
+    hurt = dead(sprite, 1)
+    falling = dying(sprite, [0, 1, toppled(hurt, -26, (182, 264), to=(188, 265)), toppled(hurt, -58, (184, 264), 0.85, 0.95, to=(188, 269)),
+                             *[toppled(hurt, -84, (186, 266), 0.66, 0.95, to=(190, 269), cast=False)] * 2])
     scenery = portraits4.scenery_of([picture(read(town, low)) for low in sorted(names(town)) if "/iconslarge/" in low and low.endswith(".png")])
     figure = cut(picture(read(archive, "/creatures/portrait/shaman.bmp")), picture(read(archive, "/ark/creatures/background.bmp")), attired)
     fight = dict(group=12, number=4, height=44, size=(96, 64), ground=(48, 62))
-    return {"drummer.def": defio.write_def(sprite),
+    return {"drummer.def": defio.write_def(falling),
             "drummerMap.def": map_figure(sprite, (2, 1), 44, (96, 64), (48, 62)),
             "drummerRight.png": strike(sprite, right=True, **fight),
             "drummerLeft.png": strike(sprite, right=False, **fight),
@@ -492,15 +502,107 @@ def clean(pose, unwanted=lambda c: False, least=0):
     return Pose(figure, pose.shadow, pose.at, pose.ringed)
 
 
-def flattened(pose, tall, ground):
-    """The pose sunk to `tall` of its height, its feet at `ground`."""
+def toppled(pose, angle, foot, tall=1.0, long=1.0, to=None, cast=True):
+    """The pose fallen over: turned round `foot`, a point of the canvas, by `angle` degrees, clockwise above 0. `tall` below 1
+    then shortens its height, as of a body that lies on the ground and is seen from above, `long` its length. `to`: where the
+    middle and the lowest point of the figure come to lie, so that the body does not jump sideways between two frames of
+    the fall; without it the foot stays. `cast`: with the shadow on the ground."""
+    k, (w, h) = 4, pose.figure.size
+    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    px, py = foot[0] - pose.at[0], foot[1] - pose.at[1]
+    corners = [((x - px) * c - (y - py) * s, (x - px) * s + (y - py) * c) for x in (0, w) for y in (0, h)]
+    x0, x1 = (f(v[0] for v in corners) * long for f in (min, max))
+    y0, y1 = (f(v[1] for v in corners) * tall for f in (min, max))
+    x0, y0 = math.floor(x0) - 2, math.floor(y0) - 2
+    size = math.ceil(x1) + 2 - x0, math.ceil(y1) + 2 - y0
+    # each pixel of the result, four times as fine, looks up its place in the pose
+    a, b, d, e = c / long / k, s / tall / k, -s / long / k, c / tall / k
+    table = a, b, px + x0 * c / long + y0 * s / tall, d, e, py - x0 * s / long + y0 * c / tall
+    figure = pose.figure.convert("RGBa").transform((size[0] * k, size[1] * k), Image.Transform.AFFINE, table, Image.Resampling.BICUBIC)
+    figure = figure.resize(size, Image.Resampling.BOX).convert("RGBA")
+    alpha = figure.getchannel("A").point(lambda v: 255 if v > 118 else 0)
+    figure = figure.convert("RGB").filter(ImageFilter.UnsharpMask(0.8, 40, 0)).convert("RGBA")
+    figure.putalpha(alpha)
+    at = foot[0] + x0, foot[1] + y0
+    if to:
+        left, _, right, low = alpha.getbbox()
+        at = round(to[0] - (left + right) / 2), to[1] - low
+    return with_shadow(Pose(figure, Image.new("L", size), at, pose.ringed), max(foot[1], at[1] + alpha.getbbox()[3]) if cast else None)
+
+
+def with_shadow(pose, ground):
+    """The pose with a shadow of the battlefield, straight behind it and a third as high as it is."""
+    if ground is None:
+        return pose
+    alpha, (x0, y0) = pose.figure.getchannel("A").load(), pose.at
     w, h = pose.figure.size
-    size = w, max(1, round(h * tall))
-    top = round(ground - (ground - pose.at[1]) * tall)
-    figure = pose.figure.convert("RGBa").resize(size, Image.Resampling.HAMMING).convert("RGBA")
-    figure.putalpha(figure.getchannel("A").point(lambda v: 255 if v > 118 else 0))
-    shadow = pose.shadow.resize(size, Image.Resampling.NEAREST)
-    return Pose(figure, shadow, (pose.at[0], top), pose.ringed)
+    shape = {(x + x0, y + y0) for y in range(h) for x in range(w) if alpha[x, y]}
+    dark = engine.fallen(shape, ground - 2)
+    left, right = min(x for x, _ in dark | shape) - 1, max(x for x, _ in dark | shape) + 2
+    top, bottom = min(y for _, y in dark | shape) - 1, max(y for _, y in dark | shape) + 2
+    figure, shadow = Image.new("RGBA", (right - left, bottom - top)), Image.new("L", (right - left, bottom - top))
+    figure.paste(pose.figure, (x0 - left, y0 - top))
+    for x, y in dark:
+        inner = all((x + i, y + j) in dark for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        shadow.putpixel((x - left, y - top), 255 if inner else 128)
+    return Pose(figure, shadow, (left, top), pose.ringed)
+
+
+def loose(pose, own):
+    """The pose in two: without and with only the parts that are not its largest one and for whose middle own(x, y) holds."""
+    px, (w, h) = pose.figure.load(), pose.figure.size
+    parts = portraits4.parts_of({(x, y) for y in range(h) for x in range(w) if px[x, y][3]})
+    away = {p for part in parts[1:] if own(*(sum(v) / len(part) + a for v, a in zip(zip(*part), pose.at))) for p in part}
+    out = []
+    for wanted in (False, True):
+        figure = pose.figure.copy()
+        figure.putdata([p if ((n % w, n // w) in away) == wanted else (0, 0, 0, 0) for n, p in enumerate(figure.getdata())])
+        out.append(Pose(figure, pose.shadow, pose.at, pose.ringed))
+    return out
+
+
+def together(back, front):
+    """Two poses in one, `front` before the other."""
+    left, top = (min(a.at[n] for a in (back, front)) for n in (0, 1))
+    right, bottom = (max(a.at[n] + a.figure.size[n] for a in (back, front)) for n in (0, 1))
+    figure, shadow = Image.new("RGBA", (right - left, bottom - top)), Image.new("L", (right - left, bottom - top))
+    for one in (back, front):
+        at = one.at[0] - left, one.at[1] - top
+        figure.alpha_composite(one.figure, at)
+        shadow = ImageChops.lighter(shadow, moved(one.shadow, shadow.size, at))
+    return Pose(figure, shadow, (left, top), back.ringed)
+
+
+def moved(mask, size, at):
+    out = Image.new("L", size)
+    out.paste(mask, at)
+    return out
+
+
+def dying(sprite, frames):
+    """The DEF with another death. frames: numbers of old frames, or new poses."""
+    drawn, table = poses(sprite), dict(sprite["groups"])
+    top, items = max(drawn) + 1, []                # the added frames get offsets of their own
+    for n, one in enumerate(frames):
+        if isinstance(one, Pose):
+            drawn[top + n] = one
+            items.append((f"fall{n:02}.pcx", top + n))
+        else:
+            items.append(table[5][one])
+    old = {off for _, off in table[5]}
+    table[5] = items
+    if 6 in table:
+        table[6] = items
+    used = {off for group in table.values() for _, off in group}
+    drawn = {off: pose for off, pose in drawn.items() if off in used or off not in old}
+    palette, canvases = indexed(drawn, (sprite["w"], sprite["h"]))
+    return dict(sprite, palette=palette, groups=sorted(table.items()),
+                frames={off: (sprite["w"], sprite["h"], px) for off, px in canvases.items()})
+
+
+def dead(sprite, number):
+    """A pose of the death as it is."""
+    return poses(sprite)[dict(sprite["groups"])[5][number][1]]
 
 
 CREATURES = {"castle": range(0, 14), "rampart": range(14, 28), "tower": range(28, 42), "necropolis": range(56, 70),
@@ -596,18 +698,10 @@ def alconost(mods, sources):
     archive = sources / "kremlin-town.zip"
     sprite = defio.read_def(read(archive, "/battle/creatures/alconost.def"))
     sprite = many(sprite, {4: [(1, n) for n in (0, 1, 2, 3, 4, 4, 4, 3, 2, 1, 0)], **copies(sprite, {14: 11, 15: 12, 16: 13, 17: 11, 18: 12, 19: 13})})
-    drawn, table = poses(sprite), dict(sprite["groups"])
-    top = max(drawn) + 1                # the added frames get offsets of their own
-    fall = [table[5][n] for n in range(4)]
-    for n, tall in enumerate((0.8, 0.55, 0.3)):
-        drawn[top + n] = flattened(drawn[table[5][3][1]], tall, 268)
-        fall.append((f"fall{n}.pcx", top + n))
-    fall += [table[5][-1]] * 2
-    table[5] = table[6] = fall
-    palette, canvases = indexed(drawn, (sprite["w"], sprite["h"]))
-    sprite = dict(sprite, palette=palette, groups=sorted(table.items()),
-                  frames={off: (sprite["w"], sprite["h"], px) for off, px in canvases.items()})
-    return {"alconost.def": defio.write_def(sprite),
+    hurt = dead(sprite, 3)
+    falling = dying(sprite, [0, 1, 2, 3, toppled(hurt, -28, (184, 268), to=(182, 274)), toppled(hurt, -58, (186, 264), 0.7, 0.95, to=(186, 275)),
+                             *[toppled(hurt, -88, (186, 268), 0.52, 0.88, to=(190, 270), cast=False)] * 2])
+    return {"alconost.def": defio.write_def(falling),
             **painted("alconost", core_scenery("conflux")),
             **{f"alconost{to}.wav": read(archive, f"/kremlin/SIR{name}.wav")
                for to, name in (("Attack", "ATTK"), ("Defend", "DFND"), ("Killed", "KILL"), ("Wince", "WNCE"))}}
@@ -619,8 +713,10 @@ def smith(mods, sources):
     raised = [(1, n) for n in (0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14)]
     sprite = many(sprite, {17: raised, 18: raised, 19: raised})
     sprite = battle(sprite, lambda pose: scaled(pose, 1.125, (194, 264)))
+    kneeling = dead(sprite, 4)
+    falling = dying(sprite, [0, 1, 2, 3, 4, toppled(kneeling, 26, (218, 264), to=(205, 266)), toppled(kneeling, 54, (214, 268), 0.7, 0.92, to=(210, 270)), 6, 7])
     scenery = portraits4.scenery_of([picture(read(town, low)) for low in sorted(names(town)) if "/iconsbig/creatures/" in low and low.endswith(".png")])
-    return {"smith.def": defio.write_def(sprite),
+    return {"smith.def": defio.write_def(falling),
             "smithMap.def": map_figure(sprite, (2, 1), 46, (64, 64), (43, 62)),
             **busts("smith", standing(sprite, 2, 0), scenery, (173, 163, 51), (175, 166, 38)),
             "smithShot.def": read(archive, "/projectile/blacksmpr.def")}
@@ -632,18 +728,17 @@ def sorceress(mods, sources):
     still, glide = [(2, 0)], [(1, n) for n in (1, 1, 2, 2, 2, 2, 1, 1)]
     # without her ball, her rune circle and the burst of light in which she dies
     sprite = many(sprite, {0: glide, 1: [(1, n) for n in (0, 1, 2, 2, 2, 2, 2, 2, 1, 0)], 4: [(15, n) for n in (0, 1, 2, 3, 3, 3, 3, 2, 1, 0)],
-                           5: [(5, n) for n in (0, 1, 13, 14)], 7: still, 8: still, 9: still, 10: still, 20: still, 21: still,
+                           5: [(5, n) for n in (0, 1)], 7: still, 8: still, 9: still, 10: still, 20: still, 21: still,
                            **copies(sprite, {11: 14, 12: 15, 13: 16, 17: 14, 18: 15, 19: 16})})
     table = dict(sprite["groups"])
     dotted = {off for g in (3, 4, 14, 15, 16) for _, off in table[g]} | {off for _, off in table[5][:2]}
     drawn = {off: without_dots(pose) if off in dotted else pose for off, pose in poses(sprite).items()}
-    top = max(drawn) + 1
-    for n, tall in enumerate((0.8, 0.55, 0.3)):
-        drawn[top + n] = flattened(drawn[table[5][1][1]], tall, 266)
-    table[5] = table[6] = table[5][:2] + [(f"fall{n}.pcx", top + n) for n in range(3)] + table[5][2:]
     palette, canvases = indexed(drawn, (sprite["w"], sprite["h"]))
-    sprite = dict(sprite, palette=palette, groups=sorted(table.items()), frames={off: (sprite["w"], sprite["h"], px) for off, px in canvases.items()})
-    return {"sorceress.def": defio.write_def(sprite),
+    sprite = dict(sprite, palette=palette, frames={off: (sprite["w"], sprite["h"], px) for off, px in canvases.items()})
+    hurt = dead(sprite, 1)
+    falling = dying(sprite, [0, 1, toppled(hurt, -30, (196, 266), to=(188, 267)), toppled(hurt, -60, (196, 266), 0.8, 0.9, to=(190, 269)),
+                             *[toppled(hurt, -86, (196, 266), 0.55, 0.85, to=(194, 269), cast=False)] * 2])
+    return {"sorceress.def": defio.write_def(falling),
             **busts("sorceress", standing(sprite, 2, 0), core_scenery("dungeon"), (175, 170, 40), (177, 172, 38), 0.75),
             "sorceressShot.def": read(sources / "kremlin-town.zip", "/projectile/tw_short.def"),
             **{f"sorceress{to}.wav": read(archive, f"/nevermore/LVL6{name}.wav")

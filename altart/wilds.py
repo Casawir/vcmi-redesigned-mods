@@ -198,17 +198,33 @@ def wolf(key, layer, plain, ctx):
 
 
 def waspwort(key, layer, plain, ctx):
-    """A crown of long thorns behind the flower and more of them on the stalk."""
+    """Thorns grow out of the stalk, the longest at its foot, and out of the outer leaves on the ground."""
     x, y, angle, view = ctx.at
     im, pivot = spike()
-    green = pixels(plain, lambda r, g, b: g >= r * 0.86 and g > b * 1.35)
-    for n, level in enumerate(range(236, 262, 7)):
-        row = [i for i, j in green if j == level]
-        if len(row) > 4 and level > y + 12:
+    earthy = pixels(plain, lambda r, g, b: r > b * 1.2 and g > b * 1.05 and r < g * 1.75 and luma((r, g, b)) > 18, (0, y, plain.w, plain.h))
+    if len(earthy) < 80:
+        return
+    ground = max(j for _, j in earthy)
+    foot = sorted(i for i, j in earthy if j > ground - 5)
+    foot = foot[len(foot) // 2]
+    # upwards from the foot, row by row: the stalk is what goes on from the piece below
+    at, stalk = foot, {}
+    for level in range(ground - 12, y + 5, -1):
+        row = [i for i, j in earthy if j == level and abs(i - at) < 9]
+        if len(row) < 3 or abs(sum(row) / len(row) - foot) > 26:
+            break
+        at = sum(row) / len(row)
+        stalk[level] = min(row), max(row)
+    for n, level in enumerate(range(ground - 14, y + 5, -9)):
+        if level in stalk:
             side = n % 2
-            layer.stamp(im, 0.75, (-70, 88)[side], pivot, (min(row) + 1 if not side else max(row) - 1, level), cover=0.4, tone=THORN)
-    for lean, size in ((-122, 1.35), (-92, 1.6), (-62, 1.75), (-32, 1.75), (-2, 1.6), (28, 1.35)):
-        layer.stamp(im, size, angle + lean, pivot, turned((x - 5, y + 2), 0, -20, angle + lean), behind=True, cover=0.4, tone=THORN)
+            layer.stamp(im, (1.3, 1.2, 1.05, 0.9)[min(3, n)], (-52, 56)[side], pivot, (stalk[level][side] + (3, -3)[side], level + 2), cover=0.4, tone=THORN)
+    for side in () if ctx.small else (-1, 1):       # too small to see on the map, where they would come and go
+        for out, lean, size in ((17, 34, 1.0), (28, 58, 0.8)):
+            column = foot + side * out
+            tops = [j for i, j in earthy if abs(i - column) < 2 and j > ground - 24]
+            if tops:
+                layer.stamp(im, size, side * lean, pivot, (column, min(tops) + 4), cover=0.4, tone=THORN)
 
 
 THORN = (38, 96, 206)

@@ -123,15 +123,18 @@ def couatl(key, layer, plain, ctx):
         dx, dy = turned((0, 0), p[0] - x, p[1] - y, -angle)
         if 11 < dx < 30 and 8 < dy < 26 and not view and place(key)[0] != 4 and place(key) not in ((20, 2), (20, 3), (20, 4)):       # the mouth stays red
             layer.put(*p, plain.rgb(*p))
-    before = view == "w"           # he lowers his head in front of his wings: the plumes cover them, but not his mask and armour
+    before = view in ("w", "k")           # he lowers his head in front of his wings or his neck: the plumes cover them, but not his mask and armour
     wings = pixels(plain, lambda r, g, b: r > g * 1.3 and r > b * 1.12 or luma((r, g, b)) < 40, (x - 40, y - 45, x + 20, y + 25)) if before else ()
     keep = (lambda i, j: plain.solid(i, j) and ((i, j) not in wings or math.hypot(i - x, j - y) < 9)) if before else None
+    if view == "k":         # bowed to the front: his neck rises behind his head, and the plumes stand before it, behind the light mane
+        neck = pixels(plain, lambda r, g, b: r > g * 1.5 and luma((r, g, b)) < 92 or luma((r, g, b)) < 34, (x - 40, y - 45, x + 40, y + 12))
+        keep = lambda i, j: plain.solid(i, j) and (i, j) not in neck
     angle *= 1 if before else 0.4
-    fan = range(-72, 73, 18) if view == "f" else range(-122, -9, 16)
+    fan = range(-72, 73, 18) if view in ("f", "k") else range(-122, -9, 16)
     left = {"5.3": 0.6, "5.4": 0.3}.get(key, 1)           # the wind carries them off with his other feathers
     for n, lean in enumerate(fan):
         im, pivot = quill(((16, 110, 104), (30, 146, 116))[n % 2], 0.5, 0.92)
-        root = turned((x, y), 0 if view == "f" else -5, 0, angle)
+        root = turned((x, y), 0 if view in ("f", "k") else -5, 0, angle)
         long = (1.5, 1.8)[n % 2]
         out = layer.stamp(im, 0.24, angle + lean, pivot, turned(root, 0, -8, angle + lean), squash=long, behind=not before, keep=keep,
                           cover=0.36, tone=(22, 66, 168))
@@ -243,10 +246,29 @@ OAK = (40, 84, 176)
 
 
 def frost_elf(key, layer, plain, ctx):
-    """A crest of ice crystals on the helmet."""
+    """A crest of ice crystals on the helmet, in the place of its old plume."""
     x, y, angle, view = ctx.at
+    for p in plume(plain, x, y, angle) if key not in ("5.2", "5.3") else ():       # there the shield covers his head
+        layer.erase(*p)
     im, pivot = crystals((150, 214, 236))
     layer.stamp(im, 0.5, angle - 8, pivot, turned((x, y), -3, -7, angle), behind=True, cover=0.4, tone=(54, 140, 240))
+
+
+def plume(plain, x, y, angle):
+    """The blue plume of the Steel elf, with its dark line, for a head at x, y."""
+    box = x - 36, y - 40, x + 16, y + 16
+    blue = pixels(plain, lambda r, g, b: b > r * 1.45 and b > 26, box)
+    tip = turned((x, y), -2, -12, angle)                # of the helmet: the blue of his shield comes nowhere near it
+    found = [part for part in parts_of(blue) if len(part) > 5 and min(math.hypot(i - tip[0], j - tip[1]) for i, j in part) < 7]
+    if not found:
+        return set()
+    out = set().union(*found)
+    line = pixels(plain, lambda r, g, b: luma((r, g, b)) < 46, (box[0], box[1], box[2], y + 2)) - out
+    for _ in range(2):      # what is dark and touches nothing but the plume, other dark points and air
+        near = {(i, j) for i, j in line if any((i + a, j + b) in out for a in (-1, 0, 1) for b in (-1, 0, 1))}
+        out |= {(i, j) for i, j in near if not any(plain.solid(i + a, j + b) and (i + a, j + b) not in out and (i + a, j + b) not in line
+                                                   for a in (-1, 0, 1) for b in (-1, 0, 1))}
+    return out
 
 
 @functools.lru_cache(maxsize=None)
