@@ -1,0 +1,17 @@
+// the HotA balance sets the regeneration to 5000 points, which means the whole health of one creature
+{
+	"core:wight": {
+		"abilities": {
+			"regenerate": {
+				"description": "{Regeneration}\nAt the start of its turn the first creature of the unit regains all its health."
+			}
+		}
+	},
+	"core:wraith": {
+		"abilities": {
+			"regenerate": {
+				"description": "{Regeneration}\nAt the start of its turn the first creature of the unit regains all its health."
+			}
+		}
+	}
+}

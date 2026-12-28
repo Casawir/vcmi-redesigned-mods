@@ -1,6 +1,6 @@
 {
 	"name": "Balance of units and spells",
-	"description": "Weekly growth: 5 Ogres instead of 4, 6 Snow Elves instead of 7, 5 Demons instead of 4, 4 Rocs instead of 3, 6 Griffins instead of 7, 8 Wights instead of 7, 8 Mountain Rams instead of 9, 4 Pegasi instead of 5, and in the Preserve 5 Waspworts instead of 4 and 8 Tigers instead of 7, their upgrades included. The Conflux has no Vault of Ashes, so a castle gives 2 Phoenixes a week instead of 3, and a Phoenix costs 3500 gold instead of 4000. A Dendroid Shaman resurrects 10 health instead of 25. Expert Haste and Slow, which affect the whole army, cost 12 mana. Armageddon deals 35 damage for each point of Spell Power. Puppet Master lasts at most 2 rounds, Maleficent Curse at most 3, and the curse covers at most 7 hexes.",
+	"description": "Weekly growth: 5 Ogres instead of 4, 6 Snow Elves instead of 7, 5 Demons instead of 4, 4 Rocs instead of 3, 6 Griffins instead of 7, 8 Wights instead of 7, 8 Mountain Rams instead of 9, 4 Pegasi instead of 5, and in the Preserve 5 Waspworts instead of 4 and 8 Tigers instead of 7, their upgrades included. The Conflux has no Vault of Ashes, so a castle gives 2 Phoenixes a week instead of 3, and a Phoenix costs 3500 gold instead of 4000. A Dendroid Shaman resurrects 10 health instead of 25. The Meteor Shower of a Pit Spawn has 25% power instead of 50%. Expert Haste and Slow, which affect the whole army, cost 12 mana. Armageddon deals 35 damage for each point of Spell Power. Puppet Master lasts at most 2 rounds, Maleficent Curse at most 3, and the curse covers at most 7 hexes.",
 	"author": "local",
 	"version": "1.0.0",
 	"modType": "Mechanics",
@@ -35,7 +35,7 @@
 	],
 	"polish": {
 		"name": "Balans jednostek i czarów",
-		"description": "Przyrost na tydzień: Ogr 5 zamiast 4, Śnieżny elf 6 zamiast 7, Demon 5 zamiast 4, Rok 4 zamiast 3, Gryf 6 zamiast 7, Zjawa 8 zamiast 7, Koziorożec 8 zamiast 9, Pegaz 4 zamiast 5, a w Rezerwacie Osorośl 5 zamiast 4 i Tygrys 8 zamiast 7, razem z ulepszeniami. Wrota Żywiołów nie mają Sanktuarium popiołu, więc zamek daje 2 Feniksy na tydzień zamiast 3, a Feniks kosztuje 3500 złota zamiast 4000. Drzewiec szaman wskrzesza 10 zdrowia zamiast 25. Mistrzowskie Przyśpieszenie i Spowolnienie, które działają na całą armię, kosztują 12 many. Armagedon zadaje 35 obrażeń za punkt Mocy. Władca Marionetek działa najwyżej 2 rundy, Złowroga klątwa najwyżej 3, a klątwa obejmuje najwyżej 7 heksów.",
+		"description": "Przyrost na tydzień: Ogr 5 zamiast 4, Śnieżny elf 6 zamiast 7, Demon 5 zamiast 4, Rok 4 zamiast 3, Gryf 6 zamiast 7, Zjawa 8 zamiast 7, Koziorożec 8 zamiast 9, Pegaz 4 zamiast 5, a w Rezerwacie Osorośl 5 zamiast 4 i Tygrys 8 zamiast 7, razem z ulepszeniami. Wrota Żywiołów nie mają Sanktuarium popiołu, więc zamek daje 2 Feniksy na tydzień zamiast 3, a Feniks kosztuje 3500 złota zamiast 4000. Drzewiec szaman wskrzesza 10 zdrowia zamiast 25. Deszcz meteorów Piekielnego pomiotu ma 25% mocy zamiast 50%. Mistrzowskie Przyśpieszenie i Spowolnienie, które działają na całą armię, kosztują 12 many. Armagedon zadaje 35 obrażeń za punkt Mocy. Władca Marionetek działa najwyżej 2 rundy, Złowroga klątwa najwyżej 3, a klątwa obejmuje najwyżej 7 heksów.",
 		"translations": [
 			"translation/polish.json"
 		]

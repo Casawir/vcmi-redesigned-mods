@@ -4,7 +4,7 @@
 	"creatures.core.ballista.bonus.siegeWeapon": "{Balista}\nBroń miotająca, która wystrzeliwuje pociski w oddziały wroga.",
 	"creatures.core.catapult.bonus.siegeWeapon": "{Katapulta}\nMachina wojenna służąca do atakowania i niszczenia murów, bram i wież.",
 	"creatures.core.firstAidTent.bonus.heals": "{Namiot medyka}\nPrzywraca część zdrowia pierwszemu stworzeniu w sojuszniczym oddziale.",
-	"creatures.core.firstAidTent.bonus.siegeWeapon": "{Namiot medyka}\nMachina wojenna, która działa na końcu rundy.",
+	"creatures.core.firstAidTent.bonus.siegeWeapon": "{Namiot medyka}\nMachina wojenna, która w swojej turze leczy sojuszniczy oddział.",
 	"creatures.core.halfling.bonus.lucky": "{Pozytywne Szczęście}\nSzczęście Niziołka nie może spaść poniżej +1.",
 	"creatures.core.minotaur.bonus.fearless": "{Pozytywne Morale}\nMorale Minotaura nie może spaść poniżej +1.",
 	"creatures.core.minotaurKing.bonus.fearless": "{Pozytywne Morale}\nMorale Wielkiego minotaura nie może spaść poniżej +1."

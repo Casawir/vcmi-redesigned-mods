@@ -117,5 +117,15 @@
 				"val": 10
 			}
 		}
+	},
+	"tears-of-ashan:pitSpawnAU": {
+		"abilities": {
+			"castMeteor": {
+				"description": "{Spellcaster}\nCan cast Basic Meteor Shower (25% Power)."
+			},
+			"meteorPower": {
+				"val": 25
+			}
+		}
 	}
 }

@@ -1,6 +1,6 @@
 {
 	"name": "Slow and Wasp Swarm",
-	"description": "Slow has no effect on a unit under Wasp Swarm. Before, it removed the swarm and could make the unit faster.",
+	"description": "Slow has no effect on a unit under Wasp Swarm. Wasp Swarm does not remove Slow: of the two percentage penalties only the stronger one applies. Before, each spell removed the other and could make the unit faster.",
 	"author": "local",
 	"version": "1.0.0",
 	"modType": "Mechanics",
@@ -11,13 +11,14 @@
 		"new-old-spells-plus"
 	],
 	"softDepends": [
-		"antagarich-reforged.units-and-spells"
+		"antagarich-reforged.units-and-spells",
+		"tears-of-ashan"
 	],
 	"spells": [
 		"config/spells.json"
 	],
 	"polish": {
 		"name": "Spowolnienie a Rój os",
-		"description": "Spowolnienie nie działa na oddział pod Rojem os. Wcześniej zdejmowało Rój i potrafiło przyspieszyć oddział."
+		"description": "Spowolnienie nie działa na oddział pod Rojem os. Rój os nie zdejmuje Spowolnienia: z dwóch kar procentowych działa tylko silniejsza. Wcześniej jeden czar zdejmował drugi i potrafił przyspieszyć oddział."
 	}
 }

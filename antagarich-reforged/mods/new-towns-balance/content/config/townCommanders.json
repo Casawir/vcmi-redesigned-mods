@@ -341,7 +341,10 @@
 		}
 	},
 	"asylum-town:acommander": {
+		"description": "The Demon of Dream is the Modern commander of Asylum. It fights in melee, has 5% innate magic resistance and casts Advanced Bloodlust on one unit. Commander spell skills improve casting capacity and enchantment duration.",
 		"abilities": {
+			// Expert Bloodlust would affect the whole army
+			"canCast": { "val": 2 },
 			// Bloodlust cast late in a round would end with that round
 			"enchant": { "val": 3 }
 		},

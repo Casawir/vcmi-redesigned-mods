@@ -30,6 +30,7 @@
 	"creatures.preserve-town.modern.fcommander.name.singular": "Kreci druid",
 	"creatures.preserve-town.modern.fcommander.name.plural": "Kreci druidzi",
 	"creatures.preserve-town.modern.fcommander.description": "Kreci druidzi prowadzą armię jako dowódcy. Latają, zmniejszają otrzymywane obrażenia od zaklęć i mogą rzucać Tarczę powietrza; rozwijają się wraz z doświadczeniem dowódcy.",
+	"creatures.asylum-town.acommander.description": "Demon snów to dowódca Azylu w wersji współczesnej. Walczy wręcz, ma wrodzone 5% odporności na magię i rzuca Żądzę krwi na poziomie zaawansowanym, na jeden oddział. Umiejętności magiczne dowódcy zwiększają liczbę rzucanych zaklęć i czas trwania wzmocnienia.",
 	"hero.highlands-town.04modern.a_daive.specialty.description": "Zwiększa szybkość Obrońców i wszystkich ich ulepszeń o 1 oraz ich atak i obronę o 10% za każdy poziom doświadczenia (zaokrąglone w górę).",
 	"hero.highlands-town.04modern.b_richmond.specialty.description": "Zwiększa szybkość Śnieżnych sokołów i wszystkich ich ulepszeń o 1 oraz ich atak i obronę o 20% co 4 poziomy doświadczenia (zaokrąglone w górę).",
 	"hero.highlands-town.04modern.c_harrigan.specialty.description": "Zwiększa szybkość Oszczepników i wszystkich ich ulepszeń o 1 oraz ich atak i obronę o 20% co 2 poziomy doświadczenia (zaokrąglone w górę).",

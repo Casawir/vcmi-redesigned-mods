@@ -15,8 +15,9 @@
 	"spell.new-old-spells-plus.puppetMaster.description.none": "{Władca Marionetek}\n\nTymczasowo oddaje wrogą jednostkę pod twoją kontrolę, dopóki nie otrzyma ona obrażeń. Jednostka pod wpływem zaklęcia jest spowolniona.\n",
 	"spell.new-old-spells-plus.vigour.description.advanced": "{Zaawansowany Refleks Kota}\n\nDaje wybranej jednostce możliwość podwójnego uderzenia w walce wręcz.",
 	"spell.new-old-spells-plus.vigour.description.expert": "{Mistrzowski Refleks Kota}\n\nDaje wszystkim sojuszniczym jednostkom możliwość podwójnego uderzenia w walce wręcz.",
-	"spell.new-old-spells-plus.waspSwarm.description.advanced": "{Zaawansowany Rój Os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
-	"spell.new-old-spells-plus.waspSwarm.description.basic": "{Podstawowy Rój Os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
-	"spell.new-old-spells-plus.waspSwarm.description.expert": "{Mistrzowski Rój Os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
-	"spell.new-old-spells-plus.waspSwarm.description.none": "{Rój Os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n"
+	"spell.new-old-spells-plus.waspSwarm.description.advanced": "{Zaawansowany Rój os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
+	"spell.new-old-spells-plus.waspSwarm.description.basic": "{Podstawowy Rój os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
+	"spell.new-old-spells-plus.waspSwarm.description.expert": "{Mistrzowski Rój os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
+	"spell.new-old-spells-plus.waspSwarm.description.none": "{Rój os}\n\nZadaje celowi niewielkie obrażenia i zmniejsza jego szybkość w tej turze.\n",
+	"spell.new-old-spells-plus.waspSwarm.name": "Rój os"
 }

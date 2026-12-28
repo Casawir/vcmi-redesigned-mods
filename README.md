@@ -200,7 +200,8 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
 - Katedra: Akolita, Adept, Mroczny Paladyn i Mroczny Templariusz rzucają Modlitwę i Boską siłę na poziomie
   podstawowym, czyli na jeden oddział, a przyrost Adepta i Egzorcysty to 3 tygodniowo.
 - Dowódcy: Kamienna skóra w Grodzie Run, Spowolnienie i Przyspieszenie w Ruinach, a w Katedrze nowy
-  dowódca (Spowiednik) zamiast zwykłego oddziału.
+  dowódca (Spowiednik) zamiast zwykłego oddziału. Demon snów z Azylu rzuca Żądzę krwi na poziomie
+  zaawansowanym na jeden oddział, a nie na całą armię.
 - W Grodzie Run jest nowa bohaterka, Sylphine: piromantka z Lodowym pociskiem w księdze i specjalnością Śnieżne
   sokoły (taką samą jak Richmond). Umiejętności startowe wybiera się jej tak jak innym bohaterom. Mod Highlands Town
   ma jej opis i portret, ale samej bohaterki nie.
@@ -217,8 +218,8 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
 ### Dowódcy z własnym wyglądem
 
 `gen.py` składa obrazki i dźwięki dowódców, którzy wyglądali jak zwykła jednostka albo nie pasowali do swojego
-zamku. Statystyki, umiejętności i czary dowódców z tej tabeli się nie zmieniają, poza Ruinami, Katedrą i Grodem Run
-opisanymi wyżej.
+zamku. Statystyki, umiejętności i czary dowódców z tej tabeli się nie zmieniają, poza Ruinami, Katedrą, Grodem Run
+i Azylem opisanymi wyżej.
 
 | Zamek | Dowódca | Skąd postać |
 |---|---|---|
@@ -252,6 +253,7 @@ Gdy brakuje HotA, Preserve albo Tears of Ashan, zmiany pozostałych jednostek i 
   i Święty feniks kosztują 3500 złota zamiast 4000.
 - Drzewiec szaman z Tears of Ashan wskrzesza jednym czarem 10 zdrowia zamiast 25. Oddział wskrzesza tyle razy więcej,
   ilu liczy szamanów.
+- Deszcz meteorów Piekielnych pomiotów z Tears of Ashan ma 25% mocy zamiast 50%.
 - Przyśpieszenie i Spowolnienie na poziomie mistrzowskim działają na całą armię i kosztują 12 many zamiast 5.
   Na niższych poziomach koszt się nie zmienia.
 - Armagedon zadaje 35 obrażeń za punkt Mocy. W Tears of Ashan to 50, a w HotA 40.

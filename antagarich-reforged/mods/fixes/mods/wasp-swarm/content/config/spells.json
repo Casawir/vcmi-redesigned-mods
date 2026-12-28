@@ -4,6 +4,38 @@
 			"noneOf": {
 				"new-old-spells-plus:spell.waspSwarm": "absolute"
 			}
+		},
+		"levels": {
+			"base": {
+				"battleEffects": {
+					"slow": {
+						"bonus": {
+							"stacksSpeed": {
+								"stacking": "slowAndWaspSwarm"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	// of the bonuses with one "stacking" name only the strongest counts
+	"new-old-spells-plus:waspSwarm": {
+		"counters": {
+			"spell.slow": false
+		},
+		"levels": {
+			"base": {
+				"battleEffects": {
+					"speed": {
+						"bonus": {
+							"reduceSpeed": {
+								"stacking": "slowAndWaspSwarm"
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 }

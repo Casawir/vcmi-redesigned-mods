@@ -29,6 +29,9 @@
 		"tears-of-ashan",
 		"tears-of-ashan.toa-cathedral-town"
 	],
+	"creatures": [
+		"config/creatures.json"
+	],
 	"factions": [
 		"config/factions.json"
 	],

@@ -1,5 +1,6 @@
 {
 	"creatures.tears-of-ashan.dendroidShamanAU.bonus.resurrects": "{Czarodziej}\nMoże rzucać zaawansowane Wskrzeszenie (10 zdrowia za każdego szamana).",
+	"creatures.tears-of-ashan.pitSpawnAU.bonus.castMeteor": "{Czarodziej}\nMoże rzucać podstawowy Deszcz meteorów (25% mocy).",
 	"spell.core.armageddon.description.none": "{Armagedon}\n\nZsyła na pole bitwy deszcz ognia, który rani każdą jednostkę pochwyconą przez ognistą burzę.\n\nWszystkie jednostki otrzymują (Moc x 35 + 30) obrażeń.\n",
 	"spell.core.armageddon.description.basic": "{Armagedon — poziom podstawowy}\n\nZsyła na pole bitwy deszcz ognia, który rani każdą jednostkę pochwyconą przez ognistą burzę.\n\nWszystkie jednostki otrzymują (Moc x 35 + 30) obrażeń.\n",
 	"spell.core.armageddon.description.advanced": "{Armagedon — poziom zaawansowany}\n\nZsyła na pole bitwy deszcz ognia, który rani każdą jednostkę pochwyconą przez ognistą burzę.\n\nWszystkie jednostki otrzymują (Moc x 35 + 60) obrażeń.\n",

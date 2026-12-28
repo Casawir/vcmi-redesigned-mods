@@ -1,4 +1,6 @@
 {
+	"creatures.core.wight.bonus.regenerate": "{Regeneracja}\nNa początku swojej tury pierwsze stworzenie w oddziale odzyskuje całe zdrowie.",
+	"creatures.core.wraith.bonus.regenerate": "{Regeneracja}\nNa początku swojej tury pierwsze stworzenie w oddziale odzyskuje całe zdrowie.",
 	"hero.hota.bulwark.10glacius.specialty.description": "Czar {Krąg zimna} zadaje więcej obrażeń, tym bardziej, im niższy jest poziom stworzenia: +10% za każde tyle poziomów bohatera, ile wynosi poziom stworzenia.\n\nBohater na 14. poziomie, stworzenia poziomu: 1. +140%, 2. +70%, 3. +40%, 4. +30%, 5.–7. +20%.",
 	"hero.hota.bulwark.11sial.specialty.description": "Czar {Lodowy pocisk} zadaje więcej obrażeń, tym bardziej, im niższy jest poziom stworzenia: +10% za każde tyle poziomów bohatera, ile wynosi poziom stworzenia.\n\nBohater na 14. poziomie, stworzenia poziomu: 1. +140%, 2. +70%, 3. +40%, 4. +30%, 5.–7. +20%.",
 	"hero.hota.bulwark.12dalton.specialty.description": "Czar {Tarcza} daje mocniejszą osłonę, tym bardziej, im niższy jest poziom stworzenia: +5% za każde tyle poziomów bohatera, ile wynosi poziom stworzenia.\n\nBohater na 14. poziomie, stworzenia poziomu: 1. +70%, 2. +35%, 3. +20%, 4. +15%, 5.–7. +10%.",
