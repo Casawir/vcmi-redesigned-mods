@@ -1,0 +1,978 @@
+{
+	"asylum-town:b_pauline": {
+		"texts": {
+			"specialty": {
+				"description": "Increases Speed of any Shadow Hunters or Phantom Hunters by 1 and their Attack and Defense skills by 20% for every 3 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"asylum-town:c_harker": {
+		"texts": {
+			"specialty": {
+				"description": "Increases Speed of any Dark Squires or Dark Guards by 1 and their Attack and Defense skills by 10% for every level (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"asylum-town:d_sisElisa": {
+		"texts": {
+			"specialty": {
+				"description": "Increases Speed of any Wind Dancers or Shadow Dancers by 1 and their Attack and Defense skills by 20% for every 2 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"asylum-town:f_judith": {
+		"texts": {
+			"specialty": {
+				"description": "Increases Speed of any Spirit Crusaders or Soul Crusaders by 1 and their Attack and Defense skills by 20% for every 5 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"asylum-town:g_stacia": {
+		"texts": {
+			"specialty": {
+				"description": "Increases Speed of any Nightmares or Shadowmares by 1 and their Attack and Defense skills by 20% for every 6 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"asylum-town:k_viola": {
+		"texts": {
+			"specialty": {
+				"description": "{Hypnotize} takes over a stronger troop (the health limit grows), the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"core:adelaide": {
+		"texts": {
+			"specialty": {
+				"description": "{Frost ring} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"core:aislinn": {
+		"texts": {
+			"specialty": {
+				"description": "{Meteor shower} deals more damage, the more the lower the level of the creature: +5% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +70%, level 2 +35%, level 3 +20%, level 4 +15%, levels 5–7 +10%."
+			}
+		}
+	},
+	"core:alagar": {
+		"texts": {
+			"specialty": {
+				"description": "{Ice bolt} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"core:ash": {
+		"specialty#override": {
+			"bonuses": {
+				"bloodlust": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.bloodlust",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.attack",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:astral": {
+		"texts": {
+			"specialty": {
+				"description": "{Hypnotize} takes over a stronger troop (the health limit grows), the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"core:brissa": {
+		"texts": {
+			"specialty": {
+				"description": "Casts Haste with effect increased by 1 for every 7 hero levels."
+			}
+		},
+		"specialty#override": {
+			"bonuses": {
+				"haste": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.haste",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"type": "STACKS_SPEED",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:ciele": {
+		"texts": {
+			"specialty": {
+				"description": "{Magic arrow} deals more damage, the more the lower the level of the creature: +20% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +280%, level 2 +140%, level 3 +80%, level 4 +60%, levels 5–7 +40%."
+			}
+		}
+	},
+	"core:cuthbert": {
+		"texts": {
+			"specialty": {
+				"description": "Casts Weakness with effect increased by 4 for level 1–2 creatures, by 6 for level 3–4 creatures, by 8 for level 5–6 creatures, and by 10 for level 7 creatures."
+			}
+		}
+	},
+	"core:cyra": {
+		"texts": {
+			"specialty": {
+				"description": "Casts Haste with effect increased by 1 for every 7 hero levels."
+			}
+		},
+		"specialty#override": {
+			"bonuses": {
+				"haste": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.haste",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"type": "STACKS_SPEED",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:dace": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Minotaurs, Minotaur Kings, and Minotaur Taskmasters by 1 and their Attack and Defense skills by 20% for every 5 levels (rounded up)."
+			}
+		}
+	},
+	"core:darkstorn": {
+		"specialty#override": {
+			"bonuses": {
+				"stoneSkin": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.stoneSkin",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.defence",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:deemer": {
+		"texts": {
+			"specialty": {
+				"description": "{Meteor shower} deals more damage, the more the lower the level of the creature: +5% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +70%, level 2 +35%, level 3 +20%, level 4 +15%, levels 5–7 +10%."
+			}
+		}
+	},
+	"core:drakon": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Gnolls, Gnoll Marauders, and Gnoll Shamans by 1 and their Attack and Defense skills by 20% for every level (rounded up)."
+			}
+		}
+	},
+	"core:galthran": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Skeletons, Skeleton Warriors, and Skeleton Archers by 1 and their Attack and Defense skills by 20% for every level (rounded up)."
+			}
+		}
+	},
+	"core:inteus": {
+		"specialty#override": {
+			"bonuses": {
+				"bloodlust": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.bloodlust",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.attack",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:jeddite": {
+		"texts": {
+			"specialty": {
+				"description": "{Resurrection} restores more health, the more the lower the level of the creature: +5% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +70%, level 2 +35%, level 3 +20%, level 4 +15%, levels 5–7 +10%."
+			}
+		}
+	},
+	"core:labetha": {
+		"specialty#override": {
+			"bonuses": {
+				"stoneSkin": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.stoneSkin",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.defence",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:loynis": {
+		"specialty#override": {
+			"bonuses": {
+				"attackBonus": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.prayer",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.attack",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				},
+				"defenceBonus": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.prayer",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.defence",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				},
+				"speedBonus": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.prayer",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"type": "STACKS_SPEED",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:merist": {
+		"specialty#override": {
+			"bonuses": {
+				"stoneSkin": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.stoneSkin",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.defence",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:mirlanda": {
+		"texts": {
+			"specialty": {
+				"description": "Casts Weakness with effect increased by 4 for level 1–2 creatures, by 6 for level 3–4 creatures, by 8 for level 5–6 creatures, and by 10 for level 7 creatures."
+			}
+		}
+	},
+	"core:moandor": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Liches, Power Liches, and Lich Masters by 1 and their Attack and Defense skills by 20% for every 5 levels (rounded up)."
+			}
+		}
+	},
+	"core:mutareDrake": {
+		"texts": {
+			"specialty": {
+				"description": "Dragons gain 1 speed. Their attack and defense grow by 2 from hero level 7, by 3 from level 14 and by 5 from level 21."
+			}
+		}
+	},
+	"core:olema": {
+		"texts": {
+			"specialty": {
+				"description": "Casts Weakness with effect increased by 4 for level 1–2 creatures, by 6 for level 3–4 creatures, by 8 for level 5–6 creatures, and by 10 for level 7 creatures."
+			}
+		}
+	},
+	"core:ryland": {
+		"specialty": {
+			"creatureLevel": 5
+		}
+	},
+	"core:septienna": {
+		"texts": {
+			"specialty": {
+				"description": "{Death ripple} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"core:solmyr": {
+		"texts": {
+			"specialty": {
+				"description": "{Chain lightning} deals more damage, the more the lower the level of the creature: +5% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +70%, level 2 +35%, level 3 +20%, level 4 +15%, levels 5–7 +10%."
+			}
+		}
+	},
+	"core:terek": {
+		"texts": {
+			"specialty": {
+				"description": "Casts Haste with effect increased by 1 for every 7 hero levels."
+			}
+		},
+		"specialty#override": {
+			"bonuses": {
+				"haste": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.haste",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"type": "STACKS_SPEED",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:thane": {
+		"texts": {
+			"specialty": {
+				"description": "The highest level of spells taught and learned through Scholar is increased by 1."
+			}
+		}
+	},
+	"core:thant": {
+		"texts": {
+			"specialty": {
+				"description": "{Animate dead} restores more health, the more the lower the level of the creature: +5% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +70%, level 2 +35%, level 3 +20%, level 4 +15%, levels 5–7 +10%."
+			}
+		}
+	},
+	"core:uland": {
+		"texts": {
+			"specialty": {
+				"description": "{Cure} heals more, the more the higher the level of the creature: +10% for every (8 minus creature level) hero levels.\n\nHero of level 14: levels 1–3 +20%, level 4 +30%, level 5 +40%, level 6 +70%, level 7 +140%."
+			}
+		}
+	},
+	"core:vey": {
+		"specialty#override": {
+			"bonuses": {
+				"bloodlust": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.bloodlust",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.attack",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:xarfax": {
+		"texts": {
+			"specialty": {
+				"description": "{Fireball} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"core:xsi": {
+		"specialty#override": {
+			"bonuses": {
+				"stoneSkin": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.stoneSkin",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.defence",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"core:xyron": {
+		"texts": {
+			"specialty": {
+				"description": "{Inferno} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"core:zubin": {
+		"specialty#override": {
+			"bonuses": {
+				"precision": {
+					"effectRange": "ONLY_DISTANCE_FIGHT",
+					"limiters": [
+						{
+							"bonusSourceID": "spell.precision",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.attack",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"highlands-town.04modern:k_cynthia": {
+		"texts": {
+			"specialty": {
+				"description": "{Ice bolt} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"highlands-town.04modern:l_astride": {
+		"texts": {
+			"specialty": {
+				"description": "{Fireball} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.bulwark:01dhuin": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Snow Elves or Steel Elves by 1 and their Attack and Defense skills by 20% for every 3 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.bulwark:02oidana": {
+		"texts": {
+			"specialty": {
+				"description": "Neutral troops join more willingly: +1 for every 7 hero levels.\n\nTogether with Diplomacy at most +3, so with expert Diplomacy this specialty gives nothing."
+			}
+		}
+	},
+	"hota.bulwark:04eikthurn": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Mountain Rams or Argali by 1 and their Attack and Defense skills by 20% for every 2 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.bulwark:05creyle": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Mammoths or War Mammoths by 1 and their Attack and Defense skills by 20% for every 6 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.bulwark:06spadum": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Yeti or Yeti Runemasters by 1 and their Attack and Defense skills by 20% for every 4 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.bulwark:07kynr": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Kobolds or Kobold Foremen by 1 and their Attack and Defense skills by 10% for every level (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.bulwark:09kriv": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Shamans or Great Shamans by 1 and their Attack and Defense skills by 20% for every 5 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.bulwark:10glacius": {
+		"texts": {
+			"specialty": {
+				"description": "{Frost ring} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.bulwark:11sial": {
+		"texts": {
+			"specialty": {
+				"description": "{Ice bolt} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.bulwark:12dalton": {
+		"texts": {
+			"specialty": {
+				"description": "{Shield} gives a stronger shield, the more the lower the level of the creature: +5% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +70%, level 2 +35%, level 3 +20%, level 4 +15%, levels 5–7 +10%."
+			}
+		}
+	},
+	"hota.bulwark:14akka": {
+		"specialty#override": {
+			"bonuses": {
+				"bloodlust": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.bloodlust",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.attack",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"hota.cove:16manfred": {
+		"texts": {
+			"specialty": {
+				"description": "{Fireball} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.cove:17zilare": {
+		"texts": {
+			"specialty": {
+				"description": "{Forgetfulness} affects more creatures, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.cove:18astra": {
+		"texts": {
+			"specialty": {
+				"description": "{Cure} heals more, the more the higher the level of the creature: +10% for every (8 minus creature level) hero levels.\n\nHero of level 14: levels 1–3 +20%, level 4 +30%, level 5 +40%, level 6 +70%, level 7 +140%."
+			}
+		}
+	},
+	"hota.cove:19dargem": {
+		"texts": {
+			"specialty": {
+				"description": "{Air shield} gives a stronger shield, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.cove:balfour": {
+		"texts": {
+			"specialty": {
+				"description": "{Forgetfulness} affects more creatures, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.factory:01henrietta": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Halflings and Halfling Grenadiers by 1 and their Attack and Defense skills by 10% for every level (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:02sam": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Mechanics and Engineers by 1 and their Attack and Defense skills by 20% for every 2 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:03tancred": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Gunslingers and Bounty Hunters by 1 and their Attack and Defense skills by 20% for every 6 levels (rounded up). Also works on every other upgrade of these units.",
+				"name": "Gunslingers",
+				"tooltip": "Creature Bonus: Gunslingers"
+			}
+		}
+	},
+	"hota.factory:04melchior": {
+		"texts": {
+			"specialty": {
+				"description": "Neutral troops join more willingly: +1 for every 7 hero levels.\n\nTogether with Diplomacy at most +3, so with expert Diplomacy this specialty gives nothing."
+			}
+		}
+	},
+	"hota.factory:11celestine": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Armadillos and Bellwether Armadillos by 1 and their Attack and Defense skills by 20% for every 3 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:12todd": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Automatons and Sentinel Automatons by 1 and their Attack and Defense skills by 20% for every 4 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:13agar": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of allied Sandworms and Olgoi-Khorkhoi by 1 and their Attack and Defense skills by 20% for every 5 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:15wrathmont": {
+		"texts": {
+			"specialty": {
+				"description": "{Frenzy} gives a larger attack bonus, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.factory:16ziph": {
+		"texts": {
+			"specialty": {
+				"description": "{Lightning bolt} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.factory:17victoria": {
+		"texts": {
+			"specialty": {
+				"description": "{Land mine trigger} deals more damage, the more the lower the level of the creature: +10% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +140%, level 2 +70%, level 3 +40%, level 4 +30%, levels 5–7 +20%."
+			}
+		}
+	},
+	"hota.factory:18eanswythe": {
+		"texts": {
+			"specialty": {
+				"description": "Casts Weakness with effect increased by 4 for level 1–2 creatures, by 6 for level 3–4 creatures, by 8 for level 5–6 creatures, and by 10 for level 7 creatures."
+			}
+		}
+	},
+	"hota.factory:19frederick": {
+		"texts": {
+			"specialty": {
+				"description": "Increases Damage dealt by explosion of Automatons and Sentinel Automatons by 5% for every level (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:elderian": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Automatons or Sentinel Automatons by 1 and their Attack and Defense skills by 20% for every 4 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:jangaard": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Gunslingers or Bounty Hunters by 1 and their Attack and Defense skills by 20% for every 6 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:stina": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Mechanics or Engineers by 1 and their Attack and Defense skills by 20% for every 2 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:umender": {
+		"texts": {
+			"specialty": {
+				"description": "Increases Damage dealt by explosion of Automatons and Sentinel Automatons by 5% for every level (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.factory:valquest": {
+		"texts": {
+			"specialty": {
+				"description": "The health bonus of First Aid grows by 5% for every hero level."
+			}
+		}
+	},
+	"hota.heroes:boyd": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Skeletons or Skeleton Warriors by 1 and their Attack and Defense skills by 10% for every level (rounded up). Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"hota.heroes:miseria": {
+		"texts": {
+			"specialty": {
+				"description": "{Resurrection} restores more health, the more the lower the level of the creature: +5% for every N hero levels, where N is the creature level.\n\nHero of level 14: level 1 +70%, level 2 +35%, level 3 +20%, level 4 +15%, levels 5–7 +10%."
+			}
+		}
+	},
+	"hota.heroes:zog": {
+		"texts": {
+			"specialty": {
+				"description": "Increases the Speed of any Ogres or Ogre Magi by 1 and their Attack and Defense skills by 20% for every 4 levels (rounded up). Also works on every other upgrade of these units."
+			}
+		},
+		"specialty": {
+			"stepSize": 20
+		}
+	},
+	"ruins-town.04modern:02rn_gobni": {
+		"texts": {
+			"specialty": {
+				"description": "Cockatrice / Dire Cockatrice: +1 Speed; +20% Attack and Defense per 2 full hero levels. Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"ruins-town.04modern:05rn_herian": {
+		"texts": {
+			"specialty": {
+				"description": "Tracker / Huntsman: +1 Speed; +20% Attack and Defense per 3 full hero levels. Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"ruins-town.04modern:06rn_hughes": {
+		"texts": {
+			"specialty": {
+				"description": "Wild Man / Wild Chief: +1 Speed; +10% Attack and Defense per 1 full hero level. Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"ruins-town.04modern:rn_mogh": {
+		"texts": {
+			"specialty": {
+				"description": "Wendigo / Feral Wendigo: +1 Speed; +20% Attack and Defense per 6 full hero levels. Also works on every other upgrade of these units."
+			}
+		}
+	},
+	"tears-of-ashan.toa-cathedral-town:54krysztoff": {
+		"specialty#override": {
+			"bonuses": {
+				"attackBonus": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.prayer",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.attack",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				},
+				"defenceBonus": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.prayer",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.defence",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				},
+				"speedBonus": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.prayer",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"type": "STACKS_SPEED",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"tears-of-ashan.toa-cathedral-town:56seamus": {
+		"specialty#override": {
+			"bonuses": {
+				"fireball": {
+					"subtype": "spell.fireball",
+					"type": "SPECIAL_SPELL_SCALING",
+					"val": 10
+				}
+			}
+		}
+	},
+	"tears-of-ashan:03shadya": {
+		"specialty#override": {
+			"bonuses": {
+				"damageReduction": {
+					"subtype": "damageTypeRanged",
+					"type": "GENERAL_DAMAGE_REDUCTION",
+					"updater": {
+						"type": "TIMES_HERO_LEVEL",
+						"stepSize": 2
+					},
+					"val": 5
+				}
+			}
+		}
+	},
+	"tears-of-ashan:04maeve": {
+		"specialty#override": {
+			"bonuses": {
+				"haste": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.haste",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"type": "STACKS_SPEED",
+					"updater": {
+						"stepSize": 7,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 1,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	},
+	"tears-of-ashan:52anga": {
+		"specialty#override": {
+			"bonuses": {
+				"chainLightning": {
+					"subtype": "spell.chainLightning",
+					"type": "SPECIAL_SPELL_SCALING",
+					"val": 5
+				}
+			}
+		}
+	},
+	"tears-of-ashan:53ishi": {
+		"specialty#override": {
+			"bonuses": {
+				"stoneSkin": {
+					"limiters": [
+						{
+							"bonusSourceID": "spell.stoneSkin",
+							"bonusSourceType": "SPELL_EFFECT",
+							"type": "HAS_ANOTHER_BONUS_LIMITER"
+						}
+					],
+					"subtype": "primarySkill.defence",
+					"type": "PRIMARY_SKILL",
+					"updater": {
+						"stepSize": 5,
+						"type": "TIMES_HERO_LEVEL"
+					},
+					"val": 2,
+					"valueType": "ADDITIVE_VALUE"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"core:inferno": {
+		"town": {
+			"buildings": {
+				"horde2Upgr": {
+					"description": "The Cages increase Cerberi and Astral Cerberi by 3 per week."
+				}
+			}
+		}
+	},
+	"hota.cove:cove": {
+		"town": {
+			"buildings": {
+				"dwellingUpLvl6": {
+					"description": "The Nix Fort allows you to recruit Nix Warriors and Nix Retiarii."
+				},
+				"dwellingUpLvl2": {
+					"description": "The Shack allows you to recruit Seamen and Swashbucklers."
+				},
+				"horde1Upgr": {
+					"description": "The Pub increases Seaman and Swashbuckler production by 4 per week."
+				}
+			}
+		}
+	}
+}
