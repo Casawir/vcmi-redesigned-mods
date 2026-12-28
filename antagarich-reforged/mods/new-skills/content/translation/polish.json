@@ -62,7 +62,7 @@
 	"skill.antagarich-reforged.new-skills.manaReserves.name": "Rezerwy many",
 	"skill.antagarich-reforged.new-skills.manaReserves.description.basic": "{Podstawowe rezerwy many}\n\nW każdej bitwie bohater ma dodatkowo 5 pkt many. Niewykorzystane przepadają po bitwie.",
 	"skill.antagarich-reforged.new-skills.manaReserves.description.advanced": "{Zaawansowane rezerwy many}\n\nW każdej bitwie bohater ma dodatkowo 10 pkt many. Niewykorzystane przepadają po bitwie.",
-	"skill.antagarich-reforged.new-skills.manaReserves.description.expert": "{Mistrzowskie rezerwy many}\n\nW każdej bitwie bohater ma dodatkowo 15 pkt many. Niewykorzystane przepadają po bitwie.",
+	"skill.antagarich-reforged.new-skills.manaReserves.description.expert": "{Mistrzowskie rezerwy many}\n\nW każdej bitwie bohater ma dodatkowo 25 pkt many. Niewykorzystane przepadają po bitwie.",
 	"spell.antagarich-reforged.new-skills.onslaughtCharge.name": "Natarcie",
 	"spell.antagarich-reforged.new-skills.evasionGuard.name": "Unik",
 	"spell.antagarich-reforged.new-skills.electromancyBolt.name": "Elektromancja",
