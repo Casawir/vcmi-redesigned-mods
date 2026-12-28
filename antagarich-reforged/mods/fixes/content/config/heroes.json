@@ -837,6 +837,20 @@
 			}
 		}
 	},
+	"tears-of-ashan.toa-cathedral-town:52wilhelm": {
+		"specialty": {
+			"bonuses": {
+				"fireMagicDamage": {
+					"val": 5
+				}
+			}
+		},
+		"texts": {
+			"specialty": {
+				"description": "Damage of fire magic spells is increased by 5% for every hero level."
+			}
+		}
+	},
 	"tears-of-ashan.toa-cathedral-town:54krysztoff": {
 		"specialty#override": {
 			"bonuses": {
@@ -952,6 +966,20 @@
 			}
 		}
 	},
+	"tears-of-ashan:52menan": {
+		"specialty": {
+			"bonuses": {
+				"earthMagicDamage": {
+					"val": 5
+				}
+			}
+		},
+		"texts": {
+			"specialty": {
+				"description": "Damage of earth magic spells is increased by 5% for every hero level."
+			}
+		}
+	},
 	"tears-of-ashan:53ishi": {
 		"specialty#override": {
 			"bonuses": {
@@ -972,6 +1000,20 @@
 					"val": 2,
 					"valueType": "ADDITIVE_VALUE"
 				}
+			}
+		}
+	},
+	"tears-of-ashan:54khalida": {
+		"specialty": {
+			"bonuses": {
+				"fireMagicDamage": {
+					"val": 5
+				}
+			}
+		},
+		"texts": {
+			"specialty": {
+				"description": "Damage of light magic spells is increased by 5% for every hero level."
 			}
 		}
 	}

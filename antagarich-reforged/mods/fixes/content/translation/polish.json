@@ -79,5 +79,8 @@
 	"hero.hota.factory.18eanswythe.specialty.description": "Pozwala rzucać zaklęcie {osłabienie} z efektywnością zwiększoną o:\n{+4} dla istot poziomu 1-2,\n{+6} dla istot poziomu 3-4,\n{+8} dla istot poziomu 5-6,\n{+10} dla istot 7. poziomu.",
 	"hero.core.brissa.specialty.description": "Rzuca Przyśpieszenie z efektem zwiększonym o 1 za każde 7 poziomów bohatera.",
 	"hero.core.cyra.specialty.description": "Rzuca Przyśpieszenie z efektem zwiększonym o 1 za każde 7 poziomów bohatera.",
-	"hero.core.terek.specialty.description": "Rzuca Przyśpieszenie z efektem zwiększonym o 1 za każde 7 poziomów bohatera."
+	"hero.core.terek.specialty.description": "Rzuca Przyśpieszenie z efektem zwiększonym o 1 za każde 7 poziomów bohatera.",
+	"hero.tears-of-ashan.toa-cathedral-town.52wilhelm.specialty.description": "Zwiększa obrażenia zadawane przez zaklęcia magii ognia o 5% za każdy poziom bohatera.",
+	"hero.tears-of-ashan.52menan.specialty.description": "Zwiększa obrażenia zadawane przez zaklęcia magii ziemi o 5% za każdy poziom bohatera.",
+	"hero.tears-of-ashan.54khalida.specialty.description": "Zwiększa obrażenia zadawane przez zaklęcia magii światła o 5% za każdy poziom bohatera."
 }

@@ -13,6 +13,7 @@ i wyłączasz osobno w launcherze:
 | `uriel-temple` | Świątynia Uriela | Tears of Ashan z podmodem `toa-boss-encounters` | - |
 | `polish-texts` | Polskie teksty | - | - |
 | `fixes` | Poprawki do innych modów | - | - |
+| `fixes.wasp-swarm` | Spowolnienie a Rój os | New-Old Spells+ | - |
 | `alt-factory` | Alternatywne ulepszenia Fabryki | HotA, Tears of Ashan, ikon premii z VCMI Extras | - |
 | `alt-bulwark` | Alternatywne ulepszenia Warowni | HotA, Tears of Ashan, `new-old-spells-plus` | `tears-of-ashan.toa-dwarven-bulwark` |
 | `alt-asylum`, `alt-abyss`, `alt-courtyard`, `alt-preserve`, `alt-forge`, `alt-highlands`, `alt-ruins`, `alt-cathedral` | Alternatywne ulepszenia: nazwa zamku | Tears of Ashan i moda zamku | - |

@@ -1,0 +1,9 @@
+{
+	"core:slow": {
+		"targetCondition": {
+			"noneOf": {
+				"new-old-spells-plus:spell.waspSwarm": "absolute"
+			}
+		}
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"name": "Slow and Wasp Swarm",
+	"description": "Slow has no effect on a unit under Wasp Swarm. Before, it removed the swarm and could make the unit faster.",
+	"author": "local",
+	"version": "1.0.0",
+	"modType": "Mechanics",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"new-old-spells-plus"
+	],
+	"softDepends": [
+		"antagarich-reforged.units-and-spells"
+	],
+	"spells": [
+		"config/spells.json"
+	],
+	"polish": {
+		"name": "Spowolnienie a Rój os",
+		"description": "Spowolnienie nie działa na oddział pod Rojem os. Wcześniej zdejmowało Rój i potrafiło przyspieszyć oddział."
+	}
+}
