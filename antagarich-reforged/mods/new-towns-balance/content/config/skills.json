@@ -291,5 +291,12 @@
 				}
 			}
 		}
+	},
+	// The tent heals up to the numbers of the Tears of Ashan text. The engine casts the heal at the level of
+	// First Aid, so from the advanced level on the tent also brings back the fallen creatures of a stack
+	"core:firstAid": {
+		"basic": { "effects": { "main": { "val": 100 } } },
+		"advanced": { "effects": { "main": { "val": 150 } } },
+		"expert": { "effects": { "main": { "val": 250 } } }
 	}
 }
