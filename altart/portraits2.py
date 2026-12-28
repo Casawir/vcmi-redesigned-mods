@@ -272,7 +272,7 @@ def heretic_hunter(rec, figure, scenery, archive):
 CHIMERA = [(57, 14.5), (57.8, 20), (56, 23), (53, 25), (54.6, 31), (51, 32.6), (46, 30), (42, 29), (40, 32), (38, 37), (35, 41), (30, 42.5), (25, 41),
            (23, 36), (26, 30.5), (31, 26), (34, 22.5), (38, 20), (40, 16.5), (46, 14.8), (52, 16)]
 EYE = [(44, 18), (49.6, 18), (49.6, 21.6), (44, 21)]
-CHIMERA_LOOK = "A"      # A: the whole beast, its wing and the meadow in shadow; B: the same from nearer; C: before a pale evening sky
+CHIMERA_LOOK = "B"      # A: the whole beast, its wing and the meadow in shadow; B: the same from nearer; C: before a pale evening sky
 
 
 def three_headed_chimera(rec, figure, scenery, archive):

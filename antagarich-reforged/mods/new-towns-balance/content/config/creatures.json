@@ -51,8 +51,31 @@
 			"castBless": {
 				"val": 1,
 				"description": "{Spellcaster}\nCan cast Basic Divine Strength (6 Power)."
+			},
+			// their own, weaker Holy Word, see spells.json
+			"castHolyWord": {
+				"subtype": "antagarich-reforged.new-towns-balance:unitHolyWord",
+				"description": "{Spellcaster}\nCan cast Expert Holy Word (30% Power)."
+			},
+			"spellPower": {
+				"val": 30
 			}
 		}
+	},
+	"core:zealot": {
+		"abilities": {
+			"castHolyWord": {
+				"subtype": "antagarich-reforged.new-towns-balance:unitHolyWord",
+				"description": "{Spellcaster}\nCan cast Expert Holy Word (30% Power)."
+			},
+			"holyWordPower": {
+				"val": 30
+			}
+		}
+	},
+	// level with the Swordmaster, the other version of the same unit
+	"tears-of-ashan:doppelsoldnerAU": {
+		"hitPoints": 250
 	},
 	"tears-of-ashan:bansheeAU": {
 		"abilities": {
