@@ -9,6 +9,76 @@
 	"tears-of-ashan:ogreBruteAU": {
 		"growth": 5
 	},
+	"core:demon": {
+		"growth": 5
+	},
+	"core:hornedDemon": {
+		"growth": 5
+	},
+	"tears-of-ashan:goreDemonAU": {
+		"growth": 5
+	},
+	"core:roc": {
+		"growth": 4
+	},
+	"core:thunderbird": {
+		"growth": 4
+	},
+	"tears-of-ashan:shahrokhAU": {
+		"growth": 4
+	},
+	"core:griffin": {
+		"growth": 6
+	},
+	"core:royalGriffin": {
+		"growth": 6
+	},
+	"tears-of-ashan:battleGriffinAU": {
+		"growth": 6
+	},
+	"core:wight": {
+		"growth": 8
+	},
+	"core:wraith": {
+		"growth": 8
+	},
+	"tears-of-ashan:bansheeAU": {
+		"growth": 8
+	},
+	"core:pegasus": {
+		"growth": 4
+	},
+	"core:silverPegasus": {
+		"growth": 4
+	},
+	"tears-of-ashan:goldPegasusAU": {
+		"growth": 4
+	},
+	// 1 a week and 1 more for the castle; factions.json removes the building that added a third
+	"core:firebird": {
+		"growth": 1
+	},
+	"core:phoenix": {
+		"growth": 1,
+		"cost": {
+			"gold": 3500
+		}
+	},
+	"tears-of-ashan:sacredPhoenixAU": {
+		"growth": 1,
+		"cost": {
+			"gold": 3500
+		}
+	},
+	"hota.bulwark:mountainRam": {
+		"growth": 8
+	},
+	"hota.bulwark:argali": {
+		"growth": 8
+	},
+	"antagarich-reforged.alt-bulwark:warRam": {
+		"growth": 8
+	},
 	"hota.bulwark:snowElf": {
 		"growth": 6
 	},

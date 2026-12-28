@@ -1,0 +1,31 @@
+// The Conflux without the Vault of Ashes of HotA, which adds 1 Phoenix a week. HotA's submod stays on: it also
+// lowers the growth of the Phoenix to 1. The hall gets back the slots and the background that it has without the Vault.
+{
+	"core:conflux": {
+		"town": {
+			"horde": [0, -1],
+			"hallBackground": "TPTHBKFR.BMP",
+			"hallSlots": [
+				[["villageHall", "townHall", "cityHall", "capitol"], ["fort", "citadel", "castle"], ["tavern"], ["blacksmith"]],
+				[["marketplace", "resourceSilo"], ["mageGuild1", "mageGuild2", "mageGuild3", "mageGuild4", "mageGuild5"], ["shipyard"]],
+				[["special2"], ["special1"], ["horde1", "horde1Upgr"]],
+				[["dwellingLvl1", "dwellingUpLvl1"], ["dwellingLvl2", "dwellingUpLvl2"], ["dwellingLvl3", "dwellingUpLvl3"], ["dwellingLvl4", "dwellingUpLvl4"]],
+				[["dwellingLvl5", "dwellingUpLvl5"], ["dwellingLvl6", "dwellingUpLvl6"], ["dwellingLvl7", "dwellingUpLvl7"]]
+			],
+			"structures": {
+				"hordePhoenix": null,
+				"hordePhoenixUpgr": null,
+				"hordePhoenixUpgr2": null
+			},
+			"buildings": {
+				// HotA's map support looks this one up by name, so it stays defined, but nobody can build it
+				"hordePhoenix": {
+					"id": 24,
+					"mode": "special"
+				},
+				"hordePhoenixUpgr": null,
+				"hordePhoenixUpgr2": null
+			}
+		}
+	}
+}

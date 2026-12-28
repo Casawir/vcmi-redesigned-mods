@@ -54,6 +54,14 @@
 			}
 		}
 	},
+	"tears-of-ashan:bansheeAU": {
+		"abilities": {
+			"deathRipple": {
+				"subtype": "antagarich-reforged.new-towns-balance:bansheeDeathRipple",
+				"description": "{Cast Before Attack}\nCasts Basic Death Ripple before attacking (10% Power). It hits only enemies."
+			}
+		}
+	},
 	// Impaling Stakes add 1 Wendigo a week instead of 2
 	"ruins-town.04modern:rn_creature_lvl6": {
 		"horde": 1

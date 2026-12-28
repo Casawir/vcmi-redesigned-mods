@@ -170,7 +170,7 @@ z 50% zostaje 41%.
 Atakujący nie może uciec ani się poddać w 1. rundzie po swoim czarze, gdy wróg ma bohatera. Po
 Elektromancji działa to tylko na silniku z forka.
 
-Ruins ma własny Unik. `new-towns-balance` go chowa, a bez tego podmodu w grze są dwie umiejętności o tej nazwie.
+Ruins ma podobną umiejętność, Zwody. `new-towns-balance` ją chowa, a bez tego podmodu w grze są obie.
 
 ## Balans nowych miast
 
@@ -187,8 +187,8 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
   dodają obronę tak, jak mówi ich opis.
 - Runy szału: wrogowie obok celu dostają połowę obrażeń. Runy szału i berserkera zużywa tylko własny atak oddziału,
   a nie odwet ani atak wroga.
-- Fala śmierci rani wszystkie jednostki obu stron oprócz nieumarłych i machin wojennych. Tears of Ashan ogranicza ją do wrogów. Banshee, alternatywna jednostka
-  Nekropolii z Tears of Ashan, rzuca ten czar przed atakiem, więc rani też swoje jednostki.
+- Fala śmierci rani wszystkie jednostki obu stron oprócz nieumarłych i machin wojennych. Tears of Ashan ogranicza ją do wrogów. Fala, którą
+  przed atakiem rzuca Banshee, alternatywna jednostka Nekropolii z Tears of Ashan, rani tylko wrogów.
 - Amazonki i Walkirie rzucają Boską siłę tylko na siebie.
 - Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
 - Ruiny: droższe siedliska, Zaostrzone pale dają +1 Wendigo tygodniowo (zamiast +2), a Unik pochodzi
@@ -231,13 +231,17 @@ Podmody z tabeli nie muszą być włączone, wystarczy, że są zainstalowane. P
 Gdy brakuje HotA, Preserve albo Tears of Ashan, zmiany pozostałych jednostek i czarów z `units-and-spells` zostają.
 
 - Przyrost na tydzień, razem z ulepszeniami, także alternatywnymi: Ogr w Twierdzy 5 zamiast 4, Śnieżny elf
-  w Warowni 6 zamiast 7, a w Rezerwacie (Forest Reborn) Osorośl 5 zamiast 4 i Tygrys 8 zamiast 7.
+  w Warowni 6 zamiast 7, Koziorożec w Warowni 8 zamiast 9, Demon w Inferno 5 zamiast 4, Rok w Twierdzy 4 zamiast 3,
+  Gryf w Zamku 6 zamiast 7, Zjawa w Nekropolii 8 zamiast 7, Pegaz w Bastionie 4 zamiast 5, a w Rezerwacie
+  (Forest Reborn) Osorośl 5 zamiast 4 i Tygrys 8 zamiast 7.
+- Wrota Żywiołów nie mają Sanktuarium popiołu z HotA, więc miasto z zamkiem daje 2 Feniksy na tydzień zamiast 3. Feniks
+  i Święty feniks kosztują 3500 złota zamiast 4000.
 - Drzewiec szaman z Tears of Ashan wskrzesza jednym czarem 10 zdrowia zamiast 25. Oddział wskrzesza tyle razy więcej,
   ilu liczy szamanów.
 - Przyśpieszenie i Spowolnienie na poziomie mistrzowskim działają na całą armię i kosztują 12 many zamiast 5.
   Na niższych poziomach koszt się nie zmienia.
 - Armagedon zadaje 35 obrażeń za punkt Mocy. W Tears of Ashan to 50, a w HotA 40.
-- Władca Marionetek działa najwyżej 3 rundy, a spowolnienie kończy się razem z przejęciem oddziału. Nie działa
+- Władca Marionetek działa najwyżej 2 rundy, a spowolnienie kończy się razem z przejęciem oddziału. Nie działa
   na jednostki odporne na Hipnozę.
 - Złowroga klątwa z Azylu działa najwyżej 3 rundy, a na poziomie mistrzowskim obejmuje 7 heksów zamiast 19.
 
@@ -252,7 +256,7 @@ i 30 000 złota.
 To zmiana silnika, a nie mod. Trzeba zbudować samemu forka
 [vcmi-redesigned](https://github.com/Casawir/vcmi-redesigned). Forka wymagają też `hero-growth`
 i `new-towns-balance`. Alternatywne ulepszenia, Nowe umiejętności, Balans jednostek
-i czarów i Słabszy atak działają bez niego, ale limit 3 rund Władcy Marionetek i Złowrogiej klątwy działa tylko
+i czarów i Słabszy atak działają bez niego, ale limit rund Władcy Marionetek i Złowrogiej klątwy działa tylko
 na silniku z forka.
 
 Gałąź `main` silnika ma też atak okazyjny i dwie odporności, które `gen.py` daje części

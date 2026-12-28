@@ -45,10 +45,10 @@
 		},
 		"levels": {
 			"none": {
-				"description": "{Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 3 rounds.\n\nThe affected troop has its Speed reduced by 50%. Does not affect undead or non-living units and units immune to Hypnotise.",
+				"description": "{Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 2 rounds.\n\nThe affected troop has its Speed reduced by 50%. Does not affect undead or non-living units and units immune to Hypnotise.",
 				"battleEffects": {
 					"timed": {
-						"maxTurns": 3,
+						"maxTurns": 2,
 						"bonus": {
 							"speed": {
 								"duration": ["UNTIL_BEING_ATTACKED", "N_TURNS"]
@@ -58,10 +58,10 @@
 				}
 			},
 			"basic": {
-				"description": "{Basic Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 3 rounds.\n\nThe affected troop has its Speed reduced by 50%. Does not affect undead or non-living units and units immune to Hypnotise.",
+				"description": "{Basic Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 2 rounds.\n\nThe affected troop has its Speed reduced by 50%. Does not affect undead or non-living units and units immune to Hypnotise.",
 				"battleEffects": {
 					"timed": {
-						"maxTurns": 3,
+						"maxTurns": 2,
 						"bonus": {
 							"speed": {
 								"duration": ["UNTIL_BEING_ATTACKED", "N_TURNS"]
@@ -71,10 +71,10 @@
 				}
 			},
 			"advanced": {
-				"description": "{Advanced Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 3 rounds.\n\nThe affected troop has its Speed reduced by 25%. Does not affect undead or non-living units and units immune to Hypnotise.",
+				"description": "{Advanced Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 2 rounds.\n\nThe affected troop has its Speed reduced by 25%. Does not affect undead or non-living units and units immune to Hypnotise.",
 				"battleEffects": {
 					"timed": {
-						"maxTurns": 3,
+						"maxTurns": 2,
 						"bonus": {
 							"speed": {
 								"duration": ["UNTIL_BEING_ATTACKED", "N_TURNS"]
@@ -84,10 +84,10 @@
 				}
 			},
 			"expert": {
-				"description": "{Expert Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 3 rounds.\n\nDoes not affect undead or non-living units and units immune to Hypnotise.",
+				"description": "{Expert Puppet Master}\n\nPuppeteers an enemy troop under your control until they receive damage, for at most 2 rounds.\n\nDoes not affect undead or non-living units and units immune to Hypnotise.",
 				"battleEffects": {
 					"timed": {
-						"maxTurns": 3
+						"maxTurns": 2
 					}
 				}
 			}

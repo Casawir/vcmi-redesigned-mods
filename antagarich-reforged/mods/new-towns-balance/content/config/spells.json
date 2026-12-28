@@ -21,6 +21,69 @@
 			}
 		}
 	},
+	// what the Banshee casts before an attack: the wave of the hero hits her own side too, this one only enemies.
+	// Whatever protects from Death Ripple protects from it as well
+	"bansheeDeathRipple": {
+		"type": "ability",
+		"targetType": "CREATURE",
+		"name": "Death Ripple",
+		"school": {
+			"tears-of-ashan:02darkSchool": true
+		},
+		"level": 2,
+		"power": 10,
+		"gainChance": {},
+		"flags": {
+			"damage": true,
+			"negative": true,
+			"special": true
+		},
+		"targetCondition": {
+			"noneOf": {
+				"bonus.SIEGE_WEAPON": "absolute",
+				"bonus.UNDEAD": "absolute",
+				"deathRippleImmunity": {
+					"type": "bonus",
+					"mode": "absolute",
+					"bonusType": "SPELL_IMMUNITY",
+					"bonusSubtype": "deathRipple"
+				}
+			}
+		},
+		"graphics": {
+			"iconBook": "spells/deathRipple/spellBook",
+			"iconEffect": "spells/deathRipple/spellEffect"
+		},
+		"animation": {
+			"affect": [
+				"C04SPE0"
+			]
+		},
+		"sounds": {
+			"cast": "DEATHRIP"
+		},
+		"levels": {
+			"base": {
+				"description": "{Death Ripple}\n\nSends a wave of death across the battlefield that damages all enemy units except undead and war machines.\n\nEach unit receives (Spell Power x 10 + 10) damage.\n",
+				"cost": 0,
+				"power": 10,
+				"range": "X",
+				"targetModifier": {
+					"smart": true
+				},
+				"battleEffects": {
+					"directDamage": {
+						"type": "core:damage"
+					}
+				}
+			},
+			// a level that is not listed gets nothing from "base"
+			"none": {},
+			"basic": {},
+			"advanced": {},
+			"expert": {}
+		}
+	},
 	// its own description is empty, and the game then shows the name of the text instead
 	"highlands-town.04modern:barbarity": {
 		"levels": {
