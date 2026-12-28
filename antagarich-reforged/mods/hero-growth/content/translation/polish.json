@@ -18,7 +18,7 @@
 	"vcmi.specialization.archmage.name": "Arcymag",
 	"vcmi.specialization.archmage.description": "Rzucasz dwa czary w rundzie walki. Od premii do obrażeń, leczenia i wskrzeszania twoich czarów odejmuje się 35 punktów procentowych: bez premii działają o 35% słabiej. Drugi czar z obrażeniami zadaje ich jeszcze o połowę mniej.",
 	"vcmi.specialization.elementalist.name": "Mistrz żywiołów",
-	"vcmi.specialization.elementalist.description": "+30% do obrażeń, leczenia i wskrzeszania twoich czarów.",
+	"vcmi.specialization.elementalist.description": "+20% do obrażeń, leczenia i wskrzeszania twoich czarów.",
 	"vcmi.specialization.spellEcho.name": "Echo czaru",
 	"vcmi.specialization.spellEcho.description": "Czar zadający obrażenia ma 50% szansy uderzyć drugi raz za połowę. Armagedon się nie powtarza.",
 	"vcmi.specialization.schoolSwitch.name": "Reakcja żywiołów",

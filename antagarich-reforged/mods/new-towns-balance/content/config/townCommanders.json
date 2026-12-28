@@ -226,6 +226,10 @@
 	},
 	"wog-commanders:soulEater1": {
 		"name": { "singular": "White Lady", "plural": "White Ladies" },
+		"abilities": {
+			// Animate Dead at power 5: about 280 health instead of 80
+			"spellpower": { "val": 500 }
+		},
 		"graphics": {
 			"animation": "balans/commanders/lady.def",
 			"iconSmall": "balans/commanders/ladySmall.png",
@@ -337,6 +341,10 @@
 		}
 	},
 	"asylum-town:acommander": {
+		"abilities": {
+			// Bloodlust cast late in a round would end with that round
+			"enchant": { "val": 3 }
+		},
 		"graphics": {
 			"animation": "balans/commanders/demon.def",
 			"iconSmall": "balans/commanders/demonSmall.png",

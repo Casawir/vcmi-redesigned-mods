@@ -18,7 +18,7 @@
 	"vcmi.specialization.archmage.name": "Archmage",
 	"vcmi.specialization.archmage.description": "You cast two spells in a combat round. The bonus of your spells to damage, healing and resurrection goes down by 35 percentage points: without a bonus they are 35% weaker. The second spell that does damage does half of that.",
 	"vcmi.specialization.elementalist.name": "Elementalist",
-	"vcmi.specialization.elementalist.description": "+30% damage, healing and resurrection of your spells.",
+	"vcmi.specialization.elementalist.description": "+20% damage, healing and resurrection of your spells.",
 	"vcmi.specialization.spellEcho.name": "Spell Echo",
 	"vcmi.specialization.spellEcho.description": "A spell that deals damage has a 50% chance to hit a second time for half. Armageddon is not repeated.",
 	"vcmi.specialization.schoolSwitch.name": "Elemental Reaction",

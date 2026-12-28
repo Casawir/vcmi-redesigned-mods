@@ -1,4 +1,12 @@
 {
+	"tears-of-ashan:gremlinMechanicAU": {
+		"abilities": {
+			"repairStrength": { "val": 3 },
+			"castRepair": { "description": "{Spellcaster}\nCan cast Advanced Repair (3 Health per Gremlin Mechanic)." }
+		}
+	},
+	// 20 mana bought under 100 health of Jesters
+	"asylum-town:jesterDeliver": { "hitPoints": 10 },
 	// Enchanter level 1: Bless is not massive below expert, so the unit blesses only itself.
 	// The cooldown is counted for the whole side, so of several such stacks one casts every 3 rounds
 	"highlands-town.04modern:amazonHigh": {

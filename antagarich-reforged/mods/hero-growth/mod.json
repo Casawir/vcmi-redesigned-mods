@@ -284,7 +284,7 @@
 					"bonuses": {
 						"damage": {
 							"type": "SPELL_DAMAGE",
-							"val": 30,
+							"val": 20,
 							"valueType": "BASE_NUMBER",
 							"subtype": "any"
 						}
