@@ -53,6 +53,13 @@ STACK_EXPERIENCE_PL = {
         "{Szarża}\n+3% obrażeń za każdy heks przebyty przed atakiem."],
 }
 
+# Polish texts of abilities kept from the usual upgrade, where the text of its own mod is wrong.
+ABILITIES_PL = {
+    "duneDevourer": {
+        "teleports": "{Podkop}\nMoże przekopać się na heks w zasięgu swojej szybkości i ignoruje przeszkody "
+                     "na polu bitwy."},
+}
+
 
 def life_drain(val):
     return {"type": "BATTLE_EVENT_TRIGGER", "subtype": "lifeDrain", "val": val}
@@ -84,9 +91,9 @@ DIFFERENCE_PL = {
     "koboldGuard": "traci: wytwarzanie złota",
     "warRam": "zyskuje: Szarża (+5% obrażeń za heks); traci: Aura obrażeń od zaklęć",
     "frostElf": "zyskuje: Zamrażający strzał (15%); traci: Strzał w zwarciu",
-    "yetiBerserker": "zyskuje: Ignorowanie Obrony (40%); traci: rzucanie Run szarży i Run egzorcyzmów",
+    "yetiBerserker": "zyskuje: Ignorowanie Obrony (40%); traci: rzucanie Run szarży i Run egzorcyzmu",
     "warShaman": "zyskuje: rzucanie Żądzy krwi, Pełny zasięg; traci: Zamrażający strzał, "
-                 "rzucanie Run magicznej kontroli i Run piorunowładnych",
+                 "rzucanie Run kontroli i Run gromu",
     "ragingMammoth": "traci: premia do obrony po akcji obrony",
     "glacierJotunn": "zyskuje: Dodatkowy Odwet, odporność na Lodowy pocisk i Pierścień mrozu; "
                      "traci: rzucanie Teleportacji, Redukcja szybkości lotu",
@@ -195,7 +202,7 @@ ALTS = {
              add={"doubleShot": {"type": "ADDITIONAL_ATTACK", "val": 1,
                                  "effectRange": "ONLY_DISTANCE_FIGHT"}}),
         dict(id="azureCouatl", base="hotaCouatl", up="crimsonCouatl",
-             en=("Azure Couatl", "Azure Couatls"), pl=("Lazurowy kuatl", "Lazurowe kuatle"),
+             en=("Azure Couatl", "Azure Couatls"), pl=("Lazurowy Koatl", "Lazurowe Koatle"),
              set=dict(speed=13, hitPoints=216, defense=19), drop=["castsymMeditation", "castsCount", "spellpower"],
              add={"spellImmunity": {"type": "LEVEL_SPELL_IMMUNITY", "val": 3}}),
         dict(id="bulwarkDreadnought", base="hotaDreadnought", up="hotaJuggernaut",
@@ -237,7 +244,7 @@ ALTS = {
              add={}),
         dict(id="glacierJotunn", base="jotunn", up="jotunnWarlord",
              en=("Glacier Jotunn", "Glacier Jotunns"),
-             pl=("Jotun lodowcowy", "Jotunowie lodowcowi"),
+             pl=("Jotun lodowcowy", "Jotuny lodowcowe"),
              set=dict(speed=9, hitPoints=300, damage=(40, 50)),
              drop=["castsTeleport", "casts", "flyerReduction", "improvedWindAura"],
              add={"extraRetaliation": {"type": "ADDITIONAL_RETALIATION", "val": 1},
@@ -1378,6 +1385,8 @@ def generate(output, out):
                     translated = polish_in.get(f"creatures.{source}.bonus.{name}")
                     if translated:
                         polish[f"creatures.{mod_id}.{alt['id']}.bonus.{name}"] = translated
+            for name, text in ABILITIES_PL.get(alt["id"], {}).items():
+                polish[f"creatures.{mod_id}.{alt['id']}.bonus.{name}"] = text
             abilities.update(copy.deepcopy(alt["add"]))
             # experience would give a dropped ability back, as a type the engine retired
             if "dropExp" in alt:

@@ -198,7 +198,8 @@ def load_units():
     # games are played with new-towns-balance, whose creature changes come after the towns' own
     ours = gen.loads((HERE / gen.SUBMODS / "new-towns-balance/content/config/creatures.json").read_bytes())
     for key, patch in ours.items():
-        gen.merge(units[key.split(":")[-1]], patch)
+        if (cid := key.split(":")[-1]) in units:  # the alternates of Tears of Ashan are not read here
+            gen.merge(units[cid], patch)
     for faction in gen.ALTS:
         out = gen.MODS / gen.SUBMODS / gen.output_of(faction)["id"]
         alts = gen.loads((out / f"content/config/{faction}-creatures.json").read_bytes())

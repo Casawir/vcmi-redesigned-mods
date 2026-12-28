@@ -7,7 +7,7 @@ i wyłączasz osobno w launcherze:
 |---|---|---|---|
 | `hero-growth` | Rozwój RPG | silnika z forka | innymi limitami umiejętności (`skills-12`, `more-secondary`, `an-expansion.skills.more-skill`) i innymi Finansami (`an-expansion.skills.estates`, `hirki-plus-patch.skills.estates`) |
 | `new-skills` | Nowe umiejętności | - | modami z tymi samymi umiejętnościami: `the-great-expansion`, `tides-of-war.skills`, `an-expansion.skills.warfare`, `andruids-expansion.powerbond` i trzema podmodami `new-skills-pack` |
-| `new-towns-balance` | Balans nowych miast | silnika z forka, `new-skills`, `wog-commanders`, Highlands Town i Ruins (Modern), Tears of Ashan z Cathedral, Warowni z HotA | - |
+| `new-towns-balance` | Balans nowych miast | silnika z forka, `new-skills`, `wog-commanders`, Highlands Town i Ruins (Modern), Tears of Ashan z Cathedral, Warowni, Armaty i Rozszerzenia społeczności z HotA | - |
 | `units-and-spells` | Balans jednostek i czarów | - | `andruids-spell-balance.spellsrange`, `asylum-town.legacy108` |
 | `weaker-attack` | Słabszy atak | - | - |
 | `uriel-temple` | Świątynia Uriela | Tears of Ashan z podmodem `toa-boss-encounters` | - |
@@ -151,7 +151,9 @@ Przy wczytywaniu zapisu gry rozpoczętej bez niego gra zapyta, czy użyć modów
 - Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera.
 - Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom.
 - Od 8. poziomu bohater co 8 poziomów dobiera specjalizację.
-- Arcymag jest dostępny od 24. poziomu i rzuca dwa czary w rundzie, ale czary bohatera zadają 35% mniej obrażeń.
+- Arcymag jest dostępny od 24. poziomu i rzuca dwa czary w rundzie. Od premii do obrażeń, leczenia i wskrzeszania jego
+  czarów odejmuje się 35 punktów procentowych: bez premii działają o 35% słabiej. Drugi czar z obrażeniami w rundzie
+  zadaje ich jeszcze o połowę mniej.
 - Finanse dają 125, 250 i 500 złota dziennie, a specjalizacja Skarbnik 500.
 - W bitwie każdy bohater może zamiast czaru uderzyć oddział wroga i wydawać rozkazy.
 - W pierwszej rundzie bitwy czary bohaterów zadają połowę obrażeń.
