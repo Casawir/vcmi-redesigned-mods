@@ -83,9 +83,9 @@ DIFFERENCE_PL = {
     "bulwarkDreadnought": "zyskuje: odbicie 20% obrażeń otrzymanych wręcz, Wieczne kontrataki; traci: Udar",
     "koboldGuard": "traci: wytwarzanie złota",
     "warRam": "zyskuje: Szarża (+5% obrażeń za heks); traci: Aura obrażeń od zaklęć",
-    "frostElf": "zyskuje: Mrożący strzał (15%); traci: Strzał w zwarciu",
+    "frostElf": "zyskuje: Zamrażający strzał (15%); traci: Strzał w zwarciu",
     "yetiBerserker": "zyskuje: Ignorowanie Obrony (40%); traci: rzucanie Run szarży i Run egzorcyzmów",
-    "warShaman": "zyskuje: rzucanie Żądzy krwi, Pełny zasięg; traci: Mrożący strzał, "
+    "warShaman": "zyskuje: rzucanie Żądzy krwi, Pełny zasięg; traci: Zamrażający strzał, "
                  "rzucanie Run magicznej kontroli i Run piorunowładnych",
     "ragingMammoth": "traci: premia do obrony po akcji obrony",
     "glacierJotunn": "zyskuje: Dodatkowy Odwet, odporność na Lodowy pocisk i Pierścień mrozu; "

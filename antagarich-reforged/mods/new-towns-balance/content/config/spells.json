@@ -20,5 +20,13 @@
 				"description": "{Expert Death Ripple}\n\nSends a wave of death across the battlefield that damages the living units of both sides.\n\nEach unit receives (Spell Power x 10 + 30) damage.\n"
 			}
 		}
+	},
+	// its own description is empty, and the game then shows the name of the text instead
+	"highlands-town.04modern:barbarity": {
+		"levels": {
+			"base": {
+				"description": "{Barbarity}\n\nUntil the end of the round the unit loses all its Defense and adds 150% of it to its Attack. Casting does not end its turn. If the unit then waits, or its hero casts a spell, it attacks the nearest unit by itself, friend or foe."
+			}
+		}
 	}
 }
