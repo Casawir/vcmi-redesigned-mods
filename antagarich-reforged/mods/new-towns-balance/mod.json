@@ -44,7 +44,8 @@
 		"config/townCommanders.json"
 	],
 	"heroes": [
-		"config/heroes.json"
+		"config/heroes.json",
+		"config/newHeroes.json"
 	],
 	"heroClasses": [
 		"config/classes.json"

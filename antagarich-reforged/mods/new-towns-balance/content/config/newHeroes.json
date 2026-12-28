@@ -1,0 +1,35 @@
+// The Highlands mod has the name, the story and a portrait of Sylphine, but no heroine. Its Snow Witches do not exist
+// either, so her specialty is the town's Snow Falcons, by the same rule as Richmond's. Two skills, one spell and an army
+// worth as much as the other Pyromancers have. gen.py paints the portraits.
+{
+	"sylphine": {
+		"class": "highlands-town.04modern:bpyromancer",
+		"female": true,
+		"texts": {
+			"name": "Sylphine",
+			"biography": "Sylphine is the leader of the legendary snow elf witches and a highly learned archmage. During the war against the ice demons, she and her apprentices greatly aided the Vori elves. They steadfastly guarded every inch of their homeland.",
+			"specialty": {
+				"name": "Falcons",
+				"tooltip": "Creature Bonus: Falcons",
+				"description": "Increases the Speed of any Snow Falcons and all their upgrades by 1 and their Attack and Defense skills by 20% for every 4 levels (rounded up)."
+			}
+		},
+		"images": {
+			"small": "balans/heroes/sylphine/small",
+			"large": "balans/heroes/sylphine/large",
+			"specialtySmall": "highlands/heroes/richmond/skill32-2",
+			"specialtyLarge": "highlands/heroes/richmond/skill2"
+		},
+		"spellbook": [ "iceBolt" ],
+		"army": [
+			{ "creature": "highlands-town.04modern:bdefender", "min": 15, "max": 20 },
+			{ "creature": "highlands-town.04modern:bjaveliner", "min": 5, "max": 8 },
+			{ "creature": "highlands-town.04modern:bsnowbird", "min": 1, "max": 2 }
+		],
+		"skills": [
+			{ "skill": "wisdom", "level": "basic" },
+			{ "skill": "waterMagic", "level": "basic" }
+		],
+		"specialty": { "creature": "highlands-town.04modern:bsnowbird", "creatureLevel": 4, "stepSize": 20 }
+	}
+}

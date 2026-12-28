@@ -40,6 +40,8 @@
 	},
 	"highlands-town.04modern:highlands": {
 		"town": {
+			// the mod's window with a palette, so that its bars take the colour of the player; made by gen.py
+			"hallBackground": "balans/hall/highlands.png",
 			"buildings": {
 				"special2": {
 					"name": "Hall of Runelore",

@@ -4,7 +4,12 @@
 		"specialty": { "stepSize": 10 },
 		"texts": { "specialty": { "description": "Increases the Speed of any Defenders and all their upgrades by 1 and their Attack and Defense skills by 10% for every level (rounded up)." } }
 	},
+	// the portraits of Richmond and Renee without see-through holes, made by gen.py
+	"highlands-town.04modern:n_renee": {
+		"images": { "large": "balans/heroes/renee/large", "small": "balans/heroes/renee/small" }
+	},
 	"highlands-town.04modern:b_richmond": {
+		"images": { "large": "balans/heroes/richmond/large", "small": "balans/heroes/richmond/small" },
 		"specialty": { "stepSize": 20 },
 		"texts": { "specialty": { "description": "Increases the Speed of any Snow Falcons and all their upgrades by 1 and their Attack and Defense skills by 20% for every 4 levels (rounded up)." } }
 	},

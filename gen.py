@@ -26,7 +26,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I leaves this directory out
 import altart  # noqa: E402
-from altart import commanders, souleater  # noqa: E402
+from altart import commanders, hall, heroes, souleater  # noqa: E402
 
 MODS = Path(os.environ.get("VCMI_MODS") or Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods")
 # archives of the mods whose figures the commanders of altart/commanders.py are made from
@@ -1142,14 +1142,19 @@ def recolor_icon(data, materials, background, outline=None):
     return save_png(result)
 
 
+def game_archive(name):
+    """Path of an archive of the game, such as H3sprite.lod."""
+    data = MODS.parent / "Data"
+    path = next((p for p in data.glob("*") if p.name.lower() == name.lower()), None)
+    if not path:
+        sys.exit(f"{data}/{name} not found: the pictures built here use parts of it")
+    return path
+
+
 @functools.lru_cache(maxsize=None)
 def altart_town(faction):
     """What altart needs of the town and of the game: their pictures, for the parts it cuts out."""
-    data = MODS.parent / "Data"
-    lod = next((p for p in data.glob("*") if p.name.lower() == "h3sprite.lod"), None)
-    if not lod:
-        sys.exit(f"{data}/H3sprite.lod not found: the added elements of the units are cut out of it")
-    altart.setup(lod)
+    altart.setup(game_archive("H3sprite.lod"))
     scenery = (portrait_scenery if ALTS[faction][0]["id"] in altart.OWN_SCENERY
                else mod_portrait_background)
     return altart.Town(town_archive(faction).read, functools.partial(battle_def, faction),
@@ -1511,11 +1516,15 @@ def check_commander_archives():
                  f"{SOURCES}: " + ", ".join(f"{name}.zip from {commanders.ARCHIVES[name]}" for name in missing))
 
 
-def commander_art(staging):
-    """Pictures and sounds of the commanders that townCommanders.json of new-towns-balance names.
-    Returns the folders it built, relative to `staging`."""
+def balance_art(staging):
+    """Pictures and sounds new-towns-balance names: the commanders of townCommanders.json, the portraits of
+    newHeroes.json and heroes.json and the town hall window of factions.json. Returns the folders it built, relative to `staging`."""
     content = SUBMODS / "new-towns-balance/content"
-    for path, data in commanders.build(MODS, SOURCES).items():
+    highlands = town_archive("highlands")
+    files = commanders.build(MODS, SOURCES)
+    files |= heroes.build(highlands.read)
+    files |= hall.build(highlands.read(hall.PICTURE), game_archive("H3bitmap.lod"))
+    for path, data in files.items():
         write(staging / content / path, data)
     return [content / kind / Path(commanders.FOLDER).parts[0] for kind in ("sprites", "sounds")]
 
@@ -1551,7 +1560,7 @@ def main():
         staging = Path(folder)
         for output in OUTPUTS:
             generate(output, staging / SUBMODS / output["id"])
-        art = commander_art(staging)
+        art = balance_art(staging)
         install(staging, [*(SUBMODS / output["id"] for output in OUTPUTS), *art])
     print(f"installed into {MODS}")
 

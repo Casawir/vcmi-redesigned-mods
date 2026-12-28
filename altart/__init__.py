@@ -12,6 +12,8 @@ axe.txt), and the faces of three commanders in painted/ (see painted/sources.txt
   wilds.py: Asylum and Preserve; repaint.py: the two units of Preserve made only of their own pixels
 - figures.py: the elements of these files on the adventure map
 - souleater.py: the Soul Eater of the Asylum and its two related units, drawn from nothing; gen.py calls it directly
+- commanders.py: the commanders of new-towns-balance; heroes.py: the portraits of Sylphine, Richmond and Renee;
+  hall.py: the town hall window of the Highlands in the colour of the player; gen.py calls the three directly
 - anchors.json: where the head (or neck) is on each battle frame, as [x, y, angle, view]; view: "" side, "f" front,
   "b" back, "t" top, "q" half front, "d" lying, "c" only the cloak shows, "h" hidden (nothing is added),
   "e" the war shaman without his old antlers and with no horns yet, "m" the venom dancer turned to the left,

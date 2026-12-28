@@ -101,8 +101,8 @@ Najpierw zainstaluj w launcherze mody z listy wyżej.
 
    Bez `VCMI_MODS` skrypt bierze `~/.var/app/eu.vcmi.VCMI/data/vcmi/Mods`.
 
-   Skrypt zapisuje też obrazki i dźwięki dowódców w podmodzie `new-towns-balance`, w katalogach
-   `content/sprites/balans` i `content/sounds/balans`.
+   Skrypt zapisuje też obrazki i dźwięki dowódców, portrety Sylphine, Richmonda i Renee oraz okno ratusza
+   Grodu Run w podmodzie `new-towns-balance`, w katalogach `content/sprites/balans` i `content/sounds/balans`.
 
 5. Zbuduj ikony umiejętności i specjalizacji:
 
@@ -197,6 +197,11 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
   podstawowym, czyli na jeden oddział, a przyrost Adepta i Egzorcysty to 3 tygodniowo.
 - Dowódcy: Kamienna skóra w Grodzie Run, Spowolnienie i Przyspieszenie w Ruinach, a w Katedrze nowy
   dowódca (Spowiednik) zamiast zwykłego oddziału.
+- W Grodzie Run jest nowa bohaterka, Sylphine: piromantka z Lodowym pociskiem w księdze i specjalnością Śnieżne
+  sokoły (taką samą jak Richmond). Umiejętności startowe wybiera się jej tak jak innym bohaterom. Mod Highlands Town
+  ma jej opis i portret, ale samej bohaterki nie.
+- Portrety Richmonda i Renee nie mają już przezroczystych dziur (poprawia je `gen.py`).
+- Pasek w ratuszu Grodu Run ma kolor gracza (obrazek przerabia `gen.py`).
 - Melisa i Cordelia dają 10% Tarczy ognia, Zemsta Elisabeth dotyczy tylko Oprawców i ich ulepszeń.
 - Opancerzone działo kosztuje 3000 zamiast 6000.
 
