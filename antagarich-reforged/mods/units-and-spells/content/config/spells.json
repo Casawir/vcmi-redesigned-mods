@@ -1,0 +1,17 @@
+// the expert level affects the whole army, the lower ones a single unit
+{
+	"core:haste": {
+		"levels": {
+			"expert": {
+				"cost": 12
+			}
+		}
+	},
+	"core:slow": {
+		"levels": {
+			"expert": {
+				"cost": 12
+			}
+		}
+	}
+}

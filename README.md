@@ -8,6 +8,7 @@ i wyłączasz osobno w launcherze:
 | `hero-growth` | Rozwój RPG | silnika z forka | innymi limitami umiejętności (`skills-12`, `more-secondary`, `an-expansion.skills.more-skill`) i innymi Finansami (`an-expansion.skills.estates`, `hirki-plus-patch.skills.estates`) |
 | `new-skills` | Nowe umiejętności | - | modami z tymi samymi umiejętnościami: `the-great-expansion`, `tides-of-war.skills`, `an-expansion.skills.warfare`, `andruids-expansion.powerbond` i trzema podmodami `new-skills-pack` |
 | `new-towns-balance` | Balans nowych miast | silnika z forka, `new-skills`, `wog-commanders`, Highlands Town i Ruins (Modern), Tears of Ashan z Cathedral, Warowni z HotA | - |
+| `units-and-spells` | Balans jednostek i czarów | - | `andruids-spell-balance.spellsrange` |
 | `weaker-attack` | Słabszy atak | - | - |
 | `uriel-temple` | Świątynia Uriela | Tears of Ashan z podmodem `toa-boss-encounters` | - |
 | `polish-texts` | Polskie teksty | - | - |
@@ -18,7 +19,7 @@ i wyłączasz osobno w launcherze:
 Podmod, któremu brakuje potrzebnego moda, gra wyłącza, a reszta działa. Gdy później dodasz brakujący mod,
 włącz podmod ręcznie. Dokładne listy są w polach `depends`, `softDepends` i `conflicts` plików `mod.json`.
 
-Wszystkie podmody mają też w `conflicts` swoje stare wersje, które były osobnymi modami.
+Podmody, które były wcześniej osobnymi modami, mają też w `conflicts` swoje stare wersje.
 
 Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
 
@@ -171,11 +172,11 @@ Ruins ma własny Unik. `new-towns-balance` go chowa, a bez tego podmodu w grze s
 `new-towns-balance` zmienia mody Highlands Town (Gród Run), Ruins, Cathedral i Warownię z HotA, nie
 ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
 
-- Gród Run i Warownia mają te same runy: Runoznawstwo (poziomy run w walce) i Znajomość run
+- Gród Run i Warownia mają te same runy: Runoznawstwo (poziomy run w walce) i Magię runiczną
   (12 zaklęć run, w tym leczenia i szybkości). Za runę płaci się surowcami zamiast maną, a rzucenie
   liczy się jako czar bohatera w turze. Runy kosztują od 1 do 3 sztuk każdego potrzebnego surowca. Kamieni
   runicznych i ich sklepu nie ma.
-- W Grodzie Run Znajomości run uczy Dom znajomości run, a runiczne świątynie dają po 1 startowym
+- W Grodzie Run Magii runicznej uczy Dom magii runicznej, a runiczne świątynie dają po 1 startowym
   poziomie run, w granicach Runoznawstwa.
 - Runy wskrzeszenia przywracają mniej zdrowia (Moc x 50 zamiast x 100), a Runy smoka
   dodają obronę tak, jak mówi ich opis.
@@ -216,6 +217,17 @@ opisanymi wyżej.
 Podmody z tabeli nie muszą być włączone, wystarczy, że są zainstalowane. Postacie z `ark-town`,
 `cradle-town`, `kremlin-town` i `nevermore-town` skrypt bierze z archiwów z kroku 1 instalacji.
 
+## Balans jednostek i czarów
+
+Gdy brakuje HotA, Preserve albo Tears of Ashan, zmiany pozostałych jednostek i czarów z `units-and-spells` zostają.
+
+- Przyrost na tydzień, razem z ulepszeniami, także alternatywnymi: Ogr w Twierdzy 5 zamiast 4, Śnieżny elf
+  w Warowni 6 zamiast 7, a w Rezerwacie (Forest Reborn) Osorośl 5 zamiast 4 i Tygrys 8 zamiast 7.
+- Drzewiec szaman z Tears of Ashan wskrzesza jednym czarem 10 zdrowia zamiast 25. Oddział wskrzesza tyle razy więcej,
+  ilu liczy szamanów.
+- Przyśpieszenie i Spowolnienie na poziomie mistrzowskim działają na całą armię i kosztują 12 many zamiast 5.
+  Na niższych poziomach koszt się nie zmienia.
+
 ## Świątynia Uriela
 
 `uriel-temple` zmienia strażników i nagrodę świątyni z podmodu `toa-boss-encounters` w Tears of Ashan. Broni jej Uriel
@@ -226,7 +238,8 @@ i 30 000 złota.
 
 To zmiana silnika, a nie mod. Trzeba zbudować samemu forka
 [vcmi-redesigned](https://github.com/Casawir/vcmi-redesigned). Forka wymagają też `hero-growth`
-i `new-towns-balance`. Alternatywne ulepszenia, Nowe umiejętności i Słabszy atak działają bez niego.
+i `new-towns-balance`. Alternatywne ulepszenia, Nowe umiejętności, Balans jednostek
+i czarów i Słabszy atak działają bez niego.
 
 Gałąź `main` silnika ma też atak okazyjny i dwie odporności, które `gen.py` daje części
 alternatywnych jednostek:
@@ -243,8 +256,8 @@ alternatywnych jednostek:
 - `towns.py` porównuje armie dwudziestu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
 
 Oba liczą obrażenia tak jak przy włączonym `weaker-attack`, a zmiany jednostek biorą też
-z `new-towns-balance` (`towns.py` także koszty siedlisk). To uproszczony model, więc wyniki nie
-zastępują rozegrania partii.
+z `new-towns-balance` i `units-and-spells` (`towns.py` także koszty siedlisk). To uproszczony model,
+więc wyniki nie zastępują rozegrania partii.
 
 `core-creatures/`, `core-factions/` i `core-heroclasses.json` to kopie konfiguracji z
 [VCMI](https://github.com/vcmi/vcmi) na licencji GPL 2.0 lub nowszej.

@@ -56,7 +56,7 @@
 	],
 	"polish": {
 		"name": "Balans nowych miast",
-		"description": "Poprawki balansu Grodu Run, Ruin i Katedry oraz jeden system run dla obu miast runicznych: Gród Run i Warownia z HotA mają runy pasywne i zaklęcia Znajomości run, w tym dwie nowe runy, płatne surowcami zamiast maną; kamienie runiczne znikają. Do tego Amazonki i Walkirie rzucają Boską siłę tylko na siebie, specjaliści od jednostek na równi z innymi zamkami, droższe siedliska Ruin, Zaostrzone pale dające 1 Wendigo zamiast 2, słabsze błogosławieństwa Katedry przy większym przyroście Adeptów, nowe statystyki i czary dowódców, jeden Unik, węższe specjalności dwojga bohaterów Katedry i tańsze Opancerzone działo.",
+		"description": "Poprawki balansu Grodu Run, Ruin i Katedry oraz jeden system run dla obu miast runicznych: Gród Run i Warownia z HotA mają Runoznawstwo i zaklęcia Magii runicznej, w tym dwie nowe runy, płatne surowcami zamiast maną; kamienie runiczne znikają. Do tego Amazonki i Walkirie rzucają Boską siłę tylko na siebie, specjaliści od jednostek na równi z innymi zamkami, droższe siedliska Ruin, Zaostrzone pale dające 1 Wendigo zamiast 2, słabsze błogosławieństwa Katedry przy większym przyroście Adeptów, nowe statystyki i czary dowódców, jeden Unik, węższe specjalności dwojga bohaterów Katedry i tańsze Opancerzone działo.",
 		"translations": [
 			"translation/polish.json"
 		]

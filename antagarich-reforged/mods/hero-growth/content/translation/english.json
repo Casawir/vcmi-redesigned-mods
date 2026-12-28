@@ -28,7 +28,7 @@
 	"vcmi.specialization.counterspell.name": "Counterspell",
 	"vcmi.specialization.counterspell.description": "Once per battle you stop the next spell of the enemy hero, without giving up your spell of the turn. The button is on the order bar.",
 	"vcmi.specialization.imbuedArrows.name": "Imbued Arrows",
-	"vcmi.specialization.imbuedArrows.description": "Gives the order Enchanted Arrows: instead of casting a spell you choose Curse, Weakness, Slow, Misfortune or Sorrow, and for the rest of the battle your shooters put it on the unit they hit. Costs the mana of that spell.",
+	"vcmi.specialization.imbuedArrows.description": "Gives the order Enchanted Arrows: instead of casting a spell you choose Curse, Weakness, Slow, Misfortune or Sorrow from your spell book, and for the rest of the battle your shooters put it on the unit they hit. Costs the mana of that spell.",
 	"vcmi.specialization.pathfinder.name": "Tracker",
 	"vcmi.specialization.pathfinder.description": "+20% movement on land.",
 	"vcmi.specialization.treasurer.name": "Treasurer",

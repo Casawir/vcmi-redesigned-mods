@@ -1,0 +1,51 @@
+// A town takes the growth of a level from the most upgraded unit it can recruit, so every upgrade gets the same number.
+{
+	"core:ogre": {
+		"growth": 5
+	},
+	"core:ogreMage": {
+		"growth": 5
+	},
+	"tears-of-ashan:ogreBruteAU": {
+		"growth": 5
+	},
+	"hota.bulwark:snowElf": {
+		"growth": 6
+	},
+	"hota.bulwark:steelElf": {
+		"growth": 6
+	},
+	"antagarich-reforged.alt-bulwark:frostElf": {
+		"growth": 6
+	},
+	// Waspwort
+	"preserve-town.modern:foxdruid": {
+		"growth": 5
+	},
+	"preserve-town.modern:highdruid": {
+		"growth": 5
+	},
+	"antagarich-reforged.alt-preserve:thornWaspwort": {
+		"growth": 5
+	},
+	// Tiger
+	"preserve-town.modern:magiceye": {
+		"growth": 8
+	},
+	"preserve-town.modern:misfortuneeye": {
+		"growth": 8
+	},
+	"antagarich-reforged.alt-preserve:sabretooth": {
+		"growth": 8
+	},
+	"tears-of-ashan:dendroidShamanAU": {
+		"abilities": {
+			"resurrects": {
+				"description": "{Spellcaster}\nCan cast Advanced Resurrection (10 health for each Shaman)."
+			},
+			"resurrectionPower": {
+				"val": 10
+			}
+		}
+	}
+}

@@ -28,7 +28,7 @@
 	"vcmi.specialization.counterspell.name": "Przeciwzaklęcie",
 	"vcmi.specialization.counterspell.description": "Raz na bitwę gasisz następny czar wrogiego bohatera, bez utraty czaru w tej turze. Przycisk jest na pasku rozkazów.",
 	"vcmi.specialization.imbuedArrows.name": "Nasycone strzały",
-	"vcmi.specialization.imbuedArrows.description": "Daje rozkaz Nasycone strzały: zamiast rzucać czar wybierasz klątwę, słabość, spowolnienie, pech albo smutek, a Twoi strzelcy do końca bitwy nakładają ten czar na trafiony oddział. Kosztuje tyle many, co ten czar.",
+	"vcmi.specialization.imbuedArrows.description": "Daje rozkaz Nasycone strzały: zamiast rzucać czar wybierasz ze swojej księgi Klątwę, Osłabienie, Spowolnienie, Pech albo Przygnębienie, a Twoi strzelcy do końca bitwy nakładają ten czar na trafiony oddział. Kosztuje tyle many, co ten czar.",
 	"vcmi.specialization.pathfinder.name": "Obieżyświat",
 	"vcmi.specialization.pathfinder.description": "+20% ruchu po lądzie.",
 	"vcmi.specialization.treasurer.name": "Skarbnik",

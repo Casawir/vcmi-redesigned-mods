@@ -24,22 +24,10 @@ CORE_JSON = HERE / "core-creatures"  # copy of VCMI config/creatures
 # games are played with weaker-attack: what an attack above the defence adds comes from that mod
 COMBAT = gen.loads((HERE / gen.SUBMODS / "weaker-attack/mod.json").read_bytes())["settings"]["combat"]
 CORE_TOWNS = "castle rampart tower inferno necropolis dungeon stronghold fortress conflux".split()
-# Picking the better upgrade should pay about 5% per level, as with Tears of Ashan's own
-# alternates. These are meant to beat the standard upgrade; the rest are meant to equal it.
-BOOSTED = {"halflingSharpshooter": 1.10, "bastionArmadillo": 1.10, "duneDevourer": 1.10,
-           "duelist": 1.10, "koboldGuard": 1.09, "frostElf": 1.09, "yetiBerserker": 1.09,
-           "ragingMammoth": 1.09,
-           "nightWarden": 1.09, "venomDancer": 1.09, "rendingHunter": 1.09, "soulEater": 1.09,
-           "razorOrnia": 1.09, "bulwarkCrab": 1.09, "lanceSeahorse": 1.09, "bloodOctopus": 1.09,
-           # Six alternates on seven levels (Courtyard, Forge): three of them, a little higher.
-           "heartPiercer": 1.10, "flameSalamander": 1.10, "duskJabberwock": 1.10,
-           "gnomeSlinger": 1.09, "packWolf": 1.09, "hunterMantis": 1.09, "emeraldDragon": 1.09,
-           "forgeSniper": 1.10, "siegeBombardier": 1.10, "assaultKnight": 1.10,
-           "runeAxeman": 1.10, "whaler": 1.10, "nightFalcon": 1.10, "arenaChampion": 1.10,
-           "tribalWarrior": 1.10, "venomCockatrice": 1.10, "ravenousWendigo": 1.10,
-           "flagellant": 1.09, "tormentor": 1.09, "hereticHunter": 1.09,
-           "threeHeadedChimera": 1.09}
-BAND = 0.04  # how far from its target a unit may sit before the report flags it
+# Against the units of the other towns an alternate should do as well as the standard upgrade, 5% better or worse at
+# most.
+TARGET = 1.0
+BAND = 0.05  # how far from the target a unit may sit before the report flags it
 RESOURCES = "wood mercury ore sulfur crystal gems gold".split()
 SLACK = 0.015  # the tuning loop leaves units this close to their target alone
 START_GAP = 14
@@ -218,6 +206,10 @@ def load_units():
         if taken := sorted(units.keys() & new):
             sys.exit(f"{faction}: alternate ids {taken} are already taken")
         units.update(new)
+    ours = gen.loads((HERE / gen.SUBMODS / "units-and-spells/content/config/creatures.json").read_bytes())
+    for key, patch in ours.items():
+        if (cid := key.split(":")[-1]) in units:  # the alternates of Tears of Ashan are not read here
+            gen.merge(units[cid], patch)
     return units, opponents
 
 
@@ -511,9 +503,8 @@ def report(model):
             std, alt = model.units[a["up"]], model.units[a["id"]]
             mean, low, high, share = model.compare(std, alt)
             result[a["id"]] = mean
-            target = BOOSTED.get(a["id"], 1.0)
-            flag = "" if abs(mean / target - 1) <= BAND else "  <-- out of band"
-            print(f"{a['id']:22}{mean:8.2f}{target:7.2f}{low:7.2f}{high:7.2f}{share:6.0%}{flag}")
+            flag = "" if abs(mean / TARGET - 1) <= BAND else "  <-- out of band"
+            print(f"{a['id']:22}{mean:8.2f}{TARGET:7.2f}{low:7.2f}{high:7.2f}{share:6.0%}{flag}")
     return result
 
 
@@ -561,14 +552,14 @@ def variants(unit, design, std, base):
 
 
 def tune(model, means):
-    """Return {alternate id: stat changes} that bring outliers to their targets."""
+    """Return {alternate id: stat changes} that bring outliers to the target."""
     print("\ntuning (one stat step per round, the one that lands closest to the target)")
     result = {}
     for alts in gen.ALTS.values():
         for a in alts:
             std, unit = model.units[a["up"]], model.units[a["id"]]
             base, design = model.units[a["base"]], model.units[a["id"]]
-            mean, changes, target = means[a["id"]], {}, BOOSTED.get(a["id"], 1.0)
+            mean, changes, target = means[a["id"]], {}, TARGET
             if abs(mean / target - 1) <= SLACK:
                 continue
             for _ in range(30):
