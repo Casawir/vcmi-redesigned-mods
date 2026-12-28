@@ -104,7 +104,7 @@
 	// Art of War also covers the cannon of the Cove and the Gatling cannon of the Factory, and its expert level gives the ballista one more shot
 	"antagarich-reforged.new-skills:warfare": {
 		"basic": {
-			"description": "{Basic Art of War}\n\nYou control the ballista, cannon, Gatling cannon, catapult and first aid tent. The ballista, cannon and Gatling cannon have a 50% chance of double damage (adds to Artillery), the catapult shoots as with Basic Ballistics and the tent heals up to 50 health (adds to First Aid).",
+			"description": "{Basic Art of War}\n\nYou control the ballista, every cannon, the catapult and the first aid tent. The ballista and the cannons have a 50% chance of double damage (adds to Artillery), the catapult shoots as with Basic Ballistics and the tent heals up to 50 health (adds to First Aid).",
 			"effects": {
 				"cannonControl": {
 					"type": "MANUAL_CONTROL",
@@ -140,12 +140,30 @@
 					"type": "BONUS_DAMAGE_PERCENTAGE",
 					"val": 100,
 					"subtype": "hota.supplementary:creature.gatlingCannon",
+					"valueType": "INDEPENDENT_MAX"
+				},
+				"tankControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "highlands-town.04modern:creature.dwarftank",
+					"valueType": "BASE_NUMBER"
+				},
+				"tankChance": {
+					"type": "BONUS_DAMAGE_CHANCE",
+					"val": 50,
+					"subtype": "highlands-town.04modern:creature.dwarftank",
+					"valueType": "BASE_NUMBER"
+				},
+				"tankDamage": {
+					"type": "BONUS_DAMAGE_PERCENTAGE",
+					"val": 100,
+					"subtype": "highlands-town.04modern:creature.dwarftank",
 					"valueType": "INDEPENDENT_MAX"
 				}
 			}
 		},
 		"advanced": {
-			"description": "{Advanced Art of War}\n\nYou control the ballista, cannon, Gatling cannon, catapult and first aid tent. The ballista, cannon and Gatling cannon have a 75% chance of double damage (adds to Artillery), the catapult shoots as with Advanced Ballistics and the tent heals up to 75 health (adds to First Aid).",
+			"description": "{Advanced Art of War}\n\nYou control the ballista, every cannon, the catapult and the first aid tent. The ballista and the cannons have a 75% chance of double damage (adds to Artillery), the catapult shoots as with Advanced Ballistics and the tent heals up to 75 health (adds to First Aid).",
 			"effects": {
 				"cannonControl": {
 					"type": "MANUAL_CONTROL",
@@ -181,12 +199,30 @@
 					"type": "BONUS_DAMAGE_PERCENTAGE",
 					"val": 100,
 					"subtype": "hota.supplementary:creature.gatlingCannon",
+					"valueType": "INDEPENDENT_MAX"
+				},
+				"tankControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "highlands-town.04modern:creature.dwarftank",
+					"valueType": "BASE_NUMBER"
+				},
+				"tankChance": {
+					"type": "BONUS_DAMAGE_CHANCE",
+					"val": 75,
+					"subtype": "highlands-town.04modern:creature.dwarftank",
+					"valueType": "BASE_NUMBER"
+				},
+				"tankDamage": {
+					"type": "BONUS_DAMAGE_PERCENTAGE",
+					"val": 100,
+					"subtype": "highlands-town.04modern:creature.dwarftank",
 					"valueType": "INDEPENDENT_MAX"
 				}
 			}
 		},
 		"expert": {
-			"description": "{Expert Art of War}\n\nYou control the ballista, cannon, Gatling cannon, catapult and first aid tent. The ballista, cannon and Gatling cannon have a 100% chance of double damage (adds to Artillery), the catapult shoots as with Expert Ballistics and the tent heals up to 100 health (adds to First Aid). The ballista shoots one more time.",
+			"description": "{Expert Art of War}\n\nYou control the ballista, every cannon, the catapult and the first aid tent. The ballista and the cannons have a 100% chance of double damage (adds to Artillery), the catapult shoots as with Expert Ballistics and the tent heals up to 100 health (adds to First Aid). The ballista shoots one more time.",
 			"effects": {
 				"cannonControl": {
 					"type": "MANUAL_CONTROL",
@@ -222,6 +258,24 @@
 					"type": "BONUS_DAMAGE_PERCENTAGE",
 					"val": 100,
 					"subtype": "hota.supplementary:creature.gatlingCannon",
+					"valueType": "INDEPENDENT_MAX"
+				},
+				"tankControl": {
+					"type": "MANUAL_CONTROL",
+					"val": 100,
+					"subtype": "highlands-town.04modern:creature.dwarftank",
+					"valueType": "BASE_NUMBER"
+				},
+				"tankChance": {
+					"type": "BONUS_DAMAGE_CHANCE",
+					"val": 100,
+					"subtype": "highlands-town.04modern:creature.dwarftank",
+					"valueType": "BASE_NUMBER"
+				},
+				"tankDamage": {
+					"type": "BONUS_DAMAGE_PERCENTAGE",
+					"val": 100,
+					"subtype": "highlands-town.04modern:creature.dwarftank",
 					"valueType": "INDEPENDENT_MAX"
 				},
 				"ballistaShot": {
