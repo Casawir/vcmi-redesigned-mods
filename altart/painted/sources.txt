@@ -1,5 +1,5 @@
-Three commander portraits, recoloured, cut out and shrunk to the size of the game's icons. The scenery behind them comes
-from the player's game when the generator runs.
+Parts of portraits. The first three are commanders, recoloured, cut out and shrunk to the size of the game's icons; the
+scenery behind them comes from the player's game when the generator runs. The skull is for the hero Renner.
 
 alconostLarge.png, alconostSmall.png
   Ivan Bilibin (1876-1942), "Bird of Paradise Alkonost", 1905
@@ -21,3 +21,9 @@ wolverineLarge.png, wolverineSmall.png; every picture was cut out, recoloured an
   The head on the hood: "Wolverine (Gulo gulo), Korkeasaari", photograph by Uusijani
   Source:  https://commons.wikimedia.org/wiki/File:Wolverine_(Gulo_gulo),_Korkeasaari.JPG
   Licence: CC0
+
+skull.png; the hood round it comes from the Asylum mod when the generator runs
+  "2017-04-29-IMG 6888-Skull (Cut out)", photograph by Grey Geezer, background removed by MagentaGreen;
+  changed: greyscale, cut out, shrunk. This file and the portraits made from it are under the same licence
+  Source:  https://commons.wikimedia.org/wiki/File:2017-04-29-IMG_6888-Skull_(Cut_out).jpg
+  Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/

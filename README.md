@@ -47,12 +47,15 @@ Dwór, Kuźnia i Ruiny mają mniej, bo na jednym poziomie drugi wybór daje już
 Grafik z gry i modów w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim
 komputerze. Jednostkom Fabryki, Warowni, Azylu, Rezerwatu, Grodu Run, Ruin i Katedry dodaje też nowy
 element (rogi, skrzydła, płomienie): kod jest w `altart`, a części pochodzą z pliku `H3sprite.lod` Twojej
-gry, z modów i z jednego zdjęcia na licencji CC0 (`altart/axe.txt`). Portrety części dowódców powstają
-z wolnych obrazów i zdjęć: źródła i licencje są w `altart/painted/sources.txt`.
+gry, z modów i z jednego zdjęcia na licencji CC0 (`altart/axe.txt`). Portrety części dowódców i Rennera
+powstają z wolnych obrazów i zdjęć: źródła i licencje są w `altart/painted/sources.txt`.
 
 `alt-highlands` zmienia też wygląd zwykłego Ognistego gladiatora z modu Highlands Town, żeby było widać
 krasnoluda: w walce i na portretach ogień zostaje tylko na cepie, a na mapie ognia nie ma. Statystyki i pliki
 tego modu się nie zmieniają.
+
+`alt-asylum` zmienia też wygląd zwykłych Upiorów i Błędnych ogników. Bohater Renner, specjalista od upiorów,
+dostaje ikonę specjalności z nowym upiorem i czytelniejszy portret.
 
 ## Wymagania
 

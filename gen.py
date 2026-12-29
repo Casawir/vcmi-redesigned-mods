@@ -26,7 +26,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I leaves this directory out
 import altart  # noqa: E402
-from altart import commanders, hall, heroes, souleater  # noqa: E402
+from altart import commanders, hall, heroes, renner, souleater  # noqa: E402
 
 MODS = Path(os.environ.get("VCMI_MODS") or Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods")
 # archives of the mods whose figures the commanders of altart/commanders.py are made from
@@ -1332,7 +1332,7 @@ def generate(output, out):
     toa = Archive(MODS / "tears-of-ashan/content.zip")
     polish_in = polish_strings()
     polish = {}
-    creature_files, faction_files = [], []
+    creature_files, faction_files, hero_files = [], [], []
 
     for faction in output["factions"]:
         alts, owner = ALTS[faction], owner_of(faction)
@@ -1472,6 +1472,15 @@ def generate(output, out):
                 key: recolor_asset(archive, key, graphics[key], name, faction, out, output["prefix"])
                 for key in ("animation", "map", "iconSmall", "iconLarge")}
 
+        if faction == "asylum":
+            animation = links[f"{owner}:sadphanton"]["graphics"]["animation"]
+            pictures, changes = renner.build(archive, (out / "content/sprites" / animation).read_bytes(),
+                                             f"{output['prefix']}/heroes/renner")
+            for path, data in pictures.items():
+                write(out / "content" / path, data)
+            write_json(out / f"content/config/{faction}-heroes.json", changes)
+            hero_files.append(f"config/{faction}-heroes.json")
+
         creatures.update(links)
         write_json(out / f"content/config/{faction}-creatures.json", creatures)
         write_json(out / f"content/config/{faction}-town.json", {
@@ -1496,6 +1505,7 @@ def generate(output, out):
         "conflicts": output["conflicts"],
         "creatures": creature_files,
         "factions": faction_files,
+        **({"heroes": hero_files} if hero_files else {}),
         "polish": {
             "name": output["pl_name"],
             "description": output["pl_description"],
