@@ -1,0 +1,17 @@
+{
+	"name": "Four valleys",
+	"description": "A random map template for 8 players, from size L. A castle zone has one exit, into a valley shared with one neighbour. Both valleys of a side open on its borderland, and the two borderlands meet in a treasury in the middle. Every next gate is guarded more strongly and opens a richer land.",
+	"author": "local",
+	"version": "1.0.0",
+	"modType": "Templates",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"templates": [
+		"config/rmg/fourValleys.json"
+	],
+	"polish": {
+		"name": "Cztery doliny",
+		"description": "Szablon mapy losowej dla 8 graczy, od rozmiaru L. Strefa zamku ma jedno wyjście, do doliny wspólnej z sąsiadem. Obie doliny jednej strony otwierają się na jej pogranicze, a dwa pogranicza łączy skarbiec w środku. Każda następna brama ma silniejszych strażników i prowadzi do bogatszej krainy."
+	}
+}

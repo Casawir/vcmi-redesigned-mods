@@ -11,6 +11,7 @@ i wyłączasz osobno w launcherze:
 | `units-and-spells` | Balans jednostek i czarów | - | `andruids-spell-balance.spellsrange`, `asylum-town.legacy108` |
 | `weaker-attack` | Słabszy atak | - | - |
 | `uriel-temple` | Świątynia Uriela | Tears of Ashan z podmodem `toa-boss-encounters` | - |
+| `four-valleys` | Cztery doliny | silnika z forka | - |
 | `polish-texts` | Polskie teksty | - | - |
 | `fixes` | Poprawki do innych modów | - | - |
 | `fixes.wasp-swarm` | Spowolnienie a Rój os | New-Old Spells+ | - |
@@ -271,6 +272,19 @@ Gdy brakuje HotA, Preserve albo Tears of Ashan, zmiany pozostałych jednostek i 
 `uriel-temple` zmienia strażników i nagrodę świątyni z podmodu `toa-boss-encounters` w Tears of Ashan. Broni jej Uriel
 ze Strzelcem i Pretorianinem. Zwycięzca dostaje Strzelca Uriela do armii, jeden z dziesięciu złożonych artefaktów
 i 30 000 złota.
+
+## Cztery doliny
+
+`four-valleys` dodaje szablon mapy losowej dla 8 graczy, od rozmiaru L, bez wody. Wybierasz go przy tworzeniu mapy.
+
+- Ze strefy zamku prowadzi jedno wyjście, do doliny wspólnej z sąsiadem. Pary: czerwony i niebieski, brązowy
+  i zielony, pomarańczowy i fioletowy, turkusowy i różowy.
+- Doliny czerwonego, niebieskiego, brązowego i zielonego łączy jedno pogranicze, a doliny pozostałej czwórki drugie.
+  Między pograniczami leży skarbiec ze Świątynią Uriela (gdy jest włączony `toa-boss-encounters`), dwoma miastami
+  i czterema kopalniami złota.
+- Każda następna brama ma silniejszych strażników i prowadzi do bogatszej krainy. Do każdego miasta prowadzi droga.
+- Strażnicy są o 75% silniejsi niż w zwykłym szablonie. Na silniku bez forka mają zwykłą siłę.
+- W jednej strefie większość budynków powtarza się najwyżej dwa razy.
 
 ## Flankowanie i atak w plecy
 

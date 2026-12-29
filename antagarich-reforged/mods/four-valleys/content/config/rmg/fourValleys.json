@@ -1,0 +1,187 @@
+// 8 players in pairs. A castle zone has one exit, into a valley shared with one neighbour. Every gate further on is
+// guarded more strongly and opens a richer land.
+//
+//   1 - 9 - 2                          5 - 11 - 6
+//       |                                   |
+//       13 ------------- 15 ------------- 14
+//       |                                   |
+//   3 - 10 - 4                         7 - 12 - 8
+//
+// 15 zones and 14 connections: the fewest that still join everybody. The three first colours (the usual human
+// players) are on the same side, red and blue in one valley.
+{
+	"fourValleys" :
+	{
+		"name" : "Cztery doliny",
+		"description" : "8 graczy. Z twojej strefy prowadzi jedno wyjście, do doliny wspólnej z sąsiadem. Pary: czerwony i niebieski, brązowy i zielony, pomarańczowy i fioletowy, turkusowy i różowy. Pierwsza czwórka spotyka się na swoim pograniczu, druga na swoim, a wszyscy dopiero w skarbcu w środku mapy. Dobre dla sojuszu 2 graczy, 3 graczy albo 4 na 4.",
+		"minSize" : "l", "maxSize" : "g+u",
+		"players" : "8",
+		// with water every coast is one more way into a castle zone
+		"allowedWaterContent" : ["none"],
+		// every guard the generator places, connections included. Creature banks keep their own guards.
+		"guardStrengthPercent" : 175,
+		"customObjects" :
+		{
+			"bannedObjects" :
+			{
+				"creatureBank" :
+				{
+					// the Temple of Uriel stands once on every map, so it is left out of the random treasure
+					"tears-of-ashan.toa-boss-encounters:urielBossBank" : true,
+					// up to 8 of each of these stood in one zone, and they cannot be limited, see below
+					"hota.mapobjects:ivoryTower" : true
+				},
+				"mysticalGarden" : true,
+				"hota.bulwark:trapperLodge" : true,
+				"hota.wastelandterrain:prospector" : true
+			},
+			// at most 2 of the same building in a zone. Listed are the buildings without a limit of their own that can
+			// stand on every terrain: one that cannot would stop the generator in a zone of another terrain.
+			"commonObjects" :
+			[
+				{ "type" : "dragonUtopia", "rmg" : { "zoneLimit" : 1 } },
+				{ "type" : "arena", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "blackMarket", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "marlettoTower", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "libraryOfEnlightenment", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "schoolOfMagic", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "mercenaryCamp", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "obelisk", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "starAxis", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "refugeeCamp", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "shrineOfMagicLevel1", "subtype" : "shrineOfMagicLevel1", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "shrineOfMagicLevel2", "subtype" : "shrineOfMagicLevel2", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "shrineOfMagicLevel3", "subtype" : "shrineOfMagicLevel3", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "learningStone", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "university", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "schoolOfWar", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "warriorTomb", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "windmill", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "witchHut", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "cyclopsStockpile", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "dwarvenTreasury", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "griffinConservatory", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "impCache", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "nagaBank", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "dragonFlyHive", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "hota.mapobjects:blackTower", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "hota.mapobjects:churchyard", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "hota.mapobjects:experimentalShop", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "hota.mapobjects:mansion", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "creatureBank", "subtype" : "hota.mapobjects:wolfRaiderPicket", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "randomDwellingLvl", "subtype" : "objectLvl1", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "randomDwellingLvl", "subtype" : "objectLvl2", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "randomDwellingLvl", "subtype" : "objectLvl3", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "randomDwellingLvl", "subtype" : "objectLvl4", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "randomDwellingLvl", "subtype" : "objectLvl5", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "randomDwellingLvl", "subtype" : "objectLvl6", "rmg" : { "zoneLimit" : 2 } },
+				{ "type" : "randomDwellingLvl", "subtype" : "objectLvl7", "rmg" : { "zoneLimit" : 2 } }
+			]
+		},
+		"zones" :
+		{
+			"1" :
+			{
+				"type" : "playerStart", "size" : 14, "owner" : 1,
+				"monsters" : "strong",
+				"playerTowns" : { "castles" : 1 },
+				"mines" : { "wood" : 2, "ore" : 2, "mercury" : 1, "sulfur" : 1, "crystal" : 1, "gems" : 1, "gold" : 1 },
+				"treasure" :
+				[
+					{ "min" : 10000, "max" : 16000, "density" : 2 },
+					{ "min" : 3000, "max" : 9000, "density" : 10 },
+					{ "min" : 500, "max" : 3000, "density" : 12 },
+					{ "min" : 300, "max" : 1200, "density" : 8 }
+				]
+			},
+			"2" : { "type" : "playerStart", "size" : 14, "owner" : 2, "monsters" : "strong", "playerTowns" : { "castles" : 1 }, "minesLikeZone" : 1, "treasureLikeZone" : 1 },
+			"3" : { "type" : "playerStart", "size" : 14, "owner" : 3, "monsters" : "strong", "playerTowns" : { "castles" : 1 }, "minesLikeZone" : 1, "treasureLikeZone" : 1 },
+			"4" : { "type" : "playerStart", "size" : 14, "owner" : 4, "monsters" : "strong", "playerTowns" : { "castles" : 1 }, "minesLikeZone" : 1, "treasureLikeZone" : 1 },
+			"5" : { "type" : "playerStart", "size" : 14, "owner" : 5, "monsters" : "strong", "playerTowns" : { "castles" : 1 }, "minesLikeZone" : 1, "treasureLikeZone" : 1 },
+			"6" : { "type" : "playerStart", "size" : 14, "owner" : 6, "monsters" : "strong", "playerTowns" : { "castles" : 1 }, "minesLikeZone" : 1, "treasureLikeZone" : 1 },
+			"7" : { "type" : "playerStart", "size" : 14, "owner" : 7, "monsters" : "strong", "playerTowns" : { "castles" : 1 }, "minesLikeZone" : 1, "treasureLikeZone" : 1 },
+			"8" : { "type" : "playerStart", "size" : 14, "owner" : 8, "monsters" : "strong", "playerTowns" : { "castles" : 1 }, "minesLikeZone" : 1, "treasureLikeZone" : 1 },
+
+			// valleys, each shared by two castles
+			"9" :
+			{
+				"type" : "treasure", "size" : 14,
+				"monsters" : "strong",
+				"matchTerrainToTown" : false,
+				// each kind of land has its own terrains, so the border between two kinds is visible
+				"terrainTypes" : [ "sand", "lava", "hota.highlandsterrain:highlands", "hota.wastelandterrain:wasteland" ],
+				"neutralTowns" : { "towns" : 1 },
+				"mines" : { "mercury" : 1, "sulfur" : 1, "crystal" : 1, "gems" : 1, "gold" : 2 },
+				"treasure" :
+				[
+					{ "min" : 20000, "max" : 30000, "density" : 3 },
+					{ "min" : 8000, "max" : 16000, "density" : 10 },
+					{ "min" : 3000, "max" : 8000, "density" : 12 },
+					{ "min" : 300, "max" : 1500, "density" : 8 }
+				]
+			},
+			"10" : { "type" : "treasure", "size" : 14, "monsters" : "strong", "matchTerrainToTown" : false, "terrainTypeLikeZone" : 9, "neutralTowns" : { "towns" : 1 }, "minesLikeZone" : 9, "treasureLikeZone" : 9 },
+			"11" : { "type" : "treasure", "size" : 14, "monsters" : "strong", "matchTerrainToTown" : false, "terrainTypeLikeZone" : 9, "neutralTowns" : { "towns" : 1 }, "minesLikeZone" : 9, "treasureLikeZone" : 9 },
+			"12" : { "type" : "treasure", "size" : 14, "monsters" : "strong", "matchTerrainToTown" : false, "terrainTypeLikeZone" : 9, "neutralTowns" : { "towns" : 1 }, "minesLikeZone" : 9, "treasureLikeZone" : 9 },
+
+			// borderlands, each joins two valleys to the treasury
+			"13" :
+			{
+				"type" : "treasure", "size" : 16,
+				"monsters" : "strong",
+				"matchTerrainToTown" : false,
+				"terrainTypes" : [ "snow", "swamp", "dirt", "subterra" ],
+				"neutralTowns" : { "castles" : 1 },
+				"mines" : { "mercury" : 1, "sulfur" : 1, "crystal" : 1, "gems" : 1, "gold" : 3 },
+				"treasure" :
+				[
+					{ "min" : 25000, "max" : 38000, "density" : 4 },
+					{ "min" : 12000, "max" : 25000, "density" : 10 },
+					{ "min" : 5000, "max" : 12000, "density" : 12 },
+					{ "min" : 300, "max" : 2000, "density" : 8 }
+				],
+				"customObjects" : { "requiredObjects" : { "dragonUtopia" : { "dragonUtopia" : { "count" : 1 } } } }
+			},
+			"14" : { "type" : "treasure", "size" : 16, "monsters" : "strong", "matchTerrainToTown" : false, "terrainTypeLikeZone" : 13, "neutralTowns" : { "castles" : 1 }, "minesLikeZone" : 13, "treasureLikeZone" : 13, "customObjects" : { "requiredObjects" : { "dragonUtopia" : { "dragonUtopia" : { "count" : 1 } } } } },
+
+			// the treasury, the only way between the two halves of the map
+			"15" :
+			{
+				"type" : "treasure", "size" : 20,
+				"monsters" : "strong",
+				"matchTerrainToTown" : false,
+				"terrainTypes" : [ "lava", "rough" ],
+				"neutralTowns" : { "castles" : 2 },
+				"mines" : { "mercury" : 2, "sulfur" : 2, "crystal" : 2, "gems" : 2, "gold" : 4 },
+				"treasure" :
+				[
+					{ "min" : 40000, "max" : 60000, "density" : 5 },
+					{ "min" : 25000, "max" : 40000, "density" : 10 },
+					{ "min" : 10000, "max" : 25000, "density" : 12 },
+					{ "min" : 300, "max" : 2500, "density" : 8 }
+				],
+				"customObjects" : { "requiredObjects" : { "creatureBank" : { "tears-of-ashan.toa-boss-encounters:urielBossBank" : { "count" : 1, "guard" : 0 } }, "dragonUtopia" : { "dragonUtopia" : { "count" : 2 } } } }
+			}
+		},
+		"connections" :
+		[
+			// a castle has no other way out, so its gate is the weakest: neighbours should meet early
+			{ "a" : "1", "b" : "9", "guard" : 7500, "road" : "true" },
+			{ "a" : "2", "b" : "9", "guard" : 7500, "road" : "true" },
+			{ "a" : "3", "b" : "10", "guard" : 7500, "road" : "true" },
+			{ "a" : "4", "b" : "10", "guard" : 7500, "road" : "true" },
+			{ "a" : "5", "b" : "11", "guard" : 7500, "road" : "true" },
+			{ "a" : "6", "b" : "11", "guard" : 7500, "road" : "true" },
+			{ "a" : "7", "b" : "12", "guard" : 7500, "road" : "true" },
+			{ "a" : "8", "b" : "12", "guard" : 7500, "road" : "true" },
+
+			{ "a" : "9", "b" : "13", "guard" : 20000, "road" : "true" },
+			{ "a" : "10", "b" : "13", "guard" : 20000, "road" : "true" },
+			{ "a" : "11", "b" : "14", "guard" : 20000, "road" : "true" },
+			{ "a" : "12", "b" : "14", "guard" : 20000, "road" : "true" },
+
+			{ "a" : "13", "b" : "15", "guard" : 60000, "road" : "true" },
+			{ "a" : "14", "b" : "15", "guard" : 60000, "road" : "true" }
+		]
+	}
+}
