@@ -1,0 +1,14 @@
+{
+	"name": "Nasze: Nowy dom",
+	"descriptionPrefix": "Nasza wersja: neutralni strażnicy są o połowę liczniejsi i stoi tu Świątynia Uriela.\nDrużyny: czerwony i pomarańczowy, niebieski i fioletowy, brązowy i turkusowy, zielony i różowy.\n\n",
+	"guardStrengthPercent": 150,
+	"objects": [
+		{
+			"type": "creatureBank",
+			"subtype": "tears-of-ashan.toa-boss-encounters:urielBossBank",
+			"x": 132,
+			"y": 125,
+			"l": 0
+		}
+	]
+}

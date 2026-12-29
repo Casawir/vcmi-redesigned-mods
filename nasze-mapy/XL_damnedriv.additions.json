@@ -1,0 +1,14 @@
+{
+	"name": "Nasze: Przeklęta rzeka",
+	"descriptionPrefix": "Nasza wersja: neutralni strażnicy są o połowę liczniejsi i stoi tu Świątynia Uriela.\nDrużyny: czerwony i niebieski, brązowy i zielony, pomarańczowy i fioletowy, turkusowy i różowy.\n\n",
+	"guardStrengthPercent": 150,
+	"objects": [
+		{
+			"type": "creatureBank",
+			"subtype": "tears-of-ashan.toa-boss-encounters:urielBossBank",
+			"x": 43,
+			"y": 59,
+			"l": 0
+		}
+	]
+}

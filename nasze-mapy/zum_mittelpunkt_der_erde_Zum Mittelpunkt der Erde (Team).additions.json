@@ -1,0 +1,14 @@
+{
+	"name": "Nasze: Do wnętrza Ziemi",
+	"descriptionPrefix": "Nasza wersja: neutralni strażnicy są o połowę liczniejsi i stoi tu Świątynia Uriela.\nDrużyny: czerwony i różowy, niebieski i zielony, brązowy i pomarańczowy, fioletowy i turkusowy.\n\n",
+	"guardStrengthPercent": 150,
+	"objects": [
+		{
+			"type": "creatureBank",
+			"subtype": "tears-of-ashan.toa-boss-encounters:urielBossBank",
+			"x": 121,
+			"y": 85,
+			"l": 1
+		}
+	]
+}

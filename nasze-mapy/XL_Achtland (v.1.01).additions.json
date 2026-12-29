@@ -1,0 +1,14 @@
+{
+	"name": "Nasze: Achtland",
+	"descriptionPrefix": "Nasza wersja: neutralni strażnicy są o połowę liczniejsi i stoi tu Świątynia Uriela.\nKażdy gra sam.\n\n",
+	"guardStrengthPercent": 150,
+	"objects": [
+		{
+			"type": "creatureBank",
+			"subtype": "tears-of-ashan.toa-boss-encounters:urielBossBank",
+			"x": 57,
+			"y": 25,
+			"l": 0
+		}
+	]
+}
