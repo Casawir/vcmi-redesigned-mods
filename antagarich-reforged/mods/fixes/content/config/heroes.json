@@ -422,6 +422,45 @@
 			"specialty": {
 				"description": "The highest level of spells taught and learned through Scholar is increased by 1."
 			}
+		},
+		"specialty": {
+			"bonuses": {
+				"scholar": {
+					"limiters": [ { "type": "HAS_ANOTHER_BONUS_LIMITER", "bonusType": "LEARN_MEETING_SPELL_LIMIT", "bonusSourceType": "SECONDARY_SKILL", "bonusSourceID": "scholar" } ]
+				}
+			}
+		}
+	},
+	"core:roland": {
+		"specialty": {
+			"bonuses": {
+				"tactics": {
+					"limiters": [ { "type": "HAS_ANOTHER_BONUS_LIMITER", "bonusType": "BEFORE_BATTLE_REPOSITION", "bonusSourceType": "SECONDARY_SKILL", "bonusSourceID": "tactics" } ]
+				}
+			}
+		}
+	},
+	"core:boragus": {
+		"specialty": {
+			"bonuses": {
+				"tactics": {
+					"limiters": [ { "type": "HAS_ANOTHER_BONUS_LIMITER", "bonusType": "BEFORE_BATTLE_REPOSITION", "bonusSourceType": "SECONDARY_SKILL", "bonusSourceID": "tactics" } ]
+				}
+			}
+		}
+	},
+	"tears-of-ashan:51gwenneth": {
+		"texts": {
+			"specialty": {
+				"description": "The highest level of spells taught and learned through Scholar is increased by 1."
+			}
+		},
+		"specialty": {
+			"bonuses": {
+				"scholar": {
+					"limiters": [ { "type": "HAS_ANOTHER_BONUS_LIMITER", "bonusType": "LEARN_MEETING_SPELL_LIMIT", "bonusSourceType": "SECONDARY_SKILL", "bonusSourceID": "scholar" } ]
+				}
+			}
 		}
 	},
 	"core:thant": {

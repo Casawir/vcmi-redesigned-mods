@@ -1,6 +1,6 @@
 {
 	"name": "Fixes for other mods",
-	"description": "Hero specialties of other mods do what their descriptions say: a bonus to a spell of the hero no longer strengthens the same spell on enemy troops, and five specialties with a wrong number or spell are corrected. Wilhelm, Menan and Khalida get 5% of school damage per hero level instead of 15%. Specialties that grow with the hero and depend on the creature level show an example.",
+	"description": "Hero specialties of other mods do what their descriptions say: a bonus to a spell of the hero no longer strengthens the same spell on enemy troops, and five specialties with a wrong number or spell are corrected. Wilhelm, Menan and Khalida get 5% of school damage per hero level instead of 15%. Specialties that grow with the hero and depend on the creature level show an example. Roland, Boragus, Thane and Gwenneth get their bonus to Tactics or Scholar only while they have that skill.",
 	"author": "local",
 	"version": "1.0.0",
 	"modType": "Mechanics",
@@ -43,7 +43,7 @@
 	],
 	"polish": {
 		"name": "Poprawki do innych modów",
-		"description": "Specjalizacje bohaterów z innych modów działają tak, jak mówią ich opisy: premia do czaru bohatera nie wzmacnia już tego samego czaru na oddziałach wroga, a pięć specjalizacji ze złą liczbą albo czarem jest poprawionych. Wilhelm, Menan i Khalida dostają 5% obrażeń czarów swojej szkoły za poziom zamiast 15%. Specjalizacje rosnące z bohaterem i zależne od poziomu stworzenia pokazują przykład.",
+		"description": "Specjalizacje bohaterów z innych modów działają tak, jak mówią ich opisy: premia do czaru bohatera nie wzmacnia już tego samego czaru na oddziałach wroga, a pięć specjalizacji ze złą liczbą albo czarem jest poprawionych. Wilhelm, Menan i Khalida dostają 5% obrażeń czarów swojej szkoły za poziom zamiast 15%. Specjalizacje rosnące z bohaterem i zależne od poziomu stworzenia pokazują przykład. Roland, Boragus, Thane i Gwenneth dostają premię do Taktyki albo Nauki czarów tylko wtedy, gdy mają tę umiejętność.",
 		"translations": [
 			"translation/polish.json"
 		]
