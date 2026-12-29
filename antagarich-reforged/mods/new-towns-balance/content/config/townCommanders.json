@@ -228,7 +228,10 @@
 		"name": { "singular": "White Lady", "plural": "White Ladies" },
 		"abilities": {
 			// Animate Dead at power 5: about 280 health instead of 80
-			"spellpower": { "val": 500 }
+			"spellpower": { "val": 500 },
+			// the commander skill in magic raises power and casts in the same level-up; uncapped it gives 6 casts of 1730 health
+			"capCasts": { "type": "CASTS", "val": 2, "valueType": "INDEPENDENT_MIN", "description": "{White Lady}\nAt most 2 casts a battle, at power 5." },
+			"capPower": { "type": "CREATURE_SPELL_POWER", "val": 500, "valueType": "INDEPENDENT_MIN" }
 		},
 		"graphics": {
 			"animation": "balans/commanders/lady.def",

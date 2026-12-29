@@ -18,6 +18,7 @@
 	"creatures.wog-commanders.succubus1.name.plural": "Asmodeusze",
 	"creatures.wog-commanders.soulEater1.name.singular": "Biała Dama",
 	"creatures.wog-commanders.soulEater1.name.plural": "Białe Damy",
+	"creatures.wog-commanders.soulEater1.bonus.capCasts": "{Biała Dama}\nNajwyżej 2 czary na bitwę, z mocą 5.",
 	"creatures.wog-commanders.brute1.name.singular": "Mroczna Czarodziejka",
 	"creatures.wog-commanders.brute1.name.plural": "Mroczne Czarodziejki",
 	"creatures.wog-commanders.ogreLeader1.name.singular": "Szaman Rosomaka",
