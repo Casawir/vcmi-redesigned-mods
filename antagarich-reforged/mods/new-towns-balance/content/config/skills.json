@@ -35,7 +35,7 @@
 			"description": "{Basic Runelore}\n\nGrants the runes of Berserking, Charge, Exorcism, Control and Healing. Each rune is paid for with resources instead of mana."
 		},
 		"advanced": {
-			"description": "{Advanced Runelore}\n\nAdds the runes of Battle Rage, Mitigation, the Veil, Thunder and Speed. Each rune is paid for with resources instead of mana.",
+			"description": "{Advanced Runelore}\n\nAdds the runes of Battle Rage, Mitigation, the Veil, Thunder and Speed. The Rune of Berserking now costs 2 ore instead of 3. Each rune is paid for with resources instead of mana.",
 			"effects": {
 				"runeOfElementalImmunityGain": {
 					"addInfo": true

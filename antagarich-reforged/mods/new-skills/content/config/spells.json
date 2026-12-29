@@ -1,7 +1,7 @@
 {
 	"onslaughtCharge": {
 		"type": "ability",
-		"name": "Onslaught",
+		"name": "Onslaught Charge",
 		"school": {},
 		"level": 0,
 		"power": 0,
@@ -92,7 +92,7 @@
 	},
 	"evasionGuard": {
 		"type": "ability",
-		"name": "Evasion",
+		"name": "Evasive Guard",
 		"school": {},
 		"level": 0,
 		"power": 0,
@@ -178,7 +178,7 @@
 	},
 	"electromancyBolt": {
 		"type": "ability",
-		"name": "Electromancy",
+		"name": "Electric Discharge",
 		"school": {
 			"air": true
 		},
@@ -229,7 +229,7 @@
 	},
 	"powerBondStrike": {
 		"type": "ability",
-		"name": "Power Bond",
+		"name": "Bond Strike",
 		"school": {},
 		"level": 0,
 		"power": 0,
