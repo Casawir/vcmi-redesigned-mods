@@ -1887,7 +1887,7 @@
 	"core.genrltxt.195": "%s rzuca zaklęcie '%s'. Cel: %s.",
 	"core.genrltxt.563": "Paraliż obezwładnia: %s!",
 	"core.genrltxt.564": "Paraliż obezwładnia: %s!",
-	"core.bonus.GARGOYLE.description": "{Gargulec}\nWskrzeszenie i Poświęcenie nie działają na tę jednostkę. Przywraca ją Naprawa gremlinów, a leczy namiot pierwszej pomocy.",
+	"core.bonus.GARGOYLE.description": "{Gargulec}\nBez Wskrzeszenia i Poświęcenia. Leczą ją gremliny i namiot.",
 	"spell.core.counterstrike.description.expert": "{Kontratak - poziom mistrzowski}\n\nWszystkie twoje oddziały będą miały szansę wykonać dwa dodatkowe kontrataki na turę.",
 	"creatures.core.battleDwarf.name.singular": "Krasnoludzki wojownik",
 	"creatures.core.iceElemental.name.plural": "Żywiołaki lodu",

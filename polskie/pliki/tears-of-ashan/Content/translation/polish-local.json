@@ -50,7 +50,7 @@
 	"building.hota.confluxvaultofashes.conflux.hordePhoenix.description": "Sanktuarium popiołu zwiększa tygodniowy przyrost {ognistych ptaków} o {1}.",
 	"building.hota.confluxvaultofashes.conflux.hordePhoenixUpgr.description": "Sanktuarium popiołu zwiększa tygodniowy przyrost {feniksów} i {świętych feniksów} o {1}.",
 	"building.hota.cove.cove.dwellingUpLvl1.description": "Ulepszony wodospad pozwala rekrutować {okeanidy} i {nimfy morskie}.",
-	"core.bonus.DEMONIC.description": "{Demoniczny}\nOtrzymuje o 25% mniej obrażeń od zaklęć magii ognia i o 25% więcej od zaklęć magii światła.",
+	"core.bonus.DEMONIC.description": "{Demoniczny}\nOd magii ognia o 25% mniej obrażeń, od światła o 25% więcej.",
 	"core.bonus.HATE_FORBEARANCE.description": "{Sprowokowany}\nZadaje o 50% więcej obrażeń Doppelsoldnerom, ale o 25% mniej pozostałym jednostkom.",
 	"hero.core.vey.specialty.description": "Rzuca Żądzę krwi ze skutecznością zwiększoną o 2 za każde 5 poziomów bohatera.",
 	"hero.core.adela.specialty.name": "Boska siła",
@@ -323,8 +323,8 @@
 	"building.tears-of-ashan.toa-sanctuary-town.sanctuary.horde2Upgr.name": "Mroźne Zadaszenia",
 	"building.tears-of-ashan.toa-sanctuary-town.sanctuary.horde2Upgr.description": "Mroźne Zadaszenia zwiększają przyrost Yuki-onna o 2 na tydzień.",
 	"building.tears-of-ashan.toa-sanctuary-town.sanctuary.resourceSilo.description": "Magazyn zasobów zapewnia dodatkowy +1 kryształ dziennie.",
-	"core.bonus.HUNT_LEVEL_COUNTER.description": "{Polujemy!}\nZaatakowana jednostka zyskuje +3 do ataku, +3 do obrony i +1 do szybkości do czasu swojego następnego ataku.",
-	"core.bonus.HUNT_LEVEL_COUNTER.description.0": "{Polujemy!}\nZaatakowana jednostka zyskuje +3 do ataku, +3 do obrony i +1 do szybkości do czasu swojego następnego ataku.",
+	"core.bonus.HUNT_LEVEL_COUNTER.description": "{Polujemy!}\nZaatakowana: +3 ataku i obrony, +1 szybkości do jej ataku.",
+	"core.bonus.HUNT_LEVEL_COUNTER.description.0": "{Polujemy!}\nZaatakowana: +3 ataku i obrony, +1 szybkości do jej ataku.",
 	"core.bonus.HUNT_LEVEL_COUNTER.description.1": "Poziom polowania 1:\n+3 do ataku, +3 do obrony\n+1 do szybkości",
 	"core.bonus.HUNT_LEVEL_COUNTER.description.2": "Poziom polowania 2:\n+6 do ataku, +6 do obrony\n+2 do szybkości",
 	"core.bonus.HUNT_LEVEL_COUNTER.description.3": "Poziom polowania 3:\n+9 do ataku, +9 do obrony\n+3 do szybkości",
@@ -1166,5 +1166,9 @@
 	"creatures.tears-of-ashan.archDemonAU.bonus.decreaseLuck": "{Obniża szczęście}\nDiabły i arcydemony obniżają szczęście wrogich jednostek o 1.",
 	"mapObject.hota.highlandsterrain.hermitsShack.hermitsShack.rewards.40": "{Chata pustelnika}\n\nPo wejściu do chaty nie zastajesz nikogo, lecz jej ściany są wyłożone stronami z uczonych ksiąg. Kopiujesz kilka przydatnych informacji z kartki leżącej przy kominku.",
 	"building.core.necropolis.horde1Upgr.description": "Rozkopane groby zwiększają o {6} tygodniowy przyrost {kościejów} i {szkieletów łuczników}.",
-	"building.tears-of-ashan.necropolis.horde1Upgr2.description": "Rozkopane groby zwiększają o {6} tygodniowy przyrost {kościejów} i {szkieletów łuczników}."
+	"building.tears-of-ashan.necropolis.horde1Upgr2.description": "Rozkopane groby zwiększają o {6} tygodniowy przyrost {kościejów} i {szkieletów łuczników}.",
+	"core.bonus.RAGE_LEVEL_COUNTER.description.15": "Szał 15:\n+6 obrażeń i ataku\n+6 zdrowia i obrony\n+3 szybkości, bez kontry",
+	"core.bonus.ACCURSED01.description": "{Przeklęty}\nOsłabiające zaklęcia działają na nią o 50% mocniej (podstawy).",
+	"core.bonus.ACCURSED02.description": "{Przeklęty}\nOsłabiające zaklęcia działają na nią o 50% mocniej (zaaw.).",
+	"core.bonus.ACCURSED03.description": "{Przeklęty}\nOsłabiające zaklęcia działają na nią o 100% mocniej (mistrz)."
 }

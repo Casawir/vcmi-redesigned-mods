@@ -56,8 +56,7 @@ STACK_EXPERIENCE_PL = {
 # Polish texts of abilities kept from the usual upgrade, where the text of its own mod is wrong.
 ABILITIES_PL = {
     "duneDevourer": {
-        "teleports": "{Podkop}\nMoże przekopać się na heks w zasięgu swojej szybkości i ignoruje przeszkody "
-                     "na polu bitwy."},
+        "teleports": "{Podkop}\nPrzekopuje się w zasięgu szybkości, omijając przeszkody."},
 }
 
 
