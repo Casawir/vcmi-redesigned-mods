@@ -220,7 +220,8 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
 
 `gen.py` składa obrazki i dźwięki dowódców, którzy wyglądali jak zwykła jednostka albo nie pasowali do swojego
 zamku. Statystyki, umiejętności i czary dowódców z tej tabeli się nie zmieniają, poza Ruinami, Katedrą, Grodem Run
-i Azylem opisanymi wyżej oraz Białą Damą, której Ożywienie jest pięć razy mocniejsze.
+i Azylem opisanymi wyżej oraz Białą Damą: jej Ożywienie ma moc 5 (około 280 zdrowia zamiast 80) i rzuca najwyżej 2 czary na bitwę, choćby
+rozwinęła magię.
 
 | Zamek | Dowódca | Skąd postać |
 |---|---|---|
