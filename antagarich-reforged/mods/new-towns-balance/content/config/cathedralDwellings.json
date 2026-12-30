@@ -1,0 +1,14 @@
+// the level 1 dwelling on the adventure map recruits the dogs too
+{
+	"core:creatureGeneratorCommon": {
+		"types": {
+			"lodgingsAU": {
+				"creatures": [
+					[
+						"sleuthhound"
+					]
+				]
+			}
+		}
+	}
+}

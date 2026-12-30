@@ -30,6 +30,8 @@
 	// the blessings of the whole army are cut to the basic level, one unit at a time;
 	// the Acolyte too, so that upgrading it does not weaken its Prayer
 	"tears-of-ashan.toa-cathedral-town:acolyteAU": {
+		// added by the Choir Section, as for the other units of level 5
+		"horde": 2,
 		"abilities": {
 			"castPrayer": {
 				"val": 1,
@@ -39,6 +41,7 @@
 	},
 	"tears-of-ashan.toa-cathedral-town:adeptAU": {
 		"growth": 3,
+		"horde": 2,
 		"abilities": {
 			"castPrayer": {
 				"val": 1,
@@ -69,6 +72,9 @@
 				"val": 30
 			}
 		}
+	},
+	"antagarich-reforged.alt-cathedral:exorcist": {
+		"horde": 2
 	},
 	"core:zealot": {
 		"abilities": {

@@ -78,9 +78,9 @@ z plikiem `H3sprite.lod`.
 
 Najpierw zainstaluj w launcherze mody z listy wyżej.
 
-1. Pobierz pięć archiwów i zapisz je pod tymi nazwami w `~/.cache/vcmi-mods-sources` (inny katalog:
-   `VCMI_ART_SOURCES`). Z czterech pierwszych `gen.py` bierze obrazki i dźwięki dowódców i bez nich nic nie
-   zbuduje. Z piątego powstaje w kroku 3 mod `wog-commanders`.
+1. Pobierz sześć archiwów i zapisz je pod tymi nazwami w `~/.cache/vcmi-mods-sources` (inny katalog:
+   `VCMI_ART_SOURCES`). Z czterech pierwszych `gen.py` bierze obrazki i dźwięki dowódców, z szóstego miasto
+   i psy Katedry, i bez nich nic nie zbuduje. Z piątego powstaje w kroku 3 mod `wog-commanders`.
 
    | Plik | Autor moda |
    |---|---|
@@ -89,6 +89,7 @@ Najpierw zainstaluj w launcherze mody z listy wyżej.
    | [`kremlin-town.zip`](https://github.com/vcmi-mods/kremlin-town/archive/4b9419ee7621b99a02cb883df47ef4c90cba2d82.zip) | Olegmods.INC i inni |
    | [`nevermore-town.zip`](https://github.com/vcmi-mods/nevermore-town/archive/138c508e60a2a0024f80da4dc92bec15c7aaa3cf.zip) | Vovan1698 |
    | [`wake-of-gods.zip`](https://github.com/vcmi-mods/wake-of-gods/archive/5b852110a7e1c4c988e82c7c7db51f853e7e1889.zip) | WoG Team |
+   | [`cathedral-town.zip`](https://github.com/vcmi-mods/cathedral-town/archive/1b2fbde4156fe2e3bfa4d7c442d3e31f08bfaabc.zip) | Ben Yan |
 
 2. Skopiuj katalog `antagarich-reforged` do `KATALOG_MODS`.
 
@@ -201,6 +202,13 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
 - Specjaliści od jednostek w Grodzie Run dostają tyle co w innych zamkach (20%, przy 1. poziomie 10%).
 - Ruiny: droższe siedliska, Zaostrzone pale dają +1 Wendigo tygodniowo (zamiast +2), a Unik pochodzi
   z `new-skills`.
+- Katedra ma z moda Cathedral Town (Ben Yan) ekran miasta, na 1. poziomie Tropicieli i Straże zamiast
+  Chłopów i Poborowych oraz trzy budynki: Stanowisko darowizn (350 złota dziennie), Stanowisko zbawienia
+  (jego ulepszenie, +2 szczęścia obrońcom) i Kaplicę konfesjonalną (+1 morale obrońcom). Jest też z
+  niego Chór: +2 do tygodniowego przyrostu Akolitów, Adeptów i Egzorcystów. Biczownik znika z miasta.
+  Bohaterowie zaczynają z 5–8 psami zamiast 30–40 Chłopów. Gry zapisane wcześniej się wczytują: Chłopi i
+  Poborowi zostają w armiach, a w istniejącej Katedrze wybudowane siedlisko daje od razu psy (wymaga
+  silnika z forka). Samego moda Cathedral Town nie instaluj.
 - Katedra: Akolita, Adept, Mroczny Paladyn i Mroczny Templariusz rzucają Modlitwę i Boską siłę na poziomie
   podstawowym, czyli na jeden oddział, a przyrost Adepta i Egzorcysty to 3 tygodniowo.
 - Dowódcy: Kamienna skóra w Grodzie Run, Spowolnienie i Przyspieszenie w Ruinach, a w Katedrze nowy

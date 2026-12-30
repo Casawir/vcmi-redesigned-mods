@@ -1,0 +1,538 @@
+// The town screen, the three special buildings and the second horde building of Cathedral Town by Ben Yan, pictures made by gen.py.
+// Level 1 of the town recruits its dogs; the Peasant line stays defined for the armies of older saves.
+{
+	"tears-of-ashan.toa-cathedral-town:cathedralTOA": {
+		"town": {
+			"horde": [1, 4],
+			"creatures": {
+				"modify@1": [
+					"sleuthhound",
+					"patrolHound"
+				]
+			},
+			"townBackground": "balans/cathedral/town/background",
+			"hallBackground": "balans/cathedral/town/hallBackground",
+			"buildingsIcons": "balans/cathedral/town/hall",
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"special3"
+					]
+				],
+				[
+					[
+						"special1",
+						"special2"
+					],
+					[
+						"horde2",
+						"horde2Upgr"
+					],
+					[
+						"horde1",
+						"horde1Upgr"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7"
+					]
+				]
+			],
+			"buildings": {
+				"special1": {
+					"name": "Donation Station",
+					"description": "Donation Station earns your kingdom 350 gold per day.",
+					"cost": {
+						"wood": 10,
+						"gold": 1500
+					},
+					"requires": [
+						"marketplace"
+					],
+					"produce": {
+						"gold": 350
+					}
+				},
+				"special2": {
+					"name": "Salvation Station",
+					"description": "The Salvation Station retains the Donation Station’s income of 350 gold per day and grants +2 luck to troops defending the town.",
+					"cost": {
+						"gold": 1000
+					},
+					"upgrades": "special1",
+					"produce": {
+						"gold": 350
+					},
+					"bonuses": [
+						{
+							"type": "LUCK",
+							"val": 2
+						}
+					]
+				},
+				"special3": {
+					"name": "Confession Chapel",
+					"description": "The Confession Chapel increases morale by 1 for troops defending the city.",
+					"cost": {
+						"gold": 1000
+					},
+					"bonuses": [
+						{
+							"type": "MORALE",
+							"val": 1
+						}
+					]
+				},
+				"horde2": {
+					"name": "Choir Section",
+					"description": "The Choir Section increases weekly production of Acolytes by 2.",
+					"cost": {
+						"crystal": 2,
+						"gems": 2,
+						"gold": 1000
+					},
+					"upgrades": "dwellingLvl5"
+				},
+				"horde2Upgr": {
+					"name": "Choir Section",
+					"description": "The Choir Section increases weekly production of Adepts by 2.",
+					"cost": {
+						"crystal": 2,
+						"gems": 2,
+						"gold": 1000
+					},
+					"requires": [
+						"horde2"
+					],
+					"upgrades": "dwellingUpLvl5"
+				},
+				"dwellingLvl1": {
+					"name": "Kennel",
+					"description": "The Kennel allows you to recruit Sleuthhounds."
+				},
+				"dwellingUpLvl1": {
+					"name": "Upg. Kennel",
+					"description": "The Upg. Kennel allows you to recruit Patrol Hounds."
+				},
+				"dwellingUp2Lvl1": null
+			},
+			"structures": {
+				"grail": {
+					"animation": "balans/cathedral/town/TBCTHOLY",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTHOLY",
+					"area": "balans/cathedral/area/TZCTHOLY"
+				},
+				"tavern": {
+					"animation": "balans/cathedral/town/TBCTTVRN",
+					"x": 0,
+					"y": 0,
+					"z": 5,
+					"border": "balans/cathedral/border/TOCTTVRN",
+					"area": "balans/cathedral/area/TZCTTVRN"
+				},
+				"blacksmith": {
+					"animation": "balans/cathedral/town/TBCTBLAK",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTBLAK",
+					"area": "balans/cathedral/area/TZCTBLAK"
+				},
+				"marketplace": {
+					"animation": "balans/cathedral/town/TBCTMARK",
+					"x": 0,
+					"y": 0,
+					"z": 3,
+					"border": "balans/cathedral/border/TOCTMARK",
+					"area": "balans/cathedral/area/TZCTMARK"
+				},
+				"resourceSilo": {
+					"animation": "balans/cathedral/town/TBCTSILO",
+					"x": 0,
+					"y": 0,
+					"z": 6,
+					"border": "balans/cathedral/border/TOCTSILO",
+					"area": "balans/cathedral/area/TZCTSILO"
+				},
+				"mageGuild1": {
+					"animation": "balans/cathedral/town/TBCTMAGE",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTMAGE",
+					"area": "balans/cathedral/area/TZCTMAGE"
+				},
+				"mageGuild2": {
+					"animation": "balans/cathedral/town/TBCTMAG2",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTMAG2",
+					"area": "balans/cathedral/area/TZCTMAG2"
+				},
+				"mageGuild3": {
+					"animation": "balans/cathedral/town/TBCTMAG3",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTMAG3",
+					"area": "balans/cathedral/area/TZCTMAG3"
+				},
+				"mageGuild4": {
+					"animation": "balans/cathedral/town/TBCTMAG4",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTMAG4",
+					"area": "balans/cathedral/area/TZCTMAG4"
+				},
+				"mageGuild5": {
+					"animation": "balans/cathedral/town/TBCTMAG5",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTMAG5",
+					"area": "balans/cathedral/area/TZCTMAG5"
+				},
+				"villageHall": {
+					"animation": "balans/cathedral/town/TBCTHALL",
+					"x": 0,
+					"y": 0,
+					"z": 3,
+					"border": "balans/cathedral/border/TOCTHALL",
+					"area": "balans/cathedral/area/TZCTHALL"
+				},
+				"townHall": {
+					"animation": "balans/cathedral/town/TBCTHAL2",
+					"x": 0,
+					"y": 0,
+					"z": 3,
+					"border": "balans/cathedral/border/TOCTHAL2",
+					"area": "balans/cathedral/area/TZCTHAL2"
+				},
+				"cityHall": {
+					"animation": "balans/cathedral/town/TBCTHAL3",
+					"x": 0,
+					"y": 0,
+					"z": 3,
+					"border": "balans/cathedral/border/TOCTHAL3",
+					"area": "balans/cathedral/area/TZCTHAL3"
+				},
+				"capitol": {
+					"animation": "balans/cathedral/town/TBCTHAL4",
+					"x": 0,
+					"y": 0,
+					"z": 3,
+					"border": "balans/cathedral/border/TOCTHAL4",
+					"area": "balans/cathedral/area/TZCTHAL4"
+				},
+				"fort": {
+					"animation": "balans/cathedral/town/TBCTCSTL",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTCSTL",
+					"area": "balans/cathedral/area/TZCTCSTL"
+				},
+				"citadel": {
+					"animation": "balans/cathedral/town/TBCTCAS2",
+					"x": 0,
+					"y": 0,
+					"z": -2,
+					"border": "balans/cathedral/border/TOCTCAS2",
+					"area": "balans/cathedral/area/TZCTCAS2"
+				},
+				"castle": {
+					"animation": "balans/cathedral/town/TBCTCAS3",
+					"x": 0,
+					"y": 0,
+					"z": -2,
+					"border": "balans/cathedral/border/TOCTCAS3",
+					"area": "balans/cathedral/area/TZCTCAS3"
+				},
+				"dwellingLvl1": {
+					"animation": "balans/cathedral/town/TBCTDW_0",
+					"x": 0,
+					"y": 0,
+					"z": 7,
+					"border": "balans/cathedral/border/TOCTDW_0",
+					"area": "balans/cathedral/area/TZCTDW_0"
+				},
+				"dwellingUpLvl1": {
+					"animation": "balans/cathedral/town/TBCTUP_0",
+					"x": 0,
+					"y": 0,
+					"z": 7,
+					"border": "balans/cathedral/border/TOCTUP_0",
+					"area": "balans/cathedral/area/TZCTUP_0"
+				},
+				"dwellingLvl2": {
+					"animation": "balans/cathedral/town/TBCTDW_1",
+					"x": 0,
+					"y": 0,
+					"z": 6,
+					"border": "balans/cathedral/border/TOCTDW_1",
+					"area": "balans/cathedral/area/TZCTDW_1"
+				},
+				"dwellingUpLvl2": {
+					"animation": "balans/cathedral/town/TBCTUP_1",
+					"x": 0,
+					"y": 0,
+					"z": 6,
+					"border": "balans/cathedral/border/TOCTUP_1",
+					"area": "balans/cathedral/area/TZCTUP_1"
+				},
+				"horde1": {
+					"animation": "balans/cathedral/town/TBCTHRD1",
+					"x": 0,
+					"y": 0,
+					"z": 7,
+					"border": "balans/cathedral/border/TOCTHRD1",
+					"area": "balans/cathedral/area/TZCTHRD1",
+					"hidden": true,
+					"builds": "horde1"
+				},
+				"horde1Upgr": {
+					"animation": "balans/cathedral/town/TBCTHRD2",
+					"x": 0,
+					"y": 0,
+					"z": 7,
+					"border": "balans/cathedral/border/TOCTHRD2",
+					"area": "balans/cathedral/area/TZCTHRD2",
+					"hidden": true,
+					"builds": "horde1"
+				},
+				"horde2": {
+					"animation": "balans/cathedral/town/TBCTHRD3",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTHRD3",
+					"area": "balans/cathedral/area/TZCTHRD3",
+					"hidden": true,
+					"builds": "horde2"
+				},
+				"horde2Upgr": {
+					"animation": "balans/cathedral/town/TBCTHRD4",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTHRD4",
+					"area": "balans/cathedral/area/TZCTHRD4",
+					"hidden": true,
+					"builds": "horde2"
+				},
+				"dwellingLvl3": {
+					"animation": "balans/cathedral/town/TBCTDW_2",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTDW_2",
+					"area": "balans/cathedral/area/TZCTDW_2"
+				},
+				"dwellingUpLvl3": {
+					"animation": "balans/cathedral/town/TBCTUP_2",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTUP_2",
+					"area": "balans/cathedral/area/TZCTUP_2"
+				},
+				"dwellingLvl4": {
+					"animation": "balans/cathedral/town/TBCTDW_3",
+					"x": 0,
+					"y": 0,
+					"z": 3,
+					"border": "balans/cathedral/border/TOCTDW_3",
+					"area": "balans/cathedral/area/TZCTDW_3"
+				},
+				"dwellingUpLvl4": {
+					"animation": "balans/cathedral/town/TBCTUP_3",
+					"x": 0,
+					"y": 0,
+					"z": 3,
+					"border": "balans/cathedral/border/TOCTUP_3",
+					"area": "balans/cathedral/area/TZCTUP_3"
+				},
+				"dwellingLvl5": {
+					"animation": "balans/cathedral/town/TBCTDW_4",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTDW_4",
+					"area": "balans/cathedral/area/TZCTDW_4"
+				},
+				"dwellingUpLvl5": {
+					"animation": "balans/cathedral/town/TBCTUP_4",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTUP_4",
+					"area": "balans/cathedral/area/TZCTUP_4"
+				},
+				"dwellingLvl6": {
+					"animation": "balans/cathedral/town/TBCTDW_5",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTDW_5",
+					"area": "balans/cathedral/area/TZCTDW_5"
+				},
+				"dwellingUpLvl6": {
+					"animation": "balans/cathedral/town/TBCTUP_5",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTUP_5",
+					"area": "balans/cathedral/area/TZCTUP_5"
+				},
+				"dwellingLvl7": {
+					"animation": "balans/cathedral/town/TBCTDW_6",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTDW_6",
+					"area": "balans/cathedral/area/TZCTDW_6"
+				},
+				"dwellingUpLvl7": {
+					"animation": "balans/cathedral/town/TBCTUP_6",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTUP_6",
+					"area": "balans/cathedral/area/TZCTUP_6"
+				},
+				"special1": {
+					"animation": "balans/cathedral/town/TBCTSPEC",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTSPEC",
+					"area": "balans/cathedral/area/TZCTSPEC"
+				},
+				"special2": {
+					"animation": "balans/cathedral/town/TBCTSPE2",
+					"x": 0,
+					"y": 0,
+					"z": 1,
+					"border": "balans/cathedral/border/TOCTSPE2",
+					"area": "balans/cathedral/area/TZCTSPE2"
+				},
+				"special3": {
+					"animation": "balans/cathedral/town/TBCTSPE3",
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTSPE3",
+					"area": "balans/cathedral/area/TZCTSPE3"
+				},
+				"extraAnimation01": null,
+				"extraAnimation02": null,
+				"dwellingUp2Lvl2": {
+					"x": 0,
+					"y": 0,
+					"z": 6,
+					"border": "balans/cathedral/border/TOCTUP_1"
+				},
+				"dwellingUp2Lvl3": {
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTUP_2"
+				},
+				"dwellingUp2Lvl4": {
+					"x": 0,
+					"y": 0,
+					"z": 3,
+					"border": "balans/cathedral/border/TOCTUP_3"
+				},
+				"dwellingUp2Lvl5": {
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTUP_4"
+				},
+				"dwellingUp2Lvl6": {
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTUP_5"
+				},
+				"dwellingUp2Lvl7": {
+					"x": 0,
+					"y": 0,
+					"z": 0,
+					"border": "balans/cathedral/border/TOCTUP_6"
+				},
+				"horde1Upgr2": {
+					"x": 0,
+					"y": 0,
+					"z": 7,
+					"border": "balans/cathedral/border/TOCTHRD2"
+				},
+				"dwellingUp2Lvl1": null
+			}
+		}
+	}
+}

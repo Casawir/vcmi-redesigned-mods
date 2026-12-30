@@ -1,0 +1,338 @@
+// the dogs take the place of the Peasants in the starting armies and in the specialty of Serguei
+{
+	"tears-of-ashan.toa-cathedral-town:01cordelia": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:51diane": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:53eileen": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:acolyteAU",
+				"min": 2,
+				"max": 3
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:05elisabeth": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:57ella": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:58konrad": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:darkPaladinAU",
+				"min": 1,
+				"max": 1
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:54krysztoff": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:55laurielle": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "firstAidTent",
+				"min": 1,
+				"max": 1
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:04mateusz": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:earthenChimeraAU",
+				"min": 2,
+				"max": 3
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:earthenChimeraAU",
+				"min": 2,
+				"max": 3
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:09melisande": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:60michael": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:07rosalie": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:02salvatore": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:56seamus": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:06serguei": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			}
+		],
+		"specialty": {
+			"creature": "sleuthhound",
+			"creatureLevel": 1,
+			"stepSize": 10
+		},
+		"texts": {
+			"specialty": {
+				"name": "Sleuthhounds",
+				"tooltip": "Creature Bonus: Sleuthhounds",
+				"description": "Increases the Speed of any Sleuthhounds and Patrol Hounds by 1 and their Attack and Defense skills by 10% for every level (rounded up)."
+			}
+		}
+	},
+	"tears-of-ashan.toa-cathedral-town:52wilhelm": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	},
+	"tears-of-ashan.toa-cathedral-town:03ymoril": {
+		"army": [
+			{
+				"creature": "sleuthhound",
+				"min": 5,
+				"max": 8
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:torturerAU",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "tears-of-ashan.toa-cathedral-town:witchHunterAU",
+				"min": 3,
+				"max": 5
+			}
+		]
+	}
+}

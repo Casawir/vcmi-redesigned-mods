@@ -26,7 +26,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I leaves this directory out
 import altart  # noqa: E402
-from altart import commanders, hall, heroes, renner, souleater  # noqa: E402
+from altart import cathedral, commanders, hall, heroes, renner, souleater  # noqa: E402
 
 MODS = Path(os.environ.get("VCMI_MODS") or Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods")
 # archives of the mods whose figures the commanders of altart/commanders.py are made from
@@ -1528,10 +1528,12 @@ def check_mods(extra=()):
 
 
 def check_commander_archives():
-    missing = [name for name in commanders.ARCHIVES if not (SOURCES / f"{name}.zip").is_file()]
+    urls = {name: cathedral.URL.format(name=name, commit=commit) for name, commit in cathedral.ARCHIVES.items()}
+    urls.update(commanders.ARCHIVES)
+    missing = [name for name in urls if not (SOURCES / f"{name}.zip").is_file()]
     if missing:
-        sys.exit("the commanders of new-towns-balance have no pictures without these archives in "
-                 f"{SOURCES}: " + ", ".join(f"{name}.zip from {commanders.ARCHIVES[name]}" for name in missing))
+        sys.exit("new-towns-balance has no pictures without these archives in "
+                 f"{SOURCES}: " + ", ".join(f"{name}.zip from {urls[name]}" for name in missing))
 
 
 def balance_art(staging):
@@ -1541,6 +1543,7 @@ def balance_art(staging):
     highlands = town_archive("highlands")
     files = commanders.build(MODS, SOURCES)
     files |= heroes.build(highlands.read)
+    files |= cathedral.build(SOURCES)
     files |= hall.build(highlands.read(hall.PICTURE), game_archive("H3bitmap.lod"))
     for path, data in files.items():
         write(staging / content / path, data)
