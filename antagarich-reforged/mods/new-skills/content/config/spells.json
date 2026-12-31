@@ -17,7 +17,7 @@
 			]
 		},
 		"sounds": {
-			"cast": "BLOODLUS"
+			"cast": "TAILWIND"
 		},
 		"graphics": {
 			"iconEffect": "SpellInt.def:0:54",
