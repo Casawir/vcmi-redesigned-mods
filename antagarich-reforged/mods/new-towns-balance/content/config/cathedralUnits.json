@@ -1,4 +1,4 @@
-// Level 1 of the Cathedral: the two dogs of Cathedral Town by Ben Yan, pictures made by gen.py
+// Level 1 of the Cathedral: the two dogs of Cathedral Town by Ben Yan and our alternate upgrade of the first, pictures made by gen.py
 {
 	"sleuthhound": {
 		"name": {
@@ -124,7 +124,8 @@
 			}
 		],
 		"upgrades": [
-			"patrolHound"
+			"patrolHound",
+			"inquisitionHound"
 		],
 		"description": "",
 		"graphics": {
@@ -279,12 +280,169 @@
 				]
 			}
 		],
+		"upgrades": [
+			"inquisitionHound"
+		],
 		"description": "",
 		"graphics": {
 			"animation": "balans/cathedral/dogs/CATHL1U.def",
 			"map": "balans/cathedral/dogs/AVWCATH02.def",
 			"iconSmall": "balans/cathedral/dogs/CRCT002S.png",
 			"iconLarge": "balans/cathedral/dogs/CRCT002.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": {
+				"walk": 1.0,
+				"attack": 1.0,
+				"idle": 10.0
+			}
+		},
+		"sound": {
+			"attack": "balans/cathedral/CCT1ATTK",
+			"defend": "balans/cathedral/CCT1DFND",
+			"killed": "balans/cathedral/CCT1KILL",
+			"move": "balans/cathedral/CCT1MOVE",
+			"wince": "balans/cathedral/CCT1WNCE"
+		}
+	},
+	"inquisitionHound": {
+		"name": {
+			"singular": "Inquisition Hound",
+			"plural": "Inquisition Hounds"
+		},
+		"faction": "tears-of-ashan.toa-cathedral-town:cathedralTOA",
+		"level": 1,
+		"attack": 4,
+		"defense": 2,
+		"damage": {
+			"min": 1,
+			"max": 3
+		},
+		"hitPoints": 7,
+		"speed": 8,
+		"growth": 16,
+		"fightValue": 118,
+		"aiValue": 120,
+		"cost": {
+			"gold": 65
+		},
+		"advMapAmount": {
+			"min": 20,
+			"max": 30
+		},
+		"doubleWide": true,
+		"abilities": {
+			"immuneToMind": {
+				"type": "MIND_IMMUNITY"
+			},
+			"jousting": {
+				"type": "JOUSTING",
+				"val": 5
+			},
+			"slippery": {
+				"type": "OPPORTUNITY_ATTACK_IMMUNITY"
+			}
+		},
+		"stackExperience": [
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "attack"
+				},
+				"values": [
+					0,
+					1,
+					1,
+					1,
+					1,
+					2,
+					2,
+					2,
+					2,
+					3
+				]
+			},
+			{
+				"bonus": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "defence"
+				},
+				"values": [
+					1,
+					1,
+					1,
+					1,
+					2,
+					2,
+					2,
+					2,
+					3,
+					3
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMin"
+				},
+				"values": [
+					0,
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					2,
+					2,
+					2
+				]
+			},
+			{
+				"bonus": {
+					"type": "CREATURE_DAMAGE",
+					"subtype": "creatureDamageMax"
+				},
+				"values": [
+					0,
+					0,
+					1,
+					1,
+					1,
+					1,
+					2,
+					2,
+					2,
+					2
+				]
+			},
+			{
+				"bonus": {
+					"valueType": "PERCENT_TO_BASE",
+					"type": "STACK_HEALTH"
+				},
+				"values": [
+					5,
+					10,
+					15,
+					20,
+					25,
+					30,
+					35,
+					40,
+					45,
+					50
+				]
+			}
+		],
+		"upgrades": [
+			"patrolHound"
+		],
+		"description": "An alternate upgrade: faster and charging, but weaker in defence and health than the Patrol Hound and without its disease.",
+		"graphics": {
+			"animation": "balans/cathedral/dogs-alt/hound.def",
+			"map": "balans/cathedral/dogs-alt/map.def",
+			"iconSmall": "balans/cathedral/dogs-alt/iconSmall.png",
+			"iconLarge": "balans/cathedral/dogs-alt/iconLarge.png",
 			"timeBetweenFidgets": 1,
 			"animationTime": {
 				"walk": 1.0,

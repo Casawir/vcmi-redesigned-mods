@@ -206,9 +206,12 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
   Chłopów i Poborowych oraz trzy budynki: Stanowisko darowizn (350 złota dziennie), Stanowisko zbawienia
   (jego ulepszenie, +2 szczęścia obrońcom) i Kaplicę konfesjonalną (+1 morale obrońcom). Jest też z
   niego Chór: +2 do tygodniowego przyrostu Akolitów, Adeptów i Egzorcystów. Biczownik znika z miasta.
+  Straż ma też alternatywne ulepszenie, Ogara inkwizycji: szybkość 8, szarża i nieuchwytność, za to
+  słabsza obrona i zdrowie, bez choroby.
   Bohaterowie zaczynają z 5–8 psami zamiast 30–40 Chłopów. Gry zapisane wcześniej się wczytują: Chłopi i
   Poborowi zostają w armiach, a w istniejącej Katedrze wybudowane siedlisko daje od razu psy (wymaga
-  silnika z forka). Samego moda Cathedral Town nie instaluj.
+  silnika z forka). Siedlisko Ogarów inkwizycji w takiej grze powstaje dopiero po postawieniu w tym
+  mieście kolejnego budynku. Samego moda Cathedral Town nie instaluj.
 - Katedra: Akolita, Adept, Mroczny Paladyn i Mroczny Templariusz rzucają Modlitwę i Boską siłę na poziomie
   podstawowym, czyli na jeden oddział, a przyrost Adepta i Egzorcysty to 3 tygodniowo.
 - Dowódcy: Kamienna skóra w Grodzie Run, Spowolnienie i Przyspieszenie w Ruinach, a w Katedrze nowy

@@ -293,7 +293,7 @@
 			"specialty": {
 				"name": "Sleuthhounds",
 				"tooltip": "Creature Bonus: Sleuthhounds",
-				"description": "Increases the Speed of any Sleuthhounds and Patrol Hounds by 1 and their Attack and Defense skills by 10% for every level (rounded up)."
+				"description": "Increases the Speed of any Sleuthhounds, Patrol Hounds and Inquisition Hounds by 1 and their Attack and Defense skills by 10% for every level (rounded up)."
 			}
 		}
 	},

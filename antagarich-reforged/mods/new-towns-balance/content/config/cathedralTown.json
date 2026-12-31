@@ -7,7 +7,8 @@
 			"creatures": {
 				"modify@1": [
 					"sleuthhound",
-					"patrolHound"
+					"patrolHound",
+					"inquisitionHound"
 				]
 			},
 			"townBackground": "balans/cathedral/town/background",
@@ -172,7 +173,17 @@
 					"name": "Upg. Kennel",
 					"description": "The Upg. Kennel allows you to recruit Patrol Hounds."
 				},
-				"dwellingUp2Lvl1": null
+				"dwellingUp2Lvl1": {
+					"name": "Alt. Inquisition Hound dwelling",
+					"description": "Allows you to recruit Inquisition Hounds.",
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl1"
+						]
+					]
+				}
 			},
 			"structures": {
 				"grail": {
@@ -531,7 +542,14 @@
 					"z": 7,
 					"border": "balans/cathedral/border/TOCTHRD2"
 				},
-				"dwellingUp2Lvl1": null
+				"dwellingUp2Lvl1": {
+					"x": 0,
+					"y": 0,
+					"z": 7,
+					"border": "balans/cathedral/border/TOCTUP_0",
+					"animation": "town-screen/cyan",
+					"area": "town-screen/cyan"
+				}
 			}
 		}
 	}

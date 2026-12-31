@@ -26,7 +26,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I leaves this directory out
 import altart  # noqa: E402
-from altart import cathedral, commanders, hall, heroes, renner, souleater  # noqa: E402
+from altart import cathedral, commanders, hall, heroes, hound, renner, souleater  # noqa: E402
 
 MODS = Path(os.environ.get("VCMI_MODS") or Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods")
 # archives of the mods whose figures the commanders of altart/commanders.py are made from
@@ -984,6 +984,9 @@ PAINT = {
                      paint(sat=(0, 0.26), val=(0.16, 0.86), to=92, set_s=0.48, v=0.86,
                            alpha=0.9)],
 
+    # not in ALTS: altart.hound. red cloth -> ivory, grey dog and leather -> black
+    "inquisitionHound": [paint(hue=358, width=7, sat=(0.62, 1), val=(0.05, 0.86), to=40, s=0.2, v=2.7),
+                         paint(sat=(0, 0.42), val=(0.06, 0.62), to=228, set_s=0.13, v=0.74)],
     # red tunic -> undyed sackcloth
     "flagellant": [paint(hue=356, width=13, sat=(0.55, 1), to=40, s=0.18, v=1.5)],
     # red cloth -> violet, steel -> old bronze
@@ -1549,6 +1552,7 @@ def balance_art(staging):
     files = commanders.build(MODS, SOURCES)
     files |= heroes.build(highlands.read)
     files |= cathedral.build(SOURCES)
+    files |= hound.build(SOURCES, functools.partial(repaint, materials=PAINT["inquisitionHound"]))
     files |= hall.build(highlands.read(hall.PICTURE), game_archive("H3bitmap.lod"))
     for path, data in files.items():
         write(staging / content / path, data)
