@@ -29,6 +29,8 @@
 		"ruins-town.04modern.legacy",
 		"highlands-town.04modern.bulwarkcompat",
 		"highlands-town.04modern.hotagamebalance",
+		// its sounds of the Cathedral creatures load first, so that the chimeras keep ours
+		"tears-of-ashan.toa-ashan-sounds.toa-cathedral-compatibility-sounds",
 		// loads first: cathedralTown.json changes level 1 in the list it writes
 		"antagarich-reforged.alt-cathedral"
 	],

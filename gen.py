@@ -525,7 +525,12 @@ ALTS = {
         dict(id="threeHeadedChimera", base="earthenChimeraAU", up="fierceChimeraAU",
              en=("Three-Headed Chimera", "Three-Headed Chimeras"),
              pl=("Trójgłowa chimera", "Trójgłowe chimery"),
-             set=dict(attack=9, hitPoints=48, damage=(7, 10)),
+             # the manticore's voice, as new-towns-balance gives the other two chimeras; the sounds
+             # copied from fierceChimeraAU are the royal griffin's
+             set=dict(attack=9, hitPoints=48, damage=(7, 10),
+                      sound={event: f"MANT{name}.wav" for event, name in
+                             (("attack", "ATTK"), ("defend", "DFND"), ("killed", "KILL"),
+                              ("move", "MOVE"), ("wince", "WNCE"))}),
              drop=["attackReduction", "earthReduction"],
              add={"threeHeads": {"type": "THREE_HEADED_ATTACK"}}),
         dict(id="exorcist", base="acolyteAU", up="adeptAU",

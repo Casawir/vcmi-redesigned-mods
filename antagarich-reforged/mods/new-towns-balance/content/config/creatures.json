@@ -1,4 +1,23 @@
 {
+	// the Cathedral chimeras get the Manticore voice instead of the Griffin one of the Ashan sounds
+	"tears-of-ashan.toa-cathedral-town:earthenChimeraAU": {
+		"sound": {
+			"attack": "MANTATTK.wav",
+			"defend": "MANTDFND.wav",
+			"killed": "MANTKILL.wav",
+			"move": "MANTMOVE.wav",
+			"wince": "MANTWNCE.wav"
+		}
+	},
+	"tears-of-ashan.toa-cathedral-town:fierceChimeraAU": {
+		"sound": {
+			"attack": "MANTATTK.wav",
+			"defend": "MANTDFND.wav",
+			"killed": "MANTKILL.wav",
+			"move": "MANTMOVE.wav",
+			"wince": "MANTWNCE.wav"
+		}
+	},
 	"tears-of-ashan:gremlinMechanicAU": {
 		"abilities": {
 			"repairStrength": { "val": 3 },
