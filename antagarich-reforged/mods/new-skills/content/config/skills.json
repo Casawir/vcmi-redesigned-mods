@@ -774,7 +774,7 @@
 			"tears-of-ashan:plaguespreader": 2
 		},
 		"basic": {
-			"description": "{Basic Art of War}\n\nYou control the ballista, catapult and first aid tent. The ballista has a 50% chance of double damage (adds to Artillery), the catapult shoots as with Basic Ballistics and the tent heals up to 50 health (adds to First Aid).",
+			"description": "{Basic Art of War}\n\nYou control the ballista, catapult and first aid tent. The ballista has a 50% chance of double damage (adds to Artillery), you aim the catapult, which shoots as without Ballistics, and the tent heals up to 75 health (adds to First Aid).",
 			"images": {
 				"small": "noweSkill/warfare-small-1",
 				"medium": "noweSkill/warfare-medium-1",
@@ -812,28 +812,16 @@
 					"subtype": "creature.ballista",
 					"valueType": "INDEPENDENT_MAX"
 				},
-				"catapult": {
-					"type": "CATAPULT_EXTRA_SHOTS",
-					"val": 1,
-					"subtype": "spell.catapultShot",
-					"valueType": "INDEPENDENT_MAX",
-					"limiters": [
-						{
-							"type": "CREATURE_TYPE_LIMITER",
-							"creature": "catapult"
-						}
-					]
-				},
 				"tentHeal": {
 					"type": "SPECIFIC_SPELL_POWER",
-					"val": 50,
+					"val": 75,
 					"subtype": "spell.firstAid",
 					"valueType": "BASE_NUMBER"
 				}
 			}
 		},
 		"advanced": {
-			"description": "{Advanced Art of War}\n\nYou control the ballista, catapult and first aid tent. The ballista has a 75% chance of double damage (adds to Artillery), the catapult shoots as with Advanced Ballistics and the tent heals up to 75 health (adds to First Aid).",
+			"description": "{Advanced Art of War}\n\nYou control the ballista, catapult and first aid tent. The ballista has a 75% chance of double damage (adds to Artillery), the catapult shoots as with Basic Ballistics and the tent heals up to 100 health (adds to First Aid). The ballista shoots one more time.",
 			"images": {
 				"small": "noweSkill/warfare-small-2",
 				"medium": "noweSkill/warfare-medium-2",
@@ -873,7 +861,7 @@
 				},
 				"catapult": {
 					"type": "CATAPULT_EXTRA_SHOTS",
-					"val": 2,
+					"val": 1,
 					"subtype": "spell.catapultShot",
 					"valueType": "INDEPENDENT_MAX",
 					"limiters": [
@@ -883,16 +871,27 @@
 						}
 					]
 				},
+				"ballistaShot": {
+					"type": "ADDITIONAL_ATTACK",
+					"val": 1,
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "ballista"
+						}
+					]
+				},
 				"tentHeal": {
 					"type": "SPECIFIC_SPELL_POWER",
-					"val": 75,
+					"val": 100,
 					"subtype": "spell.firstAid",
 					"valueType": "BASE_NUMBER"
 				}
 			}
 		},
 		"expert": {
-			"description": "{Expert Art of War}\n\nYou control the ballista, catapult and first aid tent. The ballista has a 100% chance of double damage (adds to Artillery), the catapult shoots as with Expert Ballistics and the tent heals up to 100 health (adds to First Aid).",
+			"description": "{Expert Art of War}\n\nYou control the ballista, catapult and first aid tent. The ballista has a 100% chance of double damage (adds to Artillery), the catapult shoots as with Advanced Ballistics and the tent heals up to 125 health (adds to First Aid). The ballista shoots one more time.",
 			"images": {
 				"small": "noweSkill/warfare-small-3",
 				"medium": "noweSkill/warfare-medium-3",
@@ -932,7 +931,7 @@
 				},
 				"catapult": {
 					"type": "CATAPULT_EXTRA_SHOTS",
-					"val": 3,
+					"val": 2,
 					"subtype": "spell.catapultShot",
 					"valueType": "INDEPENDENT_MAX",
 					"limiters": [
@@ -942,9 +941,20 @@
 						}
 					]
 				},
+				"ballistaShot": {
+					"type": "ADDITIONAL_ATTACK",
+					"val": 1,
+					"valueType": "BASE_NUMBER",
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "ballista"
+						}
+					]
+				},
 				"tentHeal": {
 					"type": "SPECIFIC_SPELL_POWER",
-					"val": 100,
+					"val": 125,
 					"subtype": "spell.firstAid",
 					"valueType": "BASE_NUMBER"
 				}

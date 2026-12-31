@@ -230,6 +230,10 @@ ruszając ich plików. Silnik musi być z forka (zaklęcia płatne surowcami).
 - Pierwsza pomoc działa jak w opisie w grze. Namiot leczy 75–100 zdrowia (podstawowa), 5 za poziom bohatera
   (zaawansowana, od 21. poziomu losowo od 100) albo 8 za poziom bohatera (mistrzowska, od 19. poziomu losowo
   od 150), a od zaawansowanej przywraca też poległych w oddziale.
+- Sztuka wojenna: namiot leczy do 75, 100 albo 125, katapulta strzela o poziom słabiej niż z Balistyką tego
+  samego poziomu, a dodatkowy strzał balisty jest od poziomu zaawansowanego.
+- Rion, Gem i Verdish zaczynają z namiotem medyka zamiast drugiego oddziału (z 88% szansą, jak każdy drugi
+  oddział). Specjalność Myry daje też +1% zdrowia za poziom bohatera, gdy ma namiot.
 
 ### Dowódcy z własnym wyglądem
 

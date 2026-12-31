@@ -16,6 +16,8 @@
 		"wog-commanders",
 		"hota.bulwark",
 		"hota.cannon",
+		// the condition "has a First Aid Tent" of the specialty heroes.json gives Myra; Tears of Ashan needs it too
+		"hota.gamebalance.skills.firstaid",
 		"hota.supplementary"
 	],
 	"softDepends": [

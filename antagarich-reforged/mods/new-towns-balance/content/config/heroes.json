@@ -1,4 +1,32 @@
 {
+	// Tears of Ashan replaces the starting armies of the three First Aid Tent specialists with armies without
+	// the tent. These are the armies of HotA's starting armies: the tent takes the place of the second stack,
+	// since a hero gets at most three entries
+	"core:rion": {
+		"army": [ { "creature": "pikeman", "min": 10, "max": 20 }, { "creature": "firstAidTent", "min": 1, "max": 1 }, { "creature": "griffin", "min": 4, "max": 5 } ]
+	},
+	"core:gem": {
+		"army": [ { "creature": "centaur", "min": 12, "max": 24 }, { "creature": "firstAidTent", "min": 1, "max": 1 }, { "creature": "woodElf", "min": 2, "max": 4 } ]
+	},
+	"core:verdish": {
+		"army": [ { "creature": "gnoll", "min": 15, "max": 25 }, { "creature": "firstAidTent", "min": 1, "max": 1 }, { "creature": "serpentFly", "min": 3, "max": 4 } ]
+	},
+	// Myra's First Aid specialty also gives the army the health the other tent specialists give
+	"ruins-town.04modern:13rn_myra": {
+		"specialty": {
+			"bonuses": {
+				"bonusHealth": {
+					"type": "STACK_HEALTH",
+					"val": 1,
+					"valueType": "PERCENT_TO_BASE",
+					"propagator": "ARMY",
+					"limiters": [ { "type": "HAS_ANOTHER_BONUS_LIMITER", "bonusType": "FIRST_AID_AVAILABLE" } ],
+					"updater": { "type": "TIMES_HERO_LEVEL", "stepSize": 1 }
+				}
+			}
+		},
+		"texts": { "specialty": { "description": "Receives a 5% per level bonus to First Aid skill percentage. With a First Aid Tent, her creatures also get +1% Health for every level." } }
+	},
 	// Tears of Ashan and the other towns give unit specialists 20% per step, 10% for level 1 units
 	"highlands-town.04modern:a_daive": {
 		"specialty": { "stepSize": 10 },
