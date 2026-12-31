@@ -104,7 +104,7 @@
 	// Art of War also covers the cannon of the Cove and the Gatling cannon of the Factory, and its expert level gives the ballista one more shot
 	"antagarich-reforged.new-skills:warfare": {
 		"basic": {
-			"description": "{Basic Art of War}\n\nYou control the ballista, every cannon, the catapult and the first aid tent. The ballista and the cannons have a 50% chance of double damage (adds to Artillery), the catapult shoots as with Basic Ballistics and the tent heals up to 50 health (adds to First Aid).",
+			"description": "{Basic Art of War}\n\nYou control the ballista, every cannon, the catapult and the first aid tent, but not the towers. The ballista and the cannons have a 50% chance of double damage (adds to Artillery) and the catapult shoots as with Basic Ballistics. The tent heals 50 health; with First Aid its most rises by 50.",
 			"effects": {
 				"cannonControl": {
 					"type": "MANUAL_CONTROL",
@@ -163,7 +163,7 @@
 			}
 		},
 		"advanced": {
-			"description": "{Advanced Art of War}\n\nYou control the ballista, every cannon, the catapult and the first aid tent. The ballista and the cannons have a 75% chance of double damage (adds to Artillery), the catapult shoots as with Advanced Ballistics and the tent heals up to 75 health (adds to First Aid).",
+			"description": "{Advanced Art of War}\n\nYou control the ballista, every cannon, the catapult and the first aid tent, but not the towers. The ballista and the cannons have a 75% chance of double damage (adds to Artillery) and the catapult shoots as with Advanced Ballistics. The tent heals 50–75 health; with First Aid its most rises by 75.",
 			"effects": {
 				"cannonControl": {
 					"type": "MANUAL_CONTROL",
@@ -222,7 +222,7 @@
 			}
 		},
 		"expert": {
-			"description": "{Expert Art of War}\n\nYou control the ballista, every cannon, the catapult and the first aid tent. The ballista and the cannons have a 100% chance of double damage (adds to Artillery), the catapult shoots as with Expert Ballistics and the tent heals up to 100 health (adds to First Aid). The ballista shoots one more time.",
+			"description": "{Expert Art of War}\n\nYou control the ballista, every cannon, the catapult and the first aid tent, but not the towers. The ballista and the cannons have a 100% chance of double damage (adds to Artillery) and the catapult shoots as with Expert Ballistics. The ballista shoots one more time. The tent heals 50–100 health; with First Aid its most rises by 100.",
 			"effects": {
 				"cannonControl": {
 					"type": "MANUAL_CONTROL",
@@ -297,20 +297,34 @@
 	// creatures of a stack. Where the number is above 100 (advanced) or 150 (expert), the heal is random
 	// between the two
 	"core:firstAid": {
-		"basic": { "effects": { "main": { "val": 100 } } },
+		"basic": {
+			"description": "{Basic First Aid}\n\nNeeds a First Aid Tent. You control the tent: it heals 75–100 points of the first creature in a stack. Your creatures have +5% Health. No single damage source takes more than 40% of the tent's Health.",
+			"effects": { "main": { "val": 100 } }
+		},
 		"advanced": {
-			"description": "{Advanced First Aid}\n\nAdvanced First Aid gives the hero control of the First Aid Tent. The First Aid Tent resurrects fallen units: it heals a stack for 5 points of Damage per hero level (from hero level 21 on: a random amount from 100 up to that number), and grants all allied creatures +10% Health. The First Aid Tent cannot be dealt more than 40% of its Health as Damage from any single attack.",
+			"description": "{Advanced First Aid}\n\nNeeds a First Aid Tent. Advanced First Aid gives the hero control of the First Aid Tent. The First Aid Tent resurrects fallen units: it heals a stack for 5 points of Damage per hero level (from hero level 21 on: a random amount from 100 up to that number), and grants all allied creatures +10% Health. The First Aid Tent cannot be dealt more than 40% of its Health as Damage from any single attack.",
 			"effects": {
 				"main": { "val": 0 },
 				"perLevel": { "type": "SPECIFIC_SPELL_POWER", "subtype": "spell.firstAid", "val": 5, "valueType": "BASE_NUMBER", "updater": "TIMES_HERO_LEVEL" }
 			}
 		},
 		"expert": {
-			"description": "{Expert First Aid}\n\nExpert First Aid gives the hero control of the First Aid Tent. The First Aid Tent resurrects fallen units: it heals a stack for 8 points of Damage per hero level (from hero level 19 on: a random amount from 150 up to that number), and grants all allied creatures +15% Health. The First Aid Tent cannot be dealt more than 40% of its Health as Damage from any single attack.",
+			"description": "{Expert First Aid}\n\nNeeds a First Aid Tent. Expert First Aid gives the hero control of the First Aid Tent. The First Aid Tent resurrects fallen units: it heals a stack for 8 points of Damage per hero level (from hero level 19 on: a random amount from 150 up to that number), and grants all allied creatures +15% Health. The First Aid Tent cannot be dealt more than 40% of its Health as Damage from any single attack.",
 			"effects": {
 				"main": { "val": 0 },
 				"perLevel": { "type": "SPECIFIC_SPELL_POWER", "subtype": "spell.firstAid", "val": 8, "valueType": "BASE_NUMBER", "updater": "TIMES_HERO_LEVEL" }
 			}
 		}
+	},
+	// the war machine skills name every machine they change and say when they do nothing
+	"core:artillery": {
+		"basic": { "description": "{Basic Artillery}\n\nYou control the Ballista, the Cannon, the Gatling Cannon and the Arrow Towers. The Ballista has a 50% chance of double damage and the Cannon hits walls more often. No single damage source takes more than 40% of the Health of these machines and of the Armored Cannon. Without a shooting war machine you control only the towers." },
+		"advanced": { "description": "{Advanced Artillery}\n\nYou control the Ballista, the Cannon, the Gatling Cannon and the Arrow Towers. The Ballista shoots twice and has a 75% chance of double damage. The Cannon hits walls more often and always deals double damage to creatures. Chance of double damage: Gatling Cannon 50%, Armored Cannon 75%. No single damage source takes more than 40% of the Health of these machines." },
+		"expert": { "description": "{Expert Artillery}\n\nYou control the Ballista, the Cannon, the Gatling Cannon and the Arrow Towers. The Ballista shoots thrice and always deals double damage. The Cannon deals triple damage to creatures and always hits walls at full strength. Neither loses damage with distance. The Gatling Cannon always deals double damage, the Armored Cannon 2.5 times as much. No single damage source takes more than 40% of the Health of these machines." }
+	},
+	"core:ballistics": {
+		"basic": { "description": "{Basic Ballistics}\n\nYou control the Catapult: you aim it and it hits fortifications more often. No single damage source takes more than 40% of the Health of the Catapult or the Ammo Cart. The Catapult fights only when you storm town walls." },
+		"advanced": { "description": "{Advanced Ballistics}\n\nYou control the Catapult: it shoots twice and hits fortifications more often. No single damage source takes more than 40% of the Health of the Catapult or the Ammo Cart. The Catapult fights only when you storm town walls." },
+		"expert": { "description": "{Expert Ballistics}\n\nYou control the Catapult: it shoots twice, always hits the chosen target and deals the most damage. No single damage source takes more than 40% of the Health of the Catapult or the Ammo Cart. The Catapult fights only when you storm town walls." }
 	}
 }
