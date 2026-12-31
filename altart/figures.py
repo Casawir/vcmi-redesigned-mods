@@ -146,7 +146,7 @@ FIGURES = {
     "mossColossus": (2.25, None),
     "flagellant": (1.7, (51, 23, 0)),
     "tormentor": (1.93, (57, 37, 0)),        # the blade of the axe
-    "hereticHunter": (1.89, (49, 23, 0)),
+    "hereticHunter": (1.89, (52, 22, 0)),       # the back end of the hat band
     "threeHeadedChimera": (2.23, (28, 32, 0)),
     "exorcist": (1.73, None),
     "penitentKnight": (1.96, (44, 36, 0)),   # the sword under its guard

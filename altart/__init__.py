@@ -19,6 +19,7 @@ axe.txt), and the faces of three commanders in painted/ (see painted/sources.txt
   "e" the war shaman without his old antlers and with no horns yet, "m" the venom dancer turned to the left,
   "w" the azure couatl's head before its wings, "k" the same head bowed before its own neck, "n" only the near chimney of the dreadnought,
   "r" the emerald dragon thrown back by a hit, with the crystals on his back only;
+  the heretic hunter has the back end of his hat band instead of the head;
   the two flail fighters have the ball of the flail as the fifth and sixth number;
   the sabretooth has the root of the near fang, measured from the head, and the degrees by which the fang points back
 - portraits.py and portraits2.py to portraits5.py: the same for the large portraits; the small ones are cut out of the
@@ -41,6 +42,7 @@ ANCHORS = json.loads((Path(__file__).parent / "anchors.json").read_text())
 ANCHORS["arenaChampion"] = ANCHORS["flameGladiator"]    # the same body
 ALWAYS = "oathCrusader", "dreadMare", "venomDancer"       # these also change colours, wherever the head is
 OWN_SHADOW = "warShaman",       # the change is large enough for the shadow on the ground to show it
+NO_OUTLINE = "hereticHunter",   # entry 5 of its map palette is a plain dark colour: finish() would draw an outline with it
 # for these icons() takes a portrait that is repainted all over
 OWN_SCENERY = frozenset(portraits4.LARGE) | frozenset(portraits5.LARGE) | frozenset(repaint.UNITS)
 ON_MAP = frozenset(highlands.ON_MAP) | frozenset(figures.FIGURES)
@@ -140,6 +142,8 @@ def map_sprite(alt_id, original, recoloured, town):
     layers, first = {}, None
     for number, (off, (w, h, px)) in enumerate(after["frames"].items()):
         px, old = (figures.shifted(v, w, h, figures.SHIFT.get(alt_id, 0)) for v in (px, before["frames"][off][2]))
+        if alt_id in NO_OUTLINE:
+            px, old = (engine.no_outline(v, before["palette"]) for v in (px, old))
         layers[off] = engine.Layer(w, h, bytearray(px), after["palette"])
         plain = engine.Layer(w, h, old, before["palette"])
         first = first or plain

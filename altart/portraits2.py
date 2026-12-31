@@ -262,10 +262,11 @@ BLADE = [(9, 33), (12, 30), (20, 30), (25, 38), (28, 46), (22, 49), (15, 46), (1
 
 
 def heretic_hunter(rec, figure, scenery, archive):
-    im, pivot = big(pieces.tinted(pieces.plume(), (226, 214, 190)))
-    plume = relight(place(im, TWO, pivot, (30.5, 16), 1.12, -24), (66, 146, 224))
-    MASK[0] = lighter(figure, plume)
-    return front(rec, plume, cast=0.5, rim=0.35)
+    im, pivot = big(pieces.tinted(pieces.feather(), (226, 214, 190), 0.85))
+    feather = relight(place(im, TWO, pivot, (24.5, 13), 0.2, -48), (80, 170, 232))
+    hat = area([(23.5, 12), (26, 3), (33, 3), (34, 14)])
+    MASK[0] = lighter(figure, feather)
+    return front(rec, feather, cast=0.5, rim=0.35, keep=hat)
 
 
 # the head with its neck on the portrait of the Fierce Chimera, and the wing behind it

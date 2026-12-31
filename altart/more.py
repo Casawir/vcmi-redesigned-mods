@@ -86,13 +86,14 @@ UNITS = {"whaler": whaler, "venomCockatrice": venom_cockatrice, "tribalWarrior":
          "fallenValkyrie": fallen_valkyrie, "arbiter": arbiter}
 
 
-PLUME = (70, 140, 214)
+PLUME = (80, 170, 232)
 
 
 def heretic_hunter(key, layer, plain, ctx):
+    """A pale feather stuck in the back of his hat band. The anchor is the back end of the band, and nothing is drawn over the hat."""
     x, y, angle, view = ctx.at
-    im, pivot = pieces.tinted(pieces.plume(), (226, 214, 190))
-    layer.stamp(im, 0.92, angle - 26, pivot, turned((x, y), 1, 2, angle), cover=0.35, tone=PLUME)
+    im, pivot = pieces.tinted(pieces.feather(), (226, 214, 190), 0.85)
+    layer.stamp(im, 0.17, angle - 48, pivot, (x + 2, y + 2), cover=0.4, tone=PLUME, keep=lambda i, j: i > x + 1 and j < y)
 
 
 def three_headed_chimera(key, layer, plain, ctx):

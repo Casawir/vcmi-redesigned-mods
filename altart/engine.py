@@ -158,6 +158,13 @@ def edge(shape, x, y):
     return 0.38 if low and not high else 0.62 if low else 0.86 if high else 1.0
 
 
+def no_outline(px, palette):
+    """The same pixels without palette entry 5. A map figure has no selection outline, yet mend_outline() would draw one round
+    the change wherever the figure uses that entry for a colour of its own."""
+    same = min(range(8, 256), key=lambda i: sum((a - b) ** 2 for a, b in zip(palette[i], palette[5])))
+    return bytearray(px.replace(b"\5", bytes([same])))
+
+
 def finish(sprite, layers, slots=48):
     """Write the layers back into a DEF. `slots` palette entries are taken over by the new colours."""
     pal = settle(sprite["palette"], layers, slots)
