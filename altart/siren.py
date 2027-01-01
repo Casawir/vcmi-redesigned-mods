@@ -3,10 +3,7 @@ unit of the installed game uses, as the Sanctuary submod is switched off.
 
 build() returns her battle and map figure, portraits and sounds.
 """
-import collections
 from pathlib import Path
-
-from PIL import Image, ImageFilter
 
 from . import commanders, defio
 
@@ -21,33 +18,10 @@ SHOOTING = ((14, 17), (15, 18), (16, 19))
 SOUNDS = {"attack": "attack", "defend": "defend", "killed": "death", "move": "move", "wince": "hit", "shoot": "shoot"}
 
 
-def scenery_of(portraits):
-    """The painted scenery the portraits of the town share, inside the frame of the first of them. A pixel is taken
-    where three portraits agree; the others, which figures cover on nearly all of them, are filled in."""
-    w, h = portraits[0].size
-    columns = list(zip(*(list(p.convert("RGB").getdata()) for p in portraits)))
-    seen = [collections.Counter(c).most_common(1)[0] for c in columns]
-    inner = Image.new("RGB", (w - 2, h - 2))
-    for y in range(1, h - 1):
-        row = [(x, seen[y * w + x][0]) for x in range(1, w - 1) if seen[y * w + x][1] >= 3]
-        if not row:
-            inner.paste(inner.crop((0, y - 2, w - 2, y - 1)), (0, y - 1))
-            continue
-        for x in range(1, w - 1):
-            left = next(((i, c) for i, c in reversed(row) if i <= x), row[0])
-            right = next(((i, c) for i, c in row if i >= x), row[-1])
-            t = (x - left[0]) / (right[0] - left[0]) if right[0] > left[0] else 0
-            inner.putpixel((x - 1, y - 1), tuple(round(a + (b - a) * t) for a, b in zip(left[1], right[1])))
-    out = portraits[0].convert("RGB")
-    out.paste(inner.filter(ImageFilter.GaussianBlur(1)), (1, 1))
-    return out
-
-
-def build(mods, portraits):
-    """mods: the Mods folder; portraits: the large portraits of the town's creatures. -> {path under content/: bytes}"""
+def build(mods, scenery):
+    """mods: the Mods folder; scenery: what stands behind her on her portrait, with its frame.
+    -> {path under content/: bytes}"""
     archive = Path(mods) / MOD
-    # the second portrait is an upgraded unit's, whose frame is gold
-    scenery = scenery_of([portraits[1], portraits[0], *portraits[2:]])
     sprite = defio.read_def(commanders.read(archive, "sprites/creatures/sanctuary/battle/lvl3Up.def"))
     for shot, cast in SHOOTING:
         sprite = commanders.group(sprite, shot, [(cast, n) for n in range(len(dict(sprite["groups"])[cast]))])

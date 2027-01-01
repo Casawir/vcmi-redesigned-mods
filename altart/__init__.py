@@ -1,5 +1,5 @@
 """Adds a new element to the recoloured alternative units of Highlands, Ruins, Cathedral, Factory,
-Bulwark, Asylum, Preserve and Fairy.
+Bulwark, Asylum, Preserve, Fairy and Atlantis.
 
 gen.py calls setup() and then sprite(), frame(), map_sprite(), fight() and icons(). The elements are cut out of the
 player's own game files when the generator runs; the only pictures kept here are free: axe.png, a CC0 photograph (see
@@ -12,6 +12,7 @@ axe.txt), and the faces of three commanders in painted/ (see painted/sources.txt
   wilds.py: Asylum and Preserve; repaint.py: the two units of Preserve made only of their own pixels
 - fairy.py: the units of the Fairy town in battle; fairy_map.py: their figures on the adventure map; fairy_portraits.py
 - figures.py: the elements of the other files on the adventure map
+- atlantis.py: the units of Atlantis, in every picture; atlantis_anchors.json: the head on each of their battle frames
 - souleater.py: the Soul Eater of the Asylum and its two related units, drawn from nothing; gen.py calls it directly
 - commanders.py: the commanders of new-towns-balance; heroes.py: the portraits of Sylphine, Richmond and Renee;
   hall.py: the town hall window of the Highlands in the colour of the player; hound.py: the Inquisition Hound of the
@@ -38,20 +39,22 @@ from types import SimpleNamespace
 
 from PIL import Image
 
-from . import defio, engine, fairy, fairy_map, fairy_portraits, figures, highlands, hota, lod, more, repaint, units, wilds
+from . import atlantis, defio, engine, fairy, fairy_map, fairy_portraits, figures, highlands, hota, lod, more, repaint, units, wilds
 from . import portraits, portraits2, portraits3, portraits4, portraits5
 
-SPRITES = {**units.UNITS, **more.UNITS, **highlands.UNITS, **hota.UNITS, **wilds.UNITS, **repaint.UNITS, **fairy.UNITS}
+SPRITES = {**units.UNITS, **more.UNITS, **highlands.UNITS, **hota.UNITS, **wilds.UNITS, **repaint.UNITS, **fairy.UNITS,
+           **atlantis.UNITS}
 UNITS = frozenset(SPRITES)
 ANCHORS = json.loads((Path(__file__).parent / "anchors.json").read_text())
 ANCHORS["arenaChampion"] = ANCHORS["flameGladiator"]    # the same body
+ANCHORS.update(json.loads((Path(__file__).parent / "atlantis_anchors.json").read_text()))
 ALWAYS = "oathCrusader", "dreadMare", "venomDancer", "ftStormSylph", "ftThornSeer"       # these also change colours, wherever the head is
 OWN_SHADOW = "warShaman",       # the change is large enough for the shadow on the ground to show it
 # entry 5 of their map palettes is a plain dark colour: finish() would draw an outline with it
 NO_OUTLINE = "hereticHunter", "ftNightFae", "ftDuskStag", "ftStormSylph", "ftThornSeer", "ftThornQueen"
 # for these icons() takes a portrait that is repainted all over
 OWN_SCENERY = frozenset(portraits4.LARGE) | frozenset(portraits5.LARGE) | frozenset(repaint.UNITS) | frozenset(fairy_portraits.LARGE)
-ON_MAP = frozenset(highlands.ON_MAP) | frozenset(figures.FIGURES)
+ON_MAP = frozenset(highlands.ON_MAP) | frozenset(figures.FIGURES) | frozenset(atlantis.STILL)
 ICON_FROM_BATTLE = {"huskarl": ("2.0", 176, 194, 40), "jarl": ("2.0", 176, 167, 44), "flameGladiator": ("5.4", 190, 199, 44),
                     "arenaChampion": ("5.4", 190, 199, 44), "nightWarden": ("2.0", 177, 184, 40),
                     "starWalker": ("2.0", 206, 172, 50)}     # frame, corner and side of the part shown
@@ -131,7 +134,7 @@ def draw(alt_id, key, layer, plain, town):
     if alt_id in ANCHORS and (at is None or at[3] == "h" and len(at) == 4) and alt_id not in ALWAYS:
         return
     burning = town.burning(key) if alt_id in highlands.FLAILS else None
-    SPRITES[alt_id](key, layer, plain, SimpleNamespace(at=at, pose=town.poses(alt_id), burning=burning, small=False))
+    SPRITES[alt_id](key, layer, plain, SimpleNamespace(at=at, pose=town.poses(alt_id), burning=burning, small=False, town=town))
 
 
 def cleaned(alt_id, original, town):
@@ -162,6 +165,9 @@ def map_sprite(alt_id, original, recoloured, town):
 
 def map_frame(alt_id, number, original, recoloured, first, town):
     """The same for one frame of a figure made of PNG files. first: the original of the first frame."""
+    if alt_id in atlantis.STILL:
+        image = opened(recoloured)
+        return png(atlantis.still(alt_id, "map", image, image.getchannel("A"), town))
     layer, plain, start = (engine.Frame(opened(data)) for data in (recoloured, original, first))
     figures.figure(alt_id, layer, plain, town, number, start)
     return png(layer.result())
@@ -169,6 +175,9 @@ def map_frame(alt_id, number, original, recoloured, first, town):
 
 def fight(alt_id, original, recoloured, town, mirrored):
     """The same for the picture of a fight on the adventure map. mirrored: the unit looks to the left."""
+    if alt_id in atlantis.STILL:
+        image = opened(recoloured)
+        return png(atlantis.still(alt_id, "Left" if mirrored else "Right", image, image.getchannel("A"), town))
     layer = indexed(recoloured)
     figures.figure(alt_id, layer, indexed(original), town, fight=True, mirrored=mirrored)
     return written(layer, 24) if layer.changed else recoloured

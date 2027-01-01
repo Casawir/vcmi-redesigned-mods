@@ -5,6 +5,9 @@ antagarich-reforged/mods/new-towns-balance/content/sounds/balans/
 # the commander of Atlantis, made by gen.py from another mod
 antagarich-reforged/mods/atlantis/content/sprites/atlantida/
 antagarich-reforged/mods/atlantis/content/sounds/atlantida/
+# the pictures of Atlantis made to look older, made by gen.py from the town mod
+antagarich-reforged/mods/atlantis/content/sprites/atlantis/
+antagarich-reforged/mods/atlantis/content/data/atlantis/
 # second upgrades built by gen.py
 antagarich-reforged/mods/alt-*/
 # icons built from game files by ikony/build.py

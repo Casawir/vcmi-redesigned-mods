@@ -7,7 +7,7 @@ Edit ALTS to change balance, then run: python3 -I gen.py
 Set VCMI_MODS to read and write another Mods directory.
 Each alternate starts as a copy of the standard upgrade (HotA stats plus the Tears of Ashan
 rebalance, or the town mod's stats) and keeps its cost, growth, aiValue and fightValue.
-The Highlands, Ruins, Cathedral, Factory, Bulwark, Asylum, Preserve and Fairy units also get a
+The Highlands, Ruins, Cathedral, Factory, Bulwark, Asylum, Preserve, Fairy and Atlantis units also get a
 new element, drawn by altart.
 """
 import collections
@@ -898,35 +898,8 @@ REDRAWN = {"highlands": {"bflameglad": "flameGladiator"},
 # units whose map picture is made from another creature of the town: their own is hidden by fire
 ON_MAP_AS = {"flameGladiator": "bgladiator", "arenaChampion": "bgladiator"}
 
-# Towns whose portraits of both sizes have one painted scenery and a frame in the picture.
+# Towns whose portraits have a frame in the picture. Their icons are cut from the battle figures, see age_folder().
 FRAMED_PORTRAITS = {"atlantis"}
-
-# Figures of those portraits with parts in the colours of the scenery, outlined by hand.
-FRAMED_OUTLINE = {
-    ("tritonSkirmisher", "iconLarge"): [
-        (5, 26), (6, 18), (12, 8), (22, 3), (33, 5), (32, 8), (28, 9), (27, 15), (32, 20), (34, 28), (33, 33), (26, 32),
-        (24, 36), (38, 40), (42, 48), (45, 50), (53, 45), (53, 64), (0, 64), (0, 46), (6, 37), (14, 33), (14, 30), (9, 28)],
-    ("tritonSkirmisher", "iconSmall"): [
-        (2, 17), (4, 8), (10, 2), (17, 1), (18, 4), (14, 6), (13, 10), (18, 14), (19, 19), (14, 20), (12, 22), (18, 24),
-        (22, 30), (27, 31), (27, 26), (31, 26), (31, 32), (0, 32), (0, 23), (3, 20)],
-    ("tideImpaler", "iconLarge"): [
-        (0, 34), (2, 20), (6, 10), (14, 6), (22, 7), (31, 10), (31, 18), (29, 26), (31, 32), (36, 33), (37, 40),
-        (42, 46), (58, 41), (58, 64), (0, 64)],
-    ("tideImpaler", "iconSmall"): [
-        (0, 17), (1, 8), (5, 4), (12, 4), (17, 6), (18, 10), (17, 18), (20, 20), (21, 25), (24, 28), (32, 25), (32, 32),
-        (0, 32)],
-    ("stormHippocampus", "iconLarge"): [
-        (8, 4), (14, 4), (19, 10), (20, 18), (24, 24), (24, 33), (26, 26), (30, 18), (36, 13), (46, 14), (50, 18),
-        (54, 24), (58, 34), (58, 64), (0, 64), (0, 22), (7, 19), (12, 17), (11, 9)],
-    ("stormHippocampus", "iconSmall"): [
-        (2, 2), (8, 2), (10, 8), (12, 14), (13, 18), (15, 12), (18, 8), (24, 8), (28, 10), (31, 14), (32, 32), (0, 32),
-        (0, 12), (3, 8)],
-    ("stormOracle", "iconLarge"): [
-        (24, 6), (30, 16), (36, 25), (39, 33), (37, 40), (40, 52), (48, 55), (50, 64), (8, 64), (12, 52), (20, 44),
-        (20, 34), (13, 31), (14, 22), (20, 14)],
-    ("stormOracle", "iconSmall"): [
-        (13, 3), (18, 9), (20, 14), (20, 20), (22, 26), (26, 32), (4, 32), (8, 24), (11, 20), (8, 15), (10, 10)],
-}
 
 # Only the listed materials change; skin, wood, horns and highlights keep their colours.
 PAINT = {
@@ -1257,13 +1230,13 @@ def recolor_frame(data, materials):
     return save_png(image)
 
 
-def town_portraits(faction, key="iconLarge"):
+def town_portraits(faction):
     """The portraits of all creatures of a town mod."""
     source = mod_source(faction)
     archive, images = source["archive"], []
     for line in source["town"]["creatures"]:
         for cid in line:
-            ref = source["creatures"][cid.split(":")[-1]]["graphics"][key]
+            ref = source["creatures"][cid.split(":")[-1]]["graphics"]["iconLarge"]
             stem = re.sub(r"\.(png|bmp)$", "", ref, flags=re.I)
             name = next(n for n in (f"{root}/{stem}{ext}" for root in ("sprites", "data")
                                     for ext in (".png", ".bmp")) if archive.has(n))
@@ -1271,10 +1244,10 @@ def town_portraits(faction, key="iconLarge"):
     return images
 
 
-def mod_portrait_background(faction, key="iconLarge"):
+def mod_portrait_background(faction):
     """The same for a town mod: the most common colour of each pixel over the large portraits of
     all its creatures, or the median where no two agree."""
-    images = town_portraits(faction, key)
+    images = town_portraits(faction)
     size = images[0].size
     columns = zip(*(list(i.getdata()) for i in images if i.size == size))
     out = Image.new("RGB", size)
@@ -1323,26 +1296,6 @@ def recolor_icon(data, materials, background, outline=None):
     if any(clear):
         result.putdata([(0, 0, 0, 0) if c else p for c, p in zip(clear, result.getdata())])
     return save_png(result)
-
-
-def recolor_framed(data, materials, scenery, outline=None):
-    """Repaint the pixels which differ from the scenery; the one pixel wide frame stays."""
-    image = Image.open(io.BytesIO(data)).convert("RGBA")
-    painted = Image.open(io.BytesIO(recolor_frame(data, materials))).convert("RGBA")
-    diff = ImageChops.difference(image.convert("RGB"), scenery)
-    figure = Image.new("L", image.size)
-    if outline:
-        # the figure has parts in the colours of the scenery: inside the outline it is repainted, outside only what
-        # is plainly another colour
-        area = Image.new("L", image.size)
-        ImageDraw.Draw(area).polygon(outline, fill=255)
-        figure.putdata([255 if inside or max(p) > 60 else 0 for p, inside in zip(diff.getdata(), area.getdata())])
-    else:
-        figure.putdata([255 if max(p) > 10 else 0 for p in diff.getdata()])
-    mask = Image.new("L", image.size)
-    inner = (1, 1, image.width - 1, image.height - 1)
-    mask.paste(figure.crop(inner), inner)
-    return save_png(Image.composite(painted, image, mask))
 
 
 def game_archive(name):
@@ -1447,14 +1400,12 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
         if archive.has(image):
             data = archive.read(image)
             if folder.lower().startswith("icons") or key.startswith("icon"):
-                if alt_id in altart.UNITS:
-                    data = altart_icons(faction, alt_id)[key == "iconSmall"]
-                elif faction in FRAMED_PORTRAITS:
-                    data = recolor_framed(data, materials, mod_portrait_background(faction, key),
-                                          FRAMED_OUTLINE.get((alt_id, key)))
-                else:
-                    data = recolor_icon(data, materials, mod_portrait_background(faction),
-                                        OUTLINE.get(alt_id))
+                if faction not in FRAMED_PORTRAITS:
+                    if alt_id in altart.UNITS:
+                        data = altart_icons(faction, alt_id)[key == "iconSmall"]
+                    else:
+                        data = recolor_icon(data, materials, mod_portrait_background(faction),
+                                            OUTLINE.get(alt_id))
             else:
                 plain, data = data, recolor_frame(data, materials)
                 if key.startswith("mapAttack") and alt_id in altart.ON_MAP:
@@ -1465,8 +1416,11 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
             anim = loads(archive.read(f"{root}/{stem}.json"))
             base = anim.get("basepath", "")
             first = {}  # a picture may stand in several groups; altart knows it by its first place
-            sequenced = dict.fromkeys(name for row in anim.get("sequences", []) for name in row["frames"])
-            for frame in [*anim.get("images", []), *({"file": name} for name in sequenced)]:
+            sequenced = {}
+            for row in anim.get("sequences", []):
+                for number, name in enumerate(row["frames"]):
+                    sequenced.setdefault(name, {"file": name, "group": row["group"], "frame": number})
+            for frame in [*anim.get("images", []), *sequenced.values()]:
                 source = f"{root}/{base}{frame['file']}"
                 if not archive.has(source):
                     source = f"data/{base}{frame['file']}"
@@ -1755,12 +1709,114 @@ def balance_art(staging):
     return [content / kind / Path(commanders.FOLDER).parts[0] for kind in ("sprites", "sounds")]
 
 
+def atlantis_pictures(source):
+    """Every picture of the town mod, grouped as they share a palette: (colours, hard edges, {name in the mod: PNG}).
+    The clickable areas of the town screen, their yellow borders and the outlines and shadows stay as they are."""
+    archive = source["archive"]
+    groups = collections.defaultdict(dict)
+    for low, name in sorted(archive.names.items()):
+        match = re.match(r"(data|sprites)/atlantis/(.+)\.png$", low)
+        if not match or low.endswith(("-area.png", "-border.png", "-shadow.png", "-overlay.png")):
+            continue
+        rest = match[2]
+        creature = rest.startswith(("battle/", "map/units/"))
+        if creature:
+            group = (64, True, rest.rsplit("/", 1)[0])          # the frames of one animation
+        elif rest.startswith(("creatures/", "heroes/", "town/icons/")):
+            group = (64, False, rest)                           # a portrait or an icon has its own colours
+        elif rest.startswith("creature-bg"):
+            group = (256, False, rest)
+        else:                                                   # the paintings: a building matches its background
+            group = (256, False, rest.split("/")[0])
+        groups[group][match[1] + name[len(match[1]):]] = archive.read(name)
+    for (colours, hard, _), pictures in groups.items():
+        yield colours, hard, pictures
+
+
+def atlantis_scenery(border):
+    """The town behind the creatures on their icons, framed like the portrait `border` of the town mod."""
+    background = mod_source("atlantis")["archive"].read("data/atlantis/town/background.png")
+    return altart.atlantis.scenery(background, border)
+
+
+def atlantis_icons(content):
+    """Give the town mod's creatures, and the heroes who lead them, icons cut from the battle figures in `content`.
+    Reads the icons it replaces for their outer line."""
+    source = mod_source("atlantis")
+    archive, made = source["archive"], {}
+    for line in source["town"]["creatures"]:
+        for cid in line:
+            name = cid.split(":")[-1]
+            graphics = source["creatures"][name]["graphics"]
+            stem = re.sub(r"\.json$", "", graphics["animation"], flags=re.I)
+            anim = loads(archive.read(f"sprites/{stem}.json"))
+            frame = (content / "sprites" / anim["basepath"] / "hold-00.png").read_bytes()
+            paths = [content / "data" / f"{re.sub(r'[.]png$', '', graphics[key])}.png" for key in ("iconLarge", "iconSmall")]
+            behind = atlantis_scenery(paths[0].read_bytes())
+            pictures = altart.atlantis.icons(name, frame, behind, *(path.read_bytes() for path in paths))
+            for path, data in zip(paths, pictures):
+                path.write_bytes(data)
+            made[name] = pictures
+    heroes = {}
+    for ref in source["info"]["heroes"]:
+        merge(heroes, source["read"](ref))
+    for hero in heroes.values():
+        creature = hero["specialty"].get("creature", "").split(":")[-1]
+        if creature in made:
+            paths = [content / "data" / f"{re.sub(r'[.]png$', '', hero['images'][key])}.png"
+                     for key in ("specialtyLarge", "specialtySmall")]
+            large, small = made[creature]
+            for path, data in zip(paths, altart.atlantis.specialty(large, *(path.read_bytes() for path in paths), small)):
+                path.write_bytes(data)
+
+
 def atlantis_art(staging):
-    """The commander of Atlantis. Returns the folders it built, relative to `staging`."""
+    """The commander of Atlantis and the town's pictures, made to look like the game's. Returns the folders it built,
+    relative to `staging`."""
     content = SUBMODS / "atlantis/content"
-    for path, data in siren.build(MODS, town_portraits("atlantis")).items():
+    border = town_portraits("atlantis")[1]          # of an upgraded unit, whose frame is gold
+    buffer = io.BytesIO()
+    border.save(buffer, "PNG")
+    behind = Image.open(io.BytesIO(atlantis_scenery(buffer.getvalue()))).convert("RGB")
+    for path, data in siren.build(MODS, behind).items():
+        if path.endswith(".def"):
+            data = altart.atlantis.aged_def(data)
+        elif path.endswith(".png") and not path.endswith(("-shadow.png", "-overlay.png")):
+            data = altart.atlantis.aged({path: data}, hard=False)[path]
         write(staging / content / path, data)
-    return [content / kind / Path(siren.FOLDER).parts[0] for kind in ("sprites", "sounds")]
+    for colours, hard, pictures in atlantis_pictures(mod_source("atlantis")):
+        for path, data in altart.atlantis.aged(pictures, colours, hard).items():
+            if re.match(r"data/atlantis/heroes/[a-z]+-(large|small)\.png$", path, flags=re.I):
+                data = altart.atlantis.hero(pictures[path])
+            write(staging / content / path, data)
+    atlantis_icons(staging / content)
+    return [content / "sprites" / Path(siren.FOLDER).parts[0], content / "sounds" / Path(siren.FOLDER).parts[0],
+            content / "sprites/atlantis", content / "data/atlantis"]
+
+
+def age_folder(content):
+    """The same for the alternative units, which are already built: a folder of frames shares one palette, a portrait
+    has its own. The shadows beside the frames stay; the outlines are drawn anew round the added elements. Their
+    icons are cut from their own figures."""
+    groups = collections.defaultdict(dict)
+    for path in sorted(content.rglob("*.png")):
+        if not path.stem.endswith(("-shadow", "-overlay")):
+            groups[path if path.parent.name == "creatures" else path.parent][path] = path.read_bytes()
+    for pictures in groups.values():
+        for path, data in altart.atlantis.aged(pictures).items():
+            path.write_bytes(data)
+    # only a battle frame's overlay is its selection outline, on the map that file holds the owner's colour
+    for path in sorted(content.rglob("battle/*/*-overlay.png")):
+        frame = path.with_name(path.name.replace("-overlay", ""))
+        path.write_bytes(altart.atlantis.outline(frame.read_bytes()))
+    for large in sorted(content.glob("data/altat/*/atlantis/creatures/*-large.png")):
+        unit, alt = large.name[:-len("-large.png")], large.parents[2].name
+        small = large.with_name(f"{unit}-small.png")
+        frame = (content / "sprites/altat" / alt / "battle" / unit / "hold-00.png").read_bytes()
+        pictures = altart.atlantis.icons(unit, frame, atlantis_scenery(large.read_bytes()), large.read_bytes(),
+                                         small.read_bytes())
+        for path, data in zip((large, small), pictures):
+            path.write_bytes(data)
 
 
 def install(staging, paths):
@@ -1794,6 +1850,8 @@ def main():
         staging = Path(folder)
         for output in OUTPUTS:
             generate(output, staging / SUBMODS / output["id"])
+            if output["factions"] == ["atlantis"]:
+                age_folder(staging / SUBMODS / output["id"] / "content")
         art = balance_art(staging) + atlantis_art(staging)
         install(staging, [*(SUBMODS / output["id"] for output in OUTPUTS), *art])
     print(f"installed into {MODS}")

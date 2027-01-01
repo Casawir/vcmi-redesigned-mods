@@ -30,6 +30,11 @@ z 10 życia, Hippokamp Bojowy za 270, Pradawny Lewiatan z 280 życia) i poprawia
 Syrena to przerobiona przez `gen.py` kapłanka z podmodu Sanctuary z Tears of Ashan. Podmod może być
 wyłączony, ale jego pliki muszą być na dysku.
 
+`atlantis` zmienia też wygląd całego zamku, żeby pasował do grafik z gry. Grafiki jednostek, dowódcy, ekranu
+miasta, oblężenia, układanki i miasta na mapie dostają ograniczoną paletę i lekką sepię, tak samo jak drugie
+ulepszenia z `alt-atlantis`. Ikony jednostek są wycięte z ich figurek bitewnych na tle miasta. Portrety
+bohaterów są jaśniejsze, mają mocniejsze kolory i bliższy kadr. Pliki moda zamku się nie zmieniają.
+
 `fairy` daje dowódcy Wróżek zaawansowaną Fortunę zamiast podstawowej i tłumaczy zamek na polski. Jego
 podmod `hotagamebalance` włącza się przy balansie HotA z Fairy Town i poprawia polskie opisy specjalności.
 
@@ -59,9 +64,9 @@ Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
 Dwór, Kuźnia i Ruiny mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
 
 Grafik z gry i modów w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim
-komputerze. Jednostkom Fabryki, Warowni, Azylu, Rezerwatu, Grodu Run, Ruin, Katedry i Wróżkolandii dodaje
-też nowy element (rogi, skrzydła, płomienie): kod jest w `altart`, a części pochodzą z pliku `H3sprite.lod` Twojej
-gry, z modów i z jednego zdjęcia na licencji CC0 (`altart/axe.txt`). Portrety części dowódców i Rennera
+komputerze. Jednostkom Fabryki, Warowni, Azylu, Rezerwatu, Grodu Run, Ruin, Katedry, Atlantydy i Wróżkolandii
+dodaje też nowy element (rogi, skrzydła, płomienie): kod jest w `altart`, a części pochodzą z pliku `H3sprite.lod`
+Twojej gry, z modów i z jednego zdjęcia na licencji CC0 (`altart/axe.txt`). Portrety części dowódców i Rennera
 powstają z wolnych obrazów i zdjęć: źródła i licencje są w `altart/painted/sources.txt`.
 
 `alt-highlands` zmienia też wygląd zwykłego Ognistego gladiatora z modu Highlands Town, żeby było widać
