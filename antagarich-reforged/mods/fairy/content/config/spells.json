@@ -1,0 +1,9 @@
+// The town mod marks Rose Bolt both indifferent and negative. Indifferent wins, so the shot also hit the shooter's
+// own marked stacks. Without the flag its smart targeting leaves them alone.
+{
+	"fairy-town.04modern:roseBolt": {
+		"flags": {
+			"indifferent": false
+		}
+	}
+}

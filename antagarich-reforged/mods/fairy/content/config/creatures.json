@@ -3,14 +3,14 @@
 	"fairy-town.04modern:ftSibyl1": {
 		"abilities": {
 			"roseBolt": {
-				"description": "{Rose Bolt}\nThe shot also hits every stack marked by Magic Garland, your own too."
+				"description": "{Rose Bolt}\nThe shot also hits every enemy stack marked by Magic Garland."
 			}
 		}
 	},
 	"fairy-town.04modern:ftSibyl2": {
 		"abilities": {
 			"roseBolt": {
-				"description": "{Rose Bolt}\nThe shot also hits every stack marked by Magic Garland, your own too."
+				"description": "{Rose Bolt}\nThe shot also hits every enemy stack marked by Magic Garland."
 			}
 		}
 	},

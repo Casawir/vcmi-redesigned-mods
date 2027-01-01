@@ -58,7 +58,7 @@ ABILITIES_PL = {
     "duneDevourer": {
         "teleports": "{Podkop}\nPrzekopuje się w zasięgu szybkości, omijając przeszkody."},
     "ftThornSeer": {
-        "roseBolt": "{Różany pocisk}\nStrzał trafia też wszystkie oddziały naznaczone Magiczną girlandą, także własne."},
+        "roseBolt": "{Różany pocisk}\nStrzał trafia też wszystkie wrogie oddziały naznaczone Magiczną girlandą."},
     "ftThornQueen": {
         "flowerRingAttack": "{Magiczna girlanda}\nKażdy atak na 4 rundy naznacza cel dla Różanego pocisku.",
         "spellAfterAttack": "{Pacyfizm}\n20% szans na 2 rundy: cel nie kontratakuje i nie strzela, bije najbliższy oddział."},

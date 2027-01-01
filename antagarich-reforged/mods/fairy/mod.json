@@ -12,6 +12,7 @@
 	],
 	"creatures": [ "config/commander.json", "config/creatures.json" ],
 	"heroes": [ "config/heroes.json" ],
+	"spells": [ "config/spells.json" ],
 	"polish": {
 		"name": "Wróżkolandia",
 		"description": "Miasto Wróżek (edycja Modern) dopasowane do naszych zasad: balans, dowódca, nowe specjalności dwóch bohaterek i polskie teksty.",

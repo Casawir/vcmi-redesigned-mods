@@ -25,10 +25,11 @@ Podmod, któremu brakuje potrzebnego moda, gra wyłącza, a reszta działa. Gdy 
 włącz podmod ręcznie. Dokładne listy są w polach `depends`, `softDepends` i `conflicts` plików `mod.json`.
 
 `fairy` daje dowódcy Wróżek zaawansowaną Fortunę zamiast podstawowej i tłumaczy zamek na polski. Sarisa
-dostaje Ścianę ognia mocniejszą o 25%, jak Luna z balansem HotA, a Arina +350 złota dziennie, bo ich dawne specjalności prawie nic nie
-dawały. Okno jednostki mówi teraz, że Magiczna girlanda naznacza cel dla Różanego pocisku. Obrazki nowych
-specjalności wycina z gry `gen.py`. Podmod `hotagamebalance` włącza się przy balansie HotA z Fairy Town
-i poprawia polskie opisy specjalności.
+dostaje Ścianę ognia mocniejszą o 25%, jak Luna z balansem HotA, a Arina +350 złota dziennie, bo ich dawne
+specjalności prawie nic nie dawały. Różany pocisk nie trafia już własnych oddziałów naznaczonych Magiczną
+girlandą, a okno jednostki mówi teraz, że girlanda naznacza dla niego cel. Obrazki nowych specjalności
+wycina z gry `gen.py`. Podmod `hotagamebalance` włącza się przy balansie HotA z Fairy Town i poprawia polskie
+opisy specjalności.
 
 Podmody, które były wcześniej osobnymi modami, mają też w `conflicts` swoje stare wersje.
 
