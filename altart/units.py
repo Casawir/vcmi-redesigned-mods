@@ -81,24 +81,35 @@ AXE = {
 }
 
 
-AT_REST = {"1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "2.0", "3.5", "4.0", "7.0"}
+AT_REST = {"1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "2.0", "3.5", "4.0", "7.0", "7.1"}
 
 
-def lowered(hx, hy, mx, my, reach=17):
-    """Standing, he lets the axe hang beside his leg instead of holding it across his chest."""
-    length = math.hypot(mx - hx, my - hy) or 1
-    return hx - reach * (mx - hx) / length, hy - reach * (my - hy) / length
+def shouldered(hx, hy, reach=25, lean=22):
+    """Standing and turning, he holds the axe up beside his shoulder, clear of his face and chest."""
+    return hx - reach * math.sin(math.radians(lean)), hy - reach * math.cos(math.radians(lean))
+
+
+def drop_butt(layer, plain, hx, hy):
+    """The end of the mace haft under the hand points away from an axe held up: take off what of it sticks out
+    further left than the leg below."""
+    leg = min((x for y in range(hy + 9, hy + 12) for x in range(hx - 6, hx + 11) if plain.solid(x, y)), default=hx - 3)
+    for y in range(hy + 3, hy + 9):
+        for x in range(hx - 20, min(leg, hx - 1)):
+            if layer.solid(x, y):
+                layer.erase(x, y)
 
 
 def rune_axeman(key, layer, plain):
     hx, hy, mx, my, *flag = AXE[key]
     behind = bool(flag)
-    grey = lambda c: c and max(c) - min(c) < 26
+    # with the axe held away nothing covers the ball's place, so its cream highlights have to go too
+    grey = lambda c: c and max(c) - min(c) < (28 if key in AT_REST else 26)
     if not behind:
         mx, my = centre_ball(plain, mx, my)
         drop_mace(layer, plain, mx, my, grey)
     if key in AT_REST:
-        mx, my = lowered(hx, hy, mx, my)
+        mx, my = shouldered(hx, hy)
+        drop_butt(layer, plain, hx, hy)
     length = math.hypot(mx - hx, my - hy) or 1
     ux, uy = (mx - hx) / length, (my - hy) / length
     angle = 6 * round(math.degrees(math.atan2(ux, -uy)) / 6)
