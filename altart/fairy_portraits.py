@@ -212,7 +212,7 @@ def seer(rec, figure, scenery, archive):
     first = ORIGINAL[0].convert("RGB")
     body = area(SEER)
     low = area([(5, 64), (5, 57), (9, 50), (13, 41), (17, 37), (24, 36), (31, 34.6), (37, 35), (42, 37.4), (51, 44), (54, 50), (54, 64)])
-    pic = toned(first, ImageChops.multiply(body, low), lambda t: fairy.IVY(min(1.0, t * 1.1)))
+    pic = toned(first, ImageChops.multiply(body, low), lambda t: fairy.EMERALD(min(1.0, t * 1.1)))
     pic, body = moved(pic, body, 0, 10)
     wood = part(24, BRANCHES)
     crown = layered(place(wood, TWO, (33, 19), (36, 17), 0.72, 30), place(wood, TWO, (33, 19), (28.6, 16), 0.72, -14, False))
@@ -250,7 +250,7 @@ def queen(rec, figure, scenery, archive):
     return front(pic, crown, cast=0.5, rim=0.4)
 
 
-# ----------------------------------------------------------------------------------- Evening glow
+# --------------------------------------------------------------------------------------- Hesperid
 AURORA = [(15, 6), (22, 2), (36, 1), (41, 6), (48, 12), (58, 14), (58, 38), (48, 38), (44, 44), (50, 64), (2, 64), (9, 50), (8, 42), (0, 40), (0, 32), (12, 26), (15, 16)]
 WING = [(41.6, 29), (43.4, 15), (47, 3), (50, -1), (59, -1), (59, 30), (52, 38), (45, 42), (41, 41)]
 

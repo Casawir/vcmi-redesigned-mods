@@ -13,7 +13,7 @@ from .hota import place, quill, spike
 from .more import pixels, turned
 from .units import ramp
 
-SLOTS = {"ftRedCap": 64, "ftDuskStag": 208, "ftNightFae": 64, "ftThornQueen": 96, "ftDuskAurora": 112}      # palette entries for the new colours
+SLOTS = {"ftRedCap": 64, "ftDuskStag": 208, "ftNightFae": 64, "ftThornSeer": 96, "ftThornQueen": 96, "ftDuskAurora": 112}      # palette entries for the new colours
 
 
 # ------------------------------------------------------------------------------------ Night fairy
@@ -344,22 +344,67 @@ def twig():
 
 
 PLUM = "13.4", "13.5", "5.3", "5.4", "5.5"
-IVY = ramp((8, 16, 14), (18, 48, 38), (38, 92, 70), (92, 152, 118))
+EMERALD = ramp((8, 14, 12), (18, 52, 40), (38, 100, 74), (66, 148, 106), (122, 194, 150), (222, 240, 214))
+
+
+def golden(c):
+    h, s, v = hue_of(c)
+    return 28 <= h < 62 and s >= 0.5 and (v <= 0.75 or s >= 0.65)      # a lit fingertip is paler than the gold
+
+
+def umber(c):
+    """The satin in deep shade, and also the shaded side of skin."""
+    h, s, v = hue_of(c)
+    return 20 <= h < 28 and s >= 0.6
+
+
+def glinting(c):
+    """A light on the satin: pale yellow to almost white."""
+    h, s, v = hue_of(c)
+    return 20 <= h < 70 and s >= 0.05 and v > 0.7
+
+
+def gown(plain, box, held):
+    """The pixels of the golden dress inside box. held(p): p belongs to the lyre she holds."""
+    def found(rule, within):
+        return {p for p in pixels(plain, lambda *c: rule(c), within) if not held(p)}
+    # the shaded side of a hand is as yellow as the gold, but only in specks
+    dress = set().union(*(part for part in parts_of(found(golden, box)) if len(part) >= 30))
+    light, shade = found(glinting, box), found(umber, box)
+    for _ in range(8):       # the middle of a broad highlight is several rings away from the gold
+        # yellow lights count next to the gold; white ones only inside it, or the sleeve would turn green too
+        dress |= {p for p in (light | shade) - dress for near in [sum(q in dress for q in around(p))]
+                  if near >= 5 or near >= 4 and plain.rgb(*p)[2] < plain.rgb(*p)[1] * 0.84
+                  or near >= 3 and p in shade}
+    if box:             # with her arms spread the neckline is higher; only strong gold is dress there, not hair
+        top = box[1]
+        neck = found(lambda c: golden(c) and hue_of(c)[1] >= 0.7 or umber(c), (box[0], top - 4, box[2], top))
+        for _ in range(4):
+            dress |= {p for p in neck - dress if any(q in dress for q in around(p))}
+    # an odd colour with the dress all around it is a fold too
+    dress |= {p for p in found(lambda c: True, box) - dress if sum(q in dress for q in around(p)) >= 7}
+    return dress
 
 
 def seer(key, layer, plain, ctx):
-    """A crown of bare thorny branches."""
+    """A green dress and a crown of bare thorny branches."""
     x, y, angle, view = ctx.at
+    lies = view == "h"
+    # the palette repaint cannot tell the dress from the lyre and the sleeve: every other pixel goes back
+    for p in pixels(plain, lambda *c: True):
+        if layer.rgb(*p) != plain.rgb(*p):
+            layer.put(*p, plain.rgb(*p))
+    box = None if lies else (0, y + 10, plain.w, plain.h)
+    # the lyre reaches further in above the neckline, where she holds it while turning
+    for p in gown(plain, box, lambda p: not lies and p[1] < y + 26 and p[0] > x + (8 if p[1] >= y + 10 else 5)):
+        layer.put(*p, EMERALD(min(1.0, luma(plain.rgb(*p)) / 235)))
     if key in PLUM:             # the town's picture has the dress of the unit before the upgrade here
-        lies = view == "h"
         for p in pixels(plain, lambda r, g, b: True, (0, 0 if lies else y + 12, plain.w if lies else x + 12, plain.h)):
             r, g, b = plain.rgb(*p)
             if max(r, g, b) < 62 or r > g * 1.55 and r < 215 or not lies and (r > g * 1.3 and b > g * 0.9 and r < 130 or p[1] > y + 36 and r > b * 1.1 and r > g):
-                layer.put(*p, IVY(min(1.0, (luma((r, g, b)) + 14) / 190)))
-    if view == "h":
+                layer.put(*p, EMERALD(min(1.0, (luma((r, g, b)) + 14) / 235)))
+    if lies:
         return
-    for p in pixels(plain, lambda r, g, b: r >= g > r * 0.74 and g > b * 1.22 and r > 60, (0, y + 14, x + 12, plain.h)):       # the sheen of gold
-        layer.put(*p, IVY(min(1.0, luma(plain.rgb(*p)) / 250)))
     im, pivot = twig()
     other = pieces.flip((im, pivot))
     if ctx.small:               # fewer and steeper, or they look like the brim of a hat
@@ -437,7 +482,7 @@ def inside(x, y, outline):
     return hit
 
 
-# ----------------------------------------------------------------------------------- Evening glow
+# --------------------------------------------------------------------------------------- Hesperid
 @functools.lru_cache(maxsize=None)
 def bird_wing():
     """The raised far wing of the Firebird."""

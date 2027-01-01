@@ -66,8 +66,8 @@ ABILITIES_PL = {
     "ftRedCap": {
         "unbelievalbeLuck": "{Podwójne szczęście}\nSzczęście Krwawych skrzatów, także ujemne, liczy się podwójnie."},
     "ftDuskAurora": {
-        "selfLuck": "{Dodatnie szczęście}\nSzczęście Zorzy wieczornej nie spada poniżej +1.",
-        "selfmorale": "{Dodatnie morale}\nMorale Zorzy wieczornej nie spada poniżej +1."},
+        "selfLuck": "{Dodatnie szczęście}\nSzczęście Hesperyd nie spada poniżej +1.",
+        "selfmorale": "{Dodatnie morale}\nMorale Hesperyd nie spada poniżej +1."},
     # the second enchanter spell is hidden, so this text names both
     "ftThornSeer": {
         "castsCurse": "{Czarodziej}\nCo 3 rundy rzuca na wrogów masową Klątwę albo Słabość."},
@@ -607,7 +607,7 @@ ALTS = {
              set={}, drop=["castsAmount", "enchant", "spellpower", "canCast", "spellResistAura"],
              add={"fireShield": fire_shield(20), "secondRetaliation": {"type": "ADDITIONAL_RETALIATION", "val": 1}}),
         dict(id="ftDuskAurora", base="ftIris1", up="ftIris2",
-             en=("Evening Glow", "Evening Glows"), pl=("Zorza wieczorna", "Zorze wieczorne"),
+             en=("Hesperid", "Hesperids"), pl=("Hesperyda", "Hesperydy"),
              set=dict(hitPoints=230), drop=["resurrection40hp", "resurrects", "spellpoints"],
              add={"drain": life_drain(20)}),
     ],
