@@ -1,0 +1,37 @@
+{
+	"core:airElemental": {
+		"abilities": {
+			"airReduction": {
+				"hidden": false
+			}
+		}
+	},
+	// fearsomeBonus and fearlessBonus only carry a text, and the engine already describes the fear abilities themselves
+	"core:azureDragon": {
+		"abilities": {
+			"fearsomeBonus": {
+				"hidden": true
+			},
+			"fearlessBonus": {
+				"hidden": true
+			}
+		}
+	},
+	"tears-of-ashan:abyssSerpentAU": {
+		"abilities": {
+			"fearsomeBonus": {
+				"hidden": true
+			},
+			"fearlessBonus": {
+				"hidden": true
+			}
+		}
+	},
+	"tears-of-ashan:nightmareAU": {
+		"abilities": {
+			"fearsomeBonus": {
+				"hidden": true
+			}
+		}
+	}
+}

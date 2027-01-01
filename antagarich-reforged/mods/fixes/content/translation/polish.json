@@ -1,4 +1,7 @@
 {
+	"creatures.core.cyclopKing.bonus.canShootWallsTimes": "{Dwa strzały w mury}\nAtakując mury miasta, rzuca dwa głazy.",
+	"creatures.hota.factory.halflingGrenadier.bonus.selfLuck": "{Pozytywne Szczęście}\nSzczęście Niziołka grenadiera nie może spaść poniżej +1.",
+	"creatures.antagarich-reforged.alt-factory.halflingSharpshooter.bonus.selfLuck": "{Pozytywne Szczęście}\nSzczęście Niziołka wyborowego nie może spaść poniżej +1.",
 	"creatures.core.wight.bonus.regenerate": "{Regeneracja}\nNa początku swojej tury pierwsze stworzenie w oddziale odzyskuje całe zdrowie.",
 	"creatures.core.wraith.bonus.regenerate": "{Regeneracja}\nNa początku swojej tury pierwsze stworzenie w oddziale odzyskuje całe zdrowie.",
 	"hero.hota.bulwark.10glacius.specialty.description": "Czar {Krąg zimna} zadaje więcej obrażeń, tym bardziej, im niższy jest poziom stworzenia: +10% za każde tyle poziomów bohatera, ile wynosi poziom stworzenia.\n\nBohater na 14. poziomie, stworzenia poziomu: 1. +140%, 2. +70%, 3. +40%, 4. +30%, 5.–7. +20%.",

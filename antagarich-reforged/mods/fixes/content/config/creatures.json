@@ -13,5 +13,52 @@
 				"description": "{Regeneration}\nAt the start of its turn the first creature of the unit regains all its health."
 			}
 		}
+	},
+	// abilities that work, but had no text of their own
+	"core:cyclopKing": {
+		"abilities": {
+			"canShootWallsTimes": {
+				"description": "{Two Wall Shots}\nAn attack on the town walls throws two rocks."
+			}
+		}
+	},
+	"hota.factory:halflingGrenadier": {
+		"abilities": {
+			"selfLuck": {
+				"description": "{Positive Luck}\nThe Halfling Grenadier's luck cannot be decreased below +1."
+			}
+		}
+	},
+	"antagarich-reforged.alt-factory:halflingSharpshooter": {
+		"abilities": {
+			"selfLuck": {
+				"description": "{Positive Luck}\nThe Halfling Sharpshooter's luck cannot be decreased below +1."
+			}
+		}
+	},
+	// the engine describes these abilities itself, so the extra line of the bonus icons mod showed the same text twice
+	"core:halfling": {
+		"abilities": {
+			"dummyluckyicon": {
+				"type": "NONE",
+				"hidden": true
+			}
+		}
+	},
+	"core:minotaur": {
+		"abilities": {
+			"dummyMoraleIcon": {
+				"type": "NONE",
+				"hidden": true
+			}
+		}
+	},
+	"core:minotaurKing": {
+		"abilities": {
+			"dummyMoraleIcon": {
+				"type": "NONE",
+				"hidden": true
+			}
+		}
 	}
 }

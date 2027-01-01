@@ -16,6 +16,7 @@ i wyłączasz osobno w launcherze:
 | `polish-texts` | Polskie teksty | - | - |
 | `fixes` | Poprawki do innych modów | - | - |
 | `fixes.wasp-swarm` | Spowolnienie a Rój os | New-Old Spells+ | - |
+| `fixes.tears-descriptions` | Zdolności jednostek z Tears of Ashan | Tears of Ashan | - |
 | `alt-factory` | Alternatywne ulepszenia Fabryki | HotA, Tears of Ashan, ikon premii z VCMI Extras | - |
 | `alt-bulwark` | Alternatywne ulepszenia Warowni | HotA, Tears of Ashan, `new-old-spells-plus` | `tears-of-ashan.toa-dwarven-bulwark` |
 | `alt-asylum`, `alt-abyss`, `alt-courtyard`, `alt-preserve`, `alt-forge`, `alt-highlands`, `alt-ruins`, `alt-cathedral`, `alt-fairy` | Alternatywne ulepszenia: nazwa zamku | Tears of Ashan i moda zamku | - |

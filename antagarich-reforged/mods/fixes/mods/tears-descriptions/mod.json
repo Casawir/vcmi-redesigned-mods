@@ -1,0 +1,20 @@
+{
+	"name": "Unit abilities of Tears of Ashan",
+	"description": "The ability list of the Air Elemental says that it takes half damage from Air spells. The fear abilities of the Azure Dragon, the Abyss Serpent and the Nightmare are listed once instead of twice.",
+	"author": "local",
+	"version": "1.0.0",
+	"modType": "Mechanics",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"tears-of-ashan"
+	],
+	"creatures": [
+		"config/creatures.json"
+	],
+	"polish": {
+		"name": "Zdolności jednostek z Tears of Ashan",
+		"description": "Lista zdolności Żywiołaka powietrza pokazuje, że otrzymuje o połowę mniej obrażeń od zaklęć powietrza. Strach Lazurowego smoka, Węża otchłani i Koszmaru jest opisany raz zamiast dwa razy."
+	}
+}
