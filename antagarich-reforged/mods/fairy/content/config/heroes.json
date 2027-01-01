@@ -1,0 +1,64 @@
+// the specialties of Sarisa (Blind) and Arina (cheaper surrender) did almost nothing.
+// 25% is what Luna has for Fire Wall with the HotA balance
+{
+	"fairy-town.04modern:ftM_Sarisa": {
+		"spellbook": [
+			"fireWall"
+		],
+		"images": {
+			"specialtySmall": "balans/fairy/specialty/fireWall-small",
+			"specialtyLarge": "balans/fairy/specialty/fireWall-large"
+		},
+		"texts": {
+			"biography": "Sarisa was born during the worst blizzard the world had ever known. Ever since she has answered the cold with walls of fire.",
+			"specialty": {
+				"name": "Fire Wall",
+				"tooltip": "{Fire Wall}\r\n\r\nFire Wall deals 25% more damage.",
+				"description": "Fire Wall deals 25% more damage."
+			}
+		},
+		"specialty": {
+			"spellFixedAdditive": null,
+			"spellFixedValues": null,
+			"bonuses": {
+				"fireWall": {
+					"type": "SPECIFIC_SPELL_DAMAGE",
+					"subtype": "fireWallTrigger",
+					"val": 25,
+					"valueType": "BASE_NUMBER"
+				},
+				"fireWallTooltip": {
+					"type": "SPECIFIC_SPELL_DAMAGE",
+					"subtype": "fireWall",
+					"val": 25,
+					"valueType": "BASE_NUMBER"
+				}
+			}
+		}
+	},
+	"fairy-town.04modern:ftP_Arina": {
+		"images": {
+			"specialtySmall": "balans/fairy/specialty/gold-small",
+			"specialtyLarge": "balans/fairy/specialty/gold-large"
+		},
+		"texts": {
+			"biography": "Arina is so kind that there is not a lord in the land who does not owe her a favour. Their gifts reach her every day.",
+			"specialty": {
+				"name": "+350 Gold",
+				"tooltip": "{+350 Gold}\r\n\r\nGives +350 gold each day.",
+				"description": "Gives +350 gold each day."
+			}
+		},
+		"specialty": {
+			// the discount of the town mod becomes the gold
+			"bonuses": {
+				"discount": {
+					"type": "GENERATE_RESOURCE",
+					"subtype": "gold",
+					"val": 350,
+					"propagator": null
+				}
+			}
+		}
+	}
+}

@@ -89,18 +89,29 @@ def redcap(rec, figure, scenery, archive):
     cloth = [[luma(first.getpixel((x, y))) / 62 for x in range(21, 37)] for y in range(4, 16)]
     sheet = Sheet()
     f = FINE
-    shape = fairy.grown([(0, 4), (10, -64), (-2, -112), (-86, -92), (-70, -14)], lambda t: (9.4 * (1 - t) ** 0.8 + 1.3) * f, (28.6 * f, 26 * f), 0)
-    for (x, y), (t, across) in shape.items():
-        if y > 27 * f and t < 0.5:
+    at = (28.6 * f, 26 * f)
+    shape = fairy.grown([(0, 4), (8, -52), (-14, -96), (-64, -84), (-76, -24), (-68, 56)], lambda t: (9.2 * (1 - t) ** 1.1 + 2.2) * f, at, 0)
+    torn = fairy.grown([(-70, 22), (-90, 40), (-92, 70)], lambda t: (2.4 * (1 - t) + 0.8) * f, at, 0)
+    torn = {p: (0.7 + 0.3 * t, across) for p, (t, across) in torn.items()}
+    torn.update(shape)
+    for (x, y), (t, across) in torn.items():
+        if y > 27 * f and t < 0.4:      # the crown ends at the band
             continue
-        i, j = (across + 1) * 7.49, 11 * (1 - t)
+        i, j = (across + 1) * 7.49, 11 * (1 - min(t, 1))
         own = cloth[int(j)][int(i)]
-        v = 0.66 - 0.5 * abs(across + 0.3) ** 1.5 - 0.22 * (0.34 < t < 0.42 and across < 0.45) - 0.14 * (0.5 < t < 0.55)
-        v = v * (0.45 + 0.55 * min(1.6, own)) + 0.1 * (noise(x // 2, y // 2, "felt") - 0.5)
+        v = 0.68 - 0.46 * abs(across - 0.25) ** 1.5 - 0.24 * (0.27 < t < 0.35 and across < 0.45) - 0.2 * (0.5 < t < 0.56) - 0.16 * (0.74 < t < 0.79)
+        v = v * (0.5 + 0.5 * min(1.6, own)) + 0.1 * (noise(x // 3, y // 3, "felt") - 0.5)
+        v -= 0.18 * (t > 0.72 and noise(x // 7, y // 7, "blood") < 0.45)
         sheet.put(x, y, fairy.FELT(max(0.03, min(0.95, v))))
-    for (x, y), (t, across) in fairy.grown([(-11 * f, -1 * f), (0, 2.4 * f), (11.4 * f, -1 * f)], lambda t: 1.9 * f, (28.4 * f, 27.6 * f), 0).items():
-        v = 0.6 - 0.4 * abs(across + 0.35) ** 1.4 - 0.25 * max(0, t - 0.55) + 0.14 * (noise(x // 2, y // 2, "rim") - 0.5)
-        sheet.put(x, y, fairy.FELT(max(0.03, min(0.95, v))))
+    for (x, y), (t, across) in fairy.grown([(-11 * f, -1 * f), (0, 1.6 * f), (11.4 * f, -1 * f)], lambda t: 2.0 * f, (28.4 * f, 27.6 * f), 0).items():
+        if across < -0.3 or noise(x // 5, 7, "edge") > 0.3 or y < 28.6 * f:     # an uneven lower edge
+            v = 0.34 - 0.24 * across - 0.2 * max(0, t - 0.6) + 0.22 * (noise(x // 3, y // 3, "rim") - 0.5)
+            sheet.put(x, y, fairy.FELT(max(0.03, min(0.95, v))))
+    for cx, cy, size in ((35.5, 30.5, 0.8), (35.5, 32.4, 1.1), (5.6, 46, 1.0), (10.4, 43, 0.9)):      # drops
+        for x in range(int((cx - size) * f), int((cx + size) * f) + 1):
+            for y in range(int((cy - 1.4 * size) * f), int((cy + size) * f) + 1):
+                if (x / f - cx) ** 2 + ((y / f - cy) / (1.4 if y / f < cy else 1)) ** 2 <= size ** 2:
+                    sheet.put(x, y, fairy.FELT(0.62 if x / f > cx and y / f < cy else 0.42))
     cap = sheet.done()
     MASK[0] = lighter(body, cap)
     return front(pic, cap, cast=0.55, rim=0.45)

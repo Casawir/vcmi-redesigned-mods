@@ -1,0 +1,51 @@
+// the abilities which work together say so in the unit window
+{
+	"fairy-town.04modern:ftSibyl1": {
+		"abilities": {
+			"roseBolt": {
+				"description": "{Rose Bolt}\nThe shot also hits every stack marked by Magic Garland, your own too."
+			}
+		}
+	},
+	"fairy-town.04modern:ftSibyl2": {
+		"abilities": {
+			"roseBolt": {
+				"description": "{Rose Bolt}\nThe shot also hits every stack marked by Magic Garland, your own too."
+			}
+		}
+	},
+	"fairy-town.04modern:ftFae2": {
+		"abilities": {
+			"flowerRingAttack": {
+				"description": "{Magic Garland}\n25% chance per attack to mark the target for Rose Bolt for 4 rounds."
+			}
+		}
+	},
+	"fairy-town.04modern:ftNobleSprite1": {
+		"abilities": {
+			"flowerRingAttack": {
+				"description": "{Magic Garland}\n50% chance per attack to mark the target for Rose Bolt for 4 rounds."
+			},
+			"spellAfterAttack": {
+				"description": "{Pacifism}\n10% chance for 2 rounds: no retaliation, no shooting, attacks the nearest stack."
+			}
+		}
+	},
+	"fairy-town.04modern:ftNobleSprite2": {
+		"abilities": {
+			"flowerRingAttack": {
+				"description": "{Magic Garland}\nEvery attack marks the target for Rose Bolt for 4 rounds."
+			},
+			"spellAfterAttack": {
+				"description": "{Pacifism}\n20% chance for 2 rounds: no retaliation, no shooting, attacks the nearest stack."
+			}
+		}
+	},
+	"fairy-town.04modern:ftMoonDeer2": {
+		"abilities": {
+			"castSolarPower": {
+				"description": "{Solar Power}\n20% chance per attack: Sun Deer at the target gain +10% Attack and Defense. Stacks up."
+			}
+		}
+	}
+}

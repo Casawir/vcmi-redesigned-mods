@@ -2,6 +2,8 @@ __pycache__/
 # commander pictures and sounds, portraits and a window gen.py makes from other mods
 antagarich-reforged/mods/new-towns-balance/content/sprites/balans/
 antagarich-reforged/mods/new-towns-balance/content/sounds/balans/
+# the pictures of two Fairy specialties, cut from game files by gen.py
+antagarich-reforged/mods/fairy/content/sprites/balans/
 # second upgrades built by gen.py
 antagarich-reforged/mods/alt-*/
 # icons built from game files by ikony/build.py

@@ -1,9 +1,12 @@
 """The added elements of the Fairy units. Every part is cut out of a game picture or made of the unit's own pixels."""
 import functools
+import io
 import math
 import random
 
-from . import pieces
+from PIL import Image
+
+from . import defio, lod, pieces
 from .engine import luma, noise
 from .hota import place, quill, spike
 from .more import pixels, turned
@@ -72,7 +75,8 @@ def grown(points, radius, at, angle, least=0.5, steps=40):
 
 
 def redcap(key, layer, plain, ctx):
-    """His top hat turned into a pointed cap that hangs over, with the light and dark of the hat's own pixels, red as blood."""
+    """His top hat turned into the long soft cap of a redcap: it falls down his back, ends in two torn
+    points and drips. It keeps the light and dark of the hat's own pixels."""
     x, y, angle, view = ctx.at
     if view == "r":             # in his hand, its crown hidden: only the colour changes
         for p in pixels(plain, lambda r, g, b: g > r * 1.08 and g > b * 1.2, (x - 10, y - 10, x + 11, y + 11)):
@@ -91,22 +95,39 @@ def redcap(key, layer, plain, ctx):
         layer.erase(*p)
     free_of_him = lambda p: p in hat or not plain.solid(*p)
     x, y = turned((x, y), 0, -3, angle)
-    cap = grown([(0, 1), (1, -7), (-1, -17), (-11, -14), (-12, -5)], lambda t: 6.6 * (1 - t) ** 0.7 + 1.0, (x, y), angle)
-    cap = {p: v for p, v in cap.items() if free_of_him(p)}
+
+    def clear_of_skin(p):
+        r, g, b = plain.rgb(*p)
+        return not (r > 120 and r > g * 1.12 and g > b)
+
+    body = grown([(1, 1), (2, -7), (-4, -13), (-13, -10), (-15, 1), (-14, 15)], lambda t: 6.2 * (1 - t) ** 1.1 + 1.6, (x, y), angle)
+    torn = grown([(-14, 5), (-18, 10), (-19, 17)], lambda t: 1.9 * (1 - t) + 0.6, (x, y), angle, least=0.4)
+    cap = {p: (0.6 + 0.4 * t, a) for p, (t, a) in torn.items()}
+    cap.update(body)
+    # the hanging end lies on his coat, the crown stays behind his hand or boot
+    cap = {p: v for p, v in cap.items() if free_of_him(p) or (v[0] > 0.45 and clear_of_skin(p))}
     light = {}
     for p, (t, across) in cap.items():
-        own = cloth.get((round(across * 6), round(-4 - 8 * t)), middle) / max(middle, 1)
-        lit = 0.62 - 0.42 * abs(across - 0.35) ** 1.3
-        crease = 0.2 * (0.3 < t < 0.44 and across < 0.3) + 0.16 * (0.55 < t < 0.64)
-        light[p] = lit * (0.55 + 0.45 * min(1.5, own)) - crease + 0.07 * (noise(p[0] - x, p[1] - y, "felt") - 0.5)
+        own = cloth.get((round(across * 6), round(-4 - 8 * min(t, 1))), middle) / max(middle, 1)
+        lit = 0.64 - 0.4 * abs(across - 0.3) ** 1.3
+        crease = 0.22 * (0.27 < t < 0.37 and across < 0.4) + 0.2 * (0.5 < t < 0.57) + 0.16 * (0.74 < t < 0.8)
+        wet = 0.2 * (t > 0.72 and noise((p[0] - x) // 2, (p[1] - y) // 2, "blood") < 0.45)
+        light[p] = lit * (0.6 + 0.4 * min(1.5, own)) - crease - wet + 0.09 * (noise(p[0] - x, p[1] - y, "felt") - 0.5)
     for (px, py), v in light.items():
         free = lambda i, j: (px + i, py + j) not in cap
-        v = 0.06 if free(0, 1) or free(-1, 0) else v + 0.1 if free(0, -1) or free(1, 0) else v
+        v = 0.04 if free(0, 1) or free(-1, 0) else v + 0.12 if free(0, -1) or free(1, 0) else v
         layer.put(px, py, FELT(max(0.0, min(1.0, v))))
-    for p, (t, across) in grown([(-7.5, 0), (0, 1.6), (8, 0)], lambda t: 1.7, turned((x, y), 0, 1, angle), angle).items():     # the rim, rolled up
-        if not free_of_him(p) and plain.rgb(*p)[0] < plain.rgb(*p)[1] * 1.25:       # over his hair and brow, behind his hand or boot
+    # a soaked band round his brow in place of a rim, with an uneven lower edge
+    band = grown([(-7.5, -0.5), (0, 0.8), (8, -0.5)], lambda t: 2.1, turned((x, y), 0, 1, angle), angle)
+    ragged = lambda i, j: j > 2.5 and noise(round(i), 7, "edge") < 0.3
+    for p, (t, across) in band.items():
+        i, j = turned((0, 0), p[0] - x, p[1] - y, -angle)
+        if ragged(i, j) or not free_of_him(p) and not clear_of_skin(p):    # over his hair and brow, behind his hand
             continue
-        layer.put(*p, FELT(0.14 if across > 0.2 else 0.5 + 0.36 * (t - 0.5) + 0.24 * (noise(p[0] - x, p[1] - y, "rim") - 0.5)))
+        layer.put(*p, FELT(0.08 if across > 0.3 else 0.3 + 0.2 * (t - 0.5) + 0.3 * (noise(p[0] - x, p[1] - y, "rim") - 0.5)))
+    for i, j, v in ((5, 4, 0.55), (5, 5, 0.4), (-14, 17, 0.5), (-14, 18, 0.6)):      # drops
+        px, py = turned((x, y), i, j, angle)
+        layer.put(round(px), round(py), FELT(v))
 
 
 # -------------------------------------------------------------------------------------- Dusk stag
@@ -353,3 +374,24 @@ EMBER = (22, 80, 160)
 
 UNITS = {"ftNightFae": fae, "ftRedCap": redcap, "ftDuskStag": stag, "ftStormSylph": sylph, "ftThornSeer": seer, "ftThornQueen": queen,
          "ftDuskAurora": aurora}
+
+
+# ------------------------------------------------------------------------------- hero specialties
+# the heroes of the game whose specialty pictures two Fairy heroes take: Luna (Fire Wall), Caitlin (gold)
+SPECIALTY_OF = {"fireWall": 136, "gold": 15}
+
+
+def specialties(h3sprite):
+    """{path in the mod: picture} of the new specialties of Sarisa and Arina. h3sprite: the game's H3sprite.lod."""
+    files = {}
+    for size, side in (("large", 44), ("small", 32)):
+        sprite = defio.read_def(lod.read(f"un{side}.def", h3sprite))
+        frames = sprite["groups"][0][1]
+        for name, hero in SPECIALTY_OF.items():
+            width, height, pixels = sprite["frames"][frames[hero][1]]
+            image = Image.new("RGB", (width, height))
+            image.putdata([sprite["palette"][i] for i in pixels])
+            out = io.BytesIO()
+            image.save(out, "PNG")
+            files[f"sprites/balans/fairy/specialty/{name}-{size}.png"] = out.getvalue()
+    return files

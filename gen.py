@@ -26,7 +26,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I leaves this directory out
 import altart  # noqa: E402
-from altart import cathedral, commanders, hall, heroes, hound, renner, souleater  # noqa: E402
+from altart import cathedral, fairy, commanders, hall, heroes, hound, renner, souleater  # noqa: E402
 
 MODS = Path(os.environ.get("VCMI_MODS") or Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods")
 # archives of the mods whose figures the commanders of altart/commanders.py are made from
@@ -57,6 +57,11 @@ STACK_EXPERIENCE_PL = {
 ABILITIES_PL = {
     "duneDevourer": {
         "teleports": "{Podkop}\nPrzekopuje się w zasięgu szybkości, omijając przeszkody."},
+    "ftThornSeer": {
+        "roseBolt": "{Różany pocisk}\nStrzał trafia też wszystkie oddziały naznaczone Magiczną girlandą, także własne."},
+    "ftThornQueen": {
+        "flowerRingAttack": "{Magiczna girlanda}\nKażdy atak na 4 rundy naznacza cel dla Różanego pocisku.",
+        "spellAfterAttack": "{Pacyfizm}\n20% szans na 2 rundy: cel nie kontratakuje i nie strzela, bije najbliższy oddział."},
     # the texts of the upgrades these copy name the original unit
     "ftRedCap": {
         "unbelievalbeLuck": "{Podwójne szczęście}\nSzczęście Krwawych skrzatów, także ujemne, liczy się podwójnie."},
@@ -624,6 +629,7 @@ PATCHES = {
     "factory": ["hota.gameBalance.creatures", "hota.factory.Bonuses icons"],
     "ruins": ["ruins-town.04modern.bonusicons"],
     "cathedralTOA": ["tears-of-ashan.toa-ashan-sounds.toa-cathedral-compatibility-sounds"],
+    "fairy": [f"{REFORGED}.fairy"],
 }
 # the mods with the pictures and sounds those changes name: a mod sees only its hard dependencies
 # (alt-factory and alt-bulwark list their own below)
@@ -1638,6 +1644,14 @@ def balance_art(staging):
     return [content / kind / Path(commanders.FOLDER).parts[0] for kind in ("sprites", "sounds")]
 
 
+def fairy_art(staging):
+    """The pictures of the Fairy specialties we changed. Returns the folders it built, relative to `staging`."""
+    content = SUBMODS / "fairy/content"
+    for path, data in fairy.specialties(game_archive("H3sprite.lod")).items():
+        write(staging / content / path, data)
+    return [content / "sprites/balans"]
+
+
 def install(staging, paths):
     """Move the built folders into MODS. The installed ones move into the staging folder and go with it.
     If a move fails, all of them move back first."""
@@ -1669,7 +1683,7 @@ def main():
         staging = Path(folder)
         for output in OUTPUTS:
             generate(output, staging / SUBMODS / output["id"])
-        art = balance_art(staging)
+        art = balance_art(staging) + fairy_art(staging)
         install(staging, [*(SUBMODS / output["id"] for output in OUTPUTS), *art])
     print(f"installed into {MODS}")
 
