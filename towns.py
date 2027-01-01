@@ -63,7 +63,8 @@ def town_json(town, key):
     patches = [(gen.Archive(gen.MODS / "hota/mods/gameBalance/mods/factions/content.zip"),
                 "config/hotaGameBalance/factions.json"),
                (gen.Archive(gen.MODS / "tears-of-ashan/content.zip"), f"config/town-screen/{town}.json"),
-               (gen.Folder(HERE / gen.SUBMODS / "new-towns-balance/content"), "config/factions.json")]
+               (gen.Folder(HERE / gen.SUBMODS / "new-towns-balance/content"), "config/factions.json"),
+               (gen.Folder(HERE / gen.SUBMODS / "atlantis/content"), "config/factions.json")]
     for archive, name in patches:
         if archive.has(name):
             for faction, block in gen.loads(archive.read(name)).items():

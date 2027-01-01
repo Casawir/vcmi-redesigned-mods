@@ -1,0 +1,9 @@
+// the town mod names ordinary units of the game, the Zealot and the Arch Mage, as commanders
+{
+	"atlantyda-town:tidewarden": {
+		"commander": "atlantisSiren"
+	},
+	"atlantyda-town:hydromancer": {
+		"commander": "atlantisSiren"
+	}
+}

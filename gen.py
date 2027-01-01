@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the submods of antagarich-reforged with a second upgrade for the creatures of ten towns: Factory,
-Bulwark, Asylum, Abyss, Courtyard, Preserve, Forge, Highlands, Ruins and Cathedral.
+"""Generate the submods of antagarich-reforged with a second upgrade for the creatures of eleven towns: Factory,
+Bulwark, Asylum, Abyss, Courtyard, Preserve, Forge, Highlands, Ruins, Cathedral and Atlantis.
 
 Edit ALTS to change balance, then run: python3 -I gen.py
 Set VCMI_MODS to read and write another Mods directory.
@@ -26,7 +26,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I leaves this directory out
 import altart  # noqa: E402
-from altart import cathedral, commanders, hall, heroes, hound, renner, souleater  # noqa: E402
+from altart import cathedral, commanders, hall, heroes, hound, renner, siren, souleater  # noqa: E402
 
 MODS = Path(os.environ.get("VCMI_MODS") or Path.home() / ".var/app/eu.vcmi.VCMI/data/vcmi/Mods")
 # archives of the mods whose figures the commanders of altart/commanders.py are made from
@@ -72,9 +72,9 @@ def fire_shield(val):
 # Alternates an enemy cannot strike as they walk away, and alternates that take no extra damage
 # from flanking or backstab. Both bonus types need our fork of the engine.
 SLIPPERY = ("venomDancer", "hunterMantis", "packWolf", "razorOrnia", "bloodSucker", "saboteur",
-            "nightFalcon", "venomCockatrice")
+            "nightFalcon", "venomCockatrice", "tritonSkirmisher")
 GUARDED = ("towerShield", "bulwarkCrab", "bloodOctopus", "ironHomunculus", "bastionArmadillo",
-           "guardianAutomaton", "huskarl", "mossColossus", "penitentKnight")
+           "guardianAutomaton", "huskarl", "mossColossus", "penitentKnight", "mirrorPraetorian")
 
 # The abilities an alternate gains and loses against the usual upgrade, for its Polish description.
 # Keep in step with "drop" and "add" in ALTS, SLIPPERY and GUARDED.
@@ -161,6 +161,13 @@ DIFFERENCE_PL = {
     "penitentKnight": "zyskuje: Wieczne kontrataki, Czujność; "
                       "traci: Nienawidzi nieumarłych, rzucanie Boskiej siły i Świętego słowa",
     "arbiter": "zyskuje: Brak możliwości kontrataku; traci: czary rzucane po ataku",
+    "tritonSkirmisher": "zyskuje: Ignorowanie Obrony (40%), Nieuchwytność; traci: Dodatkowy Odwet",
+    "tideImpaler": "zyskuje: Ignorowanie Obrony (40%), Pełny zasięg; traci: Spowolnienie po ataku",
+    "stormHippocampus": "zyskuje: Szarża (+5% obrażeń za heks); traci: Atak i Powrót",
+    "mirrorPraetorian": "zyskuje: odbicie 20% obrażeń otrzymanych wręcz, Czujność; traci: mniejsze obrażenia od strzałów",
+    "stormOracle": "zyskuje: podwójny strzał; traci: Brak kary wręcz, rzucanie Uleczenia",
+    "inkKraken": "zyskuje: Brak możliwości kontrataku; traci: Atak w trzech kierunkach",
+    "maelstromLeviathan": "zyskuje: atak wszystkich sąsiednich wrogów; traci: Zionięcie, odporność na magię Wody",
 }
 
 # base/up: creature ids in the mod that defines the town. set: stats that differ from `up`.
@@ -555,6 +562,35 @@ ALTS = {
                    "castsMisfortune", "castsSlow", "castsSorrow", "castsWeakness", "spellPower"],
              add={"noRetaliation": {"type": "BLOCKS_RETALIATION"}}),
     ],
+    "atlantis": [
+        dict(id="tritonSkirmisher", base="triton", up="tritonLegionary",
+             en=("Triton Skirmisher", "Triton Skirmishers"), pl=("Tryton harcownik", "Trytoni harcownicy"),
+             set=dict(speed=6, defense=4), drop=["extraRetaliation"],
+             add={"armorBreaker": {"type": "ENEMY_DEFENCE_REDUCTION", "val": 40}}),
+        dict(id="tideImpaler", base="harpooner", up="leviathanHunter",
+             en=("Tide Impaler", "Tide Impalers"), pl=("Harpunnik przypływu", "Harpunnicy przypływu"),
+             set=dict(damage=(2, 4)), drop=["slows"],
+             add={"armorBreaker": {"type": "ENEMY_DEFENCE_REDUCTION", "val": 40},
+                  "noDistancePenalty": {"type": "NO_DISTANCE_PENALTY"}}),
+        dict(id="stormHippocampus", base="hippocampus", up="warHippocampus",
+             en=("Storm Hippocampus", "Storm Hippocampi"), pl=("Hippokamp sztormowy", "Hippokampy sztormowe"),
+             set=dict(), drop=["strikeAndReturn"], add={"charge": {"type": "JOUSTING", "val": 5}}),
+        dict(id="mirrorPraetorian", base="orichalcumGuard", up="orichalcumPraetorian",
+             en=("Mirror Praetorian", "Mirror Praetorians"),
+             pl=("Pretorianin zwierciadlany", "Pretorianie zwierciadlani"),
+             set=dict(hitPoints=38), drop=["rangedDamageReduction"], add={"mirrorShield": fire_shield(20)}),
+        dict(id="stormOracle", base="oracle", up="greatOracle",
+             en=("Storm Oracle", "Storm Oracles"), pl=("Wyrocznia sztormów", "Wyrocznie sztormów"),
+             set=dict(damage=(8, 10)), drop=["noMeleePenalty", "castsCure", "castsCount", "curePower"],
+             add={"doubleShot": {"type": "ADDITIONAL_ATTACK", "val": 1, "effectRange": "ONLY_DISTANCE_FIGHT"}}),
+        dict(id="inkKraken", base="kraken", up="deepKraken",
+             en=("Ink Kraken", "Ink Krakens"), pl=("Kraken atramentowy", "Krakeny atramentowe"),
+             set=dict(hitPoints=93, damage=(16, 22)), drop=["threeHeads"], add={"noRetaliation": {"type": "BLOCKS_RETALIATION"}}),
+        dict(id="maelstromLeviathan", base="leviathan", up="ancientLeviathan",
+             en=("Maelstrom Leviathan", "Maelstrom Leviathans"), pl=("Lewiatan wiru", "Lewiatany wiru"),
+             set=dict(), drop=["breath", "waterImmunity"],
+             add={"whirlpool": {"type": "ATTACKS_ALL_ADJACENT"}}),
+    ],
 }
 
 # Towns read through their own mod.json: faction -> mod id.
@@ -562,7 +598,8 @@ ALTS = {
 MOD_TOWNS = {"abyss": "abyss-town", "courtyard": "courtyard", "preserve": "preserve-town.modern",
              "forge": "forge", "highlands": "highlands-town.04modern",
              "ruins": "ruins-town.04modern",
-             "cathedralTOA": "tears-of-ashan.toa-cathedral-town"}
+             "cathedralTOA": "tears-of-ashan.toa-cathedral-town",
+             "atlantis": "atlantyda-town"}
 
 # Editions whose pictures are in the parent mod, for all of its editions together.
 PICTURES_IN_PARENT = {"ruins-town.04modern"}
@@ -573,6 +610,7 @@ PATCHES = {
     "factory": ["hota.gameBalance.creatures", "hota.factory.Bonuses icons"],
     "ruins": ["ruins-town.04modern.bonusicons"],
     "cathedralTOA": ["tears-of-ashan.toa-ashan-sounds.toa-cathedral-compatibility-sounds"],
+    "atlantis": [f"{REFORGED}.atlantis"],
 }
 # the mods with the pictures and sounds those changes name: a mod sees only its hard dependencies
 # (alt-factory and alt-bulwark list their own below)
@@ -634,7 +672,8 @@ OUTPUTS = [
                                     ("forge", "altfo", "Forge", "Kuźnia"),
                                     ("highlands", "althi", "Highlands", "Gród Run"),
                                     ("ruins", "altru", "Ruins", "Ruiny"),
-                                    ("cathedralTOA", "altca", "Cathedral", "Katedra"))
+                                    ("cathedralTOA", "altca", "Cathedral", "Katedra"),
+                                    ("atlantis", "altat", "Atlantis", "Atlantyda"))
     for look, pl_look in [("recoloured, with a new element", "przekolorowane, z nowym elementem")
                           if {a["id"] for a in ALTS[faction]} <= altart.UNITS
                           else ("recoloured", "przekolorowane")]
@@ -691,8 +730,8 @@ def mod_dir(mod_id):
 def content_of(mod_id):
     """A mod ships its files as content.zip or as a content folder."""
     root = mod_dir(mod_id)
-    content = (Archive(root / "content.zip") if (root / "content.zip").exists()
-               else Folder(root / "content"))
+    folder = root / "Content" if (root / "Content").is_dir() else root / "content"
+    content = Archive(root / "content.zip") if (root / "content.zip").exists() else Folder(folder)
     if mod_id in PICTURES_IN_PARENT:
         return Layers(content, content_of(mod_id.rsplit(".", 1)[0]))
     return content
@@ -805,6 +844,36 @@ REDRAWN = {"highlands": {"bflameglad": "flameGladiator"},
 
 # units whose map picture is made from another creature of the town: their own is hidden by fire
 ON_MAP_AS = {"flameGladiator": "bgladiator", "arenaChampion": "bgladiator"}
+
+# Towns whose portraits of both sizes have one painted scenery and a frame in the picture.
+FRAMED_PORTRAITS = {"atlantis"}
+
+# Figures of those portraits with parts in the colours of the scenery, outlined by hand.
+FRAMED_OUTLINE = {
+    ("tritonSkirmisher", "iconLarge"): [
+        (5, 26), (6, 18), (12, 8), (22, 3), (33, 5), (32, 8), (28, 9), (27, 15), (32, 20), (34, 28), (33, 33), (26, 32),
+        (24, 36), (38, 40), (42, 48), (45, 50), (53, 45), (53, 64), (0, 64), (0, 46), (6, 37), (14, 33), (14, 30), (9, 28)],
+    ("tritonSkirmisher", "iconSmall"): [
+        (2, 17), (4, 8), (10, 2), (17, 1), (18, 4), (14, 6), (13, 10), (18, 14), (19, 19), (14, 20), (12, 22), (18, 24),
+        (22, 30), (27, 31), (27, 26), (31, 26), (31, 32), (0, 32), (0, 23), (3, 20)],
+    ("tideImpaler", "iconLarge"): [
+        (0, 34), (2, 20), (6, 10), (14, 6), (22, 7), (31, 10), (31, 18), (29, 26), (31, 32), (36, 33), (37, 40),
+        (42, 46), (58, 41), (58, 64), (0, 64)],
+    ("tideImpaler", "iconSmall"): [
+        (0, 17), (1, 8), (5, 4), (12, 4), (17, 6), (18, 10), (17, 18), (20, 20), (21, 25), (24, 28), (32, 25), (32, 32),
+        (0, 32)],
+    ("stormHippocampus", "iconLarge"): [
+        (8, 4), (14, 4), (19, 10), (20, 18), (24, 24), (24, 33), (26, 26), (30, 18), (36, 13), (46, 14), (50, 18),
+        (54, 24), (58, 34), (58, 64), (0, 64), (0, 22), (7, 19), (12, 17), (11, 9)],
+    ("stormHippocampus", "iconSmall"): [
+        (2, 2), (8, 2), (10, 8), (12, 14), (13, 18), (15, 12), (18, 8), (24, 8), (28, 10), (31, 14), (32, 32), (0, 32),
+        (0, 12), (3, 8)],
+    ("stormOracle", "iconLarge"): [
+        (24, 6), (30, 16), (36, 25), (39, 33), (37, 40), (40, 52), (48, 55), (50, 64), (8, 64), (12, 52), (20, 44),
+        (20, 34), (13, 31), (14, 22), (20, 14)],
+    ("stormOracle", "iconSmall"): [
+        (13, 3), (18, 9), (20, 14), (20, 20), (22, 26), (26, 32), (4, 32), (8, 24), (11, 20), (8, 15), (10, 10)],
+}
 
 # Only the listed materials change; skin, wood, horns and highlights keep their colours.
 PAINT = {
@@ -1008,6 +1077,24 @@ PAINT = {
                              alpha=0.85)],
     # grey shroud and brown wings -> ivory and gold
     "arbiter": [paint(sat=(0, 0.42), val=(0.14, 0.9), to=44, set_s=0.42, v=1.55, alpha=0.9)],
+
+    # teal cloth and crest -> coral red, gold armour stays
+    "tritonSkirmisher": [paint(hue=188, width=34, sat=(0.25, 1), to=8, s=1.05, v=1.05)],
+    # teal coat -> deep violet
+    "tideImpaler": [paint(hue=188, width=40, sat=(0.2, 1), to=278, s=1.0, v=1.05)],
+    # teal scales -> storm violet, gold armour -> silver
+    "stormHippocampus": [paint(hue=190, width=45, sat=(0.18, 1), to=262, s=0.95),
+                         paint(hue=40, width=20, sat=(0.3, 1), to=215, s=0.16, v=1.08)],
+    # red cape and plume -> deep blue, gold -> silver
+    "mirrorPraetorian": [paint(hue=358, width=16, sat=(0.35, 1), to=222, s=0.95, v=1.1),
+                         paint(hue=40, width=20, sat=(0.3, 1), to=205, s=0.14, v=1.08)],
+    # teal -> violet, gold -> silver, the face stays
+    "stormOracle": [paint(hue=188, width=40, sat=(0.2, 1), to=280, s=1.1),
+                    paint(hue=43, width=8, sat=(0.6, 1), to=210, s=0.2, v=1.05)],
+    # violet and red hide -> ink black with a blue sheen
+    "inkKraken": [paint(hue=320, width=60, sat=(0.2, 1), to=228, s=0.75, v=0.55)],
+    # blue scales -> sea green, gold stays
+    "maelstromLeviathan": [paint(hue=212, width=36, sat=(0.2, 1), to=140, s=0.95)],
 }
 
 # Portraits whose scenery differs from their town's have the creature outlined by hand (58x64
@@ -1094,18 +1181,24 @@ def recolor_frame(data, materials):
     return save_png(image)
 
 
-def mod_portrait_background(faction):
-    """The same for a town mod: the most common colour of each pixel over the large portraits of
-    all its creatures, or the median where no two agree."""
+def town_portraits(faction, key="iconLarge"):
+    """The portraits of all creatures of a town mod."""
     source = mod_source(faction)
     archive, images = source["archive"], []
     for line in source["town"]["creatures"]:
         for cid in line:
-            ref = source["creatures"][cid.split(":")[-1]]["graphics"]["iconLarge"]
+            ref = source["creatures"][cid.split(":")[-1]]["graphics"][key]
             stem = re.sub(r"\.(png|bmp)$", "", ref, flags=re.I)
             name = next(n for n in (f"{root}/{stem}{ext}" for root in ("sprites", "data")
                                     for ext in (".png", ".bmp")) if archive.has(n))
             images.append(Image.open(io.BytesIO(archive.read(name))).convert("RGB"))
+    return images
+
+
+def mod_portrait_background(faction, key="iconLarge"):
+    """The same for a town mod: the most common colour of each pixel over the large portraits of
+    all its creatures, or the median where no two agree."""
+    images = town_portraits(faction, key)
     size = images[0].size
     columns = zip(*(list(i.getdata()) for i in images if i.size == size))
     out = Image.new("RGB", size)
@@ -1154,6 +1247,26 @@ def recolor_icon(data, materials, background, outline=None):
     if any(clear):
         result.putdata([(0, 0, 0, 0) if c else p for c, p in zip(clear, result.getdata())])
     return save_png(result)
+
+
+def recolor_framed(data, materials, scenery, outline=None):
+    """Repaint the pixels which differ from the scenery; the one pixel wide frame stays."""
+    image = Image.open(io.BytesIO(data)).convert("RGBA")
+    painted = Image.open(io.BytesIO(recolor_frame(data, materials))).convert("RGBA")
+    diff = ImageChops.difference(image.convert("RGB"), scenery)
+    figure = Image.new("L", image.size)
+    if outline:
+        # the figure has parts in the colours of the scenery: inside the outline it is repainted, outside only what
+        # is plainly another colour
+        area = Image.new("L", image.size)
+        ImageDraw.Draw(area).polygon(outline, fill=255)
+        figure.putdata([255 if inside or max(p) > 60 else 0 for p, inside in zip(diff.getdata(), area.getdata())])
+    else:
+        figure.putdata([255 if max(p) > 10 else 0 for p in diff.getdata()])
+    mask = Image.new("L", image.size)
+    inner = (1, 1, image.width - 1, image.height - 1)
+    mask.paste(figure.crop(inner), inner)
+    return save_png(Image.composite(painted, image, mask))
 
 
 def game_archive(name):
@@ -1260,6 +1373,9 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
             if folder.lower().startswith("icons") or key.startswith("icon"):
                 if alt_id in altart.UNITS:
                     data = altart_icons(faction, alt_id)[key == "iconSmall"]
+                elif faction in FRAMED_PORTRAITS:
+                    data = recolor_framed(data, materials, mod_portrait_background(faction, key),
+                                          FRAMED_OUTLINE.get((alt_id, key)))
                 else:
                     data = recolor_icon(data, materials, mod_portrait_background(faction),
                                         OUTLINE.get(alt_id))
@@ -1273,7 +1389,8 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
             anim = loads(archive.read(f"{root}/{stem}.json"))
             base = anim.get("basepath", "")
             first = {}  # a picture may stand in several groups; altart knows it by its first place
-            for frame in anim.get("images", []):
+            sequenced = dict.fromkeys(name for row in anim.get("sequences", []) for name in row["frames"])
+            for frame in [*anim.get("images", []), *({"file": name} for name in sequenced)]:
                 source = f"{root}/{base}{frame['file']}"
                 if not archive.has(source):
                     source = f"data/{base}{frame['file']}"
@@ -1561,6 +1678,14 @@ def balance_art(staging):
     return [content / kind / Path(commanders.FOLDER).parts[0] for kind in ("sprites", "sounds")]
 
 
+def atlantis_art(staging):
+    """The commander of Atlantis. Returns the folders it built, relative to `staging`."""
+    content = SUBMODS / "atlantis/content"
+    for path, data in siren.build(MODS, town_portraits("atlantis")).items():
+        write(staging / content / path, data)
+    return [content / kind / Path(siren.FOLDER).parts[0] for kind in ("sprites", "sounds")]
+
+
 def install(staging, paths):
     """Move the built folders into MODS. The installed ones move into the staging folder and go with it.
     If a move fails, all of them move back first."""
@@ -1592,7 +1717,7 @@ def main():
         staging = Path(folder)
         for output in OUTPUTS:
             generate(output, staging / SUBMODS / output["id"])
-        art = balance_art(staging)
+        art = balance_art(staging) + atlantis_art(staging)
         install(staging, [*(SUBMODS / output["id"] for output in OUTPUTS), *art])
     print(f"installed into {MODS}")
 

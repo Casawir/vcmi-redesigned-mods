@@ -8,6 +8,7 @@ i wyłączasz osobno w launcherze:
 | `hero-growth` | Rozwój RPG | silnika z forka | innymi limitami umiejętności (`skills-12`, `more-secondary`, `an-expansion.skills.more-skill`) i innymi Finansami (`an-expansion.skills.estates`, `hirki-plus-patch.skills.estates`) |
 | `new-skills` | Nowe umiejętności | - | modami z tymi samymi umiejętnościami: `the-great-expansion`, `tides-of-war.skills`, `an-expansion.skills.warfare`, `andruids-expansion.powerbond` i trzema podmodami `new-skills-pack` |
 | `new-towns-balance` | Balans nowych miast | silnika z forka, `new-skills`, `wog-commanders`, Highlands Town i Ruins (Modern), Tears of Ashan z Cathedral, Warowni, Armaty i Rozszerzenia społeczności z HotA | - |
+| `atlantis` | Atlantyda | Atlantis Town (`atlantyda-town`), `wog-commanders` | - |
 | `units-and-spells` | Balans jednostek i czarów | - | `andruids-spell-balance.spellsrange`, `asylum-town.legacy108` |
 | `weaker-attack` | Słabszy atak | - | - |
 | `uriel-temple` | Świątynia Uriela | Tears of Ashan z podmodem `toa-boss-encounters` | - |
@@ -17,10 +18,16 @@ i wyłączasz osobno w launcherze:
 | `fixes.wasp-swarm` | Spowolnienie a Rój os | New-Old Spells+ | - |
 | `alt-factory` | Alternatywne ulepszenia Fabryki | HotA, Tears of Ashan, ikon premii z VCMI Extras | - |
 | `alt-bulwark` | Alternatywne ulepszenia Warowni | HotA, Tears of Ashan, `new-old-spells-plus` | `tears-of-ashan.toa-dwarven-bulwark` |
-| `alt-asylum`, `alt-abyss`, `alt-courtyard`, `alt-preserve`, `alt-forge`, `alt-highlands`, `alt-ruins`, `alt-cathedral` | Alternatywne ulepszenia: nazwa zamku | Tears of Ashan i moda zamku | - |
+| `alt-asylum`, `alt-abyss`, `alt-courtyard`, `alt-preserve`, `alt-forge`, `alt-highlands`, `alt-ruins`, `alt-cathedral`, `alt-atlantis` | Alternatywne ulepszenia: nazwa zamku | Tears of Ashan i moda zamku | - |
 
 Podmod, któremu brakuje potrzebnego moda, gra wyłącza, a reszta działa. Gdy później dodasz brakujący mod,
 włącz podmod ręcznie. Dokładne listy są w polach `depends`, `softDepends` i `conflicts` plików `mod.json`.
+
+`atlantis` daje Atlantydzie dowódcę, Syrenę z czarem Osłabienie (bohaterowie obu klas zamku dostają ją zamiast
+Fanatyka i Arcymaga), równoważy zamek (droższe siedliska poziomów 3, 4, 5 i 7, Tryton Legionista za 90
+z 10 życia, Hippokamp Bojowy za 270, Pradawny Lewiatan z 280 życia) i poprawia kilka polskich tekstów.
+Syrena to przerobiona przez `gen.py` kapłanka z podmodu Sanctuary z Tears of Ashan. Podmod może być
+wyłączony, ale jego pliki muszą być na dysku.
 
 Podmody, które były wcześniej osobnymi modami, mają też w `conflicts` swoje stare wersje.
 
@@ -42,6 +49,7 @@ Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
 | `alt-highlands` | Gród Run | 8 |
 | `alt-ruins` | Ruiny | 6 |
 | `alt-cathedral` | Katedra | 7 |
+| `alt-atlantis` | Atlantyda | 7 |
 
 Dwór, Kuźnia i Ruiny mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
 
@@ -67,6 +75,8 @@ dostaje ikonę specjalności z nowym upiorem i czytelniejszy portret.
   w wydaniach dla 1.8 (w Preserve podmod Forest Reborn)
 - mody Highlands Town (od 3.06) i Ruins (od 2.0.39), oba w odsłonie Modern, oraz włączony w Tears of Ashan
   podmod Cathedral
+- mod [Atlantis Town](https://github.com/Smismas/atlantis-town/tree/vcmi-1.8) (gałąź `vcmi-1.8`) w katalogu
+  `atlantyda-town`
 - włączone podmody „Dodatkowe ikonki umiejek” w Ruins i „Dźwięki Ashan” w Tears of Ashan
 - Tears of Ashan w 1.8 wymaga w HotA wyłączonego menu głównego i włączonych ikon premii Cove
 - Python 3 z biblioteką Pillow
@@ -313,18 +323,18 @@ Gałąź `main` silnika ma też atak okazyjny i dwie odporności, które `gen.py
 alternatywnych jednostek:
 
 - nieuchwytność (bez ataku okazyjnego): Tancerka jadu, Karmazynowa Modliszka, Wilk stadny,
-  Szponiasta ornia, Wysysacz krwi, Sabotażysta, Sokół nocny, Jadowity kuroliszek
+  Szponiasta ornia, Wysysacz krwi, Sabotażysta, Sokół nocny, Jadowity kuroliszek, Tryton harcownik
 - czujność (bez premii za atak w plecy i flankowanie): Pawężnik niezłomny, Krab rafowy, Krwawa
   ośmiornica, Żelazny Homunkul, Pancernik bastionowy, Automat strażniczy, Huskarl, Omszały kolos,
-  Rycerz pokutny
+  Rycerz pokutny, Pretorianin zwierciadlany
 
 ## Balans
 
 - `balance.py` porównuje w symulacji walk każde nowe ulepszenie ze standardowym.
-- `towns.py` porównuje armie dwudziestu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
+- `towns.py` porównuje armie dwudziestu jeden zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
 
 Oba liczą obrażenia tak jak przy włączonym `weaker-attack`, a zmiany jednostek biorą też
-z `new-towns-balance` i `units-and-spells` (`towns.py` także koszty siedlisk). To uproszczony model,
+z `new-towns-balance`, `units-and-spells` i `atlantis` (`towns.py` także koszty siedlisk). To uproszczony model,
 więc wyniki nie zastępują rozegrania partii.
 
 `core-creatures/`, `core-factions/` i `core-heroclasses.json` to kopie konfiguracji z

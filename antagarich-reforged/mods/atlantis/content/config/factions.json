@@ -1,0 +1,14 @@
+// the middle dwellings and the trench were cheap for what they give
+{
+	"atlantyda-town:atlantis": {
+		"town": {
+			"buildings": {
+				"dwellingLvl3": { "cost": { "gold": 2000 } },
+				"dwellingUpLvl3": { "cost": { "gold": 2500 } },
+				"dwellingLvl4": { "cost": { "gold": 3000 } },
+				"dwellingUpLvl5": { "cost": { "gold": 2500 } },
+				"dwellingLvl7": { "cost": { "gold": 15000 } }
+			}
+		}
+	}
+}

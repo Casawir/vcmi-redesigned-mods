@@ -93,6 +93,11 @@ FACTION_UTILITY = {
         "trapper": 1.05,  # land mines before the battle
         "wallCrasher": 1.06,  # walls only, at the start of a siege and after each attack
     },
+    "atlantis": {
+        "binds": 1.04,  # the target cannot move away
+        "castsCure": 1.06,  # heals and lifts enemy spells
+        "strikeAndReturn": 1.05,  # ends the turn away from the enemies
+    },
     "cathedralTOA": {
         "hatesDemonic": 1.04,  # Inferno is one opponent in ten
         "hatesUndead": 1.04,
@@ -196,10 +201,11 @@ def load_units():
                     sys.exit(f"{faction}: creature id {cid} is already taken")
                 units[cid] = dict(source["creatures"][cid], faction=faction)
     # games are played with new-towns-balance, whose creature changes come after the towns' own
-    ours = gen.loads((HERE / gen.SUBMODS / "new-towns-balance/content/config/creatures.json").read_bytes())
-    for key, patch in ours.items():
-        if (cid := key.split(":")[-1]) in units:  # the alternates of Tears of Ashan are not read here
-            gen.merge(units[cid], patch)
+    for ours in (gen.loads((HERE / gen.SUBMODS / name / "content/config/creatures.json").read_bytes())
+                 for name in ("new-towns-balance", "atlantis")):
+        for key, patch in ours.items():
+            if (cid := key.split(":")[-1]) in units:  # the alternates of Tears of Ashan are not read here
+                gen.merge(units[cid], patch)
     for faction in gen.ALTS:
         out = gen.MODS / gen.SUBMODS / gen.output_of(faction)["id"]
         alts = gen.loads((out / f"content/config/{faction}-creatures.json").read_bytes())

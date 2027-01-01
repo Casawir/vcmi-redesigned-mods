@@ -1,0 +1,17 @@
+// Legionaries and War Hippocampi were far above their level for their price, Ancient Leviathans slightly
+{
+	"atlantyda-town:tritonLegionary": {
+		"hitPoints": 10,
+		"cost": {
+			"gold": 90
+		}
+	},
+	"atlantyda-town:warHippocampus": {
+		"cost": {
+			"gold": 270
+		}
+	},
+	"atlantyda-town:ancientLeviathan": {
+		"hitPoints": 280
+	}
+}

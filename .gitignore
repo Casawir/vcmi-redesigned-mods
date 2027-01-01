@@ -2,6 +2,9 @@ __pycache__/
 # commander pictures and sounds, portraits and a window gen.py makes from other mods
 antagarich-reforged/mods/new-towns-balance/content/sprites/balans/
 antagarich-reforged/mods/new-towns-balance/content/sounds/balans/
+# the commander of Atlantis, made by gen.py from another mod
+antagarich-reforged/mods/atlantis/content/sprites/atlantida/
+antagarich-reforged/mods/atlantis/content/sounds/atlantida/
 # second upgrades built by gen.py
 antagarich-reforged/mods/alt-*/
 # icons built from game files by ikony/build.py

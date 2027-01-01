@@ -1,0 +1,31 @@
+{
+	"name": "Atlantis",
+	"description": "The Siren, a commander for the Atlantis town, the balance of the town (dearer middle dwellings and Leviathan Trench, dearer Triton Legionaries and War Hippocampi, Ancient Leviathans with 280 health) and corrected Polish texts.",
+	"author": "local",
+	"version": "1.0.0",
+	"modType": "Mechanics",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"atlantyda-town",
+		"wog-commanders"
+	],
+	"creatures": [
+		"config/creatures.json",
+		"config/commander.json"
+	],
+	"factions": [
+		"config/factions.json"
+	],
+	"heroClasses": [
+		"config/classes.json"
+	],
+	"polish": {
+		"name": "Atlantyda",
+		"description": "Dowódca Syrena dla zamku Atlantyda, balans zamku (droższe środkowe siedliska i Rów Lewiatana, droższy Tryton Legionista i Hippokamp Bojowy, Pradawny Lewiatan z 280 życia) i poprawione polskie teksty.",
+		"translations": [
+			"translation/polish.json"
+		]
+	}
+}

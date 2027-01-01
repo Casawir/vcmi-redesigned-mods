@@ -1,0 +1,14 @@
+{
+	"creatures.antagarich-reforged.atlantis.atlantisSiren.name.singular": "Syrena",
+	"creatures.antagarich-reforged.atlantis.atlantisSiren.name.plural": "Syreny",
+	"creatures.antagarich-reforged.atlantis.atlantisSiren.description": "Syrena dowodzi wojskami Atlantydy. Jej pieśń odbiera siły wrogiemu oddziałowi.",
+	"building.atlantyda-town.atlantis.grail.description": "Żywe serce zatopionego imperium. Daje 5000 sztuk złota dziennie, zwiększa przyrost stworzeń o 50%, a wszyscy Twoi bohaterowie rzucają czary Wody na poziomie mistrzowskim.",
+	"creatures.atlantyda-town.orichalcumGuard.description": "Strażnicy Orichalku noszą zbroje z legendarnego metalu, który potrafi odeprzeć wrogi czar.",
+	"creatures.atlantyda-town.orichalcumPraetorian.description": "Pretorianie strzegą samych Hydromantów, a ich wypolerowane tarcze chronią przed strzałami równie dobrze jak przed magią.",
+	"hero.atlantyda-town.valdrin.specialty.name": "Lodowy pocisk",
+	"hero.atlantyda-town.valdrin.specialty.description": "Premia do czaru: Lodowy pocisk",
+	"hero.atlantyda-town.sereth.specialty.name": "Krąg zimna",
+	"hero.atlantyda-town.sereth.specialty.description": "Premia do czaru: Krąg zimna",
+	"hero.atlantyda-town.theron.specialty.name": "Uleczenie",
+	"hero.atlantyda-town.theron.specialty.description": "Premia do czaru: Uleczenie"
+}

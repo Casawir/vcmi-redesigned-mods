@@ -1,0 +1,58 @@
+// the numbers every commander has; her own are the spell and the look (altart/siren.py)
+{
+	"atlantisSiren": {
+		"name": { "singular": "Siren", "plural": "Sirens" },
+		"description": "The Siren leads the armies of Atlantis as their commander. Her song saps the strength of an enemy unit.",
+		"faction": "atlantyda-town:atlantis",
+		"special": true,
+		"level": 0,
+		"cost": { "gold": 140 },
+		"speed": 4,
+		"hitPoints": 40,
+		"shots": 24,
+		"attack": 5,
+		"defense": 5,
+		"damage": { "min": 6, "max": 12 },
+		"fightValue": 130,
+		"aiValue": 156,
+		"advMapAmount": { "min": 16, "max": 25 },
+		"growth": 9,
+		"hasDoubleWeek": false,
+		"abilities": {
+			"magicResistance": { "type": "SPELL_DAMAGE_REDUCTION", "subtype": "any", "val": 5 },
+			"castsAmount": { "type": "CASTS", "val": 1 },
+			"enchant": { "type": "CREATURE_ENCHANT_POWER", "val": 1 },
+			"spellpower": { "type": "CREATURE_SPELL_POWER", "val": 100 },
+			"canCast": { "type": "SPELLCASTER", "subtype": "weakness", "val": 1 }
+		},
+		"graphics": {
+			"animation": "atlantida/commander/siren.def",
+			"map": "atlantida/commander/sirenMap.def",
+			"iconSmall": "atlantida/commander/sirenSmall.png",
+			"iconLarge": "atlantida/commander/sirenLarge.png",
+			"timeBetweenFidgets": 1,
+			"animationTime": { "walk": 1.0, "idle": 10.0, "attack": 1.0 },
+			// the shot is the priestess's beam; offsets moved left with the figure
+			"missile": {
+				"attackClimaxFrame": 5,
+				"offset": { "upperX": 31, "upperY": -54, "middleX": 34, "middleY": -53, "lowerX": 6, "lowerY": -52 },
+				"frameAngles": [ 90, 72, 45, 27, 0, -27, -45, -72, -90, 0, 0, 0 ],
+				"ray": [
+					{ "start": [ 0, 192, 160, 255 ], "end": [ 0, 192, 160, 64 ] },
+					{ "start": [ 80, 225, 200, 255 ], "end": [ 80, 200, 225, 128 ] },
+					{ "start": [ 124, 232, 232, 255 ], "end": [ 124, 232, 232, 255 ] },
+					{ "start": [ 80, 200, 225, 255 ], "end": [ 80, 200, 225, 128 ] },
+					{ "start": [ 0, 192, 160, 255 ], "end": [ 0, 192, 160, 64 ] }
+				]
+			}
+		},
+		"sound": {
+			"attack": "atlantida/commander/sirenAttack.mp3",
+			"defend": "atlantida/commander/sirenDefend.mp3",
+			"killed": "atlantida/commander/sirenKilled.mp3",
+			"move": "atlantida/commander/sirenMove.mp3",
+			"wince": "atlantida/commander/sirenWince.mp3",
+			"shoot": "atlantida/commander/sirenShoot.mp3"
+		}
+	}
+}
