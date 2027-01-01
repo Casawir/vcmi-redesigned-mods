@@ -50,13 +50,13 @@
 			}
 		},
 		"specialty": {
-			// the discount of the town mod becomes the gold
+			// the discount of the town mod becomes the gold. The whole entry is replaced: a null
+			// "propagator" would stay in the merged data, and the game reports it as invalid
 			"bonuses": {
-				"discount": {
+				"discount#override": {
 					"type": "GENERATE_RESOURCE",
 					"subtype": "gold",
-					"val": 350,
-					"propagator": null
+					"val": 350
 				}
 			}
 		}
