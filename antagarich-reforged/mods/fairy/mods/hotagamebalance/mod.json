@@ -1,0 +1,23 @@
+{
+	"name": "Fairy Town with HotA balance",
+	"description": "Polish texts of the Fairy specialties that HotA Game Balance changes.",
+	"author": "local",
+	"version": "1.0.0",
+	"modType": "Compatibility",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"fairy-town.04modern.hotagamebalance"
+	],
+	"heroes": [
+		"config/heroes.json"
+	],
+	"polish": {
+		"name": "Wróżkolandia z balansem HotA",
+		"description": "Polskie opisy specjalności Wróżek zmienionych przez balans HotA.",
+		"translations": [
+			"translation/polish.json"
+		]
+	}
+}

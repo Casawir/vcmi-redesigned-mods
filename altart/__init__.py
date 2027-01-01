@@ -1,5 +1,5 @@
 """Adds a new element to the recoloured alternative units of Highlands, Ruins, Cathedral, Factory,
-Bulwark, Asylum and Preserve.
+Bulwark, Asylum, Preserve and Fairy.
 
 gen.py calls setup() and then sprite(), frame(), map_sprite(), fight() and icons(). The elements are cut out of the
 player's own game files when the generator runs; the only pictures kept here are free: axe.png, a CC0 photograph (see
@@ -10,7 +10,8 @@ axe.txt), and the faces of three commanders in painted/ (see painted/sources.txt
 - units.py: Rune axeman, Raging kelpie and Penitent knight in battle; highlands.py: Huskarl, Jarl, Arena champion and
   the town's own Flame gladiator; more.py: the other units of these three towns; hota.py: Factory and Bulwark;
   wilds.py: Asylum and Preserve; repaint.py: the two units of Preserve made only of their own pixels
-- figures.py: the elements of these files on the adventure map
+- fairy.py: the units of the Fairy town in battle; fairy_map.py: their figures on the adventure map; fairy_portraits.py
+- figures.py: the elements of the other files on the adventure map
 - souleater.py: the Soul Eater of the Asylum and its two related units, drawn from nothing; gen.py calls it directly
 - commanders.py: the commanders of new-towns-balance; heroes.py: the portraits of Sylphine, Richmond and Renee;
   hall.py: the town hall window of the Highlands in the colour of the player; hound.py: the Inquisition Hound of the
@@ -20,6 +21,9 @@ axe.txt), and the faces of three commanders in painted/ (see painted/sources.txt
   "e" the war shaman without his old antlers and with no horns yet, "m" the venom dancer turned to the left,
   "w" the azure couatl's head before its wings, "k" the same head bowed before its own neck, "n" only the near chimney of the dreadnought,
   "r" the emerald dragon thrown back by a hit, with the crystals on his back only;
+  the redcap has "r" where the hat is in his hand; the storm sylph has "w" where she
+  flies; the thorn queen has "d" where the places of fairy.TURNED are used, and the head of her horse as further numbers;
+  the dusk stag has the withers, the jaw and the chest as further numbers;
   the heretic hunter has the back end of his hat band instead of the head;
   the two flail fighters have the ball of the flail as the fifth and sixth number;
   the sabretooth has the root of the near fang, measured from the head, and the degrees by which the fang points back
@@ -34,18 +38,19 @@ from types import SimpleNamespace
 
 from PIL import Image
 
-from . import defio, engine, figures, highlands, hota, lod, more, repaint, units, wilds
+from . import defio, engine, fairy, fairy_map, fairy_portraits, figures, highlands, hota, lod, more, repaint, units, wilds
 from . import portraits, portraits2, portraits3, portraits4, portraits5
 
-SPRITES = {**units.UNITS, **more.UNITS, **highlands.UNITS, **hota.UNITS, **wilds.UNITS, **repaint.UNITS}
+SPRITES = {**units.UNITS, **more.UNITS, **highlands.UNITS, **hota.UNITS, **wilds.UNITS, **repaint.UNITS, **fairy.UNITS}
 UNITS = frozenset(SPRITES)
 ANCHORS = json.loads((Path(__file__).parent / "anchors.json").read_text())
 ANCHORS["arenaChampion"] = ANCHORS["flameGladiator"]    # the same body
-ALWAYS = "oathCrusader", "dreadMare", "venomDancer"       # these also change colours, wherever the head is
+ALWAYS = "oathCrusader", "dreadMare", "venomDancer", "ftStormSylph", "ftThornSeer"       # these also change colours, wherever the head is
 OWN_SHADOW = "warShaman",       # the change is large enough for the shadow on the ground to show it
-NO_OUTLINE = "hereticHunter",   # entry 5 of its map palette is a plain dark colour: finish() would draw an outline with it
+# entry 5 of their map palettes is a plain dark colour: finish() would draw an outline with it
+NO_OUTLINE = "hereticHunter", "ftNightFae", "ftDuskStag", "ftStormSylph", "ftThornSeer", "ftThornQueen"
 # for these icons() takes a portrait that is repainted all over
-OWN_SCENERY = frozenset(portraits4.LARGE) | frozenset(portraits5.LARGE) | frozenset(repaint.UNITS)
+OWN_SCENERY = frozenset(portraits4.LARGE) | frozenset(portraits5.LARGE) | frozenset(repaint.UNITS) | frozenset(fairy_portraits.LARGE)
 ON_MAP = frozenset(highlands.ON_MAP) | frozenset(figures.FIGURES)
 ICON_FROM_BATTLE = {"huskarl": ("2.0", 176, 194, 40), "jarl": ("2.0", 176, 167, 44), "flameGladiator": ("5.4", 190, 199, 44),
                     "arenaChampion": ("5.4", 190, 199, 44), "nightWarden": ("2.0", 177, 184, 40),
@@ -182,7 +187,7 @@ def sprite(alt_id, original, recoloured, town):
                 draw(alt_id, f"{group}.{number}", layers[off], plain, town)
                 if alt_id in OWN_SHADOW:
                     engine.recast(layers[off], engine.silhouette(plain))
-    return engine.finish(after, layers, repaint.SLOTS.get(alt_id, 48))
+    return engine.finish(after, layers, {**repaint.SLOTS, **fairy.SLOTS}.get(alt_id, 48))
 
 
 def indexed(data):

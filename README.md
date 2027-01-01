@@ -8,6 +8,7 @@ i wyłączasz osobno w launcherze:
 | `hero-growth` | Rozwój RPG | silnika z forka | innymi limitami umiejętności (`skills-12`, `more-secondary`, `an-expansion.skills.more-skill`) i innymi Finansami (`an-expansion.skills.estates`, `hirki-plus-patch.skills.estates`) |
 | `new-skills` | Nowe umiejętności | - | modami z tymi samymi umiejętnościami: `the-great-expansion`, `tides-of-war.skills`, `an-expansion.skills.warfare`, `andruids-expansion.powerbond` i trzema podmodami `new-skills-pack` |
 | `new-towns-balance` | Balans nowych miast | silnika z forka, `new-skills`, `wog-commanders`, Highlands Town i Ruins (Modern), Tears of Ashan z Cathedral, Warowni, Armaty i Rozszerzenia społeczności z HotA | - |
+| `fairy` | Wróżkolandia | Fairy Town (`fairy-town`, odsłona Modern) | - |
 | `units-and-spells` | Balans jednostek i czarów | - | `andruids-spell-balance.spellsrange`, `asylum-town.legacy108` |
 | `weaker-attack` | Słabszy atak | - | - |
 | `uriel-temple` | Świątynia Uriela | Tears of Ashan z podmodem `toa-boss-encounters` | - |
@@ -17,10 +18,13 @@ i wyłączasz osobno w launcherze:
 | `fixes.wasp-swarm` | Spowolnienie a Rój os | New-Old Spells+ | - |
 | `alt-factory` | Alternatywne ulepszenia Fabryki | HotA, Tears of Ashan, ikon premii z VCMI Extras | - |
 | `alt-bulwark` | Alternatywne ulepszenia Warowni | HotA, Tears of Ashan, `new-old-spells-plus` | `tears-of-ashan.toa-dwarven-bulwark` |
-| `alt-asylum`, `alt-abyss`, `alt-courtyard`, `alt-preserve`, `alt-forge`, `alt-highlands`, `alt-ruins`, `alt-cathedral` | Alternatywne ulepszenia: nazwa zamku | Tears of Ashan i moda zamku | - |
+| `alt-asylum`, `alt-abyss`, `alt-courtyard`, `alt-preserve`, `alt-forge`, `alt-highlands`, `alt-ruins`, `alt-cathedral`, `alt-fairy` | Alternatywne ulepszenia: nazwa zamku | Tears of Ashan i moda zamku | - |
 
 Podmod, któremu brakuje potrzebnego moda, gra wyłącza, a reszta działa. Gdy później dodasz brakujący mod,
 włącz podmod ręcznie. Dokładne listy są w polach `depends`, `softDepends` i `conflicts` plików `mod.json`.
+
+`fairy` daje dowódcy Wróżek zaawansowaną Fortunę zamiast podstawowej i tłumaczy zamek na polski. Jego
+podmod `hotagamebalance` włącza się przy balansie HotA z Fairy Town i poprawia polskie opisy specjalności.
 
 Podmody, które były wcześniej osobnymi modami, mają też w `conflicts` swoje stare wersje.
 
@@ -42,12 +46,13 @@ Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
 | `alt-highlands` | Gród Run | 8 |
 | `alt-ruins` | Ruiny | 6 |
 | `alt-cathedral` | Katedra | 7 |
+| `alt-fairy` | Wróżkolandia | 7 |
 
 Dwór, Kuźnia i Ruiny mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
 
 Grafik z gry i modów w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim
-komputerze. Jednostkom Fabryki, Warowni, Azylu, Rezerwatu, Grodu Run, Ruin i Katedry dodaje też nowy
-element (rogi, skrzydła, płomienie): kod jest w `altart`, a części pochodzą z pliku `H3sprite.lod` Twojej
+komputerze. Jednostkom Fabryki, Warowni, Azylu, Rezerwatu, Grodu Run, Ruin, Katedry i Wróżkolandii dodaje
+też nowy element (rogi, skrzydła, płomienie): kod jest w `altart`, a części pochodzą z pliku `H3sprite.lod` Twojej
 gry, z modów i z jednego zdjęcia na licencji CC0 (`altart/axe.txt`). Portrety części dowódców i Rennera
 powstają z wolnych obrazów i zdjęć: źródła i licencje są w `altart/painted/sources.txt`.
 
@@ -67,6 +72,8 @@ dostaje ikonę specjalności z nowym upiorem i czytelniejszy portret.
   w wydaniach dla 1.8 (w Preserve podmod Forest Reborn)
 - mody Highlands Town (od 3.06) i Ruins (od 2.0.39), oba w odsłonie Modern, oraz włączony w Tears of Ashan
   podmod Cathedral
+- mod [Fairy Town](https://github.com/vcmi-mods/fairy-town) w wydaniu dla 1.8, z włączoną odsłoną Modern
+  (wymaga Highlands Terrain z HotA)
 - włączone podmody „Dodatkowe ikonki umiejek” w Ruins i „Dźwięki Ashan” w Tears of Ashan
 - Tears of Ashan w 1.8 wymaga w HotA wyłączonego menu głównego i włączonych ikon premii Cove
 - Python 3 z biblioteką Pillow
