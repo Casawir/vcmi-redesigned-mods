@@ -333,7 +333,7 @@ alternatywnych jednostek:
 ## Balans
 
 - `balance.py` porównuje w symulacji walk każde nowe ulepszenie ze standardowym.
-- `towns.py` porównuje armie dwudziestu zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
+- `towns.py` porównuje armie dwudziestu jeden zamków, z kosztami, przyrostem i umiejętnościami bohaterów.
 
 Oba liczą obrażenia tak jak przy włączonym `weaker-attack`, a zmiany jednostek biorą też
 z `new-towns-balance` i `units-and-spells` (`towns.py` także koszty siedlisk). To uproszczony model,
