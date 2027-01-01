@@ -330,7 +330,7 @@ Gałąź `main` silnika ma też atak okazyjny i dwie odporności, które `gen.py
 alternatywnych jednostek:
 
 - nieuchwytność (bez ataku okazyjnego): Tancerka jadu, Karmazynowa Modliszka, Wilk stadny,
-  Szponiasta ornia, Wysysacz krwi, Sabotażysta, Sokół nocny, Jadowity kuroliszek, Tryton harcownik
+  Szponiasta ornia, Wysysacz krwi, Sabotażysta, Sokół płomienny, Jadowity kuroliszek, Tryton harcownik
 - czujność (bez premii za atak w plecy i flankowanie): Pawężnik niezłomny, Krab rafowy, Krwawa
   ośmiornica, Żelazny Homunkul, Pancernik bastionowy, Automat strażniczy, Huskarl, Omszały kolos,
   Rycerz pokutny, Pretorianin zwierciadlany

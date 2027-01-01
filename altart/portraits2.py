@@ -99,7 +99,7 @@ def night_falcon(rec, figure, scenery, archive):
     violet = {(x, y) for y in range(64) for x in range(58) if (c := before.getpixel((x, y)))[0] > c[1] * 1.3 and c[0] > c[2] * 1.7
               and c[0] > 60 and figure.getpixel((x, y)) > 127}
     edge = {p for p in violet if (p[0], p[1] - 3) not in violet or (p[0] - 3, p[1]) not in violet or (p[0] + 3, p[1]) not in violet}
-    pic, flames = cold_fire(pic, figure, edge, 9, "dusk", fine=3.6, gap=0.25, glow=0.6)
+    pic, flames = cold_fire(pic, figure, edge, 9, "fire", fine=3.6, gap=0.25, glow=0.6)
     snow = area([(47, 17), (59, 17), (59, 65), (37, 65), (38, 42), (42, 28)])
     MASK[0] = ImageChops.subtract(lighter(figure, flames), snow)
     return pic

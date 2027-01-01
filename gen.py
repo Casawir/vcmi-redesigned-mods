@@ -469,7 +469,7 @@ ALTS = {
              dropExp=["BATTLE_EVENT_TRIGGER"],
              add={"tireless": {"type": "UNLIMITED_RETALIATIONS"}}),
         dict(id="nightFalcon", base="bsnowbird", up="bblizzardbird",
-             en=("Night Falcon", "Night Falcons"), pl=("Sokół nocny", "Sokoły nocne"),
+             en=("Flame Falcon", "Flame Falcons"), pl=("Sokół płomienny", "Sokoły płomienne"),
              set=dict(damage=(7, 9), hitPoints=37),
              drop=["thunderOnAttack", "thunderStrength", "immuneToWater"],
              add={"noRetaliation": {"type": "BLOCKS_RETALIATION"}}),
@@ -1066,9 +1066,9 @@ PAINT = {
     # red beard -> fair, red-brown trousers -> slate blue
     "huskarl": [paint(hue=0, width=10, sat=(0.74, 1), val=(0.31, 1), to=33, s=0.72, v=1.45),
                 paint(hue=7, width=11, sat=(0.6, 1), val=(0.04, 0.3), to=214, s=0.5, v=1.6)],
-    # orange plumage -> violet, grey feathers -> midnight blue
-    "nightFalcon": [paint(hue=24, width=18, sat=(0.4, 1), to=268, s=0.9, v=0.95),
-                    paint(sat=(0, 0.25), val=(0.1, 0.8), to=232, set_s=0.45, v=0.75, alpha=0.85)],
+    # orange plumage -> bright flame orange, grey feathers -> dark red; the id stays, saved games hold it
+    "nightFalcon": [paint(hue=24, width=18, sat=(0.4, 1), to=14, v=1.25),
+                    paint(sat=(0, 0.25), val=(0.1, 0.8), to=8, set_s=0.62, v=0.7)],
     # both made from the town's plain Gladiator: brown steel -> dark red, red rim of the shield -> bronze
     "flameGladiator": [paint(hue=2, width=14, sat=(0.62, 1), val=(0.15, 1), to=35, s=0.85, v=1.75),
                        paint(hue=12, width=34, sat=(0.06, 0.5), val=(0.04, 1), to=2, set_s=0.74, v=0.55)],
