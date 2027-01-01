@@ -284,6 +284,10 @@
 				"max": 8
 			}
 		],
+		"images": {
+			"specialtyLarge": "balans/cathedral/specialty/large",
+			"specialtySmall": "balans/cathedral/specialty/small"
+		},
 		"specialty": {
 			"creature": "sleuthhound",
 			"creatureLevel": 1,

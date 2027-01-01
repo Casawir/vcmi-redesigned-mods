@@ -80,7 +80,7 @@ def unit(battle):
 
 def icon(background, figure):
     side = background.width
-    height = round(side * 0.91)
+    height = min(round(side * 0.91), (side - 2) * figure.height // figure.width)    # a wide figure fills the width
     art = figure.convert("RGBa").resize((round(figure.width * height / figure.height), height), Image.Resampling.LANCZOS).convert("RGBA")
     alpha = art.getchannel("A").point(lambda v: max(0, min(255, int((v - 60) * 1.7))))
     art = art.convert("RGB").filter(ImageFilter.UnsharpMask(radius=0.8, percent=70, threshold=0))

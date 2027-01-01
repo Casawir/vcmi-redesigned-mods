@@ -1,5 +1,11 @@
 """Town screen and level 1 dogs of the Cathedral, copied from Cathedral Town by Ben Yan."""
+import io
+import re
 import zipfile
+
+from PIL import Image
+
+from . import defio, lod, renner
 
 ARCHIVES = {"cathedral-town": "1b2fbde4156fe2e3bfa4d7c442d3e31f08bfaabc"}
 URL = "https://github.com/vcmi-mods/{name}/archive/{commit}.zip"
@@ -42,4 +48,31 @@ def build(sources):
             files[f"{sprites}/dogs/{name.split('/')[1]}"] = read(f"cathedral/creatures/{name}")
         for sound in SOUNDS:
             files[f"sounds/{FOLDER}/CCT1{sound}.wav"] = read(f"cathedral/CCT1{sound}.wav")
+    return files
+
+
+def game_icons(h3sprite, side):
+    """The specialty pictures of the game itself of this size."""
+    sprite = defio.read_def(lod.read(f"un{side}.def", h3sprite))
+    for width, height, pixels in sprite["frames"].values():
+        if (width, height) == (side, side):
+            image = Image.new("RGB", (width, height))
+            image.putdata([sprite["palette"][i] for i in pixels])
+            yield image
+
+
+def specialty(archive, battle, h3sprite):
+    """Serguei's specialty: the Sleuthhound on the leather of the town's other specialties.
+    archive: the Cathedral of Tears of Ashan; battle: the Sleuthhound's battle sprite; h3sprite: the game's H3sprite.lod."""
+    figure = renner.unit(battle)
+    files = {}
+    for size, side in (("large", 44), ("small", 32)):
+        town = [Image.open(io.BytesIO(archive.read(name))).convert("RGB") for name in sorted(archive.names)
+                if re.match(rf"sprites/heroes/specialty{size}/.+\.png$", name)]
+        # the town's figures all hide the middle of the leather, the game's many pictures do not
+        back, inside = renner.leather(town), (3, 3, side - 1, side - 1)    # all but the edge of the icon
+        back.paste(renner.leather(town + list(game_icons(h3sprite, side))).crop(inside), inside)
+        out = io.BytesIO()
+        renner.icon(back, figure).save(out, "PNG")
+        files[f"sprites/{FOLDER}/specialty/{size}.png"] = out.getvalue()
     return files

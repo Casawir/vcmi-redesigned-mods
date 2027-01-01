@@ -1552,6 +1552,8 @@ def balance_art(staging):
     files = commanders.build(MODS, SOURCES)
     files |= heroes.build(highlands.read)
     files |= cathedral.build(SOURCES)
+    files |= cathedral.specialty(content_of("tears-of-ashan.toa-cathedral-town"),
+                                 files[f"sprites/{cathedral.FOLDER}/dogs/CATHL1L.def"], game_archive("H3sprite.lod"))
     files |= hound.build(SOURCES, functools.partial(repaint, materials=PAINT["inquisitionHound"]))
     files |= hall.build(highlands.read(hall.PICTURE), game_archive("H3bitmap.lod"))
     for path, data in files.items():
