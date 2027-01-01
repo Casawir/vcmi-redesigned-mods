@@ -166,13 +166,13 @@ def tormentor(key, layer, plain, ctx):
 
 
 def night_falcon(key, layer, plain, ctx):
-    """The violet of its wings, tail and crest burns with a dark flame."""
+    """Its wings, tail and crest burn."""
     group, number = map(int, key.split("."))
     violet = pixels(plain, lambda r, g, b: r > g * 1.35 and r > b * 2 and r > 60)
     violet = {p for p in violet if sum((p[0] + i, p[1] + j) in violet for i in (-1, 0, 1) for j in (-1, 0, 1)) > 4}
     if ctx.small:                      # the tail reaches the edge of the picture there
         violet = {(x, y) for x, y in violet if y < plain.h * 0.6}
-    burn(layer, violet, 5 if ctx.small else 8, group * 7 + number, "dusk", wind=-0.4, sway=3.0, gap=0.3, glow=0.74, fine=4.2,
+    burn(layer, violet, 5 if ctx.small else 8, group * 7 + number, "fire", wind=-0.4, sway=3.0, gap=0.3, glow=0.74, fine=4.2,
          behind=plain.solid)
 
 
