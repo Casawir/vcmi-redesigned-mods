@@ -1,0 +1,39 @@
+// ability spells have no encyclopedia page, so their description is read under the ability that casts them
+// these had no description, or one that did not match what the spell does
+{
+	"core:fireballAbility": {
+		"levels": {
+			"base": {
+				"description": "{Fireball Attack}\nThe shot hits the target and every unit next to it, its own side included."
+			}
+		}
+	},
+	"core:summonDemons": {
+		"levels": {
+			"base": {
+				"description": "{Summon Demons}\nTurns a unit of your own fallen into Demons that stay after the battle. Each Pit Lord gives up to 50 health of Demons, but no more Demons and health than the fallen unit had."
+			}
+		}
+	},
+	"hota.factory:hotaGrenade": {
+		"levels": {
+			"base": {
+				"description": "{Grenades}\nThe grenade hits a single unit."
+			}
+		}
+	},
+	"hota.factory:sandVigour": {
+		"levels": {
+			"base": {
+				"description": "{Sandworm Vigour}\nThe chosen Olgoi-Khorkhoi strikes one more time on its next attack. Repeated casts add up."
+			}
+		}
+	},
+	"highlands-town.04modern:fireVulnerability": {
+		"levels": {
+			"base": {
+				"description": "{Mark of Fire}\nFor 3 rounds the target takes double damage from Fireball, Fire Wall, Fire Shield, Inferno and Armageddon."
+			}
+		}
+	}
+}

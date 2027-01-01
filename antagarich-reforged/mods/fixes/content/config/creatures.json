@@ -15,6 +15,28 @@
 		}
 	},
 	// abilities that work, but had no text of their own
+	// the text of the engine only names the spell, and an ability spell has no page to read it on
+	"highlands-town.04modern:bmammothlord": {
+		"abilities": {
+			"resurrects": {
+				"description": "{Mark of Fire}\nEnemy, 3 rounds: ×2 from Fireball, Fire Wall, Fire Shield, Inferno, Armageddon."
+			}
+		}
+	},
+	"highlands-town.04modern:dwarftank": {
+		"abilities": {
+			"noRetaliation": {
+				"description": "{No Retaliation}\nDoes not strike back when attacked."
+			}
+		}
+	},
+	"fairy-town.04modern:ftStoneAegis": {
+		"abilities": {
+			"noRetaliation": {
+				"description": "{No Retaliation}\nDoes not strike back when attacked."
+			}
+		}
+	},
 	"core:cyclopKing": {
 		"abilities": {
 			"canShootWallsTimes": {
