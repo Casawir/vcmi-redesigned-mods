@@ -6,7 +6,7 @@ from PIL import Image, ImageFilter
 
 from . import defio
 from . import lod
-from .engine import Layer, luma, noise
+from .engine import Layer, luma, noise, parts_of, silhouette
 
 
 @functools.lru_cache(maxsize=None)
@@ -84,13 +84,13 @@ AXE = {
 AT_REST = {"1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "2.0", "3.5", "4.0", "7.0", "7.1"}
 
 
-def shouldered(hx, hy, reach=25, lean=22):
-    """Standing and turning, he holds the axe up beside his shoulder, clear of his face and chest."""
-    return hx - reach * math.sin(math.radians(lean)), hy - reach * math.cos(math.radians(lean))
+def held(hx, hy, reach=19, lean=38):
+    """Standing and turning, he holds the axe across his chest, the head up and forward."""
+    return hx + reach * math.sin(math.radians(lean)), hy - reach * math.cos(math.radians(lean))
 
 
 def drop_butt(layer, plain, hx, hy):
-    """The end of the mace haft under the hand points away from an axe held up: take off what of it sticks out
+    """The mace haft reaches further below the hand than the short end the axe gets: take off what sticks out
     further left than the leg below."""
     leg = min((x for y in range(hy + 9, hy + 12) for x in range(hx - 6, hx + 11) if plain.solid(x, y)), default=hx - 3)
     for y in range(hy + 3, hy + 9):
@@ -99,16 +99,81 @@ def drop_butt(layer, plain, hx, hy):
                 layer.erase(x, y)
 
 
-def rune_axeman(key, layer, plain):
+# where something else as pale lies just beyond the haft end: 13.3 has the right horn there
+BUTT = {"13.3": 9}
+
+
+def pale(c):
+    """Steel of the mace haft, as the unit was drawn before repainting."""
+    return c and max(c) - min(c) < 70 and luma(c) > 100
+
+
+def butt_length(plain, hx, hy, dx, dy, reach=13):
+    """How far the mace haft sticks out beyond the hand, going (dx, dy) from it."""
+    end, gap = 0.0, 0
+    for step in range(6, reach * 2 + 1):            # the hand itself is 3 pixels wide
+        t = step / 2
+        if any(pale(plain.rgb(round(hx + dx * t - dy * s), round(hy + dy * t + dx * s))) for s in (-1, 0, 1)):
+            end, gap = t, 0
+        elif (gap := gap + 1) > 6:                  # the haft has dark bands this long
+            break
+    return end and end + 1                          # the light tip is one pixel wide
+
+
+def breastplate(layer, plain, sheet, hole, mx, my):
+    """With the axe held elsewhere the place of the ball is bare chest. Take the plate from the blocking frame, where the
+    ball is more to the side: same palette, shifted until the head and shoulders match. Its own ball is not copied."""
+    w, _, px = sheet["frames"][dict(sheet["groups"])[4][1][1]]
+    ball = AXE["4.1"][2:4]
+    above = [(x, y, plain.rgb(x, y)) for y in range(my - 22, my - 7) for x in range(mx - 9, mx + 12) if plain.solid(x, y)]
+
+    def misfit(shift):
+        total = 0
+        for x, y, c in above:
+            i = px[(y + shift[1]) * w + x + shift[0]]
+            total += sum(abs(a - b) for a, b in zip(c, plain.palette[i])) if i > 7 else 300
+        return total
+
+    dx, dy = min(((i, j) for i in range(-12, 13) for j in range(-6, 7)), key=misfit)
+    for x, y in hole | {(mx + i, my + j) for i in range(-8, 9) for j in range(-8, 9) if i * i + j * j <= 56}:
+        i = px[(y + dy) * w + x + dx]
+        dull = (c := plain.rgb(x, y)) and max(c) - min(c) < 40        # the ball's rim and the shade under it
+        if layer.solid(x, y) and i > 7 and ((x, y) in hole or dull) and math.dist((x + dx, y + dy), ball) > 7.5:
+            layer.new.pop((x, y), None)
+            layer.px[y * layer.w + x] = i
+            layer.changed.add((x, y))
+
+
+def darken_butt(layer, plain, hx, hy, dx, dy, butt):
+    """What still shows of the pale haft end, beside the new wood, becomes its dark outline."""
+    for step in range(6, int(butt * 2) + 1):
+        for side in (-2, -1, 0, 1, 2):
+            x, y = round(hx + dx * step / 2 - dy * side), round(hy + dy * step / 2 + dx * side)
+            if pale(plain.rgb(x, y)) and layer.solid(x, y) and (x, y) not in layer.changed:
+                layer.put(x, y, (52, 36, 26))
+
+
+def rune_axeman(key, layer, plain, sheet):
     hx, hy, mx, my, *flag = AXE[key]
     behind = bool(flag)
-    # with the axe held away nothing covers the ball's place, so its cream highlights have to go too
+    # with the axe held elsewhere the ball's place shows, so its cream highlights have to go too
     grey = lambda c: c and max(c) - min(c) < (28 if key in AT_REST else 26)
+    hole, ball = set(), None
     if not behind:
         mx, my = centre_ball(plain, mx, my)
-        drop_mace(layer, plain, mx, my, grey)
+        hole = drop_mace(layer, plain, mx, my, grey)
+        ball = mx, my
+    # the mace haft goes on beyond the hand: make it the wooden end of the axe's
+    away = math.hypot(hx - mx, hy - my) or 1
+    dx, dy = (hx - mx) / away, (hy - my) / away
+    butt = 0 if behind else min(butt_length(plain, hx, hy, dx, dy), BUTT.get(key, 99))
     if key in AT_REST:
-        mx, my = shouldered(hx, hy)
+        # the axe sits at another angle: darken what is left of the old end and give the new haft a short one
+        darken_butt(layer, plain, hx, hy, dx, dy, butt)
+        if key != "7.1":
+            breastplate(layer, plain, sheet, hole, mx, my)
+        butt = 4
+        mx, my = held(hx, hy)
         drop_butt(layer, plain, hx, hy)
     length = math.hypot(mx - hx, my - hy) or 1
     ux, uy = (mx - hx) / length, (my - hy) / length
@@ -118,18 +183,27 @@ def rune_axeman(key, layer, plain):
     skin = lambda x, y: hand(x, y) and (c := plain.rgb(x, y)) and c[0] > c[2] * 1.25
     # the ball ends where the axe's haft ends: put the middle of the blades on it
     squash = max(0.86, min(1.0, length / 17))   # a small range, or the head would seem to change size
-    for step in range(int(length * 2)):
+    for step in range(-int(butt * 2), int(length * 2)):
         t = step / 2
         for side in (-1, 0, 1):
             x, y = round(hx + ux * t - uy * side * 0.9), round(hy + uy * t + ux * side * 0.9)
-            if skin(x, y) or behind and layer.solid(x, y):
+            # below the hand the haft only covers what is there, so the silhouette does not grow
+            if skin(x, y) or behind and layer.solid(x, y) or t < 0 and not plain.solid(x, y):
                 continue
-            wood = haft().getpixel((haft().width // 2 + side * 2, int(haft().height * 0.55 + t) % haft().height))
+            wood = haft().getpixel((haft().width // 2 + side * 2, int(haft().height * 0.55 + abs(t)) % haft().height))
             base = (118, 74, 40) if wood[3] < 128 else wood[:3]
             lit = side * (1 if -uy - ux > 0 else -1)      # the light stays at the upper right
             layer.put(x, y, [v * (0.45, 0.95, 1.05)[lit + 1] for v in base])
+    if key not in AT_REST:
+        darken_butt(layer, plain, hx, hy, dx, dy, butt)
     head, middle = axe_head()
     layer.stamp(head, 0.72, angle, middle, (mx, my), squash, behind=behind, keep=skin, tone=MACE)
+    if key in AT_REST:
+        # the dark ends of the ball's spikes, which the axe no longer covers, would float in the air
+        for part in parts_of(silhouette(layer))[1:]:
+            if len(part) <= 8 and any(math.dist(p, ball) <= 14 for p in part):
+                for x, y in part:
+                    layer.erase(x, y)
 
 
 def centre_ball(plain, mx, my):
@@ -152,7 +226,7 @@ def touches_body(plain, x, y, mx, my):
 
 
 def drop_mace(layer, plain, mx, my, grey):
-    """Take the ball and its spikes away; where the body was behind them, continue its colours."""
+    """Take the ball and its spikes away; where the body was behind them, continue its colours. Returns those pixels."""
     hole = set()
     for y in range(my - 15, my + 16):
         for x in range(mx - 15, mx + 16):
@@ -173,6 +247,7 @@ def drop_mace(layer, plain, mx, my, grey):
             layer.put(x, y, body[len(body) // 3])
         else:
             layer.erase(x, y)
+    return hole
 
 
 # ---------------------------------------------------------------- Penitent Knight: burning sword

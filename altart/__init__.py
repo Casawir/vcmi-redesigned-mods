@@ -46,7 +46,7 @@ UNITS = frozenset(SPRITES)
 ANCHORS = json.loads((Path(__file__).parent / "anchors.json").read_text())
 ANCHORS["arenaChampion"] = ANCHORS["flameGladiator"]    # the same body
 ALWAYS = "oathCrusader", "dreadMare", "venomDancer", "ftStormSylph", "ftThornSeer"       # these also change colours, wherever the head is
-OWN_SHADOW = "warShaman",       # the change is large enough for the shadow on the ground to show it
+OWN_SHADOW = "warShaman", "runeAxeman"    # the change is large enough for the shadow on the ground to show it
 # entry 5 of their map palettes is a plain dark colour: finish() would draw an outline with it
 NO_OUTLINE = "hereticHunter", "ftNightFae", "ftDuskStag", "ftStormSylph", "ftThornSeer", "ftThornQueen"
 # for these icons() takes a portrait that is repainted all over
@@ -125,7 +125,8 @@ def draw(alt_id, key, layer, plain, town):
     """key: "group.number" of the frame; layer: the recoloured frame, drawn on; plain: the frame before recolouring."""
     if alt_id in units.UNITS:
         portraits.SCENERY[0] = town.scenery     # the kelpie's antlers are cut out of a portrait
-        units.UNITS[alt_id](key, layer, plain, *([town.picture] if alt_id == "ragingKelpie" else []))
+        more = {"ragingKelpie": lambda: town.picture, "runeAxeman": lambda: town.sheet("runeAxeman")}.get(alt_id)
+        units.UNITS[alt_id](key, layer, plain, *([more()] if more else []))
         return
     at = ANCHORS.get(alt_id, {}).get(key)
     if alt_id in ANCHORS and (at is None or at[3] == "h" and len(at) == 4) and alt_id not in ALWAYS:
