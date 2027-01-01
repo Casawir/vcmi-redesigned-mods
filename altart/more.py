@@ -3,7 +3,7 @@ import functools
 import math
 
 from . import pieces
-from .engine import luma, noise
+from .engine import luma, noise, parts_of
 from .units import RAMPS, burn, ramp
 
 
@@ -165,9 +165,25 @@ def tormentor(key, layer, plain, ctx):
         layer.put(*p, RAMPS["fire"](max(0.0, min(1.0, 0.16 + 0.6 * t))))
 
 
+def breathe_fire(layer, plain, phase):
+    """The attack frames have a cloud of grey specks before the beak: those become fire."""
+    solid = pixels(plain, lambda r, g, b: True)
+    square = [(i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+    # the bird is the largest filled part; the dense middle of the cloud is a smaller one
+    core = parts_of({p for p in solid if all((p[0] + i, p[1] + j) in solid for i, j in square)})[0]
+    body = {(x + i, y + j) for x, y in core for i in range(-2, 3) for j in range(-2, 3)}
+    middle = sum(x for x, _ in core) / len(core)
+    specks = {p for p in solid - body if p[0] > middle and (c := plain.rgb(*p)) and max(c) - min(c) < 16 and 100 < c[1] < 180}
+    for x, y in specks:
+        layer.put(x, y, RAMPS["fire"](0.3 + 0.6 * noise(x, y + phase)))
+    burn(layer, specks, 4, phase, "fire", sway=2.0, glow=0.9, behind=plain.solid)
+
+
 def night_falcon(key, layer, plain, ctx):
-    """Its wings, tail and crest burn."""
+    """Its wings, tail and crest burn, and it breathes fire when it attacks."""
     group, number = map(int, key.split("."))
+    if group in (11, 12, 13):
+        breathe_fire(layer, plain, group * 7 + number)
     violet = pixels(plain, lambda r, g, b: r > g * 1.35 and r > b * 2 and r > 60)
     violet = {p for p in violet if sum((p[0] + i, p[1] + j) in violet for i in (-1, 0, 1) for j in (-1, 0, 1)) > 4}
     if ctx.small:                      # the tail reaches the edge of the picture there
