@@ -1072,7 +1072,8 @@ PAINT = {
                    paint(hue=42, width=9, sat=(0.15, 0.62), val=(0.75, 1), to=236, set_s=0.2, v=0.95),
                    paint(hue=66, width=24, sat=(0.35, 1), to=255, set_s=0.36, v=0.3),
                    paint(hue=300, width=25, sat=(0.5, 1), to=215, s=0.25)],
-    # red beard -> grizzled, green coat -> charcoal, the green light of his cane -> blood red; altart.fairy paints the cap
+    # what is left of the red hair -> grizzled, green coat -> charcoal, the green light of his cane -> blood red;
+    # altart.fairy shaves him and paints the cap and the skin
     "ftRedCap": [paint(hue=14, width=9, sat=(0.68, 1), val=(0.3, 1), to=30, set_s=0.12, v=0.95),
                  paint(hue=90, width=30, sat=(0.72, 1), val=(0.62, 1), to=6, s=0.88, v=0.36),
                  paint(hue=115, width=45, sat=(0.15, 1), to=24, set_s=0.3, v=0.72)],

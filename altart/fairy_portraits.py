@@ -7,7 +7,10 @@ from .hota import quill
 from .portraits import MASK, ORIGINAL, SCENERY, behind, layered, place, relight
 from .portraits2 import TWO, area, big, fan, front, lighter, part
 from .portraits4 import beside
+from .units import ramp
 
+SKIN = ramp((22, 22, 14), (60, 66, 44), (104, 114, 82), (148, 156, 116), (194, 198, 160))        # grey-green, warm as the painting
+CLOTH = ramp((22, 10, 10), (54, 18, 16), (92, 30, 24), (126, 46, 34), (166, 84, 62))       # the painted cap, duller than in battle
 FINE = 4        # an element that is made here is made this many times larger
 
 
@@ -76,45 +79,83 @@ HAT = [(19.4, 3), (38.6, 3), (38.4, 16), (40.6, 17), (40.4, 20), (36, 21), (28, 
 REDCAP = [(20, 18), (39, 18), (37, 27), (41, 32), (39, 28), (44, 27), (50, 30), (50, 36), (45, 39), (42, 45), (40, 52), (41, 64), (12, 64), (12, 57), (5, 53), (4, 46), (8, 36), (17, 32), (17, 24)]
 
 
+CHEEK = [(25, 21), (36, 21), (38, 28), (35, 34), (27, 34), (24, 28)]
+FIST = [(42, 28), (49, 28), (53, 33), (51, 39), (45, 40), (41, 35)]
+HAND = [(20, 44), (35, 44), (38, 52), (31, 56), (20, 53)]
+
+
+def filled(picture, mask):
+    """The masked pixels of the sky taken from the background of the town's portraits, which is the same painting.
+    Right of the middle that background is patched over, so its left half is mirrored there."""
+    scene, out = SCENERY[0].convert("RGB"), picture.copy()
+    for y in range(22):
+        for x in range(TWO[0]):
+            if mask.getpixel((x, y)):
+                colour, grain = scene.getpixel((x if x < 30 else 59 - x, y)), 10 * (noise(x, y, "sky") - 0.5)
+                out.putpixel((x, y), tuple(max(0, min(255, round(v + grain))) for v in colour))
+    return out
+
+
 def redcap(rec, figure, scenery, archive):
+    """The hat becomes a slumped cap in the same place, with the grain of the painting; the face under it is shaved."""
     first = ORIGINAL[0].convert("RGB")
     hat, body = area(HAT), area(REDCAP)
-    bare = first.copy()
-    for y in range(22):                 # the scenery where the crown of the old hat was
-        for x in range(14, 42):
-            bare.putpixel((x, y), first.getpixel((2 * 14 - x if x < 28 else min(57, 2 * 42 - x), y)))
+    bare = filled(first, hat.filter(ImageFilter.MaxFilter(3)))       # the sky where the old hat was
     pic = Image.composite(bare, first, hat.filter(ImageFilter.MaxFilter(3)))
     pic = Image.composite(rec.convert("RGB"), pic, ImageChops.subtract(body, hat))
-    pic, body = moved(pic, body, 0, 9)
-    cloth = [[luma(first.getpixel((x, y))) / 62 for x in range(21, 37)] for y in range(4, 16)]
-    sheet = Sheet()
+    # the beard goes: close to the face it is the jaw, elsewhere the coat; the skin turns grey-green
+    inside = [(x, y) for y in range(20, 64) for x in range(58) if body.getpixel((x, y)) > 127]
+    beard = {p for p in inside if p[1] < 46 and fairy.bearded(first.getpixel(p))}
+    # the lit cheek and knuckles are cream: by colour they count only on the face and the two hands
+    bright = area(CHEEK, FIST, HAND)
+    skin = {p for p in inside if p not in beard
+            and (fairy.fleshed(first.getpixel(p)) or bright.getpixel(p) > 127 and fairy.lit(first.getpixel(p)))}
+    face = {p for p in skin if p[1] < 34 and 18 < p[0] < 40}
+    jaw = {p for p in beard if p[1] < 33 and any(q in face for q in fairy.around(p, 2))}
+    coat = [p for p in inside if p not in beard and p not in skin and p[1] > 31]
+    for p in skin:
+        pic.putpixel(p, tuple(round(v) for v in SKIN(min(1.0, luma(first.getpixel(p)) / 250))))
+    for x, y in beard - jaw:
+        near = min(coat, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2 + 8 * noise(x, y, *q))
+        pic.putpixel((x, y), tuple(round(v * (0.75 + 0.4 * noise(x, y, "coat"))) for v in rec.convert("RGB").getpixel(near)))
+    for x, y in jaw:
+        low = (x, y + 1) not in jaw | face
+        calm = sum(luma(first.getpixel((x + i, y + j))) for i in (-1, 0, 1) for j in (-1, 0, 1)) / 9
+        v = 0.2 if low else 0.3 + calm / 320 + 0.05 * (noise(x, y, "jaw") - 0.5)
+        pic.putpixel((x, y), tuple(round(c) for c in SKIN(min(0.72, v))))
+    for p, colour in (((30, 25), (20, 24, 16)), ((31, 25), (238, 200, 66)), ((32, 25), (36, 40, 28))):      # a yellow eye
+        pic.putpixel(p, colour)
+
+    ear = Sheet()
     f = FINE
-    at = (28.6 * f, 26 * f)
-    shape = fairy.grown([(0, 4), (8, -52), (-14, -96), (-64, -84), (-76, -24), (-68, 56)], lambda t: (9.2 * (1 - t) ** 1.1 + 2.2) * f, at, 0)
-    torn = fairy.grown([(-70, 22), (-90, 40), (-92, 70)], lambda t: (2.4 * (1 - t) + 0.8) * f, at, 0)
-    torn = {p: (0.7 + 0.3 * t, across) for p, (t, across) in torn.items()}
-    torn.update(shape)
-    for (x, y), (t, across) in torn.items():
-        if y > 27 * f and t < 0.4:      # the crown ends at the band
-            continue
-        i, j = (across + 1) * 7.49, 11 * (1 - min(t, 1))
-        own = cloth[int(j)][int(i)]
-        v = 0.68 - 0.46 * abs(across - 0.25) ** 1.5 - 0.24 * (0.27 < t < 0.35 and across < 0.45) - 0.2 * (0.5 < t < 0.56) - 0.16 * (0.74 < t < 0.79)
-        v = v * (0.5 + 0.5 * min(1.6, own)) + 0.1 * (noise(x // 3, y // 3, "felt") - 0.5)
-        v -= 0.18 * (t > 0.72 and noise(x // 7, y // 7, "blood") < 0.45)
-        sheet.put(x, y, fairy.FELT(max(0.03, min(0.95, v))))
-    for (x, y), (t, across) in fairy.grown([(-11 * f, -1 * f), (0, 1.6 * f), (11.4 * f, -1 * f)], lambda t: 2.0 * f, (28.4 * f, 27.6 * f), 0).items():
-        if across < -0.3 or noise(x // 5, 7, "edge") > 0.3 or y < 28.6 * f:     # an uneven lower edge
-            v = 0.34 - 0.24 * across - 0.2 * max(0, t - 0.6) + 0.22 * (noise(x // 3, y // 3, "rim") - 0.5)
-            sheet.put(x, y, fairy.FELT(max(0.03, min(0.95, v))))
-    for cx, cy, size in ((35.5, 30.5, 0.8), (35.5, 32.4, 1.1), (5.6, 46, 1.0), (10.4, 43, 0.9)):      # drops
-        for x in range(int((cx - size) * f), int((cx + size) * f) + 1):
-            for y in range(int((cy - 1.4 * size) * f), int((cy + size) * f) + 1):
-                if (x / f - cx) ** 2 + ((y / f - cy) / (1.4 if y / f < cy else 1)) ** 2 <= size ** 2:
-                    sheet.put(x, y, fairy.FELT(0.62 if x / f > cx and y / f < cy else 0.42))
-    cap = sheet.done()
-    MASK[0] = lighter(body, cap)
-    return front(pic, cap, cast=0.55, rim=0.45)
+    shape = fairy.grown([(1 * f, 1 * f), (-5 * f, 0), (-11 * f, -6 * f)], lambda t: (3.0 * (1 - t) + 0.3) * f, (21 * f, 27 * f), 0)
+    for (x, y), (t, across) in shape.items():
+        v = 0.62 - 0.22 * across - 0.24 * (abs(across) < 0.4 and t < 0.65) + 0.14 * (noise(x // f, y // f, "ear") - 0.5)
+        ear.put(x, y, SKIN(max(0.1, min(0.85, v))))
+
+    # the cap: its crown where the hat stood, slumped to the back, the torn end behind his shoulder
+    cap = area([(19, 20), (24, 19), (31, 18.4), (38.6, 19), (38.4, 14), (35, 9), (29, 6.4), (22, 7), (17, 10), (13, 15),
+                (10.4, 22), (9, 29), (7, 35), (8.6, 33), (9.4, 38), (11.6, 32), (13.4, 35), (14, 28), (15.4, 22), (18, 17)])
+    band = area([(18.4, 18.4), (28, 17.4), (39.4, 17.6), (39.6, 20.6), (36, 21.6), (33, 20.6), (27, 21.8), (23, 20.8), (18.6, 22)])
+    whole = ImageChops.lighter(cap, band)
+    grain = [[luma(first.getpixel((x, y))) for x in range(21, 37)] for y in range(4, 16)]
+    middle = sorted(v for row in grain for v in row)[96]
+    felt = Image.new("RGBA", TWO)
+    for y in range(TWO[1]):
+        for x in range(TWO[0]):
+            if not whole.getpixel((x, y)):
+                continue
+            # light from the upper right; the folds run along the hanging end
+            v = 0.5 + 0.2 * max(-1, min(1, (x - 25) / 12 - (y - 14) / 16))
+            v -= 0.17 * (abs((x - 16) * 0.75 + (y - 13) * 0.66) < 0.9) + 0.14 * (abs((x - 26) - (y - 9) * 0.8) < 0.8 and y < 17)
+            v *= 0.65 + 0.35 * min(1.6, grain[y % 12][x % 16] / middle)
+            v += 0.16 * (noise(x, y, "felt") - 0.5)
+            if band.getpixel((x, y)) > 127:
+                v = 0.3 - 0.14 * (y > 19.5) + 0.2 * (noise(x, y, "band") - 0.5)
+            felt.putpixel((x, y), (*(round(c) for c in CLOTH(max(0.04, min(0.95, v)))), whole.getpixel((x, y))))
+    ears = ear.done()
+    MASK[0] = lighter(body, felt, ears)
+    return front(front(pic, felt, cast=0.45, rim=0.3), ears, cast=0.35, rim=0.35)       # the ear sticks out over the cap
 
 
 # -------------------------------------------------------------------------------------- Dusk stag

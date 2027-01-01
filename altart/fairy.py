@@ -1,4 +1,5 @@
 """The added elements of the Fairy units. Every part is cut out of a game picture or made of the unit's own pixels."""
+import colorsys
 import functools
 import io
 import math
@@ -7,7 +8,7 @@ import random
 from PIL import Image
 
 from . import defio, lod, pieces
-from .engine import luma, noise
+from .engine import luma, noise, parts_of
 from .hota import place, quill, spike
 from .more import pixels, turned
 from .units import ramp
@@ -74,14 +75,114 @@ def grown(points, radius, at, angle, least=0.5, steps=40):
     return out
 
 
+PALLID = ramp((14, 20, 16), (46, 62, 48), (84, 106, 80), (126, 148, 110), (176, 192, 156))     # grey-green skin
+
+
+def hue_of(c):
+    """Hue in degrees from -15 to 345, saturation and value."""
+    h, s, v = colorsys.rgb_to_hsv(*(n / 255 for n in c))
+    return (h * 360 + 15) % 360 - 15, s, v
+
+
+def bearded(c):
+    h, s, v = hue_of(c)
+    return h < 28 and s >= 0.66 and v > 0.2
+
+
+def fleshed(c):
+    h, s, v = hue_of(c)
+    return h < 30 and 0.15 <= s < 0.66 and v > 0.42
+
+
+def lit(c):
+    """Skin under the light of the cane or of the gold: yellow to cream."""
+    h, s, v = hue_of(c)
+    return h < 62 and 0.08 <= s < 0.7 and v > 0.6
+
+
+def around(p, far=1):
+    return ((p[0] + i, p[1] + j) for i in range(-far, far + 1) for j in range(-far, far + 1) if (i or j) and i * i + j * j <= far * far + 1)
+
+
+CANE = {(137, 90, 75), (108, 81, 70), (105, 77, 49)}      # the browns of his cane; the shaded side of a hand has them too
+
+
+def shave(layer, plain, at_head, glows):
+    """Takes off his red beard and hair and turns his skin grey-green. What was beard close to the face becomes
+    the jaw, what lay on the coat becomes coat, and what stood free against the ground goes.
+    at_head(p): p is where his face is. glows(p): the skin at p is lit by the cane or the gold. Returns the pixels that went and the pixels of the face."""
+    every = [(x, y) for y in range(plain.h) for x in range(plain.w) if plain.solid(x, y)]
+    red = [part for part in parts_of(p for p in every if bearded(plain.rgb(*p)))
+           if len(part) >= 14 and max(hue_of(plain.rgb(*p))[2] for p in part) > 0.5]
+    beard = set().union(*red)
+    warm = {p for p in every if p not in beard and fleshed(plain.rgb(*p))}
+    flesh = {p for p in warm if plain.rgb(*p) not in CANE}
+    skin = flesh | {p for p in warm - flesh if at_head(p) or any(q in flesh for q in around(p))}
+    # Lit skin is as yellow as the gold: it counts on the face, and within two pixels of lit skin elsewhere
+    glow = {p for p in every if p not in beard and lit(plain.rgb(*p))}
+    skin |= {p for p in glow if at_head(p)}
+    seeds = {p for p in skin if glows(p)}
+    for _ in range(2):
+        seeds |= {p for p in glow if any(q in seeds for q in around(p))}
+    skin |= seeds
+    face = set().union(*(part for part in parts_of(skin) if len(part) >= 6 and any(q in beard for p in part for q in around(p))))
+    for p in skin:
+        layer.put(*p, PALLID(min(1.0, luma(plain.rgb(*p)) / 250)))
+    # flecks of hair too small to count as beard, bright in the light of the gold: they go the same way
+    beard |= {p for p in every if p not in beard and p not in skin and bearded(plain.rgb(*p))
+              and hue_of(plain.rgb(*p))[2] > 0.6 and any(q in face for q in around(p, 2))}
+    jaw = {p for p in beard if any(q in face for q in around(p, 2))}
+    coat = [p for p in every if p not in beard and p not in skin and luma(plain.rgb(*p)) > 28]
+    gone, cloth = set(), {}
+    for p in beard - jaw:
+        near = min(coat, key=lambda q: (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2, default=p)
+        empty = next((far for far in range(1, 9) if any(not plain.solid(*q) for q in around(p, far))), 9)
+        if math.dist(p, near) <= empty + 1:
+            cloth[p] = [v * (0.7 + 0.3 * noise(*p, "coat")) for v in layer.rgb(*near)]
+        else:
+            gone.add(p)
+    for p, colour in cloth.items():
+        layer.put(*p, colour)
+    for x, y in jaw:
+        low = any(q not in jaw and q not in face for q in ((x, y + 1), (x - 1, y)))      # the line of the jaw
+        layer.put(x, y, PALLID(0.16 if low else min(0.72, 0.24 + luma(plain.rgb(x, y)) / 260)))
+    for p in gone:
+        layer.erase(*p)
+    return gone, face | jaw
+
+
+def pointed_ear(layer, at, angle):
+    ear = grown([(1, 1), (-3.5, 1), (-8.5, -2.5)], lambda t: 2.3 * (1 - t) + 0.25, at, angle, least=0.45)
+    for (x, y), (t, across) in ear.items():
+        free = lambda i, j: (x + i, y + j) not in ear
+        v = 0.08 if free(0, 1) or free(-1, 0) else 0.72 if free(0, -1) else 0.58 - 0.3 * (abs(across) < 0.4 and t < 0.6)
+        layer.put(x, y, PALLID(v))
+
+
 def redcap(key, layer, plain, ctx):
     """His top hat turned into the long soft cap of a redcap: it falls down his back, ends in two torn
-    points and drips. It keeps the light and dark of the hat's own pixels."""
+    points and drips. It keeps the light and dark of the hat's own pixels. He loses his beard, and gets grey-green
+    skin and a pointed ear."""
     x, y, angle, view = ctx.at
-    if view == "r":             # in his hand, its crown hidden: only the colour changes
+    # from 17.2 to 17.9 the anchor is the hat he has lifted off: he stands as in the first frame, and the ear goes by the face
+    hat_off = view == "r" or key == "17.2"
+    if hat_off:
+        at_head = lambda p: 186 <= p[0] <= 204 and 192 <= p[1] <= 213
+        glows = lambda p: math.dist(p, (x, y)) <= 13         # the hand with the hat
+    else:
+        middle = None if key.startswith("5.") else turned((x, y), 2, 6, angle)
+        at_head = lambda p: middle is not None and math.dist(p, middle) <= 7.5
+        glows = lambda p: key.split(".")[0] in ("11", "12", "13")
+    gone, face = shave(layer, plain, at_head, glows)
+    bare = (193, min((p[1] for p in face), default=203) + 4), 0
+    if view == "r":             # the crown of the hat is hidden: it only changes colour
+        pointed_ear(layer, *bare)
         for p in pixels(plain, lambda r, g, b: g > r * 1.08 and g > b * 1.2, (x - 10, y - 10, x + 11, y + 11)):
             layer.put(*p, FELT(min(1.0, luma(plain.rgb(*p)) / 150)))
         return
+    head = bare if hat_off else (turned((x, y), -2, 5, angle), angle)
+    if key.startswith("5."):        # he is thrown back and the hat flies off: the ear goes with the face, if it shows
+        head = face and ((sum(p[0] for p in face) / len(face) - 5, sum(p[1] for p in face) / len(face) - 1), 0)
     hat = {}
     for p in pixels(plain, lambda r, g, b: not (r > g * 1.25 and r > 46) and g < 150 + b, (x - 24, y - 24, x + 25, y + 25)):
         i, j = turned((0, 0), p[0] - x, p[1] - y, -angle)
@@ -93,7 +194,7 @@ def redcap(key, layer, plain, ctx):
     middle = sorted(cloth.values())[len(cloth) // 2]
     for p in hat:
         layer.erase(*p)
-    free_of_him = lambda p: p in hat or not plain.solid(*p)
+    free_of_him = lambda p: p in hat or p in gone or not plain.solid(*p)
     x, y = turned((x, y), 0, -3, angle)
 
     def clear_of_skin(p):
@@ -128,6 +229,12 @@ def redcap(key, layer, plain, ctx):
     for i, j, v in ((5, 4, 0.55), (5, 5, 0.4), (-14, 17, 0.5), (-14, 18, 0.6)):      # drops
         px, py = turned((x, y), i, j, angle)
         layer.put(round(px), round(py), FELT(v))
+    if head:
+        pointed_ear(layer, *head)
+    for i, colour in ((3, (18, 22, 16)), (4, (244, 206, 70)), (5, (18, 22, 16))):       # a yellow eye
+        p = tuple(round(v) for v in turned((x, y), i, 8, angle))
+        if p in face and not key.startswith("5."):
+            layer.put(*p, colour)
 
 
 # -------------------------------------------------------------------------------------- Dusk stag
