@@ -1,0 +1,21 @@
+{
+	"name": "Fairy Town",
+	"description": "Fairy Town (Modern edition) fitted to our rules: balance, its commander and Polish texts.",
+	"author": "local",
+	"version": "1.0.0",
+	"modType": "Mechanics",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"fairy-town.04modern"
+	],
+	"creatures": [ "config/commander.json" ],
+	"polish": {
+		"name": "Wróżkolandia",
+		"description": "Miasto Wróżek (edycja Modern) dopasowane do naszych zasad: balans, dowódca i polskie teksty.",
+		"translations": [
+			"translation/polish.json"
+		]
+	}
+}

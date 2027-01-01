@@ -1,0 +1,7 @@
+{
+	// basic Fortune is the weakest of the commanders' spells: advanced gives +2 luck instead of +1
+	"fairy-town.04modern:ftCommander": {
+		"abilities": { "canCast": { "val": 2 } },
+		"description": "{green|Fairy Commander}\n\n{gold|Special abilities: Fortune; spell damage reduction.}\n\nA commander available when the commander mechanic is enabled. Casts Advanced Fortune and starts with one cast per battle and 5% spell damage reduction. Uses standard WoG commander progression; flying, shooting and other special skills can be unlocked through advancement. Commander progression is separate from Stack Experience."
+	}
+}

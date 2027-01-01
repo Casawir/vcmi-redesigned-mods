@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Generate the submods of antagarich-reforged with a second upgrade for the creatures of eleven towns: Factory,
-Bulwark, Asylum, Abyss, Courtyard, Preserve, Forge, Highlands, Ruins, Cathedral and Atlantis.
+"""Generate the submods of antagarich-reforged with a second upgrade for the creatures of twelve towns: Factory,
+Bulwark, Asylum, Abyss, Courtyard, Preserve, Forge, Highlands, Ruins, Cathedral, Atlantis and
+Fairy.
 
 Edit ALTS to change balance, then run: python3 -I gen.py
 Set VCMI_MODS to read and write another Mods directory.
 Each alternate starts as a copy of the standard upgrade (HotA stats plus the Tears of Ashan
 rebalance, or the town mod's stats) and keeps its cost, growth, aiValue and fightValue.
-The Highlands, Ruins, Cathedral, Factory, Bulwark, Asylum and Preserve units also get a new
-element, drawn by altart.
+The Highlands, Ruins, Cathedral, Factory, Bulwark, Asylum, Preserve and Fairy units also get a
+new element, drawn by altart.
 """
 import collections
 import colorsys
@@ -57,6 +58,15 @@ STACK_EXPERIENCE_PL = {
 ABILITIES_PL = {
     "duneDevourer": {
         "teleports": "{Podkop}\nPrzekopuje się w zasięgu szybkości, omijając przeszkody."},
+    # the texts of the upgrades these copy name the original unit
+    "ftRedCap": {
+        "unbelievalbeLuck": "{Podwójne szczęście}\nSzczęście Krwawych skrzatów, także ujemne, liczy się podwójnie."},
+    "ftDuskAurora": {
+        "selfLuck": "{Dodatnie szczęście}\nSzczęście Zorzy wieczornej nie spada poniżej +1.",
+        "selfmorale": "{Dodatnie morale}\nMorale Zorzy wieczornej nie spada poniżej +1."},
+    # the second enchanter spell is hidden, so this text names both
+    "ftThornSeer": {
+        "castsCurse": "{Czarodziej}\nCo 3 rundy rzuca na wrogów masową Klątwę albo Słabość."},
 }
 
 
@@ -72,7 +82,7 @@ def fire_shield(val):
 # Alternates an enemy cannot strike as they walk away, and alternates that take no extra damage
 # from flanking or backstab. Both bonus types need our fork of the engine.
 SLIPPERY = ("venomDancer", "hunterMantis", "packWolf", "razorOrnia", "bloodSucker", "saboteur",
-            "nightFalcon", "venomCockatrice", "tritonSkirmisher")
+            "nightFalcon", "venomCockatrice", "tritonSkirmisher", "ftNightFae")
 GUARDED = ("towerShield", "bulwarkCrab", "bloodOctopus", "ironHomunculus", "bastionArmadillo",
            "guardianAutomaton", "huskarl", "mossColossus", "penitentKnight", "mirrorPraetorian")
 
@@ -168,6 +178,13 @@ DIFFERENCE_PL = {
     "stormOracle": "zyskuje: podwójny strzał; traci: Brak kary wręcz, rzucanie Uleczenia",
     "inkKraken": "zyskuje: Brak możliwości kontrataku; traci: Atak w trzech kierunkach",
     "maelstromLeviathan": "zyskuje: atak wszystkich sąsiednich wrogów; traci: Zionięcie, odporność na magię Wody",
+    "ftNightFae": "zyskuje: Brak możliwości kontrataku, Nieuchwytność; traci: Spowolnienie i Magiczną girlandę po ataku",
+    "ftRedCap": "zyskuje: Ignorowanie Obrony (40%); traci: rzucanie Fortuny",
+    "ftDuskStag": "zyskuje: Szarża (+4% obrażeń za heks); traci: Słoneczna moc po ataku",
+    "ftStormSylph": "zyskuje: Piorun po ataku (20%); traci: Brak możliwości kontrataku",
+    "ftThornSeer": "zyskuje: rzucanie Klątwy i Słabości na wrogów; traci: rzucanie Błogosławieństwa, Tarczy i Kamiennej skóry",
+    "ftThornQueen": "zyskuje: odbicie 20% obrażeń otrzymanych wręcz, dodatkowy kontratak; traci: rzucanie Kontrataku, Aura odporności na zaklęcia",
+    "ftDuskAurora": "zyskuje: wysysanie życia (20%); traci: Święte uzdrowienie",
 }
 
 # base/up: creature ids in the mod that defines the town. set: stats that differ from `up`.
@@ -591,18 +608,53 @@ ALTS = {
              set=dict(), drop=["breath", "waterImmunity"],
              add={"whirlpool": {"type": "ATTACKS_ALL_ADJACENT"}}),
     ],
+    "fairy": [
+        dict(id="ftNightFae", base="ftFae1", up="ftFae2",
+             en=("Night Faerie", "Night Faeries"), pl=("Wróżka nocy", "Wróżki nocy"),
+             set=dict(damage=(1, 2)), drop=["spellAfterAttack", "flowerRingAttack"],
+             add={"noRetaliation": {"type": "BLOCKS_RETALIATION"}}),
+        dict(id="ftRedCap", base="ftClauricorn1", up="ftClauricorn2",
+             en=("Redcap", "Redcaps"), pl=("Krwawy skrzat", "Krwawe skrzaty"),
+             set={}, drop=["castsFortune", "castLength", "spellpoints"],
+             add={"armorBreaker": {"type": "ENEMY_DEFENCE_REDUCTION", "val": 40}}),
+        dict(id="ftDuskStag", base="ftMoonDeer1", up="ftMoonDeer2",
+             en=("Dusk Stag", "Dusk Stags"), pl=("Jeleń zmierzchu", "Jelenie zmierzchu"),
+             set={}, drop=["castSolarPower"],
+             add={"jousting": {"type": "JOUSTING", "val": 4}}),
+        dict(id="ftStormSylph", base="ftSylph1", up="ftSylph2",
+             en=("Storm Sylph", "Storm Sylphs"), pl=("Sylfa burzowa", "Sylfy burzowe"),
+             set={}, drop=["noRetaliation"],
+             add={"thunderOnAttack": {"type": "SPELL_AFTER_ATTACK", "subtype": "thunderbolt", "val": 20},
+                  "thunderStrength": {"type": "SPECIFIC_SPELL_POWER", "subtype": "thunderbolt", "val": 15}}),
+        dict(id="ftThornSeer", base="ftSibyl1", up="ftSibyl2",
+             en=("Thorn Seer", "Thorn Seers"), pl=("Wieszczka cierni", "Wieszczki cierni"),
+             set=dict(hitPoints=43), drop=["castsStoneSkin", "castsBless", "castsSheild"],
+             add={"castsCurse": {"type": "ENCHANTER", "subtype": "core:curse", "val": 3, "addInfo": 3,
+                                 "description": "{Enchanter}\nEvery 3 rounds casts mass Curse or "
+                                                "Weakness on the enemies."},
+                  "castsWeakness": {"type": "ENCHANTER", "subtype": "core:weakness", "val": 3, "addInfo": 3,
+                                    "hidden": True}}),
+        dict(id="ftThornQueen", base="ftNobleSprite1", up="ftNobleSprite2",
+             en=("Thorn Queen", "Thorn Queens"), pl=("Królowa cierni", "Królowe cierni"),
+             set={}, drop=["castsAmount", "enchant", "spellpower", "canCast", "spellResistAura"],
+             add={"fireShield": fire_shield(20), "secondRetaliation": {"type": "ADDITIONAL_RETALIATION", "val": 1}}),
+        dict(id="ftDuskAurora", base="ftIris1", up="ftIris2",
+             en=("Evening Glow", "Evening Glows"), pl=("Zorza wieczorna", "Zorze wieczorne"),
+             set=dict(hitPoints=230), drop=["resurrection40hp", "resurrects", "spellpoints"],
+             add={"drain": life_drain(20)}),
+    ],
 }
 
 # Towns read through their own mod.json: faction -> mod id.
 # A dotted id names a submod: Preserve, Highlands and Ruins keep each edition of the town in one.
 MOD_TOWNS = {"abyss": "abyss-town", "courtyard": "courtyard", "preserve": "preserve-town.modern",
              "forge": "forge", "highlands": "highlands-town.04modern",
-             "ruins": "ruins-town.04modern",
+             "ruins": "ruins-town.04modern", "fairy": "fairy-town.04modern",
              "cathedralTOA": "tears-of-ashan.toa-cathedral-town",
              "atlantis": "atlantyda-town"}
 
 # Editions whose pictures are in the parent mod, for all of its editions together.
-PICTURES_IN_PARENT = {"ruins-town.04modern"}
+PICTURES_IN_PARENT = {"ruins-town.04modern", "fairy-town.04modern"}
 
 # Mods that change the upgrades the alternates are copied from: each alternate takes the same changes,
 # before the Tears of Ashan rebalance, as the game applies them.
@@ -661,7 +713,7 @@ OUTPUTS = [
          pl_description=f"Drugie ulepszenie jednostek zamku {pl} ({pl_look}).",
          # a submod sees the files of its parent mod, a mod that depends on it does not
         depends=["tears-of-ashan", MOD_TOWNS[faction]]
-        + ([MOD_TOWNS[faction].split(".")[0]] if faction in ("preserve", "highlands", "ruins") else [])
+        + ([MOD_TOWNS[faction].split(".")[0]] if faction in ("preserve", "highlands", "ruins", "fairy") else [])
         + PATCH_FILES.get(faction, []),
          # it changes the upgrades of the Peasant, whose upgrade is the first unit of the Cathedral
          softDepends=["an-expansion.neutral-upgrade"] if faction == "cathedralTOA" else [],
@@ -673,7 +725,8 @@ OUTPUTS = [
                                     ("highlands", "althi", "Highlands", "Gród Run"),
                                     ("ruins", "altru", "Ruins", "Ruiny"),
                                     ("cathedralTOA", "altca", "Cathedral", "Katedra"),
-                                    ("atlantis", "altat", "Atlantis", "Atlantyda"))
+                                    ("atlantis", "altat", "Atlantis", "Atlantyda"),
+                                    ("fairy", "altfa", "Fairy", "Wróżkolandia"))
     for look, pl_look in [("recoloured, with a new element", "przekolorowane, z nowym elementem")
                           if {a["id"] for a in ALTS[faction]} <= altart.UNITS
                           else ("recoloured", "przekolorowane")]
@@ -1095,6 +1148,29 @@ PAINT = {
     "inkKraken": [paint(hue=320, width=60, sat=(0.2, 1), to=228, s=0.75, v=0.55)],
     # blue scales -> sea green, gold stays
     "maelstromLeviathan": [paint(hue=212, width=36, sat=(0.2, 1), to=140, s=0.95)],
+    # orange wings -> silver, green dress -> black violet, pink flower -> pale blue
+    "ftNightFae": [paint(hue=33, width=17, sat=(0.62, 1), val=(0.3, 1), to=236, set_s=0.28),
+                   paint(hue=42, width=9, sat=(0.15, 0.62), val=(0.75, 1), to=236, set_s=0.2, v=0.95),
+                   paint(hue=66, width=24, sat=(0.35, 1), to=255, set_s=0.36, v=0.3),
+                   paint(hue=300, width=25, sat=(0.5, 1), to=215, s=0.25)],
+    # red beard -> grizzled, green coat -> charcoal, the green light of his cane -> blood red; altart.fairy paints the cap
+    "ftRedCap": [paint(hue=14, width=9, sat=(0.68, 1), val=(0.3, 1), to=30, set_s=0.12, v=0.95),
+                 paint(hue=90, width=30, sat=(0.72, 1), val=(0.62, 1), to=6, s=0.88, v=0.36),
+                 paint(hue=115, width=45, sat=(0.15, 1), to=24, set_s=0.3, v=0.72)],
+    # altart.fairy paints these two all over
+    "ftDuskStag": [],
+    "ftStormSylph": [],
+    # gold and plum dress -> dark green
+    "ftThornSeer": [paint(hue=38, width=14, sat=(0.72, 1), to=150, set_s=0.5, v=0.55),
+                    paint(hue=47, width=5, sat=(0.45, 1), val=(0.5, 1), to=150, set_s=0.35, v=0.6)],
+    # white horse -> black, rainbow train -> crimson; altart.fairy paints the dress
+    "ftThornQueen": [paint(sat=(0, 0.22), val=(0, 0.87), to=250, set_s=0.16, v=0.38),
+                     paint(hue=90, width=32, sat=(0.2, 1), val=(0.55, 1), to=350, shift=0.1, s=1.3, v=0.6),
+                     paint(hue=210, width=90, sat=(0.2, 1), to=350, shift=0.1, s=1.1, v=0.6)],
+    # blue -> violet, pink -> ember, green -> gold; altart.fairy paints the dress from peach to violet
+    "ftDuskAurora": [paint(hue=205, width=40, sat=(0.1, 1), to=285, s=0.62, v=0.62),
+                     paint(hue=320, width=30, sat=(0.1, 1), to=18, s=1.6, v=0.8),
+                     paint(hue=120, width=40, sat=(0.2, 1), to=36, s=0.9, v=0.8)],
 }
 
 # Portraits whose scenery differs from their town's have the creature outlined by hand (58x64
@@ -1449,6 +1525,7 @@ def polish_strings():
     for mod in ("highlands-town", "ruins-town", "tears-of-ashan", SUBMODS / "polish-texts"):
         for path in sorted(MODS.glob(f"{mod}/**/Content/translation/polish*.json")):
             strings.update(loads(path.read_bytes()))
+    strings.update(loads((MODS / SUBMODS / "fairy/content/translation/polish.json").read_bytes()))
     return strings
 
 
@@ -1644,7 +1721,7 @@ def generate(output, out):
 def check_mods(extra=()):
     """Exit naming every mod that is read and not installed."""
     needed = [*MOD_TOWNS.values(), "asylum-town", "hota.factory", "hota.bulwark", "tears-of-ashan",
-              *commanders.MODS, f"{REFORGED}.new-towns-balance", *extra]
+              *commanders.MODS, f"{REFORGED}.new-towns-balance", f"{REFORGED}.fairy", *extra]
     needed += [mod for table in (PATCHES, PATCH_FILES) for mods in table.values() for mod in mods]
     missing = [mod for mod in dict.fromkeys(needed) if not (mod_dir(mod) / "mod.json").is_file()]
     if missing:
