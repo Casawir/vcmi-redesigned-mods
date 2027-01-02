@@ -311,7 +311,8 @@ i 30 000 złota.
   Między pograniczami leży skarbiec ze Świątynią Uriela (gdy jest włączony `toa-boss-encounters`), dwoma miastami
   i czterema kopalniami złota.
 - Każda następna brama ma silniejszych strażników i prowadzi do bogatszej krainy. Do każdego miasta prowadzi droga.
-- Strażnicy są o 75% silniejsi niż w zwykłym szablonie. Na silniku bez forka mają zwykłą siłę.
+- Przy zamku strażnicy są słabi, dalej mocni: generator mnoży ich siłę przez 3. Na silniku bez forka nie mnoży.
+- Dolina ma co najmniej jedną Smoczą Utopię, pogranicze dwie, a skarbiec cztery.
 - W jednej strefie większość budynków powtarza się najwyżej dwa razy.
 
 ## Flankowanie i atak w plecy
