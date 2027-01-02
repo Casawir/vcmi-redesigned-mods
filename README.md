@@ -169,7 +169,7 @@ Przy wczytywaniu zapisu gry rozpoczętej bez niego gra zapyta, czy użyć modów
 
 - Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera.
 - Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom.
-- Od 8. poziomu bohater co 8 poziomów dobiera specjalizację.
+- Od 6. poziomu bohater co 6 poziomów dobiera specjalizację.
 - Arcymag jest dostępny od 24. poziomu i rzuca dwa czary w rundzie. Od premii do obrażeń, leczenia i wskrzeszania jego
   czarów odejmuje się 35 punktów procentowych: bez premii działają o 35% słabiej. Drugi czar z obrażeniami w rundzie
   zadaje ich jeszcze o połowę mniej.
