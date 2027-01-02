@@ -32,7 +32,7 @@
 	"vcmi.specialization.pathfinder.name": "Tracker",
 	"vcmi.specialization.pathfinder.description": "+20% movement on land.",
 	"vcmi.specialization.treasurer.name": "Treasurer",
-	"vcmi.specialization.treasurer.description": "+500 gold every day.",
+	"vcmi.specialization.treasurer.description": "+500 gold every day. As with Estates, only one hero of a player counts.",
 
 	"skill.antagarich-reforged.new-skills.electromancy.description.basic": "{Basic Electromancy}\n\nAt the start of battle lightning strikes all enemy creatures for 1.5 times your Power. This is half of its damage, as for all spells of heroes in the first round. If you are the attacker and the enemy has a hero, you cannot retreat or surrender in the first round.",
 	"skill.antagarich-reforged.new-skills.electromancy.description.advanced": "{Advanced Electromancy}\n\nAt the start of battle lightning strikes all enemy creatures for 3 times your Power. This is half of its damage, as for all spells of heroes in the first round. If you are the attacker and the enemy has a hero, you cannot retreat or surrender in the first round.",

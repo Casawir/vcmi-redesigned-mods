@@ -174,6 +174,7 @@ Przy wczytywaniu zapisu gry rozpoczętej bez niego gra zapyta, czy użyć modów
   czarów odejmuje się 35 punktów procentowych: bez premii działają o 35% słabiej. Drugi czar z obrażeniami w rundzie
   zadaje ich jeszcze o połowę mniej.
 - Finanse dają 125, 250 i 500 złota dziennie, a specjalizacja Skarbnik 500.
+- Złoto z Finansów i od Skarbnika gracz dostaje tylko od jednego bohatera: tego, który daje go najwięcej.
 - W bitwie każdy bohater może zamiast czaru uderzyć oddział wroga i wydawać rozkazy.
 - W pierwszej rundzie bitwy czary bohaterów zadają połowę obrażeń.
 - Echo czaru nie powtarza Armagedonu.

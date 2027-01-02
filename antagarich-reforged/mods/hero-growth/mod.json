@@ -1,6 +1,6 @@
 {
 	"name": "RPG growth of heroes",
-	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. From level 6 a hero gains a specialization every 6 levels. Estates gives 125, 250 or 500 gold a day. In battle every hero can strike an enemy unit and give orders. In the first round of a battle the spells of heroes deal half damage.",
+	"description": "The player picks what a level gives: the primary skill and any secondary skill the hero's class can learn. Heroes start with no secondary skills and the player picks them. Only the level limits how many a hero has. From level 6 a hero gains a specialization every 6 levels. Estates gives 125, 250 or 500 gold a day. A player gets the gold of Estates and of the Treasurer from one hero only, the one who brings the most. In battle every hero can strike an enemy unit and give orders. In the first round of a battle the spells of heroes deal half damage.",
 	"author": "local",
 	"version": "1.8.0",
 	"modType": "Mechanics",
@@ -40,6 +40,7 @@
 			"levelupOfferAllSkills": true,
 			"chooseStartingSkills": true,
 			"skillPerHero": 100,
+			"skillGoldEarners": 1,
 			"specializationFirstLevel": 6,
 			"specializationLevelStep": 6,
 			"specializations": {
@@ -546,7 +547,7 @@
 	],
 	"polish": {
 		"name": "Rozwój RPG",
-		"description": "Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera. Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom. Od 6. poziomu bohater co 6 poziomów dobiera specjalizację. Finanse dają 125, 250 albo 500 złota dziennie. W bitwie każdy bohater może uderzyć oddział wroga i wydawać rozkazy. W pierwszej rundzie bitwy czary bohaterów zadają połowę obrażeń.",
+		"description": "Przy awansie wybierasz cechę główną i dowolną umiejętność dostępną dla klasy bohatera. Bohater startuje bez umiejętności i sam je dobierasz. Liczbę umiejętności ogranicza tylko poziom. Od 6. poziomu bohater co 6 poziomów dobiera specjalizację. Finanse dają 125, 250 albo 500 złota dziennie. Złoto z Finansów i od Skarbnika gracz dostaje tylko od jednego bohatera: tego, który daje go najwięcej. W bitwie każdy bohater może uderzyć oddział wroga i wydawać rozkazy. W pierwszej rundzie bitwy czary bohaterów zadają połowę obrażeń.",
 		"translations": [
 			"translation/polish.json"
 		]
