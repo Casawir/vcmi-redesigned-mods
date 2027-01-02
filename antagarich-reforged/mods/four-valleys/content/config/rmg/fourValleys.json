@@ -141,9 +141,9 @@
 					{ "min" : 10000, "max" : 20000, "density" : 12 },
 					{ "min" : 300, "max" : 2000, "density" : 8 }
 				],
-				"customObjects" : { "requiredObjects" : { "dragonUtopia" : { "dragonUtopia" : { "count" : 2 } } } }
+				"customObjects" : { "requiredObjects" : { "dragonUtopia" : { "osiem-krolestw:greatDragonUtopia" : { "count" : 2, "guard" : 10000 } } } }
 			},
-			"14" : { "type" : "treasure", "size" : 16, "monsters" : "strong", "matchTerrainToTown" : false, "terrainTypeLikeZone" : 13, "neutralTowns" : { "castles" : 1 }, "minesLikeZone" : 13, "treasureLikeZone" : 13, "customObjects" : { "requiredObjects" : { "dragonUtopia" : { "dragonUtopia" : { "count" : 2 } } } } },
+			"14" : { "type" : "treasure", "size" : 16, "monsters" : "strong", "matchTerrainToTown" : false, "terrainTypeLikeZone" : 13, "neutralTowns" : { "castles" : 1 }, "minesLikeZone" : 13, "treasureLikeZone" : 13, "customObjects" : { "requiredObjects" : { "dragonUtopia" : { "osiem-krolestw:greatDragonUtopia" : { "count" : 2, "guard" : 10000 } } } } },
 
 			// the treasury, the only way between the two halves of the map
 			"15" :
@@ -161,7 +161,7 @@
 					{ "min" : 18000, "max" : 35000, "density" : 12 },
 					{ "min" : 300, "max" : 2500, "density" : 8 }
 				],
-				"customObjects" : { "requiredObjects" : { "creatureBank" : { "tears-of-ashan.toa-boss-encounters:urielBossBank" : { "count" : 1, "guard" : 0 } }, "dragonUtopia" : { "dragonUtopia" : { "count" : 4 } } } }
+				"customObjects" : { "requiredObjects" : { "creatureBank" : { "tears-of-ashan.toa-boss-encounters:urielBossBank" : { "count" : 1, "guard" : 0 } }, "dragonUtopia" : { "osiem-krolestw:greatDragonUtopia" : { "count" : 4, "guard" : 10000 } } } }
 			}
 		},
 		"connections" :

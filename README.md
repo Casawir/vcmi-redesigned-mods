@@ -12,7 +12,7 @@ i wyłączasz osobno w launcherze:
 | `units-and-spells` | Balans jednostek i czarów | - | `andruids-spell-balance.spellsrange`, `asylum-town.legacy108` |
 | `weaker-attack` | Słabszy atak | - | - |
 | `uriel-temple` | Świątynia Uriela | Tears of Ashan z podmodem `toa-boss-encounters` | - |
-| `four-valleys` | Cztery doliny | silnika z forka | - |
+| `four-valleys` | Cztery doliny | silnika z forka, moda Osiem królestw z forka | - |
 | `polish-texts` | Polskie teksty | - | - |
 | `fixes` | Poprawki do innych modów | - | - |
 | `fixes.wasp-swarm` | Spowolnienie a Rój os | New-Old Spells+ | - |
@@ -312,7 +312,9 @@ i 30 000 złota.
   i czterema kopalniami złota.
 - Każda następna brama ma silniejszych strażników i prowadzi do bogatszej krainy. Do każdego miasta prowadzi droga.
 - Przy zamku strażnicy są słabi, dalej mocni: generator mnoży ich siłę przez 3. Na silniku bez forka nie mnoży.
-- Dolina ma co najmniej jedną Smoczą Utopię, pogranicze dwie, a skarbiec cztery.
+- Dolina ma co najmniej jedną Smoczą Utopię. Na pograniczu stoją dwie Wielkie Smocze Utopie, a w skarbcu cztery: losują
+  tylko dwa najmocniejsze warianty (po 8 zielonych, czerwonych, złotych i czarnych smoków albo smoki błękitne, kryształowe,
+  rdzawe i baśniowe).
 - W jednej strefie większość budynków powtarza się najwyżej dwa razy.
 
 ## Flankowanie i atak w plecy

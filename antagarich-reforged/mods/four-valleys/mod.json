@@ -4,6 +4,9 @@
 	"author": "local",
 	"version": "1.0.0",
 	"modType": "Templates",
+	"depends": [
+		"osiem-krolestw"
+	],
 	"compatibility": {
 		"min": "1.8.0"
 	},
