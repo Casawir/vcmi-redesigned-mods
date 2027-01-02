@@ -60,7 +60,6 @@ figures.FIGURES.update({
     "ftThornQueen": (1.7, (42, 15, 0)),
     "ftDuskAurora": (2.11, (51, 16, 0)),
 })
-figures.SHIFT["ftDuskAurora"] = 14
 # the redcap's skin is toned before the figure is enlarged too: reducing it keeps the old pixel on the outline
 figures.TONES["ftRedCap"] = [(lambda r, g, b: r > 153 and fairy.fleshed((r, g, b)),      # light skin only: the cane is darker
                               lambda t: fairy.PALLID(0.3 + 0.45 * t))]

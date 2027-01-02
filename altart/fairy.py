@@ -3,7 +3,6 @@ import colorsys
 import functools
 import io
 import math
-import random
 
 from PIL import Image
 
@@ -483,21 +482,14 @@ def inside(x, y, outline):
 
 
 # --------------------------------------------------------------------------------------- Hesperid
-@functools.lru_cache(maxsize=None)
-def bird_wing():
-    """The raised far wing of the Firebird."""
-    im = pieces.pose("cfbird.def", 0, 0)
-    return pieces.cut(im, (244, 143, 313, 200), lambda x, y, c: x > 244 and (x < 262 and y < 190 + (x - 244) * 0.1 or y < 190 - (x - 262) * 0.15)), (10, 46)
-
-
 PEACH = ramp((30, 14, 24), (108, 52, 62), (186, 104, 92), (232, 166, 126), (250, 224, 184))
 SUNSET = ramp((34, 12, 14), (112, 40, 22), (186, 84, 34), (232, 140, 66), (250, 204, 142))
 VIOLET = ramp((18, 10, 32), (58, 32, 80), (104, 62, 126), (158, 104, 156), (222, 176, 196))
 
 
 def aurora(key, layer, plain, ctx):
-    """The colours of the sky after sunset, and the wings of a Firebird."""
-    x, y, angle, view = ctx.at
+    """The colours of the sky after sunset."""
+    x, y = ctx.at[:2]
     for p in pixels(plain, lambda r, g, b: b > r * 0.86, (x - 60, y - 40, x + 60, y + 106)):
         c = plain.rgb(*p)
         if not ctx.small and min(c) > 249 or place(key)[0] in (11, 12, 13) and (      # her spell
@@ -508,20 +500,6 @@ def aurora(key, layer, plain, ctx):
         down = max(0.0, min(1.0, (p[1] - y - 34) / 50))
         glow = 0.55 * (1 - down) if min(c) > 240 else 0          # white is the light she makes, one flat colour: it stays the brightest
         layer.put(*p, [(a + (b - a) * down) * (1 - glow) + top * glow for a, b, top in zip(PEACH(t * 0.92), VIOLET(t * 0.92), (255, 246, 222))])
-    im, pivot = bird_wing()
-    left = pieces.flip((im, pivot))
-    far, near = (0.85, 0.85) if view == "f" else (0.72, 0.9)
-    right_angle = -6 if view == "f" else -14
-    wings = layer.stamp(im, far, angle + right_angle, pivot, (x + 3, y + 22), behind=True, cover=0.4, tone=[v * 0.85 for v in EMBER])
-    wings.update(layer.stamp(left[0], near, angle + 6, left[1], (x - 6, y + 24), behind=True, cover=0.4, tone=EMBER))
-    for p in wings:                     # they scatter with her own
-        if random.Random(f"{p}").random() > SOLID.get(key, 1) and not plain.solid(*p):
-            layer.new.pop(p, None)
-
-
-SOLID = {"3.2": 0.45, "3.3": 0.45, "3.4": 0.5, "3.5": 0.7, "5.1": 0.35, "20.2": 0.7, "20.3": 0.25}
-
-EMBER = (22, 80, 160)
 
 
 UNITS = {"ftNightFae": fae, "ftRedCap": redcap, "ftDuskStag": stag, "ftStormSylph": sylph, "ftThornSeer": seer, "ftThornQueen": queen,

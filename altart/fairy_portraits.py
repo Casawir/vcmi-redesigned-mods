@@ -252,7 +252,6 @@ def queen(rec, figure, scenery, archive):
 
 # --------------------------------------------------------------------------------------- Hesperid
 AURORA = [(15, 6), (22, 2), (36, 1), (41, 6), (48, 12), (58, 14), (58, 38), (48, 38), (44, 44), (50, 64), (2, 64), (9, 50), (8, 42), (0, 40), (0, 32), (12, 26), (15, 16)]
-WING = [(41.6, 29), (43.4, 15), (47, 3), (50, -1), (59, -1), (59, 30), (52, 38), (45, 42), (41, 41)]
 
 
 def aurora(rec, figure, scenery, archive):
@@ -268,11 +267,8 @@ def aurora(rec, figure, scenery, archive):
         row = ImageChops.multiply(dress, area([(0, y), (58, y), (58, y + 1), (0, y + 1)]))
         down = max(0.0, min(1.0, (y - 41) / 22))
         pic = toned(pic, row, lambda t: [a + (b - a) * down for a, b in zip(fairy.PEACH(t * 0.92), fairy.VIOLET(t * 0.95))])
-    wing = part(132, WING)
-    fire = layered(place(wing, TWO, (44, 36), (45, 30), 0.95, 14), place(wing, TWO, (44, 36), (13, 31), 0.95, -20, True))
-    fire = relight(fire, (36, 100, 170), (226, 128, 62), 0.45)
-    MASK[0] = lighter(body, fire)
-    return behind(pic, fire, body, rim=0.3)
+    MASK[0] = lighter(body, ImageChops.multiply(wings, area([(0, 0), (58, 0), (58, 38), (0, 38)])))     # lower is the bush
+    return pic
 
 
 LARGE = {"ftNightFae": fae, "ftRedCap": redcap, "ftDuskStag": stag, "ftStormSylph": sylph, "ftThornSeer": seer, "ftThornQueen": queen, "ftDuskAurora": aurora}
