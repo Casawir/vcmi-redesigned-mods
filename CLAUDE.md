@@ -9,6 +9,7 @@ One mod, `antagarich-reforged`, with a submod for each part in `antagarich-refor
 - The game writes `false` into `modSettings.json` for a submod whose dependency is missing. It stays off after the dependency is installed.
 - `polish-texts` must not have the type `Translation`: the game would switch it off for good when started in another language.
 - `gen.py` recolours graphics of mods installed on the machine, so no pictures are committed. Never add game or mod art to this repository.
+- Exception, decided by the user on 2027-01-02: `smoczy-zamek/` and `katedra-chimery/` are committed with their art, each with a `NOTICE.md`. The rule still holds for everything else.
 - `gen.py` reads and writes `~/.var/app/eu.vcmi.VCMI/data/vcmi/Mods` unless `VCMI_MODS` is set. The installed 1.8 game loads `~/.local/share/vcmi-1.8/data/vcmi/Mods`.
 - Build on a copy: `VCMI_MODS=<copy>/Mods`, with `<copy>/Data` linking the game data. Compare the copy with the installed mods and copy over only what should change. A run can take over 10 minutes, so start it in the background.
 - The commanders are built from the archives in `~/.cache/vcmi-mods-sources`. Keep that folder.

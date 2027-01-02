@@ -55,7 +55,7 @@ Wersja dla VCMI 1.7 jest na gałęzi `vcmi-1.7`.
 
 Dwór, Kuźnia i Ruiny mają mniej, bo na jednym poziomie drugi wybór daje już sam mod zamku.
 
-Grafik z gry i modów w repo nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim
+Grafik z gry i modów w `antagarich-reforged` nie ma. Generator przekolorowuje grafiki modów zainstalowanych na Twoim
 komputerze. Jednostkom Fabryki, Warowni, Azylu, Rezerwatu, Grodu Run, Ruin, Katedry i Wróżkolandii dodaje
 też nowy element (rogi, skrzydła, płomienie): kod jest w `altart`, a części pochodzą z pliku `H3sprite.lod` Twojej
 gry, z modów i z jednego zdjęcia na licencji CC0 (`altart/axe.txt`). Portrety części dowódców i Rennera
@@ -67,6 +67,13 @@ tego modu się nie zmieniają.
 
 `alt-asylum` zmienia też wygląd zwykłych Upiorów i Błędnych ogników. Bohater Renner, specjalista od upiorów,
 dostaje ikonę specjalności z nowym upiorem i czytelniejszy portret.
+
+## Osobne mody z grafikami
+
+Każdy katalog to gotowy mod: skopiuj go do `KATALOG_MODS`. Prawa do grafik opisuje `NOTICE.md` w katalogu.
+
+- `smoczy-zamek`: zamek Wyrmgard.
+- `katedra-chimery`: nowe grafiki chimer Katedry, wymaga Tears of Ashan z Cathedral.
 
 ## Wymagania
 

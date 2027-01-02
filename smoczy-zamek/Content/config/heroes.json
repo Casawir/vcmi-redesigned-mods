@@ -1,0 +1,861 @@
+{
+	"vaelor": {
+		"class": "dragonKnight",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/vaelor-large.png",
+			"small": "smoczyZamek/heroes/vaelor-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/vaelor-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/vaelor-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "leadership",
+				"level": "basic"
+			},
+			{
+				"skill": "armorer",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"creature": "draconian"
+		},
+		"texts": {
+			"name": "Vaelor",
+			"biography": "Dowódca garnizonu Kaldery, który przetrwał oblężenie demonów, walcząc ramię w ramię z półsmoczą gwardią.",
+			"specialty": {
+				"name": "Drakoni",
+				"tooltip": "Drakoni",
+				"description": "Atak, Obrona i Szybkość jednostek „Drakoni” i ich ulepszeń rosną z poziomem bohatera."
+			}
+		}
+	},
+	"kaelith": {
+		"class": "dragonKnight",
+		"female": true,
+		"images": {
+			"large": "smoczyZamek/heroes/kaelith-large.png",
+			"small": "smoczyZamek/heroes/kaelith-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/kaelith-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/kaelith-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "tactics",
+				"level": "basic"
+			},
+			{
+				"skill": "offence",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"creature": "wingedRider"
+		},
+		"texts": {
+			"name": "Kaelith",
+			"biography": "Pierwsza z ludzi, która ujarzmiła dziką wiwernę ze szczytów Pyroklastu.",
+			"specialty": {
+				"name": "Skrzydlaci Jeźdźcy",
+				"tooltip": "Skrzydlaci Jeźdźcy",
+				"description": "Atak, Obrona i Szybkość jednostek „Skrzydlaci Jeźdźcy” i ich ulepszeń rosną z poziomem bohatera."
+			}
+		}
+	},
+	"drakhar": {
+		"class": "dragonKnight",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/drakhar-large.png",
+			"small": "smoczyZamek/heroes/drakhar-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/drakhar-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/drakhar-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "armorer",
+				"level": "advanced"
+			}
+		],
+		"specialty": {
+			"secondary": "armorer"
+		},
+		"texts": {
+			"name": "Drakhar",
+			"biography": "Potężny drakon wykuty w ogniu stu bitew.",
+			"specialty": {
+				"name": "Płatnerz",
+				"tooltip": "Płatnerz",
+				"description": "Premia z umiejętności Płatnerz rośnie o 5% na poziom."
+			}
+		}
+	},
+	"skarn": {
+		"class": "dragonKnight",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/skarn-large.png",
+			"small": "smoczyZamek/heroes/skarn-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/skarn-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/skarn-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 30,
+				"max": 45
+			},
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 3,
+				"max": 5
+			}
+		],
+		"skills": [
+			{
+				"skill": "estates",
+				"level": "basic"
+			},
+			{
+				"skill": "scouting",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"creature": "dragonKobold"
+		},
+		"texts": {
+			"name": "Skarn",
+			"biography": "Jednooki herszt górniczych klanów koboldów, który zna każdy podziemny szyb ze złotem.",
+			"specialty": {
+				"name": "Koboldy",
+				"tooltip": "Koboldy",
+				"description": "Atak, Obrona i Szybkość jednostek „Koboldy” i ich ulepszeń rosną z poziomem bohatera."
+			}
+		}
+	},
+	"brenn": {
+		"class": "dragonKnight",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/brenn-large.png",
+			"small": "smoczyZamek/heroes/brenn-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/brenn-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/brenn-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 12,
+				"max": 20
+			},
+			{
+				"creature": "drake",
+				"min": 4,
+				"max": 6
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "offence",
+				"level": "basic"
+			},
+			{
+				"skill": "pathfinding",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"creature": "drake"
+		},
+		"texts": {
+			"name": "Brenn",
+			"biography": "Posępny poskramiacz gadów noszący na twarzy blizny po pierwszym spotkaniu z dzikim drakiem.",
+			"specialty": {
+				"name": "Draki",
+				"tooltip": "Draki",
+				"description": "Atak, Obrona i Szybkość jednostek „Draki” i ich ulepszeń rosną z poziomem bohatera."
+			}
+		}
+	},
+	"morvana": {
+		"class": "dragonKnight",
+		"female": true,
+		"images": {
+			"large": "smoczyZamek/heroes/morvana-large.png",
+			"small": "smoczyZamek/heroes/morvana-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/morvana-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/morvana-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "offence",
+				"level": "advanced"
+			}
+		],
+		"specialty": {
+			"secondary": "offence"
+		},
+		"texts": {
+			"name": "Morvana",
+			"biography": "Milcząca rycerka o smoczej krwi płynącej w żyłach.",
+			"specialty": {
+				"name": "Atak",
+				"tooltip": "Atak",
+				"description": "Premia z umiejętności Atak rośnie o 5% na poziom."
+			}
+		}
+	},
+	"tharok": {
+		"class": "dragonKnight",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/tharok-large.png",
+			"small": "smoczyZamek/heroes/tharok-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/tharok-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/tharok-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "resistance",
+				"level": "basic"
+			},
+			{
+				"skill": "tactics",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"bonuses": {
+				"flames": {
+					"type": "BATTLE_EVENT_TRIGGER",
+					"subtype": "fireShield",
+					"val": 0,
+					"stacking": "fireShield",
+					"updater": {
+						"type": "GROWS_WITH_LEVEL",
+						"valPer20": 30,
+						"stepSize": 1
+					}
+				}
+			}
+		},
+		"texts": {
+			"name": "Tharok",
+			"biography": "Sędziwy marszałek Sanktuarium, który nauczył swoje legiony odwracać wrogie zaklęcia dzięki runom ze smoczych kości.",
+			"specialty": {
+				"name": "Płomienna Łuska",
+				"tooltip": "Płomienna Łuska",
+				"description": "Wszystkie oddziały w jego armii mają tarczę ognia: 1,5% na poziom bohatera."
+			}
+		}
+	},
+	"vorgar": {
+		"class": "dragonKnight",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/vorgar-large.png",
+			"small": "smoczyZamek/heroes/vorgar-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/vorgar-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/vorgar-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "tactics",
+				"level": "basic"
+			},
+			{
+				"skill": "leadership",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"bonuses": {
+				"attack": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "attack",
+					"val": 5,
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "crimsonDragon",
+							"includeUpgrades": true
+						}
+					]
+				},
+				"defence": {
+					"type": "PRIMARY_SKILL",
+					"subtype": "defence",
+					"val": 5,
+					"limiters": [
+						{
+							"type": "CREATURE_TYPE_LIMITER",
+							"creature": "crimsonDragon",
+							"includeUpgrades": true
+						}
+					]
+				}
+			}
+		},
+		"texts": {
+			"name": "Vorgar",
+			"biography": "Bezwzględny czempion w zbroi z kości prasmoka.",
+			"specialty": {
+				"name": "Smoki",
+				"tooltip": "Smoki",
+				"description": "Karmazynowe Smoki i ich ulepszenia w jego armii mają +5 do Ataku i Obrony."
+			}
+		}
+	},
+	"pyran": {
+		"class": "dragonMage",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/pyran-large.png",
+			"small": "smoczyZamek/heroes/pyran-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/pyran-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/pyran-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 12,
+				"max": 18
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 7,
+				"max": 10
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 6
+			}
+		],
+		"skills": [
+			{
+				"skill": "wisdom",
+				"level": "basic"
+			},
+			{
+				"skill": "fireMagic",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"creature": "flameAcolyte"
+		},
+		"spellbook": [
+			"magicArrow"
+		],
+		"texts": {
+			"name": "Pyran",
+			"biography": "Mistrz Kręgu Płomienia, który potrafi rozniecić pożar jednym spojrzeniem.",
+			"specialty": {
+				"name": "Akolici Płomienia",
+				"tooltip": "Akolici Płomienia",
+				"description": "Atak, Obrona i Szybkość jednostek „Akolici Płomienia” i ich ulepszeń rosną z poziomem bohatera."
+			}
+		}
+	},
+	"seraphia": {
+		"class": "dragonMage",
+		"female": true,
+		"images": {
+			"large": "smoczyZamek/heroes/seraphia-large.png",
+			"small": "smoczyZamek/heroes/seraphia-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/seraphia-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/seraphia-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "wisdom",
+				"level": "basic"
+			},
+			{
+				"skill": "fireMagic",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"spellScalingPercentage": "fireball"
+		},
+		"spellbook": [
+			"fireball"
+		],
+		"texts": {
+			"name": "Seraphia",
+			"biography": "Arcykapłanka królewskiej krwi smoka.",
+			"specialty": {
+				"name": "Kula Ognia",
+				"tooltip": "Kula Ognia",
+				"description": "Jej Kula Ognia zadaje tym większe obrażenia, im wyższy jej poziom."
+			}
+		}
+	},
+	"malakor": {
+		"class": "dragonMage",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/malakor-large.png",
+			"small": "smoczyZamek/heroes/malakor-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/malakor-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/malakor-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "wisdom",
+				"level": "basic"
+			},
+			{
+				"skill": "scholar",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"creature": "dragonCharmer"
+		},
+		"spellbook": [
+			"bloodlust"
+		],
+		"texts": {
+			"name": "Malakor",
+			"biography": "Najstarszy z żyjących Zaklinaczy Smoków, pamiętający pierwsze przymierze ludzi i gadów.",
+			"specialty": {
+				"name": "Zaklinacze Smoków",
+				"tooltip": "Zaklinacze Smoków",
+				"description": "Atak, Obrona i Szybkość jednostek „Zaklinacze Smoków” i ich ulepszeń rosną z poziomem bohatera."
+			}
+		}
+	},
+	"ashara": {
+		"class": "dragonMage",
+		"female": true,
+		"images": {
+			"large": "smoczyZamek/heroes/ashara-large.png",
+			"small": "smoczyZamek/heroes/ashara-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/ashara-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/ashara-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "wisdom",
+				"level": "basic"
+			},
+			{
+				"skill": "sorcery",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"secondary": "sorcery"
+		},
+		"spellbook": [
+			"magicArrow"
+		],
+		"texts": {
+			"name": "Ashara",
+			"biography": "Młoda mistyczka o złotych gadzich źrenicach, której ciało przecinają żarzące się runy.",
+			"specialty": {
+				"name": "Talenty Magiczne",
+				"tooltip": "Talenty Magiczne",
+				"description": "Premia z umiejętności Talenty Magiczne rośnie o 5% na poziom."
+			}
+		}
+	},
+	"kragor": {
+		"class": "dragonMage",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/kragor-large.png",
+			"small": "smoczyZamek/heroes/kragor-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/kragor-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/kragor-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "wisdom",
+				"level": "basic"
+			},
+			{
+				"skill": "earthMagic",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"spellScalingPercentage": "inferno"
+		},
+		"spellbook": [
+			"inferno"
+		],
+		"texts": {
+			"name": "Kragor",
+			"biography": "Alchemik badający wyziewy wulkaniczne pod Smoczą Grotą.",
+			"specialty": {
+				"name": "Inferno",
+				"tooltip": "Inferno",
+				"description": "Jego Inferno zadaje tym większe obrażenia, im wyższy jego poziom."
+			}
+		}
+	},
+	"zephira": {
+		"class": "dragonMage",
+		"female": true,
+		"images": {
+			"large": "smoczyZamek/heroes/zephira-large.png",
+			"small": "smoczyZamek/heroes/zephira-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/zephira-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/zephira-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "wisdom",
+				"level": "basic"
+			},
+			{
+				"skill": "fireMagic",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"spellFixedAdditive": "bloodlust"
+		},
+		"spellbook": [
+			"bloodlust"
+		],
+		"texts": {
+			"name": "Zephira",
+			"biography": "Półsmocza wyrocznia czytająca przyszłość z popiołów i rozgrzanej lawy.",
+			"specialty": {
+				"name": "Żądza Krwi",
+				"tooltip": "Żądza Krwi",
+				"description": "Rzucana przez nią Żądza Krwi działa mocniej."
+			}
+		}
+	},
+	"orym": {
+		"class": "dragonMage",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/orym-large.png",
+			"small": "smoczyZamek/heroes/orym-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/orym-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/orym-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "wisdom",
+				"level": "basic"
+			},
+			{
+				"skill": "mysticism",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"bonuses": {
+				"flames": {
+					"type": "SPELL_DAMAGE",
+					"subtype": "fire",
+					"val": 0,
+					"valueType": "BASE_NUMBER",
+					"updater": {
+						"type": "GROWS_WITH_LEVEL",
+						"valPer20": 40,
+						"stepSize": 1
+					}
+				}
+			}
+		},
+		"spellbook": [
+			"fireball"
+		],
+		"texts": {
+			"name": "Orym",
+			"biography": "Ascetyczny mnich z klasztoru w kraterze, strzegący grot kryształowych Sanktuarium.",
+			"specialty": {
+				"name": "Władca Ognia",
+				"tooltip": "Władca Ognia",
+				"description": "Jego czary szkoły Ognia działają mocniej o 2% na poziom."
+			}
+		}
+	},
+	"aurelion": {
+		"class": "dragonMage",
+		"female": false,
+		"images": {
+			"large": "smoczyZamek/heroes/aurelion-large.png",
+			"small": "smoczyZamek/heroes/aurelion-small.png",
+			"specialtyLarge": "smoczyZamek/heroes/aurelion-spec-large.png",
+			"specialtySmall": "smoczyZamek/heroes/aurelion-spec-small.png"
+		},
+		"army": [
+			{
+				"creature": "dragonKobold",
+				"min": 15,
+				"max": 25
+			},
+			{
+				"creature": "flameAcolyte",
+				"min": 4,
+				"max": 7
+			},
+			{
+				"creature": "drake",
+				"min": 2,
+				"max": 4
+			}
+		],
+		"skills": [
+			{
+				"skill": "wisdom",
+				"level": "basic"
+			},
+			{
+				"skill": "intelligence",
+				"level": "basic"
+			}
+		],
+		"specialty": {
+			"bonuses": {
+				"dread": {
+					"type": "MORALE",
+					"val": -1,
+					"propagator": "BATTLE_WIDE",
+					"propagationUpdater": "BONUS_OWNER_UPDATER",
+					"limiters": [
+						"OPPOSITE_SIDE"
+					]
+				}
+			}
+		},
+		"spellbook": [
+			"fireWall"
+		],
+		"texts": {
+			"name": "Aurelion",
+			"biography": "Tajemniczy archont w złotej masce prasmoka.",
+			"specialty": {
+				"name": "Smocza Groza",
+				"tooltip": "Smocza Groza",
+				"description": "Wrogie oddziały mają w bitwie -1 do Morale."
+			}
+		}
+	}
+}

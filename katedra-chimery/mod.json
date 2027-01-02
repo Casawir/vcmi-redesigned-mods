@@ -1,0 +1,22 @@
+{
+	"name": "Cathedral chimeras",
+	"description": "New pictures for the three Cathedral chimeras, and the hounds' large icons on the town background.",
+	"author": "local",
+	"version": "1.8",
+	"modType": "Graphical",
+	"compatibility": {
+		"min": "1.8.0"
+	},
+	"depends": [
+		"tears-of-ashan",
+		"tears-of-ashan.toa-cathedral-town"
+	],
+	"softDepends": [
+		"antagarich-reforged.alt-cathedral",
+		"antagarich-reforged.new-towns-balance"
+	],
+	"polish": {
+		"name": "Chimery Katedry",
+		"description": "Nowe grafiki trzech chimer Katedry oraz duże ikony psa i Patrolu na tle zamku."
+	}
+}

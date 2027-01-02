@@ -1,0 +1,209 @@
+{
+	"core:creatureGeneratorCommon": {
+		"types": {
+			"dragonCastleKoboldMine": {
+				"creatures": [
+					[
+						"dragonKobold"
+					]
+				],
+				"sounds": {
+					"ambient": [
+						"LOOPGOBL"
+					]
+				},
+				"templates": {
+					"default": {
+						"animation": "smoczyZamek/map/koboldMine.def",
+						"visitableFrom": [
+							"---",
+							"+++",
+							"+++"
+						],
+						"mask": [
+							"VBB",
+							"VAB"
+						]
+					}
+				},
+				"name": "Kobold Mine",
+				"guards": false
+			},
+			"dragonCastleFlameTemple": {
+				"creatures": [
+					[
+						"flameAcolyte"
+					]
+				],
+				"sounds": {
+					"ambient": [
+						"LOOPFIRE"
+					]
+				},
+				"templates": {
+					"default": {
+						"animation": "smoczyZamek/map/flameTemple.def",
+						"visitableFrom": [
+							"---",
+							"+++",
+							"+++"
+						],
+						"mask": [
+							"VVVV",
+							"VVVV",
+							"VVBB",
+							"VVAB"
+						]
+					}
+				},
+				"name": "Flame Circle",
+				"guards": false
+			},
+			"dragonCastleDrakePen": {
+				"creatures": [
+					[
+						"drake"
+					]
+				],
+				"sounds": {
+					"ambient": [
+						"LOOPMONS"
+					]
+				},
+				"templates": {
+					"default": {
+						"animation": "smoczyZamek/map/drakePen.def",
+						"visitableFrom": [
+							"---",
+							"+++",
+							"+++"
+						],
+						"mask": [
+							"VVBB",
+							"VVAB"
+						]
+					}
+				},
+				"name": "Drake Pen",
+				"guards": false
+			},
+			"dragonCastleDrakonianBarracks": {
+				"creatures": [
+					[
+						"draconian"
+					]
+				],
+				"sounds": {
+					"ambient": [
+						"LOOPSWOR"
+					]
+				},
+				"templates": {
+					"default": {
+						"animation": "smoczyZamek/map/drakonianBarracks.def",
+						"visitableFrom": [
+							"---",
+							"+++",
+							"+++"
+						],
+						"mask": [
+							"VVVV",
+							"VVBB",
+							"VVAB"
+						]
+					}
+				},
+				"name": "Draconian Barracks",
+				"guards": false
+			},
+			"dragonCastleWyvernNest": {
+				"creatures": [
+					[
+						"wingedRider"
+					]
+				],
+				"sounds": {
+					"ambient": [
+						"LOOPMONS"
+					]
+				},
+				"templates": {
+					"default": {
+						"animation": "smoczyZamek/map/wyvernNest.def",
+						"visitableFrom": [
+							"---",
+							"+++",
+							"+++"
+						],
+						"mask": [
+							"VVV",
+							"VBB",
+							"VAB"
+						]
+					}
+				},
+				"name": "Riders' Nest",
+				"guards": true
+			},
+			"dragonCastleCharmerTower": {
+				"creatures": [
+					[
+						"dragonCharmer"
+					]
+				],
+				"sounds": {
+					"ambient": [
+						"LOOPMAGI"
+					]
+				},
+				"templates": {
+					"default": {
+						"animation": "smoczyZamek/map/charmerTower.def",
+						"visitableFrom": [
+							"---",
+							"+++",
+							"+++"
+						],
+						"mask": [
+							"VVV",
+							"VVV",
+							"VBB",
+							"VAB"
+						]
+					}
+				},
+				"name": "Charmers' Tower",
+				"guards": true
+			},
+			"dragonCastleDragonCave": {
+				"creatures": [
+					[
+						"crimsonDragon"
+					]
+				],
+				"sounds": {
+					"ambient": [
+						"LOOPDRAG"
+					]
+				},
+				"templates": {
+					"default": {
+						"animation": "smoczyZamek/map/dragonCave.def",
+						"visitableFrom": [
+							"---",
+							"+++",
+							"+++"
+						],
+						"mask": [
+							"VVVV",
+							"VVBB",
+							"VVAB"
+						]
+					}
+				},
+				"name": "Dragon Cavern",
+				"guards": true
+			}
+		}
+	}
+}

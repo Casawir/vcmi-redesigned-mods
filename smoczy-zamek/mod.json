@@ -1,0 +1,30 @@
+{
+	"name": "Wyrmgard",
+	"description": "A new town: Wyrmgard. Town music: \"Underworld\" by Ivan Duch, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://ivanduch.itch.io/dragon-tales-1",
+	"version": "1.0",
+	"author": "local",
+	"contact": "local",
+	"modType": "Town",
+	"factions": [
+		"config/faction.json"
+	],
+	"creatures": [
+		"config/creatures.json"
+	],
+	"heroClasses": [
+		"config/heroClasses.json"
+	],
+	"heroes": [
+		"config/heroes.json"
+	],
+	"objects": [
+		"config/dwellings.json"
+	],
+	"polish": {
+		"name": "Wyrmgard",
+		"description": "Nowe miasto: Wyrmgard, 21 jednostek i 16 bohaterów. Muzyka miasta: „Underworld”, Ivan Duch, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://ivanduch.itch.io/dragon-tales-1",
+		"translations": [
+			"config/polish.json"
+		]
+	}
+}

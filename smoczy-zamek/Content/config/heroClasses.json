@@ -1,0 +1,164 @@
+{
+	"dragonKnight": {
+		"faction": "dragonCastle",
+		"affinity": "might",
+		"commander": "smoczy-zamek:dragonCastleChampion",
+		"animation": {
+			"battle": {
+				"male": "smoczyZamek/battle/knight_m.def",
+				"female": "smoczyZamek/battle/knight_f.def"
+			}
+		},
+		"primarySkills": {
+			"attack": 2,
+			"defence": 2,
+			"spellpower": 1,
+			"knowledge": 1
+		},
+		"lowLevelChance": {
+			"attack": 45,
+			"defence": 35,
+			"spellpower": 10,
+			"knowledge": 10
+		},
+		"highLevelChance": {
+			"attack": 30,
+			"defence": 30,
+			"spellpower": 20,
+			"knowledge": 20
+		},
+		"secondarySkills": {
+			"pathfinding": 5,
+			"archery": 6,
+			"logistics": 8,
+			"scouting": 4,
+			"diplomacy": 3,
+			"navigation": 2,
+			"leadership": 7,
+			"wisdom": 4,
+			"mysticism": 2,
+			"luck": 4,
+			"ballistics": 6,
+			"eagleEye": 1,
+			"necromancy": 0,
+			"estates": 4,
+			"fireMagic": 5,
+			"airMagic": 2,
+			"waterMagic": 1,
+			"earthMagic": 4,
+			"scholar": 2,
+			"tactics": 9,
+			"artillery": 6,
+			"learning": 3,
+			"offence": 10,
+			"armorer": 10,
+			"intelligence": 2,
+			"sorcery": 2,
+			"resistance": 8,
+			"firstAid": 2
+		},
+		"defaultTavern": 5,
+		"tavern": {
+			"castle": 4,
+			"rampart": 5,
+			"tower": 3,
+			"inferno": 5,
+			"necropolis": 2,
+			"dungeon": 7,
+			"stronghold": 6,
+			"fortress": 5,
+			"conflux": 4,
+			"dragonCastle": 10
+		},
+		"name": "Dragon Knight",
+		"mapObject": {
+			"templates": {
+				"default": {
+					"animation": "smoczyZamek/map/hero_knight.def",
+					"editorAnimation": "smoczyZamek/map/hero_knight_E.def"
+				}
+			}
+		}
+	},
+	"dragonMage": {
+		"faction": "dragonCastle",
+		"affinity": "magic",
+		"commander": "smoczy-zamek:dragonCastleProphet",
+		"animation": {
+			"battle": {
+				"male": "smoczyZamek/battle/mage_m.def",
+				"female": "smoczyZamek/battle/mage_f.def"
+			}
+		},
+		"primarySkills": {
+			"attack": 0,
+			"defence": 1,
+			"spellpower": 3,
+			"knowledge": 2
+		},
+		"lowLevelChance": {
+			"attack": 15,
+			"defence": 15,
+			"spellpower": 40,
+			"knowledge": 30
+		},
+		"highLevelChance": {
+			"attack": 20,
+			"defence": 20,
+			"spellpower": 30,
+			"knowledge": 30
+		},
+		"secondarySkills": {
+			"pathfinding": 3,
+			"archery": 2,
+			"logistics": 5,
+			"scouting": 3,
+			"diplomacy": 4,
+			"navigation": 2,
+			"leadership": 3,
+			"wisdom": 10,
+			"mysticism": 6,
+			"luck": 3,
+			"ballistics": 3,
+			"eagleEye": 3,
+			"necromancy": 0,
+			"estates": 4,
+			"fireMagic": 10,
+			"airMagic": 4,
+			"waterMagic": 1,
+			"earthMagic": 8,
+			"scholar": 8,
+			"tactics": 3,
+			"artillery": 2,
+			"learning": 4,
+			"offence": 3,
+			"armorer": 4,
+			"intelligence": 10,
+			"sorcery": 9,
+			"resistance": 4,
+			"firstAid": 4
+		},
+		"defaultTavern": 5,
+		"tavern": {
+			"castle": 3,
+			"rampart": 4,
+			"tower": 5,
+			"inferno": 6,
+			"necropolis": 3,
+			"dungeon": 7,
+			"stronghold": 4,
+			"fortress": 4,
+			"conflux": 6,
+			"dragonCastle": 10
+		},
+		"name": "Dragon Mage",
+		"mapObject": {
+			"templates": {
+				"default": {
+					"animation": "smoczyZamek/map/hero_mage.def",
+					"editorAnimation": "smoczyZamek/map/hero_mage_E.def"
+				}
+			}
+		}
+	}
+}

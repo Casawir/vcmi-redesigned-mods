@@ -1,0 +1,1684 @@
+{
+	"dragonKobold": {
+		"level": 1,
+		"attack": 4,
+		"defense": 3,
+		"damage": {
+			"min": 1,
+			"max": 2
+		},
+		"hitPoints": 5,
+		"speed": 5,
+		"growth": 14,
+		"aiValue": 62,
+		"fightValue": 66,
+		"cost": {
+			"gold": 50
+		},
+		"abilities": {},
+		"horde": 8,
+		"name": {
+			"singular": "Kobold",
+			"plural": "Kobolds"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"koboldRaider",
+			"koboldSapper"
+		],
+		"advMapAmount": {
+			"min": 19,
+			"max": 38
+		},
+		"graphics": {
+			"animation": "smoczyZamek/kobold/battle.def",
+			"map": "smoczyZamek/kobold/map.def",
+			"iconSmall": "smoczyZamek/kobold/small.png",
+			"iconLarge": "smoczyZamek/kobold/large.png",
+			"timeBetweenFidgets": 1.2,
+			"animationTime": {
+				"walk": 0.9,
+				"attack": 1.0,
+				"idle": 10
+			},
+			"hitEffect": "smoczyZamek/fx/zar"
+		},
+		"sound": {
+			"attack": "GBLNATTK.wav",
+			"defend": "GBLNDFND.wav",
+			"killed": "GBLNKILL.wav",
+			"move": "GBLNMOVE.wav",
+			"wince": "GBLNWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"koboldRaider": {
+		"level": 1,
+		"attack": 5,
+		"defense": 4,
+		"damage": {
+			"min": 1,
+			"max": 3
+		},
+		"hitPoints": 6,
+		"speed": 7,
+		"growth": 14,
+		"aiValue": 90,
+		"fightValue": 86,
+		"cost": {
+			"gold": 65
+		},
+		"abilities": {},
+		"horde": 8,
+		"name": {
+			"singular": "Kobold Raider",
+			"plural": "Kobold Raiders"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"koboldSapper"
+		],
+		"advMapAmount": {
+			"min": 19,
+			"max": 38
+		},
+		"graphics": {
+			"animation": "smoczyZamek/koboldRaider/battle.def",
+			"map": "smoczyZamek/koboldRaider/map.def",
+			"iconSmall": "smoczyZamek/koboldRaider/small.png",
+			"iconLarge": "smoczyZamek/koboldRaider/large.png",
+			"timeBetweenFidgets": 1.2,
+			"animationTime": {
+				"walk": 0.85,
+				"attack": 1.0,
+				"idle": 10
+			},
+			"hitEffect": "smoczyZamek/fx/zar"
+		},
+		"sound": {
+			"attack": "HGOBATTK.wav",
+			"defend": "HGOBDFND.wav",
+			"killed": "HGOBKILL.wav",
+			"move": "HGOBMOVE.wav",
+			"wince": "HGOBWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"koboldSapper": {
+		"level": 1,
+		"attack": 6,
+		"defense": 4,
+		"damage": {
+			"min": 1,
+			"max": 3
+		},
+		"hitPoints": 7,
+		"speed": 6,
+		"growth": 14,
+		"aiValue": 90,
+		"fightValue": 86,
+		"cost": {
+			"gold": 65
+		},
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			},
+			"bombs": {
+				"type": "CATAPULT",
+				"subtype": "cyclopsShot",
+				"description": "{Bombs}\nThrows bombs at enemies, and at the town walls in a siege."
+			}
+		},
+		"shots": 4,
+		"horde": 8,
+		"name": {
+			"singular": "Kobold Sapper",
+			"plural": "Kobold Sappers"
+		},
+		"faction": "dragonCastle",
+		"advMapAmount": {
+			"min": 19,
+			"max": 38
+		},
+		"graphics": {
+			"animation": "smoczyZamek/koboldSapper/battle.def",
+			"map": "smoczyZamek/koboldSapper/map.def",
+			"iconSmall": "smoczyZamek/koboldSapper/small.png",
+			"iconLarge": "smoczyZamek/koboldSapper/large.png",
+			"timeBetweenFidgets": 1.2,
+			"animationTime": {
+				"walk": 0.9,
+				"attack": 1.0,
+				"idle": 10
+			},
+			"missile": {
+				"projectile": "smoczyZamek/koboldSapper/missile.def",
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90
+				],
+				"offset": {
+					"upperX": 19,
+					"upperY": -72,
+					"middleX": 19,
+					"middleY": -72,
+					"lowerX": 29,
+					"lowerY": -39
+				},
+				"attackClimaxFrame": 11
+			},
+			"hitEffect": "smoczyZamek/fx/zar"
+		},
+		"sound": {
+			"attack": "HGOBATTK.wav",
+			"defend": "HGOBDFND.wav",
+			"killed": "HGOBKILL.wav",
+			"move": "HGOBMOVE.wav",
+			"wince": "HGOBWNCE.wav",
+			"shoot": "CCYCSHOT.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"flameAcolyte": {
+		"level": 2,
+		"attack": 6,
+		"defense": 4,
+		"damage": {
+			"min": 2,
+			"max": 3
+		},
+		"hitPoints": 12,
+		"speed": 4,
+		"growth": 8,
+		"aiValue": 160,
+		"fightValue": 165,
+		"cost": {
+			"gold": 130
+		},
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			}
+		},
+		"shots": 12,
+		"name": {
+			"singular": "Flame Acolyte",
+			"plural": "Flame Acolytes"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"pyromancer",
+			"ashInquisitor"
+		],
+		"advMapAmount": {
+			"min": 9,
+			"max": 18
+		},
+		"graphics": {
+			"animation": "smoczyZamek/flameAcolyte/battle.def",
+			"map": "smoczyZamek/flameAcolyte/map.def",
+			"iconSmall": "smoczyZamek/flameAcolyte/small.png",
+			"iconLarge": "smoczyZamek/flameAcolyte/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.0,
+				"idle": 10.0,
+				"attack": 1.0
+			},
+			"missile": {
+				"projectile": "smoczyZamek/flameAcolyte/missile.def",
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90
+				],
+				"offset": {
+					"upperX": 26,
+					"upperY": -104,
+					"middleX": 37,
+					"middleY": -57,
+					"lowerX": 34,
+					"lowerY": 1
+				},
+				"attackClimaxFrame": 6
+			},
+			"hitEffect": "smoczyZamek/fx/zar"
+		},
+		"sound": {
+			"attack": "GOGGATTK.wav",
+			"defend": "GOGGDFND.wav",
+			"killed": "GOGGKILL.wav",
+			"move": "GOGGMOVE.wav",
+			"shoot": "GOGGSHOT.wav",
+			"wince": "GOGGWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"pyromancer": {
+		"level": 2,
+		"attack": 8,
+		"defense": 5,
+		"damage": {
+			"min": 3,
+			"max": 4
+		},
+		"hitPoints": 14,
+		"speed": 5,
+		"growth": 8,
+		"aiValue": 232,
+		"fightValue": 215,
+		"cost": {
+			"gold": 180
+		},
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			}
+		},
+		"shots": 16,
+		"name": {
+			"singular": "Pyromancer",
+			"plural": "Pyromancers"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"ashInquisitor"
+		],
+		"advMapAmount": {
+			"min": 9,
+			"max": 18
+		},
+		"graphics": {
+			"animation": "smoczyZamek/pyromancer/battle.def",
+			"map": "smoczyZamek/pyromancer/map.def",
+			"iconSmall": "smoczyZamek/pyromancer/small.png",
+			"iconLarge": "smoczyZamek/pyromancer/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.0,
+				"idle": 10.0,
+				"attack": 1.0
+			},
+			"missile": {
+				"projectile": "smoczyZamek/pyromancer/missile.def",
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90
+				],
+				"offset": {
+					"upperX": 30,
+					"upperY": -116,
+					"middleX": 42,
+					"middleY": -63,
+					"lowerX": 38,
+					"lowerY": 0
+				},
+				"attackClimaxFrame": 6
+			},
+			"hitEffect": "smoczyZamek/fx/zar"
+		},
+		"sound": {
+			"attack": "MGOGATTK.wav",
+			"defend": "MGOGDFND.wav",
+			"killed": "MGOGKILL.wav",
+			"move": "MGOGMOVE.wav",
+			"shoot": "SPONTCOMB.wav",
+			"wince": "MGOGWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"ashInquisitor": {
+		"level": 2,
+		"attack": 7,
+		"defense": 7,
+		"damage": {
+			"min": 2,
+			"max": 4
+		},
+		"hitPoints": 15,
+		"speed": 5,
+		"growth": 8,
+		"aiValue": 232,
+		"fightValue": 215,
+		"cost": {
+			"gold": 180
+		},
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			},
+			"ashCurse": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "curse",
+				"val": 30,
+				"description": "{Ash curse}\nIts attack curses the target with a 30% chance."
+			}
+		},
+		"shots": 16,
+		"name": {
+			"singular": "Ash Inquisitor",
+			"plural": "Ash Inquisitors"
+		},
+		"faction": "dragonCastle",
+		"advMapAmount": {
+			"min": 9,
+			"max": 18
+		},
+		"graphics": {
+			"animation": "smoczyZamek/ashInquisitor/battle.def",
+			"map": "smoczyZamek/ashInquisitor/map.def",
+			"iconSmall": "smoczyZamek/ashInquisitor/small.png",
+			"iconLarge": "smoczyZamek/ashInquisitor/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.0,
+				"idle": 10.0,
+				"attack": 1.0
+			},
+			"missile": {
+				"projectile": "smoczyZamek/ashInquisitor/missile.def",
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90
+				],
+				"offset": {
+					"upperX": 31,
+					"upperY": -121,
+					"middleX": 43,
+					"middleY": -66,
+					"lowerX": 39,
+					"lowerY": 0
+				},
+				"attackClimaxFrame": 6
+			},
+			"hitEffect": "smoczyZamek/fx/zar"
+		},
+		"sound": {
+			"attack": "MONKATTK.wav",
+			"defend": "MONKDFND.wav",
+			"killed": "MONKKILL.wav",
+			"move": "MONKMOVE.wav",
+			"shoot": "MONKSHOT.wav",
+			"wince": "MONKWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"drake": {
+		"level": 3,
+		"attack": 9,
+		"defense": 8,
+		"damage": {
+			"min": 3,
+			"max": 5
+		},
+		"hitPoints": 22,
+		"speed": 5,
+		"growth": 7,
+		"aiValue": 300,
+		"fightValue": 290,
+		"cost": {
+			"gold": 210
+		},
+		"abilities": {
+			"breath": {
+				"type": "TWO_HEX_ATTACK_BREATH"
+			},
+			"dragonNature": {
+				"type": "DRAGON_NATURE"
+			}
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Drake",
+			"plural": "Drakes"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"armoredDrake",
+			"basaltWyrm"
+		],
+		"advMapAmount": {
+			"min": 6,
+			"max": 12
+		},
+		"graphics": {
+			"animation": "smoczyZamek/drake/battle.def",
+			"map": "smoczyZamek/drake/map.def",
+			"iconSmall": "smoczyZamek/drake/small.png",
+			"iconLarge": "smoczyZamek/drake/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.0,
+				"attack": 1.0,
+				"idle": 10.0
+			},
+			"hitEffect": "smoczyZamek/fx/wybuch"
+		},
+		"sound": {
+			"attack": "BASLATTK.wav",
+			"defend": "BASLDFND.wav",
+			"killed": "BASLKILL.wav",
+			"move": "BASLMOVE.wav",
+			"wince": "BASLWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"armoredDrake": {
+		"level": 3,
+		"attack": 10,
+		"defense": 12,
+		"damage": {
+			"min": 4,
+			"max": 6
+		},
+		"hitPoints": 30,
+		"speed": 6,
+		"growth": 7,
+		"aiValue": 385,
+		"fightValue": 345,
+		"cost": {
+			"gold": 270
+		},
+		"abilities": {
+			"breath": {
+				"type": "TWO_HEX_ATTACK_BREATH"
+			},
+			"dragonNature": {
+				"type": "DRAGON_NATURE"
+			}
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Armored Drake",
+			"plural": "Armored Drakes"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"basaltWyrm"
+		],
+		"advMapAmount": {
+			"min": 6,
+			"max": 12
+		},
+		"graphics": {
+			"animation": "smoczyZamek/armoredDrake/battle.def",
+			"map": "smoczyZamek/armoredDrake/map.def",
+			"iconSmall": "smoczyZamek/armoredDrake/small.png",
+			"iconLarge": "smoczyZamek/armoredDrake/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.0,
+				"attack": 1.0,
+				"idle": 10.0
+			},
+			"hitEffect": "smoczyZamek/fx/wybuch"
+		},
+		"sound": {
+			"attack": "GBASATTK.wav",
+			"defend": "GBASDFND.wav",
+			"killed": "GBASKILL.wav",
+			"move": "GBASMOVE.wav",
+			"wince": "GBASWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"basaltWyrm": {
+		"level": 3,
+		"attack": 10,
+		"defense": 9,
+		"damage": {
+			"min": 5,
+			"max": 6
+		},
+		"hitPoints": 29,
+		"speed": 5,
+		"growth": 7,
+		"aiValue": 385,
+		"fightValue": 345,
+		"cost": {
+			"gold": 270
+		},
+		"abilities": {
+			"breath": {
+				"type": "TWO_HEX_ATTACK_BREATH"
+			},
+			"dragonNature": {
+				"type": "DRAGON_NATURE"
+			},
+			"immuneToFire": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "fire"
+			},
+			"fireShield": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "fireShield",
+				"val": 20,
+				"stacking": "fireShield"
+			}
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Basalt Wyrm",
+			"plural": "Basalt Wyrms"
+		},
+		"faction": "dragonCastle",
+		"advMapAmount": {
+			"min": 6,
+			"max": 12
+		},
+		"graphics": {
+			"animation": "smoczyZamek/basaltWyrm/battle.def",
+			"map": "smoczyZamek/basaltWyrm/map.def",
+			"iconSmall": "smoczyZamek/basaltWyrm/small.png",
+			"iconLarge": "smoczyZamek/basaltWyrm/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.0,
+				"attack": 1.0,
+				"idle": 10.0
+			},
+			"hitEffect": "smoczyZamek/fx/wybuch"
+		},
+		"sound": {
+			"attack": "EFRTATTK.wav",
+			"defend": "EFRTDFND.wav",
+			"killed": "EFRTKILL.wav",
+			"move": "EFRTMOVE.wav",
+			"wince": "EFRTWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"draconian": {
+		"level": 4,
+		"attack": 10,
+		"defense": 10,
+		"damage": {
+			"min": 6,
+			"max": 9
+		},
+		"hitPoints": 32,
+		"speed": 5,
+		"growth": 4,
+		"aiValue": 470,
+		"fightValue": 450,
+		"cost": {
+			"gold": 320
+		},
+		"abilities": {
+			"braced": {
+				"type": "CHARGE_IMMUNITY"
+			}
+		},
+		"name": {
+			"singular": "Draconian",
+			"plural": "Draconians"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"dragonGuard",
+			"dragonHunter"
+		],
+		"advMapAmount": {
+			"min": 4,
+			"max": 8
+		},
+		"graphics": {
+			"animation": "smoczyZamek/draconian/battle.def",
+			"map": "smoczyZamek/draconian/map.def",
+			"iconSmall": "smoczyZamek/draconian/small.png",
+			"iconLarge": "smoczyZamek/draconian/large.png",
+			"timeBetweenFidgets": 1.2,
+			"animationTime": {
+				"walk": 1.0,
+				"attack": 1.0,
+				"idle": 8
+			},
+			"hitEffect": "smoczyZamek/fx/wybuch"
+		},
+		"sound": {
+			"attack": "PLIZATTK.wav",
+			"defend": "PLIZDFND.wav",
+			"killed": "PLIZKILL.wav",
+			"move": "PLIZMOVE.wav",
+			"shoot": "PLIZSHOT.wav",
+			"wince": "PLIZWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"dragonGuard": {
+		"level": 4,
+		"attack": 11,
+		"defense": 13,
+		"damage": {
+			"min": 8,
+			"max": 10
+		},
+		"hitPoints": 48,
+		"speed": 6,
+		"growth": 4,
+		"aiValue": 620,
+		"fightValue": 540,
+		"cost": {
+			"gold": 400
+		},
+		"abilities": {
+			"braced": {
+				"type": "CHARGE_IMMUNITY"
+			},
+			"twoRetaliations": {
+				"type": "ADDITIONAL_RETALIATION",
+				"val": 1
+			}
+		},
+		"name": {
+			"singular": "Dragon Guard",
+			"plural": "Dragon Guards"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"dragonHunter"
+		],
+		"advMapAmount": {
+			"min": 4,
+			"max": 8
+		},
+		"graphics": {
+			"animation": "smoczyZamek/dragonGuard/battle.def",
+			"map": "smoczyZamek/dragonGuard/map.def",
+			"iconSmall": "smoczyZamek/dragonGuard/small.png",
+			"iconLarge": "smoczyZamek/dragonGuard/large.png",
+			"timeBetweenFidgets": 1.2,
+			"animationTime": {
+				"walk": 1.1,
+				"attack": 1.0,
+				"idle": 8
+			},
+			"hitEffect": "smoczyZamek/fx/wybuch"
+		},
+		"sound": {
+			"attack": "CRUSATTK.wav",
+			"defend": "CRUSDFND.wav",
+			"killed": "CRUSKILL.wav",
+			"move": "CRUSMOVE.wav",
+			"wince": "CRUSWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"dragonHunter": {
+		"level": 4,
+		"attack": 13,
+		"defense": 10,
+		"damage": {
+			"min": 9,
+			"max": 11
+		},
+		"hitPoints": 40,
+		"speed": 7,
+		"growth": 4,
+		"aiValue": 620,
+		"fightValue": 540,
+		"cost": {
+			"gold": 400
+		},
+		"abilities": {
+			"braced": {
+				"type": "CHARGE_IMMUNITY"
+			},
+			"hate_greenDragon": {
+				"type": "HATE",
+				"subtype": "greenDragon",
+				"val": 50,
+				"description": "{Dragon hunter}\n50% more damage to dragons."
+			},
+			"hate_goldDragon": {
+				"type": "HATE",
+				"subtype": "goldDragon",
+				"val": 50,
+				"hidden": true
+			},
+			"hate_redDragon": {
+				"type": "HATE",
+				"subtype": "redDragon",
+				"val": 50,
+				"hidden": true
+			},
+			"hate_blackDragon": {
+				"type": "HATE",
+				"subtype": "blackDragon",
+				"val": 50,
+				"hidden": true
+			},
+			"hate_boneDragon": {
+				"type": "HATE",
+				"subtype": "boneDragon",
+				"val": 50,
+				"hidden": true
+			},
+			"hate_ghostDragon": {
+				"type": "HATE",
+				"subtype": "ghostDragon",
+				"val": 50,
+				"hidden": true
+			},
+			"hate_azureDragon": {
+				"type": "HATE",
+				"subtype": "azureDragon",
+				"val": 50,
+				"hidden": true
+			},
+			"hate_crystalDragon": {
+				"type": "HATE",
+				"subtype": "crystalDragon",
+				"val": 50,
+				"hidden": true
+			},
+			"hate_fairieDragon": {
+				"type": "HATE",
+				"subtype": "fairieDragon",
+				"val": 50,
+				"hidden": true
+			},
+			"hate_rustDragon": {
+				"type": "HATE",
+				"subtype": "rustDragon",
+				"val": 50,
+				"hidden": true
+			}
+		},
+		"name": {
+			"singular": "Dragon Hunter",
+			"plural": "Dragon Hunters"
+		},
+		"faction": "dragonCastle",
+		"advMapAmount": {
+			"min": 4,
+			"max": 8
+		},
+		"graphics": {
+			"animation": "smoczyZamek/dragonHunter/battle.def",
+			"map": "smoczyZamek/dragonHunter/map.def",
+			"iconSmall": "smoczyZamek/dragonHunter/small.png",
+			"iconLarge": "smoczyZamek/dragonHunter/large.png",
+			"timeBetweenFidgets": 1.2,
+			"animationTime": {
+				"walk": 1.0,
+				"attack": 1.0,
+				"idle": 8
+			},
+			"hitEffect": "smoczyZamek/fx/wybuch"
+		},
+		"sound": {
+			"attack": "ALIZATTK.wav",
+			"defend": "ALIZDFND.wav",
+			"killed": "ALIZKILL.wav",
+			"move": "ALIZMOVE.wav",
+			"shoot": "ALIZSHOT.wav",
+			"wince": "ALIZWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"wingedRider": {
+		"level": 5,
+		"attack": 12,
+		"defense": 11,
+		"damage": {
+			"min": 10,
+			"max": 15
+		},
+		"hitPoints": 45,
+		"speed": 7,
+		"growth": 3,
+		"aiValue": 800,
+		"fightValue": 720,
+		"cost": {
+			"gold": 550
+		},
+		"abilities": {
+			"canFly": {
+				"type": "FLYING"
+			}
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Winged Rider",
+			"plural": "Winged Riders"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"dragonCavalier",
+			"nightWyvern"
+		],
+		"advMapAmount": {
+			"min": 3,
+			"max": 6
+		},
+		"graphics": {
+			"animation": "smoczyZamek/wingedRider/battle.def",
+			"map": "smoczyZamek/wingedRider/map.def",
+			"iconSmall": "smoczyZamek/wingedRider/small.png",
+			"iconLarge": "smoczyZamek/wingedRider/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 0.67,
+				"attack": 1.0,
+				"idle": 8.0
+			},
+			"hitEffect": "smoczyZamek/fx/pozoga"
+		},
+		"sound": {
+			"attack": "WYVNATTK.wav",
+			"defend": "WYVNDFND.wav",
+			"killed": "WYVNKILL.wav",
+			"move": "WYVNMOVE.wav",
+			"wince": "WYVNWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"dragonCavalier": {
+		"level": 5,
+		"attack": 13,
+		"defense": 13,
+		"damage": {
+			"min": 12,
+			"max": 16
+		},
+		"hitPoints": 55,
+		"speed": 9,
+		"growth": 3,
+		"aiValue": 1050,
+		"fightValue": 900,
+		"cost": {
+			"gold": 700
+		},
+		"abilities": {
+			"canFly": {
+				"type": "FLYING"
+			},
+			"jousting": {
+				"type": "JOUSTING",
+				"val": 5
+			}
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Dragon Cavalier",
+			"plural": "Dragon Cavaliers"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"nightWyvern"
+		],
+		"advMapAmount": {
+			"min": 3,
+			"max": 6
+		},
+		"graphics": {
+			"animation": "smoczyZamek/dragonCavalier/battle.def",
+			"map": "smoczyZamek/dragonCavalier/map.def",
+			"iconSmall": "smoczyZamek/dragonCavalier/small.png",
+			"iconLarge": "smoczyZamek/dragonCavalier/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 0.67,
+				"attack": 1.0,
+				"idle": 8.0
+			},
+			"hitEffect": "smoczyZamek/fx/pozoga"
+		},
+		"sound": {
+			"attack": "CHMPATTK.wav",
+			"defend": "CHMPDFND.wav",
+			"killed": "CHMPKILL.wav",
+			"move": "CHMPMOVE.wav",
+			"wince": "CHMPWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"nightWyvern": {
+		"level": 5,
+		"attack": 14,
+		"defense": 11,
+		"damage": {
+			"min": 12,
+			"max": 17
+		},
+		"hitPoints": 50,
+		"speed": 11,
+		"growth": 3,
+		"aiValue": 1050,
+		"fightValue": 900,
+		"cost": {
+			"gold": 700
+		},
+		"abilities": {
+			"canFly": {
+				"type": "FLYING"
+			},
+			"venom": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "poison",
+				"val": 30,
+				"description": "{Venom}\nPoisons the target with a 30% chance."
+			}
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Night Wyvern",
+			"plural": "Night Wyverns"
+		},
+		"faction": "dragonCastle",
+		"advMapAmount": {
+			"min": 3,
+			"max": 6
+		},
+		"graphics": {
+			"animation": "smoczyZamek/nightWyvern/battle.def",
+			"map": "smoczyZamek/nightWyvern/map.def",
+			"iconSmall": "smoczyZamek/nightWyvern/small.png",
+			"iconLarge": "smoczyZamek/nightWyvern/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 0.67,
+				"attack": 1.0,
+				"idle": 8.0
+			},
+			"hitEffect": "smoczyZamek/fx/pozoga"
+		},
+		"sound": {
+			"attack": "WYVMATTK.wav",
+			"defend": "WYVMDFND.wav",
+			"killed": "WYVMKILL.wav",
+			"move": "WYVMMOVE.wav",
+			"wince": "WYVMWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"dragonCharmer": {
+		"level": 6,
+		"attack": 13,
+		"defense": 11,
+		"damage": {
+			"min": 16,
+			"max": 22
+		},
+		"hitPoints": 65,
+		"speed": 6,
+		"growth": 2,
+		"aiValue": 1450,
+		"fightValue": 1300,
+		"cost": {
+			"gold": 950
+		},
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			}
+		},
+		"shots": 12,
+		"name": {
+			"singular": "Dragon Charmer",
+			"plural": "Dragon Charmers"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"highFlamePriest",
+			"ashSeer"
+		],
+		"advMapAmount": {
+			"min": 2,
+			"max": 4
+		},
+		"graphics": {
+			"animation": "smoczyZamek/dragonCharmer/battle.def",
+			"map": "smoczyZamek/dragonCharmer/map.def",
+			"iconSmall": "smoczyZamek/dragonCharmer/small.png",
+			"iconLarge": "smoczyZamek/dragonCharmer/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.0,
+				"idle": 10.0,
+				"attack": 1.0
+			},
+			"missile": {
+				"projectile": "smoczyZamek/dragonCharmer/missile.def",
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90
+				],
+				"offset": {
+					"upperX": 93,
+					"upperY": -105,
+					"middleX": 101,
+					"middleY": -85,
+					"lowerX": 93,
+					"lowerY": -65
+				},
+				"attackClimaxFrame": 6
+			},
+			"hitEffect": "smoczyZamek/fx/pozoga"
+		},
+		"sound": {
+			"attack": "ZELTATTK.wav",
+			"defend": "ZELTDFND.wav",
+			"killed": "ZELTKILL.wav",
+			"move": "ZELTMOVE.wav",
+			"shoot": "ZELTSHOT.wav",
+			"wince": "ZELTWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"highFlamePriest": {
+		"level": 6,
+		"attack": 16,
+		"defense": 13,
+		"damage": {
+			"min": 24,
+			"max": 30
+		},
+		"hitPoints": 80,
+		"speed": 7,
+		"growth": 2,
+		"aiValue": 2000,
+		"fightValue": 1600,
+		"cost": {
+			"gold": 1250
+		},
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			},
+			"immuneToFire": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "fire"
+			},
+			"firePriest": {
+				"type": "SPELLCASTER",
+				"subtype": "fireShield",
+				"val": 2
+			},
+			"casts": {
+				"type": "CASTS",
+				"val": 2
+			}
+		},
+		"shots": 12,
+		"name": {
+			"singular": "High Flame Priest",
+			"plural": "High Flame Priests"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"ashSeer"
+		],
+		"advMapAmount": {
+			"min": 2,
+			"max": 4
+		},
+		"graphics": {
+			"animation": "smoczyZamek/highFlamePriest/battle.def",
+			"map": "smoczyZamek/highFlamePriest/map.def",
+			"iconSmall": "smoczyZamek/highFlamePriest/small.png",
+			"iconLarge": "smoczyZamek/highFlamePriest/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.0,
+				"idle": 10.0,
+				"attack": 1.0
+			},
+			"missile": {
+				"projectile": "smoczyZamek/highFlamePriest/missile.def",
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90
+				],
+				"offset": {
+					"upperX": 28,
+					"upperY": -107,
+					"middleX": 43,
+					"middleY": -99,
+					"lowerX": 18,
+					"lowerY": -92
+				},
+				"attackClimaxFrame": 9
+			},
+			"hitEffect": "smoczyZamek/fx/pozoga"
+		},
+		"sound": {
+			"attack": "AMAGATTK.wav",
+			"defend": "AMAGDFND.wav",
+			"killed": "AMAGKILL.wav",
+			"move": "AMAGMOVE.wav",
+			"shoot": "AMAGSHOT.wav",
+			"wince": "AMAGWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"ashSeer": {
+		"level": 6,
+		"attack": 17,
+		"defense": 12,
+		"damage": {
+			"min": 25,
+			"max": 31
+		},
+		"hitPoints": 75,
+		"speed": 7,
+		"growth": 2,
+		"aiValue": 2000,
+		"fightValue": 1600,
+		"cost": {
+			"gold": 1250
+		},
+		"abilities": {
+			"shooter": {
+				"type": "SHOOTER"
+			},
+			"ashSight": {
+				"type": "SPELL_AFTER_ATTACK",
+				"subtype": "disruptingRay",
+				"val": 40,
+				"description": "{Searing sight}\nIts attack lowers the defence of the target with a 40% chance."
+			}
+		},
+		"shots": 12,
+		"name": {
+			"singular": "Ember Seer",
+			"plural": "Ember Seers"
+		},
+		"faction": "dragonCastle",
+		"advMapAmount": {
+			"min": 2,
+			"max": 4
+		},
+		"graphics": {
+			"animation": "smoczyZamek/ashSeer/battle.def",
+			"map": "smoczyZamek/ashSeer/map.def",
+			"iconSmall": "smoczyZamek/ashSeer/small.png",
+			"iconLarge": "smoczyZamek/ashSeer/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.0,
+				"idle": 10.0,
+				"attack": 1.0
+			},
+			"missile": {
+				"projectile": "smoczyZamek/ashSeer/missile.def",
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90
+				],
+				"offset": {
+					"upperX": 41,
+					"upperY": -92,
+					"middleX": 58,
+					"middleY": -79,
+					"lowerX": 29,
+					"lowerY": -14
+				},
+				"attackClimaxFrame": 8
+			},
+			"hitEffect": "smoczyZamek/fx/pozoga"
+		},
+		"sound": {
+			"attack": "PLCHATTK.wav",
+			"defend": "PLCHDFND.wav",
+			"killed": "PLCHKILL.wav",
+			"move": "PLCHMOVE.wav",
+			"shoot": "PLCHSHOT.wav",
+			"wince": "PLCHWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"crimsonDragon": {
+		"level": 7,
+		"attack": 19,
+		"defense": 19,
+		"damage": {
+			"min": 40,
+			"max": 50
+		},
+		"hitPoints": 185,
+		"speed": 10,
+		"growth": 1,
+		"aiValue": 4800,
+		"fightValue": 3800,
+		"cost": {
+			"gold": 2500,
+			"sulfur": 1
+		},
+		"abilities": {
+			"canFly": {
+				"type": "FLYING"
+			},
+			"breath": {
+				"type": "TWO_HEX_ATTACK_BREATH"
+			},
+			"dragonNature": {
+				"type": "DRAGON_NATURE"
+			},
+			"immuneToFire": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "fire"
+			}
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Crimson Dragon",
+			"plural": "Crimson Dragons"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"ancientDragon",
+			"dragonLeviathan"
+		],
+		"advMapAmount": {
+			"min": 2,
+			"max": 4
+		},
+		"graphics": {
+			"animation": "smoczyZamek/crimsonDragon/battle.def",
+			"map": "smoczyZamek/crimsonDragon/map.def",
+			"iconSmall": "smoczyZamek/crimsonDragon/small.png",
+			"iconLarge": "smoczyZamek/crimsonDragon/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 0.6,
+				"attack": 1.0,
+				"idle": 7.0
+			},
+			"hitEffect": "smoczyZamek/fx/smoczy"
+		},
+		"sound": {
+			"attack": "RDDRATTK.wav",
+			"defend": "RDDRDFND.wav",
+			"killed": "RDDRKILL.wav",
+			"move": "RDDRMOVE.wav",
+			"wince": "RDDRWNCE.wav",
+			"hit": "LANDKILL.wav"
+		}
+	},
+	"ancientDragon": {
+		"level": 7,
+		"attack": 25,
+		"defense": 24,
+		"damage": {
+			"min": 42,
+			"max": 52
+		},
+		"hitPoints": 285,
+		"speed": 14,
+		"growth": 1,
+		"aiValue": 8000,
+		"fightValue": 6000,
+		"cost": {
+			"gold": 3800,
+			"sulfur": 2
+		},
+		"abilities": {
+			"canFly": {
+				"type": "FLYING"
+			},
+			"breath": {
+				"type": "TWO_HEX_ATTACK_BREATH"
+			},
+			"dragonNature": {
+				"type": "DRAGON_NATURE"
+			},
+			"immuneToFire": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "fire"
+			},
+			"ancient": {
+				"type": "LEVEL_SPELL_IMMUNITY",
+				"val": 3
+			}
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Ancient Dragon",
+			"plural": "Ancient Dragons"
+		},
+		"faction": "dragonCastle",
+		"upgrades": [
+			"dragonLeviathan"
+		],
+		"advMapAmount": {
+			"min": 2,
+			"max": 4
+		},
+		"graphics": {
+			"animation": "smoczyZamek/ancientDragon/battle.def",
+			"map": "smoczyZamek/ancientDragon/map.def",
+			"iconSmall": "smoczyZamek/ancientDragon/small.png",
+			"iconLarge": "smoczyZamek/ancientDragon/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 0.6,
+				"attack": 1.0,
+				"idle": 7.0
+			},
+			"hitEffect": "smoczyZamek/fx/smoczy"
+		},
+		"sound": {
+			"attack": "GODRATTK.wav",
+			"defend": "GODRDFND.wav",
+			"killed": "GODRKILL.wav",
+			"move": "GODRMOVE.wav",
+			"wince": "GODRWNCE.wav",
+			"hit": "LANDKILL.wav"
+		}
+	},
+	"dragonLeviathan": {
+		"level": 7,
+		"attack": 27,
+		"defense": 22,
+		"damage": {
+			"min": 40,
+			"max": 50
+		},
+		"hitPoints": 270,
+		"speed": 12,
+		"growth": 1,
+		"aiValue": 8000,
+		"fightValue": 6000,
+		"cost": {
+			"gold": 3800,
+			"sulfur": 2
+		},
+		"abilities": {
+			"canFly": {
+				"type": "FLYING"
+			},
+			"breath": {
+				"type": "TWO_HEX_ATTACK_BREATH"
+			},
+			"dragonNature": {
+				"type": "DRAGON_NATURE"
+			},
+			"immuneToFire": {
+				"type": "SPELL_SCHOOL_IMMUNITY",
+				"subtype": "fire"
+			},
+			"fireShield": {
+				"type": "BATTLE_EVENT_TRIGGER",
+				"subtype": "fireShield",
+				"val": 20,
+				"stacking": "fireShield"
+			}
+		},
+		"doubleWide": true,
+		"name": {
+			"singular": "Dragon Leviathan",
+			"plural": "Dragon Leviathans"
+		},
+		"faction": "dragonCastle",
+		"advMapAmount": {
+			"min": 2,
+			"max": 4
+		},
+		"graphics": {
+			"animation": "smoczyZamek/dragonLeviathan/battle.def",
+			"map": "smoczyZamek/dragonLeviathan/map.def",
+			"iconSmall": "smoczyZamek/dragonLeviathan/small.png",
+			"iconLarge": "smoczyZamek/dragonLeviathan/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 0.6,
+				"attack": 1.0,
+				"idle": 7.0
+			},
+			"hitEffect": "smoczyZamek/fx/smoczy"
+		},
+		"sound": {
+			"attack": "BKDRATTK.wav",
+			"defend": "BKDRDFND.wav",
+			"killed": "BKDRKILL.wav",
+			"move": "BKDRMOVE.wav",
+			"wince": "BKDRWNCE.wav",
+			"hit": "LANDKILL.wav"
+		}
+	},
+	"dragonCastleChampion": {
+		"name": {
+			"singular": "Dragon Champion",
+			"plural": "Dragon Champions"
+		},
+		"special": true,
+		"faction": "dragonCastle",
+		"level": 0,
+		"cost": {
+			"gold": 140
+		},
+		"speed": 4,
+		"hitPoints": 40,
+		"shots": 24,
+		"attack": 5,
+		"defense": 5,
+		"damage": {
+			"min": 6,
+			"max": 12
+		},
+		"fightValue": 130,
+		"aiValue": 156,
+		"advMapAmount": {
+			"min": 16,
+			"max": 25
+		},
+		"growth": 9,
+		"hasDoubleWeek": false,
+		"abilities": {
+			"magicResistance": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "any",
+				"val": 5
+			},
+			"castsAmount": {
+				"type": "CASTS",
+				"val": 1
+			},
+			"enchant": {
+				"type": "CREATURE_ENCHANT_POWER",
+				"val": 1
+			},
+			"spellpower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100
+			},
+			"canCast": {
+				"type": "SPELLCASTER",
+				"subtype": "bloodlust",
+				"val": 1
+			}
+		},
+		"graphics": {
+			"animation": "smoczyZamek/dragonCastleChampion/battle.def",
+			"iconSmall": "smoczyZamek/dragonCastleChampion/small.png",
+			"iconLarge": "smoczyZamek/dragonCastleChampion/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.2,
+				"attack": 1.0,
+				"idle": 10.0
+			},
+			"missile": {
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90
+				],
+				"offset": {
+					"upperX": 34,
+					"upperY": -88,
+					"middleX": 37,
+					"middleY": -66,
+					"lowerX": 32,
+					"lowerY": -28
+				},
+				"attackClimaxFrame": 4,
+				"projectile": "PORCHX.DEF"
+			},
+			"hitEffect": "smoczyZamek/fx/pozoga"
+		},
+		"sound": {
+			"attack": "ORCCATTK.wav",
+			"defend": "ORCCDFND.wav",
+			"killed": "ORCCKILL.wav",
+			"move": "ORCCMOVE.wav",
+			"shoot": "ORCCSHOT.wav",
+			"wince": "ORCCWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	},
+	"dragonCastleProphet": {
+		"name": {
+			"singular": "Dragon Prophet",
+			"plural": "Dragon Prophets"
+		},
+		"special": true,
+		"faction": "dragonCastle",
+		"level": 0,
+		"cost": {
+			"gold": 140
+		},
+		"speed": 4,
+		"hitPoints": 40,
+		"shots": 24,
+		"attack": 5,
+		"defense": 5,
+		"damage": {
+			"min": 6,
+			"max": 12
+		},
+		"fightValue": 130,
+		"aiValue": 156,
+		"advMapAmount": {
+			"min": 16,
+			"max": 25
+		},
+		"growth": 9,
+		"hasDoubleWeek": false,
+		"abilities": {
+			"magicResistance": {
+				"type": "SPELL_DAMAGE_REDUCTION",
+				"subtype": "any",
+				"val": 5
+			},
+			"castsAmount": {
+				"type": "CASTS",
+				"val": 1
+			},
+			"enchant": {
+				"type": "CREATURE_ENCHANT_POWER",
+				"val": 1
+			},
+			"spellpower": {
+				"type": "CREATURE_SPELL_POWER",
+				"val": 100
+			},
+			"canCast": {
+				"type": "SPELLCASTER",
+				"subtype": "fireShield",
+				"val": 1
+			}
+		},
+		"graphics": {
+			"animation": "smoczyZamek/dragonCastleProphet/battle.def",
+			"iconSmall": "smoczyZamek/dragonCastleProphet/small.png",
+			"iconLarge": "smoczyZamek/dragonCastleProphet/large.png",
+			"timeBetweenFidgets": 1.0,
+			"animationTime": {
+				"walk": 1.2,
+				"attack": 1.0,
+				"idle": 10.0
+			},
+			"missile": {
+				"frameAngles": [
+					90,
+					72,
+					45,
+					27,
+					0,
+					-27,
+					-45,
+					-72,
+					-90
+				],
+				"offset": {
+					"upperX": 37,
+					"upperY": -98,
+					"middleX": 62,
+					"middleY": -53,
+					"lowerX": 28,
+					"lowerY": 3
+				},
+				"attackClimaxFrame": 6,
+				"projectile": "smoczyZamek/pyromancer/missile.def"
+			},
+			"hitEffect": "smoczyZamek/fx/pozoga"
+		},
+		"sound": {
+			"attack": "ENCHATTK.wav",
+			"defend": "ENCHDFND.wav",
+			"killed": "ENCHKILL.wav",
+			"move": "ENCHMOVE.wav",
+			"shoot": "ENCHSHOT.wav",
+			"wince": "ENCHWNCE.wav",
+			"hit": "SPONTCOMB.wav"
+		}
+	}
+}

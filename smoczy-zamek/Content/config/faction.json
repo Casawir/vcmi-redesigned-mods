@@ -1,0 +1,1525 @@
+{
+	"dragonCastle": {
+		"name": "Wyrmgard",
+		"alignment": "neutral",
+		"preferUndergroundPlacement": false,
+		"nativeTerrain": [
+			"lava"
+		],
+		"boat": "boatCastle",
+		"creatureBackground": {
+			"120px": "smoczyZamek/town/ui/creatureBg_120.png",
+			"130px": "smoczyZamek/town/ui/creatureBg_130.png"
+		},
+		"puzzleMap": {
+			"prefix": "smoczyZamek/town/puzzle/puz",
+			"pieces": [
+				{
+					"x": 288,
+					"y": 198,
+					"index": 41
+				},
+				{
+					"x": 493,
+					"y": 476,
+					"index": 2
+				},
+				{
+					"x": 424,
+					"y": 143,
+					"index": 38
+				},
+				{
+					"x": 57,
+					"y": 289,
+					"index": 20
+				},
+				{
+					"x": 174,
+					"y": 8,
+					"index": 4
+				},
+				{
+					"x": 509,
+					"y": 153,
+					"index": 18
+				},
+				{
+					"x": 7,
+					"y": 214,
+					"index": 9
+				},
+				{
+					"x": 390,
+					"y": 8,
+					"index": 7
+				},
+				{
+					"x": 419,
+					"y": 346,
+					"index": 32
+				},
+				{
+					"x": 216,
+					"y": 141,
+					"index": 46
+				},
+				{
+					"x": 136,
+					"y": 472,
+					"index": 21
+				},
+				{
+					"x": 129,
+					"y": 253,
+					"index": 42
+				},
+				{
+					"x": 119,
+					"y": 323,
+					"index": 39
+				},
+				{
+					"x": 164,
+					"y": 308,
+					"index": 43
+				},
+				{
+					"x": 211,
+					"y": 359,
+					"index": 37
+				},
+				{
+					"x": 326,
+					"y": 56,
+					"index": 26
+				},
+				{
+					"x": 503,
+					"y": 237,
+					"index": 14
+				},
+				{
+					"x": 429,
+					"y": 86,
+					"index": 29
+				},
+				{
+					"x": 293,
+					"y": 123,
+					"index": 40
+				},
+				{
+					"x": 505,
+					"y": 8,
+					"index": 22
+				},
+				{
+					"x": 63,
+					"y": 448,
+					"index": 13
+				},
+				{
+					"x": 70,
+					"y": 106,
+					"index": 24
+				},
+				{
+					"x": 358,
+					"y": 368,
+					"index": 34
+				},
+				{
+					"x": 7,
+					"y": 102,
+					"index": 3
+				},
+				{
+					"x": 7,
+					"y": 437,
+					"index": 8
+				},
+				{
+					"x": 277,
+					"y": 297,
+					"index": 47
+				},
+				{
+					"x": 224,
+					"y": 63,
+					"index": 35
+				},
+				{
+					"x": 510,
+					"y": 381,
+					"index": 12
+				},
+				{
+					"x": 341,
+					"y": 461,
+					"index": 11
+				},
+				{
+					"x": 222,
+					"y": 468,
+					"index": 6
+				},
+				{
+					"x": 230,
+					"y": 228,
+					"index": 48
+				},
+				{
+					"x": 125,
+					"y": 70,
+					"index": 27
+				},
+				{
+					"x": 7,
+					"y": 8,
+					"index": 16
+				},
+				{
+					"x": 41,
+					"y": 395,
+					"index": 23
+				},
+				{
+					"x": 358,
+					"y": 278,
+					"index": 44
+				},
+				{
+					"x": 69,
+					"y": 8,
+					"index": 19
+				},
+				{
+					"x": 144,
+					"y": 402,
+					"index": 30
+				},
+				{
+					"x": 7,
+					"y": 315,
+					"index": 1
+				},
+				{
+					"x": 486,
+					"y": 308,
+					"index": 17
+				},
+				{
+					"x": 62,
+					"y": 210,
+					"index": 31
+				},
+				{
+					"x": 138,
+					"y": 157,
+					"index": 36
+				},
+				{
+					"x": 522,
+					"y": 82,
+					"index": 5
+				},
+				{
+					"x": 280,
+					"y": 8,
+					"index": 10
+				},
+				{
+					"x": 429,
+					"y": 446,
+					"index": 28
+				},
+				{
+					"x": 365,
+					"y": 158,
+					"index": 45
+				},
+				{
+					"x": 428,
+					"y": 236,
+					"index": 33
+				},
+				{
+					"x": 7,
+					"y": 157,
+					"index": 15
+				},
+				{
+					"x": 286,
+					"y": 400,
+					"index": 25
+				}
+			]
+		},
+		"description": "A volcanic fortress of the dragon cult.",
+		"town": {
+			"mapObject": {
+				"templates": {
+					"village": {
+						"animation": "smoczyZamek/map/town_village.def"
+					},
+					"fort": {
+						"animation": "smoczyZamek/map/town_fort.def"
+					},
+					"citadel": {
+						"animation": "smoczyZamek/map/town_fort.def"
+					},
+					"castle": {
+						"animation": "smoczyZamek/map/town_fort.def"
+					},
+					"capitol": {
+						"animation": "smoczyZamek/map/town_capitol.def"
+					}
+				}
+			},
+			"structures": {
+				"fort": {
+					"animation": "smoczyZamek/town/buildings/fort.def",
+					"x": 481,
+					"y": 102,
+					"z": 6,
+					"border": "smoczyZamek/town/buildings/fort_border.png",
+					"area": "smoczyZamek/town/buildings/fort_area.png"
+				},
+				"citadel": {
+					"animation": "smoczyZamek/town/buildings/citadel.def",
+					"x": 481,
+					"y": 21,
+					"z": 6,
+					"border": "smoczyZamek/town/buildings/citadel_border.png",
+					"area": "smoczyZamek/town/buildings/citadel_area.png"
+				},
+				"castle": {
+					"animation": "smoczyZamek/town/buildings/castle.def",
+					"x": 481,
+					"y": 21,
+					"z": 6,
+					"border": "smoczyZamek/town/buildings/castle_border.png",
+					"area": "smoczyZamek/town/buildings/castle_area.png"
+				},
+				"villageHall": {
+					"animation": "smoczyZamek/town/buildings/villageHall.def",
+					"x": 262,
+					"y": 190,
+					"z": 10,
+					"border": "smoczyZamek/town/buildings/villageHall_border.png",
+					"area": "smoczyZamek/town/buildings/villageHall_area.png"
+				},
+				"townHall": {
+					"animation": "smoczyZamek/town/buildings/townHall.def",
+					"x": 257,
+					"y": 155,
+					"z": 10,
+					"border": "smoczyZamek/town/buildings/townHall_border.png",
+					"area": "smoczyZamek/town/buildings/townHall_area.png"
+				},
+				"cityHall": {
+					"animation": "smoczyZamek/town/buildings/cityHall.def",
+					"x": 226,
+					"y": 148,
+					"z": 10,
+					"border": "smoczyZamek/town/buildings/cityHall_border.png",
+					"area": "smoczyZamek/town/buildings/cityHall_area.png"
+				},
+				"capitol": {
+					"animation": "smoczyZamek/town/buildings/capitol.def",
+					"x": 208,
+					"y": 135,
+					"z": 10,
+					"border": "smoczyZamek/town/buildings/capitol_border.png",
+					"area": "smoczyZamek/town/buildings/capitol_area.png"
+				},
+				"mageGuild1": {
+					"animation": "smoczyZamek/town/buildings/mageGuild1.def",
+					"x": 707,
+					"y": 99,
+					"z": 8,
+					"border": "smoczyZamek/town/buildings/mageGuild1_border.png",
+					"area": "smoczyZamek/town/buildings/mageGuild1_area.png"
+				},
+				"mageGuild2": {
+					"animation": "smoczyZamek/town/buildings/mageGuild2.def",
+					"x": 707,
+					"y": 85,
+					"z": 8,
+					"border": "smoczyZamek/town/buildings/mageGuild2_border.png",
+					"area": "smoczyZamek/town/buildings/mageGuild2_area.png"
+				},
+				"mageGuild3": {
+					"animation": "smoczyZamek/town/buildings/mageGuild3.def",
+					"x": 707,
+					"y": 71,
+					"z": 8,
+					"border": "smoczyZamek/town/buildings/mageGuild3_border.png",
+					"area": "smoczyZamek/town/buildings/mageGuild3_area.png"
+				},
+				"mageGuild4": {
+					"animation": "smoczyZamek/town/buildings/mageGuild4.def",
+					"x": 707,
+					"y": 51,
+					"z": 8,
+					"border": "smoczyZamek/town/buildings/mageGuild4_border.png",
+					"area": "smoczyZamek/town/buildings/mageGuild4_area.png"
+				},
+				"mageGuild5": {
+					"animation": "smoczyZamek/town/buildings/mageGuild5.def",
+					"x": 707,
+					"y": 29,
+					"z": 8,
+					"border": "smoczyZamek/town/buildings/mageGuild5_border.png",
+					"area": "smoczyZamek/town/buildings/mageGuild5_area.png"
+				},
+				"tavern": {
+					"animation": "smoczyZamek/town/buildings/tavern.def",
+					"x": 585,
+					"y": 248,
+					"z": 23,
+					"border": "smoczyZamek/town/buildings/tavern_border.png",
+					"area": "smoczyZamek/town/buildings/tavern_area.png"
+				},
+				"marketplace": {
+					"animation": "smoczyZamek/town/buildings/marketplace.def",
+					"x": 421,
+					"y": 258,
+					"z": 15,
+					"border": "smoczyZamek/town/buildings/marketplace_border.png",
+					"area": "smoczyZamek/town/buildings/marketplace_area.png"
+				},
+				"resourceSilo": {
+					"animation": "smoczyZamek/town/buildings/resourceSilo.def",
+					"x": 742,
+					"y": 195,
+					"z": 7,
+					"border": "smoczyZamek/town/buildings/resourceSilo_border.png",
+					"area": "smoczyZamek/town/buildings/resourceSilo_area.png"
+				},
+				"blacksmith": {
+					"animation": "smoczyZamek/town/buildings/blacksmith.def",
+					"x": 456,
+					"y": 302,
+					"z": 24,
+					"border": "smoczyZamek/town/buildings/blacksmith_border.png",
+					"area": "smoczyZamek/town/buildings/blacksmith_area.png"
+				},
+				"special1": {
+					"animation": "smoczyZamek/town/buildings/special1.def",
+					"x": 647,
+					"y": 180,
+					"z": 1,
+					"border": "smoczyZamek/town/buildings/special1_border.png",
+					"area": "smoczyZamek/town/buildings/special1_area.png"
+				},
+				"special2": {
+					"animation": "smoczyZamek/town/buildings/special2.def",
+					"x": 160,
+					"y": 311,
+					"z": 18,
+					"border": "smoczyZamek/town/buildings/special2_border.png",
+					"area": "smoczyZamek/town/buildings/special2_area.png"
+				},
+				"dwellingLvl1": {
+					"animation": "smoczyZamek/town/buildings/dwellingLvl1.def",
+					"x": 566,
+					"y": 317,
+					"z": 21,
+					"border": "smoczyZamek/town/buildings/dwellingLvl1_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingLvl1_area.png"
+				},
+				"dwellingUpLvl1": {
+					"animation": "smoczyZamek/town/buildings/dwellingUpLvl1.def",
+					"x": 566,
+					"y": 302,
+					"z": 21,
+					"border": "smoczyZamek/town/buildings/dwellingUpLvl1_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingUpLvl1_area.png"
+				},
+				"horde1": {
+					"animation": "smoczyZamek/town/buildings/horde1.def",
+					"x": 565,
+					"y": 317,
+					"z": 21,
+					"border": "smoczyZamek/town/buildings/horde1_border.png",
+					"area": "smoczyZamek/town/buildings/horde1_area.png",
+					"hidden": true
+				},
+				"horde1Upgr": {
+					"animation": "smoczyZamek/town/buildings/horde1Upgr.def",
+					"x": 565,
+					"y": 302,
+					"z": 21,
+					"border": "smoczyZamek/town/buildings/horde1Upgr_border.png",
+					"area": "smoczyZamek/town/buildings/horde1Upgr_area.png",
+					"hidden": true,
+					"builds": "horde1"
+				},
+				"dwellingLvl2": {
+					"animation": "smoczyZamek/town/buildings/dwellingLvl2.def",
+					"x": 472,
+					"y": 204,
+					"z": 13,
+					"border": "smoczyZamek/town/buildings/dwellingLvl2_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingLvl2_area.png"
+				},
+				"dwellingUpLvl2": {
+					"animation": "smoczyZamek/town/buildings/dwellingUpLvl2.def",
+					"x": 465,
+					"y": 181,
+					"z": 13,
+					"border": "smoczyZamek/town/buildings/dwellingUpLvl2_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingUpLvl2_area.png"
+				},
+				"dwellingLvl3": {
+					"animation": "smoczyZamek/town/buildings/dwellingLvl3.def",
+					"x": 303,
+					"y": 315,
+					"z": 19,
+					"border": "smoczyZamek/town/buildings/dwellingLvl3_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingLvl3_area.png"
+				},
+				"dwellingUpLvl3": {
+					"animation": "smoczyZamek/town/buildings/dwellingUpLvl3.def",
+					"x": 303,
+					"y": 308,
+					"z": 19,
+					"border": "smoczyZamek/town/buildings/dwellingUpLvl3_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingUpLvl3_area.png"
+				},
+				"dwellingLvl4": {
+					"animation": "smoczyZamek/town/buildings/dwellingLvl4.def",
+					"x": 52,
+					"y": 275,
+					"z": 16,
+					"border": "smoczyZamek/town/buildings/dwellingLvl4_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingLvl4_area.png"
+				},
+				"dwellingUpLvl4": {
+					"animation": "smoczyZamek/town/buildings/dwellingUpLvl4.def",
+					"x": 30,
+					"y": 278,
+					"z": 16,
+					"border": "smoczyZamek/town/buildings/dwellingUpLvl4_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingUpLvl4_area.png"
+				},
+				"dwellingLvl5": {
+					"animation": "smoczyZamek/town/buildings/dwellingLvl5.def",
+					"x": 8,
+					"y": 188,
+					"z": 11,
+					"border": "smoczyZamek/town/buildings/dwellingLvl5_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingLvl5_area.png"
+				},
+				"dwellingUpLvl5": {
+					"animation": "smoczyZamek/town/buildings/dwellingUpLvl5.def",
+					"x": 8,
+					"y": 182,
+					"z": 11,
+					"border": "smoczyZamek/town/buildings/dwellingUpLvl5_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingUpLvl5_area.png"
+				},
+				"dwellingLvl6": {
+					"animation": "smoczyZamek/town/buildings/dwellingLvl6.def",
+					"x": 57,
+					"y": 28,
+					"z": 4,
+					"border": "smoczyZamek/town/buildings/dwellingLvl6_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingLvl6_area.png"
+				},
+				"dwellingUpLvl6": {
+					"animation": "smoczyZamek/town/buildings/dwellingUpLvl6.def",
+					"x": 49,
+					"y": 13,
+					"z": 4,
+					"border": "smoczyZamek/town/buildings/dwellingUpLvl6_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingUpLvl6_area.png"
+				},
+				"dwellingLvl7": {
+					"animation": "smoczyZamek/town/buildings/dwellingLvl7.def",
+					"x": 234,
+					"y": 26,
+					"z": 2,
+					"border": "smoczyZamek/town/buildings/dwellingLvl7_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingLvl7_area.png"
+				},
+				"dwellingUpLvl7": {
+					"animation": "smoczyZamek/town/buildings/dwellingUpLvl7.def",
+					"x": 234,
+					"y": 26,
+					"z": 2,
+					"border": "smoczyZamek/town/buildings/dwellingUpLvl7_border.png",
+					"area": "smoczyZamek/town/buildings/dwellingUpLvl7_area.png"
+				},
+				"grail": {
+					"animation": "smoczyZamek/town/buildings/grail.def",
+					"x": 465,
+					"y": 97,
+					"z": 9,
+					"border": "smoczyZamek/town/buildings/grail_border.png",
+					"area": "smoczyZamek/town/buildings/grail_area.png"
+				},
+				"dwellingUp2Lvl1": {
+					"animation": "smoczyZamek/town/buildings/dwellingUp2Lvl1.def",
+					"x": 692,
+					"y": 306,
+					"z": 22
+				},
+				"dwellingUp2Lvl2": {
+					"animation": "smoczyZamek/town/buildings/dwellingUp2Lvl2.def",
+					"x": 475,
+					"y": 273,
+					"z": 14
+				},
+				"dwellingUp2Lvl3": {
+					"animation": "smoczyZamek/town/buildings/dwellingUp2Lvl3.def",
+					"x": 398,
+					"y": 309,
+					"z": 20
+				},
+				"dwellingUp2Lvl4": {
+					"animation": "smoczyZamek/town/buildings/dwellingUp2Lvl4.def",
+					"x": 96,
+					"y": 256,
+					"z": 17
+				},
+				"dwellingUp2Lvl5": {
+					"animation": "smoczyZamek/town/buildings/dwellingUp2Lvl5.def",
+					"x": 100,
+					"y": 212,
+					"z": 12
+				},
+				"dwellingUp2Lvl6": {
+					"animation": "smoczyZamek/town/buildings/dwellingUp2Lvl6.def",
+					"x": 55,
+					"y": 82,
+					"z": 5
+				},
+				"dwellingUp2Lvl7": {
+					"animation": "smoczyZamek/town/buildings/dwellingUp2Lvl7.def",
+					"x": 206,
+					"y": 103,
+					"z": 3
+				},
+				"extraLavaLeft": {
+					"animation": "smoczyZamek/town/buildings/extraLavaLeft.def",
+					"x": 155,
+					"y": 91,
+					"z": -9
+				},
+				"extraLavaRight": {
+					"animation": "smoczyZamek/town/buildings/extraLavaRight.def",
+					"x": 430,
+					"y": 64,
+					"z": -8
+				},
+				"extraLavaMid": {
+					"animation": "smoczyZamek/town/buildings/extraLavaMid.def",
+					"x": 425,
+					"y": 226,
+					"z": -7
+				},
+				"extraRiver": {
+					"animation": "smoczyZamek/town/buildings/extraRiver.def",
+					"x": 166,
+					"y": 247,
+					"z": -6
+				},
+				"extraCrater": {
+					"animation": "smoczyZamek/town/buildings/extraCrater.def",
+					"x": 433,
+					"y": 17,
+					"z": -5
+				},
+				"extraDragons": {
+					"animation": "smoczyZamek/town/buildings/extraDragons.def",
+					"x": 0,
+					"y": 0,
+					"z": 40
+				}
+			},
+			"musicTheme": [
+				"music/smoczyZamek/theme"
+			],
+			"defaultTavern": 5,
+			"tavernVideo": "TAVERN.BIK",
+			"guildBackground": [
+				"TPMAGE.bmp"
+			],
+			"townBackground": "smoczyZamek/town/background.png",
+			"guildWindow": [
+				"smoczyZamek/town/ui/guildWindow.png"
+			],
+			"buildingsIcons": "smoczyZamek/town/hallIcons.json",
+			"hallBackground": "TPTHBKCS.BMP",
+			"hallSlots": [
+				[
+					[
+						"villageHall",
+						"townHall",
+						"cityHall",
+						"capitol"
+					],
+					[
+						"fort",
+						"citadel",
+						"castle"
+					],
+					[
+						"tavern"
+					],
+					[
+						"blacksmith"
+					]
+				],
+				[
+					[
+						"marketplace",
+						"resourceSilo"
+					],
+					[
+						"mageGuild1",
+						"mageGuild2",
+						"mageGuild3",
+						"mageGuild4",
+						"mageGuild5"
+					],
+					[
+						"special1"
+					]
+				],
+				[
+					[
+						"special2"
+					],
+					[
+						"horde1",
+						"horde1Upgr"
+					]
+				],
+				[
+					[
+						"dwellingLvl1",
+						"dwellingUpLvl1"
+					],
+					[
+						"dwellingLvl2",
+						"dwellingUpLvl2"
+					],
+					[
+						"dwellingLvl3",
+						"dwellingUpLvl3"
+					],
+					[
+						"dwellingLvl4",
+						"dwellingUpLvl4"
+					]
+				],
+				[
+					[
+						"dwellingLvl5",
+						"dwellingUpLvl5"
+					],
+					[
+						"dwellingLvl6",
+						"dwellingUpLvl6"
+					],
+					[
+						"dwellingLvl7",
+						"dwellingUpLvl7"
+					]
+				]
+			],
+			"creatures": [
+				[
+					"dragonKobold",
+					"koboldRaider",
+					"koboldSapper"
+				],
+				[
+					"flameAcolyte",
+					"pyromancer",
+					"ashInquisitor"
+				],
+				[
+					"drake",
+					"armoredDrake",
+					"basaltWyrm"
+				],
+				[
+					"draconian",
+					"dragonGuard",
+					"dragonHunter"
+				],
+				[
+					"wingedRider",
+					"dragonCavalier",
+					"nightWyvern"
+				],
+				[
+					"dragonCharmer",
+					"highFlamePriest",
+					"ashSeer"
+				],
+				[
+					"crimsonDragon",
+					"ancientDragon",
+					"dragonLeviathan"
+				]
+			],
+			"horde": [
+				0,
+				-1
+			],
+			"mageGuild": 5,
+			"guildSpells": {
+				"summonBoat": 5,
+				"scuttleBoat": 4,
+				"visions": 4,
+				"viewEarth": 3,
+				"disguise": 4,
+				"viewAir": 3,
+				"fly": 16,
+				"waterWalk": 10,
+				"dimensionDoor": 16,
+				"townPortal": 10,
+				"quicksand": 4,
+				"landMine": 100,
+				"forceField": 2,
+				"fireWall": 100,
+				"earthquake": 6,
+				"magicArrow": 30,
+				"lightningBolt": 20,
+				"implosion": 16,
+				"chainLightning": 10,
+				"fireball": 100,
+				"inferno": 100,
+				"meteorShower": 10,
+				"destroyUndead": 2,
+				"armageddon": 100,
+				"shield": 3,
+				"airShield": 2,
+				"fireShield": 100,
+				"protectAir": 4,
+				"protectFire": 100,
+				"protectWater": 3,
+				"protectEarth": 2,
+				"antiMagic": 4,
+				"dispel": 10,
+				"cure": 5,
+				"resurrection": 10,
+				"sacrifice": 100,
+				"curse": 100,
+				"bloodlust": 100,
+				"precision": 8,
+				"weakness": 8,
+				"stoneSkin": 5,
+				"disruptingRay": 12,
+				"mirth": 2,
+				"sorrow": 5,
+				"fortune": 4,
+				"misfortune": 6,
+				"haste": 5,
+				"slow": 10,
+				"slayer": 100,
+				"frenzy": 100,
+				"counterstrike": 5,
+				"berserk": 100,
+				"hypnotize": 6,
+				"forgetfulness": 4,
+				"blind": 12,
+				"teleport": 8,
+				"removeObstacle": 4,
+				"clone": 5,
+				"fireElemental": 100,
+				"earthElemental": 16,
+				"stoneGaze": 13,
+				"poison": 13,
+				"bind": 13,
+				"disease": 13
+			},
+			"primaryResource": "sulfur",
+			"moatAbility": "infernoMoat",
+			"buildings": {
+				"villageHall": {
+					"cost": {
+						"gold": 0
+					},
+					"name": "Village Hall",
+					"description": "Village Hall"
+				},
+				"townHall": {
+					"upgrades": "villageHall",
+					"requires": [
+						"tavern"
+					],
+					"cost": {
+						"gold": 2500
+					},
+					"name": "Town Hall",
+					"description": "Town Hall"
+				},
+				"cityHall": {
+					"upgrades": "townHall",
+					"requires": [
+						"allOf",
+						[
+							"mageGuild1"
+						],
+						[
+							"marketplace"
+						],
+						[
+							"blacksmith"
+						]
+					],
+					"cost": {
+						"gold": 5000
+					},
+					"name": "City Hall",
+					"description": "City Hall"
+				},
+				"capitol": {
+					"upgrades": "cityHall",
+					"requires": [
+						"castle"
+					],
+					"cost": {
+						"gold": 10000
+					},
+					"name": "Capitol",
+					"description": "Capitol"
+				},
+				"fort": {
+					"cost": {
+						"gold": 5000,
+						"wood": 20,
+						"ore": 20
+					},
+					"name": "Fort",
+					"description": "Fort"
+				},
+				"citadel": {
+					"upgrades": "fort",
+					"cost": {
+						"gold": 2500,
+						"ore": 5
+					},
+					"name": "Citadel",
+					"description": "Citadel"
+				},
+				"castle": {
+					"upgrades": "citadel",
+					"cost": {
+						"gold": 5000,
+						"wood": 10,
+						"ore": 10
+					},
+					"name": "Castle",
+					"description": "Castle"
+				},
+				"tavern": {
+					"cost": {
+						"gold": 500,
+						"wood": 5
+					},
+					"name": "Tavern",
+					"description": "Tavern"
+				},
+				"blacksmith": {
+					"cost": {
+						"gold": 1000,
+						"wood": 5
+					},
+					"warMachine": "ballista",
+					"name": "Blacksmith",
+					"description": "Blacksmith"
+				},
+				"marketplace": {
+					"cost": {
+						"gold": 500,
+						"wood": 5
+					},
+					"name": "Marketplace",
+					"description": "Marketplace"
+				},
+				"resourceSilo": {
+					"requires": [
+						"marketplace"
+					],
+					"cost": {
+						"gold": 5000,
+						"ore": 5
+					},
+					"produce": {
+						"sulfur": 1
+					},
+					"name": "Sulfur Silo",
+					"description": "Sulfur Silo"
+				},
+				"mageGuild1": {
+					"cost": {
+						"gold": 2000,
+						"wood": 5,
+						"ore": 5
+					},
+					"name": "Mage Guild Level 1",
+					"description": "Mage Guild Level 1"
+				},
+				"mageGuild2": {
+					"upgrades": "mageGuild1",
+					"cost": {
+						"gold": 1000,
+						"wood": 5,
+						"ore": 5,
+						"mercury": 4,
+						"crystal": 4,
+						"sulfur": 4,
+						"gems": 4
+					},
+					"name": "Mage Guild Level 2",
+					"description": "Mage Guild Level 2"
+				},
+				"mageGuild3": {
+					"upgrades": "mageGuild2",
+					"cost": {
+						"gold": 1000,
+						"wood": 5,
+						"ore": 5,
+						"mercury": 6,
+						"crystal": 6,
+						"sulfur": 6,
+						"gems": 6
+					},
+					"name": "Mage Guild Level 3",
+					"description": "Mage Guild Level 3"
+				},
+				"mageGuild4": {
+					"upgrades": "mageGuild3",
+					"cost": {
+						"gold": 1000,
+						"wood": 5,
+						"ore": 5,
+						"mercury": 8,
+						"crystal": 8,
+						"sulfur": 8,
+						"gems": 8
+					},
+					"name": "Mage Guild Level 4",
+					"description": "Mage Guild Level 4"
+				},
+				"mageGuild5": {
+					"upgrades": "mageGuild4",
+					"cost": {
+						"gold": 1000,
+						"wood": 5,
+						"ore": 5,
+						"mercury": 10,
+						"crystal": 10,
+						"sulfur": 10,
+						"gems": 10
+					},
+					"name": "Mage Guild Level 5",
+					"description": "Mage Guild Level 5"
+				},
+				"dwellingLvl1": {
+					"requires": [
+						"fort"
+					],
+					"cost": {
+						"gold": 400,
+						"wood": 5,
+						"ore": 5
+					},
+					"name": "Kobold Mine",
+					"description": "Recruit Kobolds."
+				},
+				"dwellingUpLvl1": {
+					"upgrades": "dwellingLvl1",
+					"cost": {
+						"gold": 1000,
+						"ore": 5
+					},
+					"name": "Raiders' Vault",
+					"description": "Recruit Kobold Raiders."
+				},
+				"dwellingLvl2": {
+					"requires": [
+						"dwellingLvl1"
+					],
+					"cost": {
+						"gold": 1000,
+						"wood": 5,
+						"sulfur": 2
+					},
+					"name": "Flame Circle",
+					"description": "Recruit Flame Acolytes."
+				},
+				"dwellingUpLvl2": {
+					"upgrades": "dwellingLvl2",
+					"requires": [
+						"mageGuild1"
+					],
+					"cost": {
+						"gold": 1200,
+						"sulfur": 4
+					},
+					"name": "Ember Sanctuary",
+					"description": "Recruit Pyromancers."
+				},
+				"dwellingLvl3": {
+					"requires": [
+						"dwellingLvl1"
+					],
+					"cost": {
+						"gold": 1500,
+						"wood": 5,
+						"ore": 5
+					},
+					"name": "Drake Pen",
+					"description": "Recruit Drakes."
+				},
+				"dwellingUpLvl3": {
+					"upgrades": "dwellingLvl3",
+					"requires": [
+						"blacksmith"
+					],
+					"cost": {
+						"gold": 1500,
+						"ore": 5,
+						"sulfur": 2
+					},
+					"name": "Drake Armoury",
+					"description": "Recruit Armored Drakes."
+				},
+				"dwellingLvl4": {
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl2"
+						],
+						[
+							"dwellingLvl3"
+						]
+					],
+					"cost": {
+						"gold": 2000,
+						"ore": 10,
+						"crystal": 2
+					},
+					"name": "Draconian Barracks",
+					"description": "Recruit Draconians."
+				},
+				"dwellingUpLvl4": {
+					"upgrades": "dwellingLvl4",
+					"cost": {
+						"gold": 2000,
+						"ore": 5,
+						"crystal": 3
+					},
+					"name": "Guard Bastion",
+					"description": "Recruit Dragon Guards."
+				},
+				"dwellingLvl5": {
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl3"
+						],
+						[
+							"dwellingLvl4"
+						]
+					],
+					"cost": {
+						"gold": 3000,
+						"wood": 5,
+						"ore": 10,
+						"gems": 2
+					},
+					"name": "Riders' Nest",
+					"description": "Recruit Winged Riders."
+				},
+				"dwellingUpLvl5": {
+					"upgrades": "dwellingLvl5",
+					"cost": {
+						"gold": 2500,
+						"wood": 5,
+						"crystal": 3,
+						"gems": 3
+					},
+					"name": "Cavalry Spire",
+					"description": "Recruit Dragon Cavaliers."
+				},
+				"dwellingLvl6": {
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl4"
+						],
+						[
+							"mageGuild1"
+						]
+					],
+					"cost": {
+						"gold": 5000,
+						"wood": 5,
+						"ore": 5,
+						"mercury": 3,
+						"sulfur": 3
+					},
+					"name": "Charmers' Tower",
+					"description": "Recruit Dragon Charmers."
+				},
+				"dwellingUpLvl6": {
+					"upgrades": "dwellingLvl6",
+					"requires": [
+						"mageGuild3"
+					],
+					"cost": {
+						"gold": 3000,
+						"mercury": 4,
+						"sulfur": 4,
+						"gems": 4
+					},
+					"name": "Temple of Flame",
+					"description": "Recruit High Flame Priests."
+				},
+				"dwellingLvl7": {
+					"requires": [
+						"dwellingLvl6"
+					],
+					"cost": {
+						"gold": 12000,
+						"ore": 10,
+						"sulfur": 10,
+						"crystal": 5
+					},
+					"name": "Dragon Cavern",
+					"description": "Recruit Crimson Dragons."
+				},
+				"dwellingUpLvl7": {
+					"upgrades": "dwellingLvl7",
+					"requires": [
+						"mageGuild2"
+					],
+					"cost": {
+						"gold": 15000,
+						"ore": 10,
+						"sulfur": 15,
+						"crystal": 5
+					},
+					"name": "Ancient Throne",
+					"description": "Recruit Ancient Dragons."
+				},
+				"special1": {
+					"requires": [
+						"allOf",
+						[
+							"marketplace"
+						],
+						[
+							"resourceSilo"
+						]
+					],
+					"cost": {
+						"gold": 5000,
+						"wood": 5,
+						"crystal": 5,
+						"sulfur": 5
+					},
+					"bonuses": [
+						{
+							"type": "GENERATE_RESOURCE",
+							"subtype": "resource.gold",
+							"val": 500
+						}
+					],
+					"name": "Dragon Hoard",
+					"description": "Gives 500 more gold each day."
+				},
+				"special2": {
+					"requires": [
+						"allOf",
+						[
+							"dwellingLvl3"
+						],
+						[
+							"mageGuild1"
+						]
+					],
+					"cost": {
+						"gold": 1000,
+						"ore": 5
+					},
+					"configuration": {
+						"visitMode": "hero",
+						"rewards": [
+							{
+								"message": "Krew smoka wrze w żyłach: +1 do Ataku.",
+								"primary": {
+									"attack": 1
+								}
+							}
+						]
+					},
+					"name": "Altar of Dragon Blood",
+					"description": "A visiting hero gains +1 Attack for good (once per hero)."
+				},
+				"horde1": {
+					"upgrades": "dwellingLvl1",
+					"cost": {
+						"gold": 1000,
+						"ore": 5
+					},
+					"name": "Raiders' Shafts",
+					"description": "Raises the weekly growth of kobolds by 8."
+				},
+				"horde1Upgr": {
+					"upgrades": "dwellingUpLvl1",
+					"requires": [
+						"horde1"
+					],
+					"mode": "auto",
+					"name": "Raiders' Shafts",
+					"description": "Raises the weekly growth of kobolds by 8."
+				},
+				"grail": {
+					"cost": {},
+					"produce": {
+						"gold": 5000
+					},
+					"bonuses": [
+						{
+							"type": "MORALE",
+							"val": 2,
+							"propagator": "PLAYER"
+						}
+					],
+					"name": "Heart of the Dragon",
+					"description": "Gives 5000 gold each day, +50% creature growth, and +2 morale to your armies."
+				},
+				"dwellingUp2Lvl1": {
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl1"
+						]
+					],
+					"name": "Sappers' Workshop",
+					"description": "Recruit Kobold Sappers."
+				},
+				"dwellingUp2Lvl2": {
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl2"
+						]
+					],
+					"name": "Ash Crypt",
+					"description": "Recruit Ash Inquisitors."
+				},
+				"dwellingUp2Lvl3": {
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl3"
+						]
+					],
+					"name": "Basalt Pit",
+					"description": "Recruit Basalt Wyrms."
+				},
+				"dwellingUp2Lvl4": {
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl4"
+						]
+					],
+					"name": "Hunters' Lodge",
+					"description": "Recruit Dragon Hunters."
+				},
+				"dwellingUp2Lvl5": {
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl5"
+						]
+					],
+					"name": "Night Roost",
+					"description": "Recruit Night Wyverns."
+				},
+				"dwellingUp2Lvl6": {
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl6"
+						]
+					],
+					"name": "Bone Oracle",
+					"description": "Recruit Ember Seers."
+				},
+				"dwellingUp2Lvl7": {
+					"mode": "auto",
+					"requires": [
+						"allOf",
+						[
+							"dwellingUpLvl7"
+						]
+					],
+					"name": "Leviathan's Lair",
+					"description": "Recruit Dragon Leviathans."
+				}
+			},
+			"siege": {
+				"shooter": "smoczy-zamek:flameAcolyte",
+				"imagePrefix": "smoczyZamek/siege/DZSG",
+				"towerIconLarge": "smoczyZamek/town/ui/tower_large.png",
+				"towerIconSmall": "smoczyZamek/town/ui/tower_small.png",
+				"gate": {
+					"arch": {
+						"x": 477,
+						"y": 221
+					},
+					"gate": {
+						"x": 408,
+						"y": 254
+					}
+				},
+				"moat": {
+					"bank": {
+						"x": 403,
+						"y": 68
+					},
+					"moat": {
+						"x": 403,
+						"y": 68
+					}
+				},
+				"static": {
+					"background": {
+						"x": 606,
+						"y": 52
+					},
+					"bottom": {
+						"x": 522,
+						"y": 376
+					},
+					"top": {
+						"x": 502,
+						"y": 92
+					}
+				},
+				"towers": {
+					"bottom": {
+						"battlement": {
+							"x": 590,
+							"y": 504
+						},
+						"creature": {
+							"x": 372,
+							"y": 296
+						},
+						"tower": {
+							"x": 590,
+							"y": 504
+						}
+					},
+					"keep": {
+						"battlement": {
+							"x": 704,
+							"y": 244
+						},
+						"creature": {
+							"x": 508,
+							"y": 47
+						},
+						"tower": {
+							"x": 704,
+							"y": 244
+						}
+					},
+					"top": {
+						"battlement": {
+							"x": 569,
+							"y": 19
+						},
+						"creature": {
+							"x": 345,
+							"y": -193
+						},
+						"tower": {
+							"x": 569,
+							"y": 19
+						}
+					}
+				},
+				"walls": {
+					"bottom": {
+						"x": 561,
+						"y": 451
+					},
+					"bottomMid": {
+						"x": 485,
+						"y": 316
+					},
+					"upper": {
+						"x": 532,
+						"y": 71
+					},
+					"upperMid": {
+						"x": 480,
+						"y": 151
+					}
+				}
+			},
+			"names": [
+				"Drakonia",
+				"Pyroklast",
+				"Smocza Iglica",
+				"Obsydianowy Tron",
+				"Kaldera",
+				"Żarogród",
+				"Krwawa Grań",
+				"Gniazdo Prasmoka",
+				"Popielny Bastion",
+				"Wulkania",
+				"Łuskowa Twierdza",
+				"Ognisty Szczyt",
+				"Sanktuarium Żaru",
+				"Smocza Gardziel",
+				"Złota Pieczara",
+				"Karminowy Szczyt"
+			],
+			"icons": {
+				"village": {
+					"normal": {
+						"small": "smoczyZamek/town/ui/village_normal_small.png",
+						"large": "smoczyZamek/town/ui/village_normal_large.png"
+					},
+					"built": {
+						"small": "smoczyZamek/town/ui/village_built_small.png",
+						"large": "smoczyZamek/town/ui/village_built_large.png"
+					}
+				},
+				"fort": {
+					"normal": {
+						"small": "smoczyZamek/town/ui/fort_normal_small.png",
+						"large": "smoczyZamek/town/ui/fort_normal_large.png"
+					},
+					"built": {
+						"small": "smoczyZamek/town/ui/fort_built_small.png",
+						"large": "smoczyZamek/town/ui/fort_built_large.png"
+					}
+				}
+			}
+		}
+	}
+}
