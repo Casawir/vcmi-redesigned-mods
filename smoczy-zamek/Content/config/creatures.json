@@ -48,8 +48,7 @@
 			"defend": "GBLNDFND.wav",
 			"killed": "GBLNKILL.wav",
 			"move": "GBLNMOVE.wav",
-			"wince": "GBLNWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "GBLNWNCE.wav"
 		}
 	},
 	"koboldRaider": {
@@ -100,8 +99,7 @@
 			"defend": "HGOBDFND.wav",
 			"killed": "HGOBKILL.wav",
 			"move": "HGOBMOVE.wav",
-			"wince": "HGOBWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "HGOBWNCE.wav"
 		}
 	},
 	"koboldSapper": {
@@ -487,8 +485,7 @@
 			"defend": "BASLDFND.wav",
 			"killed": "BASLKILL.wav",
 			"move": "BASLMOVE.wav",
-			"wince": "BASLWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "BASLWNCE.wav"
 		}
 	},
 	"armoredDrake": {
@@ -546,8 +543,7 @@
 			"defend": "GBASDFND.wav",
 			"killed": "GBASKILL.wav",
 			"move": "GBASMOVE.wav",
-			"wince": "GBASWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "GBASWNCE.wav"
 		}
 	},
 	"basaltWyrm": {
@@ -612,8 +608,7 @@
 			"defend": "EFRTDFND.wav",
 			"killed": "EFRTKILL.wav",
 			"move": "EFRTMOVE.wav",
-			"wince": "EFRTWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "EFRTWNCE.wav"
 		}
 	},
 	"draconian": {
@@ -669,8 +664,7 @@
 			"killed": "PLIZKILL.wav",
 			"move": "PLIZMOVE.wav",
 			"shoot": "PLIZSHOT.wav",
-			"wince": "PLIZWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "PLIZWNCE.wav"
 		}
 	},
 	"dragonGuard": {
@@ -728,8 +722,7 @@
 			"defend": "CRUSDFND.wav",
 			"killed": "CRUSKILL.wav",
 			"move": "CRUSMOVE.wav",
-			"wince": "CRUSWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "CRUSWNCE.wav"
 		}
 	},
 	"dragonHunter": {
@@ -841,8 +834,7 @@
 			"killed": "ALIZKILL.wav",
 			"move": "ALIZMOVE.wav",
 			"shoot": "ALIZSHOT.wav",
-			"wince": "ALIZWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "ALIZWNCE.wav"
 		}
 	},
 	"wingedRider": {
@@ -898,8 +890,7 @@
 			"defend": "WYVNDFND.wav",
 			"killed": "WYVNKILL.wav",
 			"move": "WYVNMOVE.wav",
-			"wince": "WYVNWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "WYVNWNCE.wav"
 		}
 	},
 	"dragonCavalier": {
@@ -958,8 +949,7 @@
 			"defend": "CHMPDFND.wav",
 			"killed": "CHMPKILL.wav",
 			"move": "CHMPMOVE.wav",
-			"wince": "CHMPWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "CHMPWNCE.wav"
 		}
 	},
 	"nightWyvern": {
@@ -1017,8 +1007,7 @@
 			"defend": "WYVMDFND.wav",
 			"killed": "WYVMKILL.wav",
 			"move": "WYVMMOVE.wav",
-			"wince": "WYVMWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "WYVMWNCE.wav"
 		}
 	},
 	"dragonCharmer": {
@@ -1342,8 +1331,7 @@
 			"defend": "RDDRDFND.wav",
 			"killed": "RDDRKILL.wav",
 			"move": "RDDRMOVE.wav",
-			"wince": "RDDRWNCE.wav",
-			"hit": "LANDKILL.wav"
+			"wince": "RDDRWNCE.wav"
 		}
 	},
 	"ancientDragon": {
@@ -1413,8 +1401,7 @@
 			"defend": "GODRDFND.wav",
 			"killed": "GODRKILL.wav",
 			"move": "GODRMOVE.wav",
-			"wince": "GODRWNCE.wav",
-			"hit": "LANDKILL.wav"
+			"wince": "GODRWNCE.wav"
 		}
 	},
 	"dragonLeviathan": {
@@ -1483,8 +1470,7 @@
 			"defend": "BKDRDFND.wav",
 			"killed": "BKDRKILL.wav",
 			"move": "BKDRMOVE.wav",
-			"wince": "BKDRWNCE.wav",
-			"hit": "LANDKILL.wav"
+			"wince": "BKDRWNCE.wav"
 		}
 	},
 	"dragonCastleChampion": {
@@ -1580,8 +1566,7 @@
 			"killed": "ORCCKILL.wav",
 			"move": "ORCCMOVE.wav",
 			"shoot": "ORCCSHOT.wav",
-			"wince": "ORCCWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "ORCCWNCE.wav"
 		}
 	},
 	"dragonCastleProphet": {
@@ -1677,8 +1662,7 @@
 			"killed": "ENCHKILL.wav",
 			"move": "ENCHMOVE.wav",
 			"shoot": "ENCHSHOT.wav",
-			"wince": "ENCHWNCE.wav",
-			"hit": "SPONTCOMB.wav"
+			"wince": "ENCHWNCE.wav"
 		}
 	}
 }
