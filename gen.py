@@ -1093,6 +1093,10 @@ PAINT = {
                      paint(hue=120, width=40, sat=(0.2, 1), to=36, s=0.9, v=0.8)],
 }
 
+# Added to PAINT for the battle and map pictures only: the portraits show no fire, and there the same colours
+# are specks on the cloak. The Arbiter's orange and red fire -> cold blue
+FIRE = {"arbiter": [paint(hue=28, width=34, sat=(0.5, 1), val=(0.72, 1), to=212)]}
+
 # Portraits whose scenery differs from their town's have the creature outlined by hand (58x64
 # pixels). The small icons sit on a transparent background and need no outline.
 OUTLINE = {
@@ -1330,7 +1334,7 @@ def recolor_asset(archive, key, ref, alt_id, faction, out, prefix):
         if archive.has(f"{root}/{stem}.def"):
             data = archive.read(f"{root}/{stem}.def")
             painted = (altart_sprite(faction, alt_id) if key == "animation" and alt_id in altart.UNITS
-                       else recolor_def(data, materials))
+                       else recolor_def(data, materials + FIRE.get(alt_id, [])))
             if key == "map" and alt_id in altart.ON_MAP:
                 painted = altart.map_sprite(alt_id, data, painted, altart_town(faction))
             write(out / f"content/{root}/{new_stem}.def", painted)
