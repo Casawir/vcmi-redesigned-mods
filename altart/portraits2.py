@@ -359,24 +359,15 @@ def exorcist(rec, figure, scenery, archive):
     return pic
 
 
-def arbiter(rec, figure, scenery, archive):
-    im, pivot = big(pieces.tinted(pieces.spread_wing(), (230, 196, 128)))
-    right = place(im, TWO, pivot, (38, 30), 0.96, 4)
-    left = place(im, TWO, pivot, (21, 30), 0.96, -4, True)
-    wings = relight(layered(right, left), (40, 124, 216))
-    MASK[0] = lighter(figure, wings)
-    return behind(rec, wings, figure)
-
-
 LARGE = {"whaler": whaler, "nightFalcon": night_falcon, "obsidianDragon": obsidian_dragon, "fallenValkyrie": fallen_valkyrie, "tribalWarrior": tribal_warrior,
          "venomCockatrice": venom_cockatrice, "greenwoodArcher": greenwood_archer, "ravenousWendigo": ravenous_wendigo,
          "mossColossus": moss_colossus, "flagellant": flagellant, "tormentor": tormentor, "hereticHunter": heretic_hunter,
-         "threeHeadedChimera": three_headed_chimera, "exorcist": exorcist, "arbiter": arbiter}
+         "threeHeadedChimera": three_headed_chimera, "exorcist": exorcist}
 SMALL = {"whaler": (4, 1, 58, 55), "nightFalcon": (3, 0, 58, 55), "obsidianDragon": (0, 0, 58, 58), "fallenValkyrie": (0, 0, 58, 58),
          "tribalWarrior": (2, 0, 56, 54), "venomCockatrice": (4, 6, 54, 56), "greenwoodArcher": (4, 0, 58, 54),
          "ravenousWendigo": (2, 0, 58, 56), "mossColossus": (12, 10, 58, 56), "flagellant": (0, 2, 44, 46),
          "tormentor": (4, 4, 50, 50), "hereticHunter": (6, 1, 54, 49), "threeHeadedChimera": (0, 4, 58, 62),
-         "exorcist": (6, 5, 54, 53), "arbiter": (2, 4, 56, 58)}
+         "exorcist": (6, 5, 54, 53)}
 portraits.LARGE.update(LARGE)
 portraits.SMALL.update(SMALL)
 portraits.LIGHT["threeHeadedChimera"] = 1.15

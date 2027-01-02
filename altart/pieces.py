@@ -83,13 +83,6 @@ def wing():
 
 
 @functools.lru_cache(maxsize=None)
-def spread_wing():
-    """The outstretched wing of artifact 72, its root at the lower left."""
-    im = pose("artifact.def", 0, 72)
-    return cut(im, (13, 3, 43, 33), lambda x, y, c: c[0] < c[2] * 1.5 + 12), (4, 24)
-
-
-@functools.lru_cache(maxsize=None)
 def feather():
     """The feather of the winged boots, artifact 90, upright, root at the bottom."""
     im = pose("artifact.def", 0, 90)

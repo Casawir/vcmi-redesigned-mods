@@ -85,7 +85,7 @@ SLOTS = {"exorcist": 48, **{name: 72 for name in TONES}}         # palette entri
 HEADS = {"ravenousWendigo": [(20, 26), (18, 29), (16, 35), (15, 41), (14, 42), (15, 42), (15, 42), (15, 42), (15, 42), (15, 42), (14, 42),
                              (17, 35), (20, 26)]}
 # how far a figure is moved to the left in its picture, 64 pixels wide, so that the element fits in
-SHIFT = {"arbiter": 7, "fallenValkyrie": 11, "tribalWarrior": 4, "whaler": 2, "ragingKelpie": -5}
+SHIFT = {"fallenValkyrie": 11, "tribalWarrior": 4, "whaler": 2, "ragingKelpie": -5}
 
 
 def shifted(px, w, h, by):
@@ -150,7 +150,6 @@ FIGURES = {
     "threeHeadedChimera": (2.23, (28, 32, 0)),
     "exorcist": (1.73, None),
     "penitentKnight": (1.96, (44, 36, 0)),   # the sword under its guard
-    "arbiter": (1.82, (46, 18, 0)),
 }
 
 

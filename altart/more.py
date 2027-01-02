@@ -66,24 +66,8 @@ def fallen_valkyrie(key, layer, plain, ctx):
 RAVEN = (14, 42, 112)
 
 
-def arbiter(key, layer, plain, ctx):
-    x, y, angle, view = ctx.at
-    im, pivot = pieces.tinted(pieces.spread_wing(), (230, 196, 128))
-    left = pieces.flip((im, pivot))
-    out = layer.stamp(im, 1.25, 0, pivot, (x + 2, y + 16), behind=True, cover=0.4, tone=GOLD)
-    out.update(layer.stamp(left[0], 1.45, 0, left[1], (x - 8, y + 16), behind=True, cover=0.4, tone=GOLD))
-    for p in out:                       # the wings dissolve with the body
-        if noise("dissolve", *p) > SOLID.get(key, 1) and not plain.solid(*p):
-            layer.new.pop(p, None)
-
-
-# how much of him is left while he vanishes when hit, and in the fire that hides him while he defends
-SOLID = {"3.2": 0.75, "3.3": 0.5, "3.4": 0.2, "3.5": 0.45, "3.6": 0.7, "4.2": 0.45}
-
-
-GOLD = (44, 120, 214)
 UNITS = {"whaler": whaler, "venomCockatrice": venom_cockatrice, "tribalWarrior": tribal_warrior,
-         "fallenValkyrie": fallen_valkyrie, "arbiter": arbiter}
+         "fallenValkyrie": fallen_valkyrie}
 
 
 PLUME = (80, 170, 232)
